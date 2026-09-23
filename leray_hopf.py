@@ -15,7 +15,7 @@ Key Features:
 
 import torch
 import torch.nn as nn
-from typing import Tuple
+from typing import Optional, Tuple
 
 
 class LerayHopfProjector(nn.Module):
@@ -117,58 +117,91 @@ class LerayHopfProjector(nn.Module):
         
         return scores / temperature
     
-    def forward(self, attn_probs: torch.Tensor) -> torch.Tensor:
+    def forward(self, attn_probs: torch.Tensor, valid_mask: Optional[torch.Tensor] = None) -> torch.Tensor:
         """
         Apply Leray-Hopf projection to attention probabilities.
-        
+
         Process:
         1. Identify rows with excessive peaking
         2. Compute excess mass to redistribute
         3. Remove excess from peak position
         4. Redistribute uniformly across all positions
         5. Renormalize to maintain row-stochastic property
-        
+
         Args:
             attn_probs: Attention probabilities [B, H, T, T]
                        Assumed to be >=0 and row-stochastic
-        
+            valid_mask: Optional boolean mask [B, 1, T, T] (broadcastable to
+                attn_probs), True at positions the caller's attention mask
+                actually allows. When provided, excess mass is redistributed
+                ONLY across valid positions (divided by the per-row valid
+                count, not the full sequence length T) and invalid positions
+                are forced to exactly 0. Without this, redistributing
+                `excess / T` uniformly across ALL T columns - including
+                positions a causal/renewal mask disallowed, which softmax
+                had already driven to ~0 - reintroduces a nonzero weight on
+                disallowed (e.g. future) positions, leaking their value
+                vectors into the attention output. This was found by the
+                Bootstrap Step B0 causality audit as a SECOND, independent
+                non-causal defect beyond the regularity-monitor FFT leak
+                (see 10_reports/BOOTSTRAP_STEP_B0_REPORT.md): it survived
+                even after the FFT fix, because it does not depend on the
+                renewal mask's event selection at all, only on this
+                module's own unconditional `excess / T` term. Passing
+                valid_mask fixes this; omitting it preserves the original
+                (non-causal) formula for backward-compatible/standalone use.
+
         Returns:
             Projected attention probabilities [B, H, T, T]
             Row-stochastic and with limited peaking
-        
+
         Raises:
             ValueError: If attn_probs is not 4D
         """
         if attn_probs.ndim != 4:
             raise ValueError("attn_probs must be [B, H, T, T]")
-        
-        # Ensure numerical stability and row-stochastic property
-        x = torch.clamp(attn_probs, min=self.clamp_min)
-        x = x / x.sum(dim=-1, keepdim=True)
-        
+
+        if valid_mask is not None:
+            vm = valid_mask.to(attn_probs.dtype)
+            x = attn_probs * vm
+            x = x / x.sum(dim=-1, keepdim=True).clamp(min=self.clamp_min)
+        else:
+            # Ensure numerical stability and row-stochastic property
+            x = torch.clamp(attn_probs, min=self.clamp_min)
+            x = x / x.sum(dim=-1, keepdim=True)
+
         # Compute threshold for each row
         threshold = self.compute_threshold(x)  # [B, H, T, 1]
-        
+
         # Find maximum values and their positions
         row_max, argmax = x.max(dim=-1, keepdim=True)  # [B, H, T, 1]
-        
+
         # Compute excess mass to redistribute
         excess = torch.clamp(row_max - (1.0 - self.eta), min=0.0)
-        
+
         # Clone to avoid in-place modification issues
         x_projected = x.clone()
-        
+
         # Remove excess from peak position
         x_projected.scatter_add_(-1, argmax, -excess)
-        
-        # Redistribute excess uniformly across all positions
-        T = x.shape[-1]
-        x_projected = x_projected + (excess / T)
-        
-        # Ensure non-negativity and renormalize
-        x_projected = torch.clamp(x_projected, min=self.clamp_min)
-        x_projected = x_projected / x_projected.sum(dim=-1, keepdim=True)
-        
+
+        if valid_mask is not None:
+            # Redistribute excess ONLY across valid (causally-allowed)
+            # positions; invalid positions never receive any mass.
+            valid_count = vm.sum(dim=-1, keepdim=True).clamp(min=1.0)
+            x_projected = x_projected + (excess / valid_count) * vm
+            x_projected = torch.clamp(x_projected, min=0.0) * vm
+            x_projected = x_projected / x_projected.sum(dim=-1, keepdim=True).clamp(min=self.clamp_min)
+        else:
+            # Redistribute excess uniformly across all positions (legacy,
+            # non-causal when attn_probs came from a masked/causal softmax)
+            T = x.shape[-1]
+            x_projected = x_projected + (excess / T)
+
+            # Ensure non-negativity and renormalize
+            x_projected = torch.clamp(x_projected, min=self.clamp_min)
+            x_projected = x_projected / x_projected.sum(dim=-1, keepdim=True)
+
         return x_projected
     
     def get_projection_stats(self, attn_probs: torch.Tensor) -> dict:

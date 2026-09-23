@@ -13,8 +13,8 @@ POSITION AUDIT: logits[:, 192, :] must predict input_ids[:, 193] (token_id=49)
 position_audit_pass = True
 STEP 1 GRADIENT CHECK: loss=4.111347 finite=True
 STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.298856
-step=1 loss=4.111347 target_acc=2.740% grad_norm=5.298856 Q=0.018246258376166224 tau=0.05310429399833083 laminar_frac=1.0
-step=50 loss=0.006426 target_acc=100.000% grad_norm=0.032914 Q=0.019662900362163782 tau=0.049941462464630604 laminar_frac=1.0
+step=1 loss=4.111347 target_acc=2.740% grad_norm=5.298856 Q=0.0089767852332443 tau=0.021406494313851 laminar_frac=1.0
+step=50 loss=0.006426 target_acc=100.000% grad_norm=0.032919 Q=0.008765954407863319 tau=0.01988497795537114 laminar_frac=1.0
 Early stop: loss<=0.01 and target_acc=100% at step 50
 FINAL teacher_forced_target_accuracy = 100.000%
 free_generation_terminated_with_close_tag = True

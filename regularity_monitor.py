@@ -62,18 +62,35 @@ class RegularityMonitor(nn.Module):
         sigma_q: float,
         w_geom_init: float = 1.0,
         w_freq_init: float = 1.0,
+        fft_mode: str = "causal_reference",
     ):
         """
         Initialize regularity monitor.
-        
+
         Args:
             d_model: Model dimension (not directly used, for compatibility)
             eps_star: Regularity threshold ε*
             sigma_q: Noise parameter σ_Q for sigmoid scaling
             w_geom_init: Initial weight for geometric regularity
             w_freq_init: Initial weight for frequency regularity
+            fft_mode: "causal_reference" (default, autoregressive-safe: the
+                tail-energy FFT at position t uses only x[:, :t+1, :]) or
+                "legacy_global" (original behavior: FFT over the full
+                sequence, whose result is identical at every position and
+                therefore leaks future tokens into Q(i)/is_laminar for
+                every i - see Bootstrap Step B0 causality audit,
+                10_reports/BOOTSTRAP_STEP_B0_REPORT.md and
+                09_logs/bootstrap_step_b0/causality_test_srsm_legacy_global.json,
+                which confirmed 100/100 Prefix Invariance failures with
+                legacy_global and 0/100 failures with a causal Transformer
+                control run through the same test). "legacy_global" is kept
+                only for regression/comparison purposes and must not be the
+                default used in any production/experiment run.
         """
         super().__init__()
+        if fft_mode not in ("causal_reference", "legacy_global"):
+            raise ValueError(f"fft_mode must be 'causal_reference' or 'legacy_global', got {fft_mode!r}")
+        self.fft_mode = fft_mode
         self.eps_star = float(eps_star)
         self.sigma_q = float(sigma_q)
         
@@ -121,35 +138,100 @@ class RegularityMonitor(nn.Module):
     ) -> torch.Tensor:
         """
         Compute tail energy as a proxy for high-frequency components.
-        
-        Uses FFT along the sequence dimension to measure high-frequency
-        content, which correlates with turbulent behavior.
-        
+
+        Dispatches on self.fft_mode. See __init__ docstring for the
+        causality rationale.
+
         Args:
             hidden_states: Hidden states [B, T, D]
             tail_frac: Fraction of spectrum considered as "tail" (default: 25%)
-            
+
+        Returns:
+            Tail energy scores [B, T]
+        """
+        if self.fft_mode == "legacy_global":
+            return self._tail_energy_fft_legacy_global(hidden_states, tail_frac)
+        return self._tail_energy_fft_causal_reference(hidden_states, tail_frac)
+
+    def _tail_energy_fft_legacy_global(
+        self,
+        hidden_states: torch.Tensor,
+        tail_frac: float = 0.25
+    ) -> torch.Tensor:
+        """
+        ORIGINAL (non-causal) implementation. Kept only for regression /
+        comparison testing (Bootstrap Step B0). Do not use as a production
+        default: this computes one FFT over the FULL sequence and broadcasts
+        the same tail-energy scalar to every position, so Q(i) for early
+        positions depends on tokens at positions > i (future leak).
+
+        Args:
+            hidden_states: Hidden states [B, T, D]
+            tail_frac: Fraction of spectrum considered as "tail" (default: 25%)
+
         Returns:
             Tail energy scores [B, T]
         """
         B, T, D = hidden_states.shape
-        
+
         if T < 4:
             # Too short for meaningful FFT
             return hidden_states.new_zeros(B, T)
-        
+
         # Compute FFT along sequence dimension
         X = torch.fft.rfft(hidden_states, dim=1)  # [B, T', D]
-        
+
         # Compute power spectrum
         power = (X.real**2 + X.imag**2).mean(dim=-1)  # [B, T']
-        
+
         # Extract tail (high-frequency components)
         cut = int(power.shape[1] * (1.0 - tail_frac))
         tail = power[:, cut:].mean(dim=-1, keepdim=True)  # [B, 1]
-        
+
         # Broadcast to sequence length
         return tail.expand(B, T)  # [B, T]
+
+    def _tail_energy_fft_causal_reference(
+        self,
+        hidden_states: torch.Tensor,
+        tail_frac: float = 0.25
+    ) -> torch.Tensor:
+        """
+        Causal reference implementation (production default).
+
+        For every position t, the tail energy at t is computed from an FFT
+        over ONLY x[:, :t+1, :] - the causal prefix ending at t - so it can
+        never depend on x[:, t+1:, :]. This is an unoptimized O(T) FFT calls
+        (each O(t log t)) reference implementation, deliberately prioritizing
+        provable causal correctness over speed for Bootstrap Step B0/B (see
+        instructions: "まず数学的・因果的に正しい実装をOracleにする。高速化は
+        その後。"). A faster causal_streaming implementation can be added
+        later without changing this method's contract.
+
+        Args:
+            hidden_states: Hidden states [B, T, D]
+            tail_frac: Fraction of spectrum considered as "tail" (default: 25%)
+
+        Returns:
+            Tail energy scores [B, T], each computed from a strictly causal
+            prefix.
+        """
+        B, T, D = hidden_states.shape
+        out = hidden_states.new_zeros(B, T)
+
+        for t in range(T):
+            t_len = t + 1
+            if t_len < 4:
+                continue  # matches legacy "too short for meaningful FFT" -> 0.0
+
+            prefix = hidden_states[:, :t_len, :]
+            X = torch.fft.rfft(prefix, dim=1)  # [B, t_len', D]
+            power = (X.real**2 + X.imag**2).mean(dim=-1)  # [B, t_len']
+            cut = int(power.shape[1] * (1.0 - tail_frac))
+            tail = power[:, cut:].mean(dim=-1)  # [B]
+            out[:, t] = tail
+
+        return out
     
     def compute_regularity_scores(self, hidden_states: torch.Tensor) -> torch.Tensor:
         """

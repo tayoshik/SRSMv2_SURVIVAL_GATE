@@ -160,45 +160,53 @@ class SRSMAttention(nn.Module):
         self,
         scores: torch.Tensor,
         is_laminar: torch.Tensor
-    ) -> Tuple[torch.Tensor, dict, dict]:
+    ) -> Tuple[torch.Tensor, torch.Tensor, dict, dict]:
         """
         Apply renewal event mask for sparse O(kN) attention.
-        
+
         Args:
             scores: Attention scores [B, H, T, T]
             is_laminar: Laminar regime mask [B, T]
-        
+
         Returns:
             Tuple of:
                 - Masked scores [B, H, T, T]
+                - mask: Boolean attention mask [B, 1, T, T] (True = allowed).
+                  Returned so the caller can also pass it to the Leray-Hopf
+                  projector - see _apply_leray_hopf.
                 - Event info dictionary
                 - Complexity reduction dictionary
         """
         B, H, T, _ = scores.shape
-        
+
         # Generate sparse mask
         mask, info = self.renewal(is_laminar)  # mask: [B, 1, T, T]
-        
+
         # Apply mask: False -> -inf
         neg_inf = torch.finfo(scores.dtype).min
         masked = scores.masked_fill(~mask, neg_inf)
-        
+
         # Estimate complexity reduction
         complexity = self.renewal.estimate_complexity_reduction(mask)
-        
-        return masked, info, complexity
+
+        return masked, mask, info, complexity
     
-    def _apply_leray_hopf(self, attn_probs: torch.Tensor) -> torch.Tensor:
+    def _apply_leray_hopf(self, attn_probs: torch.Tensor, valid_mask: torch.Tensor) -> torch.Tensor:
         """
         Apply Leray-Hopf projection to attention probabilities.
-        
+
         Args:
             attn_probs: Attention probabilities [B, H, T, T]
-        
+            valid_mask: Boolean renewal/causal mask [B, 1, T, T] (True =
+                allowed). Passed through so redistributed excess mass never
+                lands on a disallowed (e.g. future) position - see
+                LerayHopfProjector.forward docstring and the Bootstrap
+                Step B0 causality audit.
+
         Returns:
             Projected probabilities [B, H, T, T]
         """
-        return self.projector(attn_probs)
+        return self.projector(attn_probs, valid_mask=valid_mask)
     
     def _stash_debug_info(self, q_scores, tau, event_info, complexity):
         """Store debug information for analysis."""
@@ -245,13 +253,13 @@ class SRSMAttention(nn.Module):
         scores = self._apply_k41(scores)
         
         # Step 4: Renewal mask (O(kN) sparsity)
-        scores, event_info, complexity = self._apply_renewal(scores, is_laminar)
-        
+        scores, renewal_mask, event_info, complexity = self._apply_renewal(scores, is_laminar)
+
         # Step 5: Softmax
         attn_probs = torch.softmax(scores, dim=-1)  # [B, H, T, T]
-        
+
         # Step 6: Leray-Hopf projection
-        attn_probs = self._apply_leray_hopf(attn_probs)
+        attn_probs = self._apply_leray_hopf(attn_probs, renewal_mask)
         
         # Step 7: Dropout and weighted sum
         attn_probs = self.attn_dropout(attn_probs)

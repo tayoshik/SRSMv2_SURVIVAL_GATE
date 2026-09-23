@@ -12,10 +12,10 @@ optimizer = AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0 (beta
 POSITION AUDIT: logits[:, 192, :] must predict input_ids[:, 193] (token_id=49)
 position_audit_pass = True
 STEP 1 GRADIENT CHECK: loss=4.049979 finite=True
-STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.579937
-step=1 loss=4.049979 target_acc=1.370% grad_norm=5.579937 Q=0.017732619075104594 tau=0.04927152441814542 laminar_frac=1.0
-step=50 loss=0.036218 target_acc=99.315% grad_norm=0.934632 Q=0.01821542321704328 tau=0.04423827305436134 laminar_frac=1.0
-step=100 loss=0.008724 target_acc=100.000% grad_norm=0.411193 Q=0.018433405552059412 tau=0.044933076947927475 laminar_frac=1.0
+STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.579936
+step=1 loss=4.049979 target_acc=1.370% grad_norm=5.579937 Q=0.008751764427870512 tau=0.020439767511561513 laminar_frac=1.0
+step=50 loss=0.036209 target_acc=99.315% grad_norm=0.934882 Q=0.0080595170147717 tau=0.018302223877981305 laminar_frac=1.0
+step=100 loss=0.007069 target_acc=100.000% grad_norm=0.286556 Q=0.008441524696536362 tau=0.018969179363921285 laminar_frac=1.0
 Early stop: loss<=0.01 and target_acc=100% at step 100
 FINAL teacher_forced_target_accuracy = 100.000%
 free_generation_terminated_with_close_tag = True

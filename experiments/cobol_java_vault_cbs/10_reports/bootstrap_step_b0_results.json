@@ -1,0 +1,56 @@
+{
+  "trial_name": "Bootstrap Step B0 - Causality Audit and Repair",
+  "run_date_utc": "2026-09-23",
+  "branch": "experiment/cobol-java-vault-cbs-causal-fix",
+  "step_a_evidence_branch": "experiment/cobol-java-vault-cbs",
+  "step_a_evidence_branch_head_preserved": "c99c3619e83f08cd5eedd2c80e09860bdfa509b4",
+  "renewal_k_correction": {
+    "SRSMConfig_dataclass_default": 32,
+    "SRSMConfigPresets_tiny_effective_value": 16,
+    "note": "Both re-confirmed directly from code execution (print(config.renewal_k)) in this run, not guessed. Previous reports' use of '32' referred correctly to the dataclass default; all experiment runs (Step A and this Step B0) use the tiny preset's effective value of 16."
+  },
+  "defect_1_regularity_fft": {
+    "component": "regularity_monitor.py: RegularityMonitor._tail_energy_fft (legacy_global)",
+    "confirmed": true,
+    "evidence": "09_logs/bootstrap_step_b0/causality_test_srsm_legacy_global.json: 100/100 Prefix Invariance cases FAILED. first_divergence_component=block0_Q (the very first layer's regularity score already depends on future tokens). Transformer control run through the identical test harness: 100/100 PASSED, max_diff=0.0 (09_logs/bootstrap_step_b0/causality_test_transformer_na.json) - proving this is SRSM-specific, not a test-harness artifact.",
+    "root_cause": "torch.fft.rfft(hidden_states, dim=1) computed over the FULL sequence, collapsed to one scalar per batch via power[:, cut:].mean(-1,keepdim=True), then .expand(B,T) broadcasts the identical value to every position, so Q(i) for every i (including early positions) depends on tokens at positions > i.",
+    "fix": "Added fft_mode parameter to RegularityMonitor (default 'causal_reference'). New _tail_energy_fft_causal_reference computes, for every position t, an independent FFT over ONLY hidden_states[:, :t+1, :] (a strictly causal prefix). Original behavior preserved verbatim as _tail_energy_fft_legacy_global, selectable only via fft_mode='legacy_global', for regression/comparison testing only.",
+    "files_changed": ["regularity_monitor.py"],
+    "production_default_after_fix": "causal_reference"
+  },
+  "defect_2_leray_hopf": {
+    "component": "leray_hopf.py: LerayHopfProjector.forward",
+    "confirmed": true,
+    "evidence": "Discovered when re-running the causality test AFTER fixing defect 1 alone: block-level Q values all matched (causal), yet final logits still diverged in 20/100 cases (09_logs/bootstrap_step_b0/causality_test_srsm_causal_reference.json, pre-leray-hopf-fix version). This proved a SECOND, independent leak downstream of the regularity/renewal subsystem, exactly the scenario instructions section 8/9 warn against assuming away without evidence.",
+    "root_cause": "In the peak-redistribution step, `x_projected = x_projected + (excess / T)` added the redistributed excess mass UNIFORMLY across ALL T key columns, including columns a causal/renewal mask had already disallowed (driven to ~0 by the -inf-masked softmax). This reintroduces a small but nonzero attention weight on disallowed (e.g. future) positions, leaking their value vectors directly into the attention output for any row where the peak exceeded the (1-eta) threshold - independent of the renewal mask's event selection.",
+    "fix": "LerayHopfProjector.forward now accepts an optional valid_mask [B,1,T,T]. When provided, the initial row-normalization and the excess-mass redistribution are restricted to valid (mask=True) positions only; invalid positions are forced to exactly 0, never clamp_min. attention.py's SRSMAttention._apply_renewal now also returns the boolean renewal mask (previously discarded after use), and forward() passes it into the (renamed-signature) _apply_leray_hopf, which forwards it to the projector.",
+    "files_changed": ["leray_hopf.py", "attention.py"],
+    "legacy_behavior_preserved": "valid_mask=None keeps the original (non-causal) uniform-redistribution formula, for backward-compatible/standalone use outside the SRSM attention pipeline (e.g. the module's own __main__ example)."
+  },
+  "prefix_invariance_test": {
+    "tool": "experiments/cobol_java_vault_cbs/11_tools/test_srsm_causality.py",
+    "method": "For sequences A=prefix+future_A and B=prefix+future_B sharing an identical prefix, compare embedding / every block's regularity Q / final logits at position t=len(prefix)-1 between the two forward passes (model.eval(), dropout off, torch.set_num_threads(1) for bit-determinism). Tolerance 1e-5 (achieved exact 0.0 after both fixes).",
+    "lengths_tested": [16, 32, 64, 128, 256],
+    "cases_per_length": 10,
+    "additional_real_data_cases": 50,
+    "real_data_source": "hello.cob wrapped in <COBOL>/</COBOL>/<JAVA> tags (the actual Step A prefix), with 50 random-future continuations",
+    "total_cases": 100,
+    "results_before_any_fix_srsm_legacy_global": {"passed": 0, "failed": 100, "max_logit_diff": 0.00034124404191970825, "first_divergence_component": "block0_Q"},
+    "results_after_fft_fix_only_srsm_causal_reference_pre_leray_fix": {"passed": 80, "failed": 20, "max_logit_diff": 0.00034122541546821594, "first_divergence_component": "logits", "note": "block-level Q now identical (fft fix worked); residual failures at T=16 and T=32 only, all 20/20 concentrated there, traced to the leray_hopf defect, not FFT or thread nondeterminism (verified: identical-input FFT diff is exactly 0.0 with torch.set_num_threads(1))."},
+    "results_after_both_fixes_srsm_causal_reference": {"passed": 100, "failed": 0, "max_logit_diff": 0.0, "max_difference_any_component": 0.0, "first_divergence_component": null},
+    "results_srsm_legacy_global_after_leray_fix_regression_check": {"passed": 0, "failed": 100, "max_logit_diff": 0.0, "max_difference_any_component": 0.0006043799221515656, "first_divergence_component": "block0_Q", "note": "confirms the test still correctly detects the (deliberately still-present when fft_mode=legacy_global) FFT leak after the leray_hopf fix - the test harness itself was not accidentally disabled by the fix."},
+    "results_transformer_control": {"passed": 100, "failed": 0, "max_logit_diff": 0.0, "max_difference_any_component": 0.0, "note": "unaffected by either fix (Transformer control uses neither module); included to confirm SRSM_CAUSALITY_DEFECT_CONFIRMED was SRSM-specific, not a shared test-harness bug."}
+  },
+  "final_verdict": {
+    "legacy_future_leak_detected": true,
+    "number_of_independent_defects_found": 2,
+    "first_divergence_component_defect_1": "regularity_monitor.py::_tail_energy_fft (legacy_global)",
+    "first_divergence_component_defect_2": "leray_hopf.py::LerayHopfProjector.forward excess-mass redistribution",
+    "causal_fix_applied": true,
+    "test_cases": 100,
+    "passed": 100,
+    "failed": 0,
+    "max_logit_difference": 0.0,
+    "causal_prefix_invariance": "PASS"
+  }
+}

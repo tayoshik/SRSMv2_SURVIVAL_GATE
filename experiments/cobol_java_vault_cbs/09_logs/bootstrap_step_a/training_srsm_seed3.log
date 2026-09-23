@@ -11,10 +11,10 @@ param_count = 3694600
 optimizer = AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0 (betas/grad_clip taken from training_config.py defaults; lr/weight_decay tuned for single-example overfit sanity test)
 POSITION AUDIT: logits[:, 192, :] must predict input_ids[:, 193] (token_id=49)
 position_audit_pass = True
-STEP 1 GRADIENT CHECK: loss=4.113708 finite=True
-STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.217230
-step=1 loss=4.113708 target_acc=3.425% grad_norm=5.217229 Q=0.018521816469728947 tau=0.05298029677942395 laminar_frac=1.0
-step=50 loss=0.007014 target_acc=100.000% grad_norm=0.038478 Q=0.018037123372778296 tau=0.04402003576979041 laminar_frac=1.0
+STEP 1 GRADIENT CHECK: loss=4.113709 finite=True
+STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.217229
+step=1 loss=4.113709 target_acc=3.425% grad_norm=5.217229 Q=0.009169964701868594 tau=0.0214555102866143 laminar_frac=1.0
+step=50 loss=0.007038 target_acc=100.000% grad_norm=0.038235 Q=0.008100581238977611 tau=0.018340241629630327 laminar_frac=1.0
 Early stop: loss<=0.01 and target_acc=100% at step 50
 FINAL teacher_forced_target_accuracy = 100.000%
 free_generation_terminated_with_close_tag = True
