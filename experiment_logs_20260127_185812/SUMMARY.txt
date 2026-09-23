@@ -1,0 +1,32 @@
+================================================================================
+実験サマリー
+================================================================================
+開始時刻: 2026-01-27 18:58:12
+終了時刻: 2026-01-27 19:05:24
+所要時間: 0:07:12.118268
+
+実験設定:
+  - Seeds: 0-9 (n=10)
+  - Data seed: 42
+  - Eval seed: 12345
+  - Batch size: 16
+  - Learning rate: 1e-3
+
+実験リスト:
+  1. seq_length=32, steps=3000 (SRSM + Transformer)
+  2. seq_length=40, steps=3000 (SRSM + Transformer)
+  3. seq_length=48, steps=4000 (SRSM + Transformer)
+  4. seq_length=64, steps=10000 (SRSM + Transformer)
+  5. seq_length=128, steps=20000 (SRSM + Transformer)
+
+JSONファイル:
+  - seed_sweep_srsm_needle_L32_steps3000.json
+  - seed_sweep_transformer_needle_L32_steps3000.json
+  - seed_sweep_srsm_needle_L40_steps3000.json
+  - seed_sweep_transformer_needle_L40_steps3000.json
+  - seed_sweep_srsm_needle_L48_steps4000.json
+  - seed_sweep_transformer_needle_L48_steps4000.json
+  - seed_sweep_srsm_needle_L64_steps10000.json
+  - seed_sweep_transformer_needle_L64_steps10000.json
+  - seed_sweep_srsm_needle_L128_steps20000.json
+  - seed_sweep_transformer_needle_L128_steps20000.json

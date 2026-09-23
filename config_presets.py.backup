@@ -1,0 +1,208 @@
+"""
+SRSM v2.0 Configuration Presets Module
+
+This module provides preset configurations for different model sizes,
+making it easy to instantiate SRSM models of various scales.
+
+Preset Sizes:
+- Tiny: 256 dim, 4 layers (~5M parameters)
+- Small: 512 dim, 8 layers (~40M parameters)
+- Medium: 768 dim, 12 layers (~120M parameters)
+- Large: 1024 dim, 24 layers (~350M parameters)
+- XL: 2048 dim, 32 layers (~1.5B parameters)
+"""
+
+from config import SRSMConfig
+
+
+class SRSMConfigPresets:
+    """
+    Preset configurations for SRSM models of different sizes.
+    
+    All presets maintain optimal ratios for:
+    - d_ff = 4 * d_model
+    - n_heads scales with model dimension
+    - SRSM-specific hyperparameters (eps_star, renewal_k, etc.) remain constant
+    """
+    
+    @staticmethod
+    def tiny() -> SRSMConfig:
+        """
+        Tiny model configuration.
+        
+        Suitable for:
+        - Quick prototyping
+        - Limited compute resources
+        - Educational purposes
+        
+        Returns:
+            SRSMConfig for tiny model (~5M parameters)
+        """
+        return SRSMConfig(
+            d_model=256,
+            n_layers=4,
+            n_heads=4,
+            d_ff=1024,
+            dropout=0.1,
+            # SRSM hyperparameters remain at default values
+            renewal_k=16,  # Reduced for smaller model
+        )
+
+    @staticmethod
+    def small() -> SRSMConfig:
+        """
+        Small model configuration.
+        
+        Suitable for:
+        - Experimentation
+        - Small to medium datasets
+        - Single GPU training
+        
+        Returns:
+            SRSMConfig for small model (~40M parameters)
+        """
+        return SRSMConfig(
+            d_model=512,
+            n_layers=8,
+            n_heads=8,
+            d_ff=2048,
+            dropout=0.1,
+            renewal_k=24,  # Scaled for medium model
+        )
+
+    @staticmethod
+    def medium() -> SRSMConfig:
+        """
+        Medium model configuration (default).
+        
+        Suitable for:
+        - Standard benchmarks (WikiText-103, etc.)
+        - Multi-GPU training
+        - Production use cases
+        
+        Returns:
+            SRSMConfig for medium model (~120M parameters)
+        """
+        return SRSMConfig(
+            d_model=768,
+            n_layers=12,
+            n_heads=12,
+            d_ff=3072,
+            dropout=0.1,
+            renewal_k=32,  # Default value
+        )
+
+    @staticmethod
+    def large() -> SRSMConfig:
+        """
+        Large model configuration.
+        
+        Suitable for:
+        - High-capacity requirements
+        - Large datasets (Books3, etc.)
+        - Distributed training
+        
+        Returns:
+            SRSMConfig for large model (~350M parameters)
+        """
+        return SRSMConfig(
+            d_model=1024,
+            n_layers=24,
+            n_heads=16,
+            d_ff=4096,
+            dropout=0.1,
+            renewal_k=48,  # Increased for larger context
+        )
+
+    @staticmethod
+    def xl() -> SRSMConfig:
+        """
+        Extra-large model configuration.
+        
+        Suitable for:
+        - Maximum capacity
+        - Very large datasets
+        - Multi-node distributed training
+        
+        Note: Requires significant computational resources
+        
+        Returns:
+            SRSMConfig for XL model (~1.5B parameters)
+        """
+        return SRSMConfig(
+            d_model=2048,
+            n_layers=32,
+            n_heads=32,
+            d_ff=8192,
+            dropout=0.1,
+            renewal_k=64,  # Maximum context for XL model
+        )
+    
+    @staticmethod
+    def get_all_presets() -> dict:
+        """
+        Get all available preset configurations.
+        
+        Returns:
+            Dictionary mapping preset names to configurations
+        """
+        return {
+            "tiny": SRSMConfigPresets.tiny(),
+            "small": SRSMConfigPresets.small(),
+            "medium": SRSMConfigPresets.medium(),
+            "large": SRSMConfigPresets.large(),
+            "xl": SRSMConfigPresets.xl(),
+        }
+    
+    @staticmethod
+    def from_name(name: str) -> SRSMConfig:
+        """
+        Get a preset configuration by name.
+        
+        Args:
+            name: Preset name ("tiny", "small", "medium", "large", or "xl")
+            
+        Returns:
+            SRSMConfig for the specified preset
+            
+        Raises:
+            ValueError: If preset name is not recognized
+        """
+        presets = {
+            "tiny": SRSMConfigPresets.tiny,
+            "small": SRSMConfigPresets.small,
+            "medium": SRSMConfigPresets.medium,
+            "large": SRSMConfigPresets.large,
+            "xl": SRSMConfigPresets.xl,
+        }
+        
+        if name not in presets:
+            raise ValueError(
+                f"Unknown preset '{name}'. "
+                f"Available presets: {list(presets.keys())}"
+            )
+        
+        return presets[name]()
+
+
+if __name__ == "__main__":
+    # Example usage
+    print("SRSM Configuration Presets\n" + "=" * 50)
+    
+    for name, config in SRSMConfigPresets.get_all_presets().items():
+        print(f"\n{name.upper()}:")
+        print(f"  d_model: {config.d_model}")
+        print(f"  n_layers: {config.n_layers}")
+        print(f"  n_heads: {config.n_heads}")
+        print(f"  d_ff: {config.d_ff}")
+        print(f"  renewal_k: {config.renewal_k}")
+        
+        # Estimate parameter count
+        head_dim = config.d_model // config.n_heads
+        params_per_layer = (
+            4 * config.d_model * config.d_model +  # Q, K, V, O projections
+            2 * config.d_model * config.d_ff +      # FFN
+            4 * config.d_model                       # Layer norms
+        )
+        total_params = params_per_layer * config.n_layers
+        print(f"  Est. parameters: ~{total_params / 1e6:.1f}M")

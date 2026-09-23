@@ -1,0 +1,13 @@
+{
+  "data_type": "needle",
+  "steps": 2000,
+  "initial_loss": 6.956194877624512,
+  "final_loss": 6.799948692321777,
+  "loss_improvement": 0.15624618530273438,
+  "initial_mean_q": 0.04666610807180405,
+  "final_mean_q": 0.018963180918945,
+  "q_improvement": 0.027702927152859047,
+  "initial_laminar": 0.75,
+  "final_laminar": 0.9375,
+  "laminar_improvement": 0.1875
+}

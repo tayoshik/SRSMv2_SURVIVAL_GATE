@@ -1,0 +1,222 @@
+/mnt/d/SRSMv2/srsm_test/srsm_env/lib/python3.10/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 11040). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+
+############################################################
+# Seed 0
+############################################################
+
+============================================================
+SRSM V5.1 - Phase 1 + Phase 2
+============================================================
+Model: srsm, Seed: 0
+============================================================
+
+
+============================================================
+🚀 V5.1 Phase 1 + Phase 2 Enhanced
+============================================================
+Model: srsm
+
+Phase 1 Features:
+  - Needlestack: True
+  - Seq sliding: True
+  - Grad noise: True
+
+🆕 Phase 2 Features:
+  - Lookahead: True (k=5, α=0.5)
+  - Orthogonal init: True
+  - Loss-aware clipping: True
+
+Data seed: 42
+============================================================
+
+✓ Lookahead optimizer: k=5, α=0.5
+✓ Model: tiny, Params: 3,683,848, Device: cpu
+✅ Initialization: 26 matrices (He: 26, Orthogonal: 0)
+⚠️  No gate params found
+
+🔒 Building eval set (seed=12345, batches=64)...
+✅ Eval set: 1024 samples at L=32
+Pre: Acc=1.86%
+
+✓ Plateau LR mode
+
+============================================================
+Training (V5.1 Phase 1 + Phase 2)
+============================================================
+Step    1/3000 | Loss: 2.7691 | Acc: 6.25% | L=16 N=1 | Clip%=90 | 2.0 it/s
+Step  150/3000 | Loss: 0.3703 | Acc: 100.00% | L=16 N=1 | Clip%=90 | 4.3 it/s
+  → Eval: Loss=3.5120, Acc=4.39%
+Step  300/3000 | Loss: 3.9434 | Acc: 43.75% | L=16 N=2 | Clip%=95 | 4.2 it/s
+  → Eval: Loss=5.6564, Acc=5.57%
+Step  450/3000 | Loss: 0.3346 | Acc: 100.00% | L=16 N=1 | Clip%=95 | 4.2 it/s
+
+📏 Seq length: 24
+Step  600/3000 | Loss: 3.1061 | Acc: 12.50% | L=24 N=1 | Clip%=90 | 4.0 it/s
+  → Eval: Loss=3.1629, Acc=8.01%
+Step  750/3000 | Loss: 2.7177 | Acc: 18.75% | L=24 N=1 | Clip%=90 | 3.9 it/s
+  → Eval: Loss=5.3751, Acc=7.03%
+Step  900/3000 | Loss: 1.1752 | Acc: 56.25% | L=24 N=1 | Clip%=90 | 3.8 it/s
+
+📏 Seq length: 32
+  → Eval: Loss=12.1187, Acc=0.59%
+Step 1050/3000 | Loss: 3.7889 | Acc: 0.00% | L=32 N=1 | Clip%=90 | 3.7 it/s
+Step 1200/3000 | Loss: 2.3623 | Acc: 31.25% | L=32 N=1 | Clip%=90 | 3.5 it/s
+  → Eval: Loss=2.7756, Acc=8.50%
+Step 1350/3000 | Loss: 2.6019 | Acc: 25.00% | L=32 N=1 | Clip%=90 | 3.5 it/s
+  → Eval: Loss=2.5824, Acc=8.79%
+Step 1500/3000 | Loss: 2.5289 | Acc: 25.00% | L=32 N=1 | Clip%=90 | 3.4 it/s
+  → Eval: Loss=2.5611, Acc=7.52%
+Step 1650/3000 | Loss: 2.4722 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.3 it/s
+Step 1800/3000 | Loss: 2.5450 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5308, Acc=8.69%
+Step 1950/3000 | Loss: 2.4034 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5163, Acc=8.79%
+Step 2100/3000 | Loss: 2.5079 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5003, Acc=8.20%
+Step 2250/3000 | Loss: 2.5144 | Acc: 0.00% | L=32 N=1 | Clip%=90 | 3.2 it/s
+Step 2400/3000 | Loss: 2.4073 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.2 it/s
+  → Eval: Loss=2.5121, Acc=8.89%
+Step 2550/3000 | Loss: 2.3985 | Acc: 18.75% | L=32 N=1 | Clip%=90 | 3.2 it/s
+  → Eval: Loss=2.5159, Acc=8.59%
+Step 2700/3000 | Loss: 2.4823 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.2 it/s
+  → Eval: Loss=2.5099, Acc=8.69%
+  → Plateau: LR 1.00e-03 → 5.00e-04
+Step 2850/3000 | Loss: 2.5571 | Acc: 0.00% | L=32 N=1 | Clip%=90 | 3.2 it/s
+Step 3000/3000 | Loss: 2.4972 | Acc: 0.00% | L=32 N=1 | Clip%=90 | 3.2 it/s
+  → Eval: Loss=2.4960, Acc=10.35%
+
+============================================================
+✅ Completed in 1136.03s
+============================================================
+
+
+✅ Post: Acc=10.35%
+
+→ Acc=10.35%
+
+
+############################################################
+# Seed 1
+############################################################
+
+============================================================
+SRSM V5.1 - Phase 1 + Phase 2
+============================================================
+Model: srsm, Seed: 1
+============================================================
+
+
+============================================================
+🚀 V5.1 Phase 1 + Phase 2 Enhanced
+============================================================
+Model: srsm
+
+Phase 1 Features:
+  - Needlestack: True
+  - Seq sliding: True
+  - Grad noise: True
+
+🆕 Phase 2 Features:
+  - Lookahead: True (k=5, α=0.5)
+  - Orthogonal init: True
+  - Loss-aware clipping: True
+
+Data seed: 42
+============================================================
+
+✓ Lookahead optimizer: k=5, α=0.5
+✓ Model: tiny, Params: 3,683,848, Device: cpu
+✅ Initialization: 26 matrices (He: 26, Orthogonal: 0)
+⚠️  No gate params found
+
+🔒 Building eval set (seed=12345, batches=64)...
+✅ Eval set: 1024 samples at L=32
+Pre: Acc=4.49%
+
+✓ Plateau LR mode
+
+============================================================
+Training (V5.1 Phase 1 + Phase 2)
+============================================================
+Step    1/3000 | Loss: 2.8774 | Acc: 0.00% | L=16 N=1 | Clip%=90 | 4.5 it/s
+Step  150/3000 | Loss: 2.0225 | Acc: 50.00% | L=16 N=2 | Clip%=90 | 4.5 it/s
+  → Eval: Loss=3.6353, Acc=6.25%
+Step  300/3000 | Loss: 0.6047 | Acc: 75.00% | L=16 N=1 | Clip%=95 | 4.5 it/s
+  → Eval: Loss=5.2989, Acc=7.03%
+Step  450/3000 | Loss: 2.5747 | Acc: 56.25% | L=16 N=2 | Clip%=90 | 4.5 it/s
+
+📏 Seq length: 24
+Step  600/3000 | Loss: 3.6052 | Acc: 6.25% | L=24 N=1 | Clip%=90 | 4.3 it/s
+  → Eval: Loss=3.4037, Acc=8.40%
+Step  750/3000 | Loss: 3.5496 | Acc: 6.25% | L=24 N=1 | Clip%=90 | 4.1 it/s
+  → Eval: Loss=3.4297, Acc=7.91%
+Step  900/3000 | Loss: 3.9245 | Acc: 6.25% | L=24 N=1 | Clip%=90 | 4.0 it/s
+
+📏 Seq length: 32
+  → Eval: Loss=2.8824, Acc=8.79%
+Step 1050/3000 | Loss: 2.8150 | Acc: 25.00% | L=32 N=1 | Clip%=90 | 3.8 it/s
+Step 1200/3000 | Loss: 3.0995 | Acc: 0.00% | L=32 N=1 | Clip%=90 | 3.7 it/s
+  → Eval: Loss=2.8931, Acc=7.52%
+Step 1350/3000 | Loss: 2.7584 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.6 it/s
+  → Eval: Loss=2.7870, Acc=8.89%
+Step 1500/3000 | Loss: 2.7346 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.5 it/s
+  → Eval: Loss=2.6186, Acc=8.40%
+Step 1650/3000 | Loss: 2.6413 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.5 it/s
+Step 1800/3000 | Loss: 2.6257 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.4 it/s
+  → Eval: Loss=2.6166, Acc=7.62%
+Step 1950/3000 | Loss: 2.5979 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.4 it/s
+  → Eval: Loss=2.5298, Acc=8.69%
+Step 2100/3000 | Loss: 2.5018 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.4 it/s
+  → Eval: Loss=2.5134, Acc=8.50%
+Step 2250/3000 | Loss: 2.5212 | Acc: 18.75% | L=32 N=1 | Clip%=90 | 3.3 it/s
+Step 2400/3000 | Loss: 2.6358 | Acc: 12.50% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5383, Acc=8.50%
+Step 2550/3000 | Loss: 2.5984 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5090, Acc=7.52%
+Step 2700/3000 | Loss: 2.5081 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.3 it/s
+  → Eval: Loss=2.5067, Acc=8.79%
+Step 2850/3000 | Loss: 2.4666 | Acc: 18.75% | L=32 N=1 | Clip%=90 | 3.2 it/s
+Step 3000/3000 | Loss: 2.4651 | Acc: 6.25% | L=32 N=1 | Clip%=90 | 3.2 it/s
+  → Eval: Loss=2.5083, Acc=8.89%
+
+============================================================
+✅ Completed in 1130.61s
+============================================================
+
+
+✅ Post: Acc=8.89%
+
+→ Acc=8.89%
+
+
+############################################################
+# Seed 2
+############################################################
+
+============================================================
+SRSM V5.1 - Phase 1 + Phase 2
+============================================================
+Model: srsm, Seed: 2
+============================================================
+
+
+============================================================
+🚀 V5.1 Phase 1 + Phase 2 Enhanced
+============================================================
+Model: srsm
+
+Phase 1 Features:
+  - Needlestack: True
+  - Seq sliding: True
+  - Grad noise: True
+
+🆕 Phase 2 Features:
+  - Lookahead: True (k=5, α=0.5)
+  - Orthogonal init: True
+  - Loss-aware clipping: True
+
+Data seed: 42
+============================================================
+
+✓ Lookahead optimizer: k=5, α=0.5

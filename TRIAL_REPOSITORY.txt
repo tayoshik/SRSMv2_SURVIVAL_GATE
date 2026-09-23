@@ -1,0 +1,18 @@
+THIS IS THE SRSM COBOL-JAVA VERIFICATION REPOSITORY.
+
+Original repository:
+C:\Project\SRSMv2
+
+Git Bash path:
+ /c/Project/SRSMv2
+
+DO NOT MODIFY THE ORIGINAL REPOSITORY.
+
+All COBOL-to-Java experiments must be performed inside:
+
+C:\Project\SRSMv2_COBOL_JAVA_TRIAL
+
+Copy created: 2026-09-23
+Copy method: cp -a (rsync not available in this environment)
+Original repository state at copy time: NOT a git repository (NO_GIT), 250 files, 1.4G
+Trial repository verification: file count matches (250=250), size matches (1.4G=1.4G)

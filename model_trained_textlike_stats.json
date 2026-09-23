@@ -1,0 +1,13 @@
+{
+  "data_type": "textlike",
+  "steps": 1000,
+  "initial_loss": 6.958403587341309,
+  "final_loss": 6.099336624145508,
+  "loss_improvement": 0.8590669631958008,
+  "initial_mean_q": 0.0,
+  "final_mean_q": 0.0,
+  "q_improvement": 0.0,
+  "initial_laminar": 0.0,
+  "final_laminar": 0.0,
+  "laminar_improvement": 0.0
+}

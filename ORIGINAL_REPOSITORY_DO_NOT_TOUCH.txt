@@ -1,0 +1,7 @@
+ORIGINAL REPOSITORY — DO NOT TOUCH
+
+C:\Project\SRSMv2
+/c/Project/SRSMv2
+
+This trial repository (SRSMv2_COBOL_JAVA_TRIAL) is an independent full copy.
+All experiment work happens here, never in the path above.

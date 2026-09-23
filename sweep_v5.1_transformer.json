@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 0,
+    "pre_eval_acc": 0.04296875,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 3000
+  },
+  {
+    "seed": 1,
+    "pre_eval_acc": 0.0654296875,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 3000
+  },
+  {
+    "seed": 2,
+    "pre_eval_acc": 0.03125,
+    "post_eval_acc": 0.91796875,
+    "stopped_at_step": 2400
+  },
+  {
+    "seed": 3,
+    "pre_eval_acc": 0.0537109375,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 2800
+  },
+  {
+    "seed": 4,
+    "pre_eval_acc": 0.046875,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 3000
+  },
+  {
+    "seed": 5,
+    "pre_eval_acc": 0.056640625,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 2600
+  },
+  {
+    "seed": 6,
+    "pre_eval_acc": 0.0673828125,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 3000
+  },
+  {
+    "seed": 7,
+    "pre_eval_acc": 0.0400390625,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 3000
+  },
+  {
+    "seed": 8,
+    "pre_eval_acc": 0.0703125,
+    "post_eval_acc": 1.0,
+    "stopped_at_step": 2200
+  },
+  {
+    "seed": 9,
+    "pre_eval_acc": 0.0234375,
+    "post_eval_acc": 0.9873046875,
+    "stopped_at_step": 2800
+  }
+]

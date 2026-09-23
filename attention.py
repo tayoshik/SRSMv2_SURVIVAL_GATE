@@ -1,0 +1,309 @@
+"""
+SRSM v2.0 Attention Module
+
+This module integrates all SRSM components into a unified attention mechanism:
+- Regularity monitoring
+- K41 scaling bias
+- Renewal event kernel (O(kN) sparsity)
+- Leray-Hopf projection
+
+The SRSM attention mechanism replaces Transformer's O(N²) self-attention
+with an O(kN) structured attention that maintains regularity guarantees.
+"""
+
+import torch
+import torch.nn as nn
+from typing import Tuple, Optional
+from regularity_monitor import RegularityMonitor, RegularityStats
+from k41_scaling import K41ScalingBias
+from renewal_kernel import RenewalEventKernel
+from leray_hopf import LerayHopfProjector
+
+
+class SRSMAttention(nn.Module):
+    """
+    SRSM attention mechanism with regularity-based sparse attention.
+    
+    This module combines:
+    1. Regularity monitoring: Detects turbulence and computes Q, τ
+    2. Standard QKV projections and scaled dot-product
+    3. K41 positional bias: Power-law distance encoding
+    4. Renewal kernel: Sparse O(kN) attention mask
+    5. Leray-Hopf projection: Energy inequality enforcement
+    
+    The forward pass follows this pipeline:
+    hidden_states -> RegularityMonitor -> Q/K/V -> scores + K41 bias
+    -> Renewal mask -> softmax -> Leray-Hopf -> dropout -> output
+    """
+    
+    def __init__(
+        self,
+        d_model: int,
+        n_heads: int,
+        regularity: RegularityMonitor,
+        k41: K41ScalingBias,
+        renewal: RenewalEventKernel,
+        projector: LerayHopfProjector,
+        dropout: float = 0.1,
+    ):
+        """
+        Initialize SRSM attention.
+        
+        Args:
+            d_model: Model dimension
+            n_heads: Number of attention heads
+            regularity: RegularityMonitor instance
+            k41: K41ScalingBias instance
+            renewal: RenewalEventKernel instance
+            projector: LerayHopfProjector instance
+            dropout: Dropout probability
+        
+        Raises:
+            ValueError: If d_model is not divisible by n_heads
+        """
+        super().__init__()
+        if d_model % n_heads != 0:
+            raise ValueError("d_model must be divisible by n_heads")
+        
+        self.d_model = int(d_model)
+        self.n_heads = int(n_heads)
+        self.d_head = self.d_model // self.n_heads
+        
+        # SRSM components
+        self.regularity = regularity
+        self.k41 = k41
+        self.renewal = renewal
+        self.projector = projector
+        
+        # Standard attention projections
+        self.q_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        self.k_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        self.v_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        self.o_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        
+        self.attn_dropout = nn.Dropout(dropout)
+        
+        # Debug information (stored for analysis)
+        self.last_regularity_scores = None
+        self.last_turbulence_gates = None
+        self.last_event_info = None
+        self.last_complexity = None
+    
+    def _qkv(
+        self,
+        hidden_states: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """
+        Project hidden states to Q, K, V and reshape for multi-head attention.
+        
+        Args:
+            hidden_states: Input tensor [B, T, D]
+        
+        Returns:
+            Tuple of (Q, K, V) each [B, H, T, d_head]
+        
+        Raises:
+            ValueError: If hidden_states shape is incorrect
+        """
+        if hidden_states.ndim != 3:
+            raise ValueError("hidden_states must be [B, T, D]")
+        
+        B, T, D = hidden_states.shape
+        if D != self.d_model:
+            raise ValueError(f"Expected d_model={self.d_model}, got {D}")
+        
+        # Project to Q, K, V
+        q = self.q_proj(hidden_states)  # [B, T, D]
+        k = self.k_proj(hidden_states)
+        v = self.v_proj(hidden_states)
+        
+        # Reshape to multi-head format
+        q = q.view(B, T, self.n_heads, self.d_head).transpose(1, 2)  # [B, H, T, d_head]
+        k = k.view(B, T, self.n_heads, self.d_head).transpose(1, 2)
+        v = v.view(B, T, self.n_heads, self.d_head).transpose(1, 2)
+        
+        return q, k, v
+    
+    def _scores(self, q: torch.Tensor, k: torch.Tensor) -> torch.Tensor:
+        """
+        Compute scaled dot-product attention scores.
+        
+        Args:
+            q: Query tensor [B, H, T, d_head]
+            k: Key tensor [B, H, T, d_head]
+        
+        Returns:
+            Attention scores [B, H, T, T]
+        """
+        if q.ndim != 4 or k.ndim != 4:
+            raise ValueError("q and k must be [B, H, T, d_head]")
+        
+        # Scaled dot-product
+        scale = self.d_head ** -0.5
+        scores = torch.matmul(q, k.transpose(-2, -1)) * scale  # [B, H, T, T]
+        
+        return scores
+    
+    def _apply_k41(self, scores: torch.Tensor) -> torch.Tensor:
+        """
+        Apply K41 positional bias to scores.
+        
+        Args:
+            scores: Attention scores [B, H, T, T]
+        
+        Returns:
+            Biased scores [B, H, T, T]
+        """
+        return self.k41(scores)
+    
+    def _apply_renewal(
+        self,
+        scores: torch.Tensor,
+        is_laminar: torch.Tensor
+    ) -> Tuple[torch.Tensor, dict, dict]:
+        """
+        Apply renewal event mask for sparse O(kN) attention.
+        
+        Args:
+            scores: Attention scores [B, H, T, T]
+            is_laminar: Laminar regime mask [B, T]
+        
+        Returns:
+            Tuple of:
+                - Masked scores [B, H, T, T]
+                - Event info dictionary
+                - Complexity reduction dictionary
+        """
+        B, H, T, _ = scores.shape
+        
+        # Generate sparse mask
+        mask, info = self.renewal(is_laminar)  # mask: [B, 1, T, T]
+        
+        # Apply mask: False -> -inf
+        neg_inf = torch.finfo(scores.dtype).min
+        masked = scores.masked_fill(~mask, neg_inf)
+        
+        # Estimate complexity reduction
+        complexity = self.renewal.estimate_complexity_reduction(mask)
+        
+        return masked, info, complexity
+    
+    def _apply_leray_hopf(self, attn_probs: torch.Tensor) -> torch.Tensor:
+        """
+        Apply Leray-Hopf projection to attention probabilities.
+        
+        Args:
+            attn_probs: Attention probabilities [B, H, T, T]
+        
+        Returns:
+            Projected probabilities [B, H, T, T]
+        """
+        return self.projector(attn_probs)
+    
+    def _stash_debug_info(self, q_scores, tau, event_info, complexity):
+        """Store debug information for analysis."""
+        self.last_regularity_scores = q_scores.detach()
+        self.last_turbulence_gates = tau.detach()
+        self.last_event_info = event_info
+        self.last_complexity = complexity
+    
+    def forward(
+        self,
+        hidden_states: torch.Tensor
+    ) -> Tuple[torch.Tensor, Optional[RegularityStats]]:
+        """
+        SRSM attention forward pass.
+        
+        Pipeline:
+        1. Regularity monitoring -> Q(i), τ(i), is_laminar
+        2. QKV projections -> scaled dot-product scores
+        3. Add K41 positional bias
+        4. Apply renewal mask (O(kN) sparsification)
+        5. Softmax -> attention probabilities
+        6. Leray-Hopf projection (energy inequality)
+        7. Dropout -> weighted sum of values -> output projection
+        
+        Args:
+            hidden_states: Input tensor [B, T, D]
+        
+        Returns:
+            Tuple of:
+                - Output tensor [B, T, D]
+                - RegularityStats object (optional)
+        """
+        B, T, D = hidden_states.shape
+        
+        # Step 1: Regularity monitoring
+        q_scores, is_laminar, reg_stats = self.regularity(hidden_states)
+        tau = self.regularity.compute_tau(q_scores)
+        
+        # Step 2: QKV and attention scores
+        q, k, v = self._qkv(hidden_states)  # [B, H, T, d_head]
+        scores = self._scores(q, k)  # [B, H, T, T]
+        
+        # Step 3: K41 positional bias
+        scores = self._apply_k41(scores)
+        
+        # Step 4: Renewal mask (O(kN) sparsity)
+        scores, event_info, complexity = self._apply_renewal(scores, is_laminar)
+        
+        # Step 5: Softmax
+        attn_probs = torch.softmax(scores, dim=-1)  # [B, H, T, T]
+        
+        # Step 6: Leray-Hopf projection
+        attn_probs = self._apply_leray_hopf(attn_probs)
+        
+        # Step 7: Dropout and weighted sum
+        attn_probs = self.attn_dropout(attn_probs)
+        
+        # Weighted sum of values
+        attn_out = torch.matmul(attn_probs, v)  # [B, H, T, d_head]
+        
+        # Merge heads
+        attn_out = attn_out.transpose(1, 2).contiguous()  # [B, T, H, d_head]
+        attn_out = attn_out.view(B, T, D)  # [B, T, D]
+        
+        # Output projection
+        output = self.o_proj(attn_out)
+        
+        # Store debug info
+        self._stash_debug_info(q_scores, tau, event_info, complexity)
+        
+        return output, reg_stats
+
+
+if __name__ == "__main__":
+    # Example usage
+    from config import SRSMConfig
+    
+    config = SRSMConfig()
+    
+    # Initialize components
+    regularity = RegularityMonitor(
+        d_model=config.d_model,
+        eps_star=config.eps_star,
+        sigma_q=config.sigma_q,
+    )
+    k41 = K41ScalingBias(alpha=config.k41_alpha)
+    renewal = RenewalEventKernel(k=config.renewal_k)
+    projector = LerayHopfProjector(eta=config.leray_eta)
+    
+    # Initialize attention
+    attention = SRSMAttention(
+        d_model=config.d_model,
+        n_heads=config.n_heads,
+        regularity=regularity,
+        k41=k41,
+        renewal=renewal,
+        projector=projector,
+        dropout=config.dropout,
+    )
+    
+    # Forward pass
+    hidden_states = torch.randn(2, 32, config.d_model)
+    output, stats = attention(hidden_states)
+    
+    print(f"Input shape: {hidden_states.shape}")
+    print(f"Output shape: {output.shape}")
+    print(f"Regularity stats: {stats}")
+    print(f"L_eff/N: {attention.last_complexity['L_eff_over_N']:.3f}")

@@ -1,0 +1,60 @@
+/mnt/d/SRSMv2/srsm_test/srsm_env/lib/python3.10/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 11040). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+
+############################################################
+# Seed 0
+############################################################
+
+============================================================
+SRSM V5.1 - Phase 1 + Phase 2
+============================================================
+Model: srsm, Seed: 0
+============================================================
+
+
+============================================================
+🚀 V5.1 Phase 1 + Phase 2 Enhanced
+============================================================
+Model: srsm
+
+Phase 1 Features:
+  - Needlestack: True
+  - Seq sliding: True
+  - Grad noise: True
+
+🆕 Phase 2 Features:
+  - Lookahead: True (k=5, α=0.5)
+  - Orthogonal init: True
+  - Loss-aware clipping: True
+
+Data seed: 42
+============================================================
+
+✓ Lookahead optimizer: k=5, α=0.5
+✓ Model: tiny, Params: 3,683,848, Device: cpu
+✅ Initialization: 26 matrices (He: 26, Orthogonal: 0)
+⚠️  No gate params found
+
+🔒 Building eval set (seed=12345, batches=64)...
+✅ Eval set: 1024 samples at L=48
+Pre: Acc=6.74%
+
+✓ Plateau LR mode
+
+============================================================
+Training (V5.1 Phase 1 + Phase 2)
+============================================================
+Traceback (most recent call last):
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1157, in <module>
+    main()
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1131, in main
+    r = run_once(s)
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1111, in run_once
+    summary = trainer.train(steps=args.steps)
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 918, in train
+    metrics = self.train_step(current_step=step)
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 719, in train_step
+    self.needle_query_start = self.get_curriculum_query_start(current_step, self.current_seq_length)
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 642, in get_curriculum_query_start
+    t_smooth = 0.5 - 0.5 * math.cos(math.pi * t)
+NameError: name 'math' is not defined. Did you mean: 'Path'?

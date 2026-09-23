@@ -1,0 +1,102 @@
+[
+  {
+    "seed": 0,
+    "run_id": "7675a0c3cf869daa",
+    "pre_eval_loss": 7.074245870113373,
+    "pre_eval_acc": 0.0009765625,
+    "post_eval_loss": 0.0009217890192303457,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0009142636554315686,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 1,
+    "run_id": "c21c0ab49c82a9f9",
+    "pre_eval_loss": 7.0902931690216064,
+    "pre_eval_acc": 0.001953125,
+    "post_eval_loss": 6.907250106334686,
+    "post_eval_acc": 0.0,
+    "final_train_loss": 6.903497695922852,
+    "final_train_acc": 0.0
+  },
+  {
+    "seed": 2,
+    "run_id": "48fd0d4168c7ac5c",
+    "pre_eval_loss": 7.064743511378765,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.0028812722521252,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0028727950993925333,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 3,
+    "run_id": "955ac6a9e689c6db",
+    "pre_eval_loss": 7.06302922219038,
+    "pre_eval_acc": 0.0009765625,
+    "post_eval_loss": 0.0008788271152297966,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0008568522171117365,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 4,
+    "run_id": "03ae09a01857b8f5",
+    "pre_eval_loss": 7.101757928729057,
+    "pre_eval_acc": 0.0009765625,
+    "post_eval_loss": 5.053392298519611,
+    "post_eval_acc": 0.01953125,
+    "final_train_loss": 4.885249614715576,
+    "final_train_acc": 0.0
+  },
+  {
+    "seed": 5,
+    "run_id": "78a70cc433f70d0e",
+    "pre_eval_loss": 7.051205709576607,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.000967835982919496,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0009527527145110071,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 6,
+    "run_id": "167c5aacd25d3846",
+    "pre_eval_loss": 7.058448903262615,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.001435352032785886,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0013534068129956722,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 7,
+    "run_id": "65c6dd933b9847eb",
+    "pre_eval_loss": 7.096785143017769,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.0019350266502442537,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0018438859842717648,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 8,
+    "run_id": "1d1574b1b5786ae3",
+    "pre_eval_loss": 7.0643139109015465,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.000946064757044951,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.0009325581486336887,
+    "final_train_acc": 1.0
+  },
+  {
+    "seed": 9,
+    "run_id": "c736e5d2fff1294b",
+    "pre_eval_loss": 7.0400491282343864,
+    "pre_eval_acc": 0.0,
+    "post_eval_loss": 0.0018168384631280787,
+    "post_eval_acc": 1.0,
+    "final_train_loss": 0.001739319646731019,
+    "final_train_acc": 1.0
+  }
+]

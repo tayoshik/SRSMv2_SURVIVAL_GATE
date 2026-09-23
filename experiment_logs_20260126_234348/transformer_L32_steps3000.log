@@ -1,0 +1,1324 @@
+/mnt/d/SRSMv2/srsm_test/srsm_env/lib/python3.10/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 11040). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py:106: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)
+/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py:106: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)
+
+============================================================
+🔄 Seed Sweep Mode
+============================================================
+Seeds: 0..9  (n=10)
+Fixed eval: eval_seed=12345, eval_batches=64, batch_size=16
+Model: transformer, Data: needle, Seq: 32, Steps: 3000
+============================================================
+
+
+############################################################
+# Running seed=0 (1/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 0
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 7675a0c3cf869daa
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0742, Acc=0.10%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.1850 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 3.26 steps/s
+Step  150/3000 | Loss: 7.0270 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.03 steps/s
+  → Fixed Eval: Loss=6.7831, Acc=2.34%
+Step  300/3000 | Loss: 3.4966 | LR: 9.88e-04 | Needle Acc: 62.50% | Speed: 13.08 steps/s
+  → Fixed Eval: Loss=1.4299, Acc=87.30%
+Step  450/3000 | Loss: 0.9039 | LR: 9.64e-04 | Needle Acc: 93.75% | Speed: 13.13 steps/s
+Step  600/3000 | Loss: 0.0813 | LR: 9.28e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+  → Fixed Eval: Loss=0.1233, Acc=98.83%
+Step  750/3000 | Loss: 0.0078 | LR: 8.81e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Checkpoint saved: 7675a0c3cf869daa_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=0.0058, Acc=100.00%
+Step  900/3000 | Loss: 0.0035 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+  → Fixed Eval: Loss=0.0027, Acc=100.00%
+Step 1050/3000 | Loss: 0.0024 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+Step 1200/3000 | Loss: 0.0019 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+  → Fixed Eval: Loss=0.0019, Acc=100.00%
+Step 1350/3000 | Loss: 0.0017 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.12 steps/s
+  → Fixed Eval: Loss=0.0016, Acc=100.00%
+Step 1500/3000 | Loss: 0.0014 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 13.13 steps/s
+  → Checkpoint saved: 7675a0c3cf869daa_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0013, Acc=100.00%
+Step 1650/3000 | Loss: 0.0014 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 13.11 steps/s
+Step 1800/3000 | Loss: 0.0012 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 13.11 steps/s
+  → Fixed Eval: Loss=0.0012, Acc=100.00%
+Step 1950/3000 | Loss: 0.0011 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 13.08 steps/s
+  → Fixed Eval: Loss=0.0011, Acc=100.00%
+Step 2100/3000 | Loss: 0.0010 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 13.09 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2250/3000 | Loss: 0.0011 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 13.08 steps/s
+  → Checkpoint saved: 7675a0c3cf869daa_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0010 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 13.08 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2550/3000 | Loss: 0.0009 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 13.07 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2700/3000 | Loss: 0.0009 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.08 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2850/3000 | Loss: 0.0010 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.08 steps/s
+Step 3000/3000 | Loss: 0.0009 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.07 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+  → Checkpoint saved: 7675a0c3cf869daa_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 246.98s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0009, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.1850 → 0.0009
+  Improvement: 7.1840
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 7675a0c3cf869daa_model_robust_needle.pt
+✓ Stats saved: 7675a0c3cf869daa_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0009
+
+
+############################################################
+# Running seed=1 (2/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 1
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: c21c0ab49c82a9f9
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0903, Acc=0.20%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 6.9645 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 13.73 steps/s
+Step  150/3000 | Loss: 7.1490 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.22 steps/s
+  → Fixed Eval: Loss=7.2701, Acc=0.20%
+Step  300/3000 | Loss: 7.1895 | LR: 9.88e-04 | Needle Acc: 0.00% | Speed: 13.19 steps/s
+  → Fixed Eval: Loss=7.0798, Acc=0.00%
+Step  450/3000 | Loss: 7.1961 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 13.19 steps/s
+Step  600/3000 | Loss: 7.1309 | LR: 9.28e-04 | Needle Acc: 0.00% | Speed: 13.16 steps/s
+  → Fixed Eval: Loss=6.9926, Acc=0.00%
+Step  750/3000 | Loss: 7.0215 | LR: 8.81e-04 | Needle Acc: 0.00% | Speed: 13.11 steps/s
+  → Checkpoint saved: c21c0ab49c82a9f9_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=6.9505, Acc=0.10%
+Step  900/3000 | Loss: 6.9409 | LR: 8.24e-04 | Needle Acc: 0.00% | Speed: 13.15 steps/s
+  → Fixed Eval: Loss=6.9379, Acc=0.10%
+Step 1050/3000 | Loss: 6.8462 | LR: 7.58e-04 | Needle Acc: 0.00% | Speed: 13.15 steps/s
+Step 1200/3000 | Loss: 7.0036 | LR: 6.85e-04 | Needle Acc: 0.00% | Speed: 13.09 steps/s
+  → Fixed Eval: Loss=6.9248, Acc=0.20%
+Step 1350/3000 | Loss: 6.9151 | LR: 6.07e-04 | Needle Acc: 0.00% | Speed: 13.12 steps/s
+  → Fixed Eval: Loss=6.9200, Acc=0.10%
+Step 1500/3000 | Loss: 6.9477 | LR: 5.27e-04 | Needle Acc: 0.00% | Speed: 13.13 steps/s
+  → Checkpoint saved: c21c0ab49c82a9f9_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=6.9092, Acc=0.00%
+Step 1650/3000 | Loss: 6.9436 | LR: 4.46e-04 | Needle Acc: 0.00% | Speed: 13.10 steps/s
+Step 1800/3000 | Loss: 6.9345 | LR: 3.66e-04 | Needle Acc: 0.00% | Speed: 13.13 steps/s
+  → Fixed Eval: Loss=6.9114, Acc=0.10%
+Step 1950/3000 | Loss: 6.9200 | LR: 2.90e-04 | Needle Acc: 0.00% | Speed: 13.14 steps/s
+  → Fixed Eval: Loss=6.9097, Acc=0.10%
+Step 2100/3000 | Loss: 6.8887 | LR: 2.19e-04 | Needle Acc: 0.00% | Speed: 13.14 steps/s
+  → Fixed Eval: Loss=6.9075, Acc=0.00%
+Step 2250/3000 | Loss: 6.8762 | LR: 1.56e-04 | Needle Acc: 0.00% | Speed: 13.15 steps/s
+  → Checkpoint saved: c21c0ab49c82a9f9_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 6.8984 | LR: 1.02e-04 | Needle Acc: 0.00% | Speed: 13.13 steps/s
+  → Fixed Eval: Loss=6.9090, Acc=0.20%
+Step 2550/3000 | Loss: 6.9030 | LR: 5.82e-05 | Needle Acc: 0.00% | Speed: 13.06 steps/s
+  → Fixed Eval: Loss=6.9080, Acc=0.00%
+Step 2700/3000 | Loss: 6.9353 | LR: 2.62e-05 | Needle Acc: 0.00% | Speed: 13.04 steps/s
+  → Fixed Eval: Loss=6.9073, Acc=0.00%
+Step 2850/3000 | Loss: 6.9110 | LR: 6.59e-06 | Needle Acc: 0.00% | Speed: 13.03 steps/s
+Step 3000/3000 | Loss: 6.9035 | LR: 0.00e+00 | Needle Acc: 0.00% | Speed: 12.99 steps/s
+  → Fixed Eval: Loss=6.9073, Acc=0.00%
+  → Checkpoint saved: c21c0ab49c82a9f9_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 248.68s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=6.9073, Acc=0.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  6.9645 → 6.9035
+  Improvement: 0.0610
+
+⚠️ Needle Accuracy (Robust):
+  0.00% → 0.00%
+  Improvement: +0.00%
+
+📈 Evaluation:
+  ⚠️  Loss >= 3.0: Limited learning
+  ⚠️  Needle Acc < 50%: Needs improvement
+
+============================================================
+
+
+✓ Final model saved: c21c0ab49c82a9f9_model_robust_needle.pt
+✓ Stats saved: c21c0ab49c82a9f9_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=0.00%, Loss=6.9073
+
+
+############################################################
+# Running seed=2 (3/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 2
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 48fd0d4168c7ac5c
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0647, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 6.9676 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 11.07 steps/s
+Step  150/3000 | Loss: 7.2150 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 12.76 steps/s
+  → Fixed Eval: Loss=7.2164, Acc=0.10%
+Step  300/3000 | Loss: 7.0153 | LR: 9.88e-04 | Needle Acc: 0.00% | Speed: 12.70 steps/s
+  → Fixed Eval: Loss=7.1299, Acc=0.49%
+Step  450/3000 | Loss: 7.2873 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 12.69 steps/s
+Step  600/3000 | Loss: 6.8081 | LR: 9.28e-04 | Needle Acc: 0.00% | Speed: 12.57 steps/s
+  → Fixed Eval: Loss=6.6255, Acc=0.78%
+Step  750/3000 | Loss: 5.6035 | LR: 8.81e-04 | Needle Acc: 0.00% | Speed: 12.60 steps/s
+  → Checkpoint saved: 48fd0d4168c7ac5c_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=4.5005, Acc=20.80%
+Step  900/3000 | Loss: 2.4757 | LR: 8.24e-04 | Needle Acc: 62.50% | Speed: 12.63 steps/s
+  → Fixed Eval: Loss=1.2300, Acc=85.74%
+Step 1050/3000 | Loss: 1.0950 | LR: 7.58e-04 | Needle Acc: 87.50% | Speed: 12.71 steps/s
+Step 1200/3000 | Loss: 0.3376 | LR: 6.85e-04 | Needle Acc: 93.75% | Speed: 12.74 steps/s
+  → Fixed Eval: Loss=0.1572, Acc=98.34%
+Step 1350/3000 | Loss: 0.0117 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 12.78 steps/s
+  → Fixed Eval: Loss=0.0178, Acc=99.90%
+Step 1500/3000 | Loss: 0.0082 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 12.84 steps/s
+  → Checkpoint saved: 48fd0d4168c7ac5c_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0060, Acc=100.00%
+Step 1650/3000 | Loss: 0.0058 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 12.87 steps/s
+Step 1800/3000 | Loss: 0.0046 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 12.90 steps/s
+  → Fixed Eval: Loss=0.0044, Acc=100.00%
+Step 1950/3000 | Loss: 0.0036 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 12.93 steps/s
+  → Fixed Eval: Loss=0.0037, Acc=100.00%
+Step 2100/3000 | Loss: 0.0037 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 12.93 steps/s
+  → Fixed Eval: Loss=0.0033, Acc=100.00%
+Step 2250/3000 | Loss: 0.0031 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 12.93 steps/s
+  → Checkpoint saved: 48fd0d4168c7ac5c_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0030 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 12.96 steps/s
+  → Fixed Eval: Loss=0.0031, Acc=100.00%
+Step 2550/3000 | Loss: 0.0027 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 12.99 steps/s
+  → Fixed Eval: Loss=0.0029, Acc=100.00%
+Step 2700/3000 | Loss: 0.0027 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.01 steps/s
+  → Fixed Eval: Loss=0.0029, Acc=100.00%
+Step 2850/3000 | Loss: 0.0028 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.00 steps/s
+Step 3000/3000 | Loss: 0.0029 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.02 steps/s
+  → Fixed Eval: Loss=0.0029, Acc=100.00%
+  → Checkpoint saved: 48fd0d4168c7ac5c_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 247.58s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0029, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  6.9676 → 0.0029
+  Improvement: 6.9648
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 48fd0d4168c7ac5c_model_robust_needle.pt
+✓ Stats saved: 48fd0d4168c7ac5c_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0029
+
+
+############################################################
+# Running seed=3 (4/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 3
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 955ac6a9e689c6db
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0630, Acc=0.10%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.0688 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 12.42 steps/s
+Step  150/3000 | Loss: 6.9821 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 12.93 steps/s
+  → Fixed Eval: Loss=6.1207, Acc=11.52%
+Step  300/3000 | Loss: 2.6381 | LR: 9.88e-04 | Needle Acc: 81.25% | Speed: 13.08 steps/s
+  → Fixed Eval: Loss=1.1293, Acc=89.75%
+Step  450/3000 | Loss: 0.7827 | LR: 9.64e-04 | Needle Acc: 93.75% | Speed: 13.13 steps/s
+Step  600/3000 | Loss: 0.0526 | LR: 9.28e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+  → Fixed Eval: Loss=0.0883, Acc=99.32%
+Step  750/3000 | Loss: 0.0051 | LR: 8.81e-04 | Needle Acc: 100.00% | Speed: 13.19 steps/s
+  → Checkpoint saved: 955ac6a9e689c6db_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=0.0047, Acc=100.00%
+Step  900/3000 | Loss: 0.0029 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.07 steps/s
+  → Fixed Eval: Loss=0.0025, Acc=100.00%
+Step 1050/3000 | Loss: 0.0022 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.09 steps/s
+Step 1200/3000 | Loss: 0.0016 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.10 steps/s
+  → Fixed Eval: Loss=0.0018, Acc=100.00%
+Step 1350/3000 | Loss: 0.0017 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.13 steps/s
+  → Fixed Eval: Loss=0.0015, Acc=100.00%
+Step 1500/3000 | Loss: 0.0013 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+  → Checkpoint saved: 955ac6a9e689c6db_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0012, Acc=100.00%
+Step 1650/3000 | Loss: 0.0013 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 13.14 steps/s
+Step 1800/3000 | Loss: 0.0011 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 13.11 steps/s
+  → Fixed Eval: Loss=0.0011, Acc=100.00%
+Step 1950/3000 | Loss: 0.0010 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 13.13 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2100/3000 | Loss: 0.0009 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 13.14 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2250/3000 | Loss: 0.0011 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+  → Checkpoint saved: 955ac6a9e689c6db_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0009 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2550/3000 | Loss: 0.0009 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2700/3000 | Loss: 0.0009 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2850/3000 | Loss: 0.0009 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+Step 3000/3000 | Loss: 0.0009 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.15 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+  → Checkpoint saved: 955ac6a9e689c6db_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 245.60s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0009, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.0688 → 0.0009
+  Improvement: 7.0680
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 955ac6a9e689c6db_model_robust_needle.pt
+✓ Stats saved: 955ac6a9e689c6db_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0009
+
+
+############################################################
+# Running seed=4 (5/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 4
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 03ae09a01857b8f5
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.1018, Acc=0.10%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.0886 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 14.12 steps/s
+Step  150/3000 | Loss: 7.0686 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.46 steps/s
+  → Fixed Eval: Loss=7.2566, Acc=0.20%
+Step  300/3000 | Loss: 7.0243 | LR: 9.88e-04 | Needle Acc: 0.00% | Speed: 13.52 steps/s
+  → Fixed Eval: Loss=7.0898, Acc=0.10%
+Step  450/3000 | Loss: 7.1930 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 13.41 steps/s
+Step  600/3000 | Loss: 7.0190 | LR: 9.28e-04 | Needle Acc: 0.00% | Speed: 13.43 steps/s
+  → Fixed Eval: Loss=6.9787, Acc=0.39%
+Step  750/3000 | Loss: 7.0269 | LR: 8.81e-04 | Needle Acc: 0.00% | Speed: 13.40 steps/s
+  → Checkpoint saved: 03ae09a01857b8f5_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=6.7977, Acc=0.20%
+Step  900/3000 | Loss: 6.6096 | LR: 8.24e-04 | Needle Acc: 0.00% | Speed: 13.36 steps/s
+  → Fixed Eval: Loss=6.4518, Acc=0.39%
+Step 1050/3000 | Loss: 6.3586 | LR: 7.58e-04 | Needle Acc: 0.00% | Speed: 13.30 steps/s
+Step 1200/3000 | Loss: 6.2748 | LR: 6.85e-04 | Needle Acc: 0.00% | Speed: 13.17 steps/s
+  → Fixed Eval: Loss=6.1598, Acc=0.59%
+Step 1350/3000 | Loss: 6.0463 | LR: 6.07e-04 | Needle Acc: 0.00% | Speed: 13.03 steps/s
+  → Fixed Eval: Loss=5.9208, Acc=0.78%
+Step 1500/3000 | Loss: 5.6677 | LR: 5.27e-04 | Needle Acc: 0.00% | Speed: 12.84 steps/s
+  → Checkpoint saved: 03ae09a01857b8f5_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=5.6686, Acc=0.68%
+Step 1650/3000 | Loss: 5.8019 | LR: 4.46e-04 | Needle Acc: 0.00% | Speed: 12.68 steps/s
+Step 1800/3000 | Loss: 5.4613 | LR: 3.66e-04 | Needle Acc: 0.00% | Speed: 12.54 steps/s
+  → Fixed Eval: Loss=5.5151, Acc=1.27%
+Step 1950/3000 | Loss: 5.1969 | LR: 2.90e-04 | Needle Acc: 0.00% | Speed: 12.42 steps/s
+  → Fixed Eval: Loss=5.3382, Acc=0.78%
+Step 2100/3000 | Loss: 5.0332 | LR: 2.19e-04 | Needle Acc: 6.25% | Speed: 12.30 steps/s
+  → Fixed Eval: Loss=5.2385, Acc=1.27%
+Step 2250/3000 | Loss: 5.0960 | LR: 1.56e-04 | Needle Acc: 0.00% | Speed: 12.18 steps/s
+  → Checkpoint saved: 03ae09a01857b8f5_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 4.9973 | LR: 1.02e-04 | Needle Acc: 6.25% | Speed: 12.10 steps/s
+  → Fixed Eval: Loss=5.1500, Acc=1.86%
+Step 2550/3000 | Loss: 5.0475 | LR: 5.82e-05 | Needle Acc: 6.25% | Speed: 12.02 steps/s
+  → Fixed Eval: Loss=5.0856, Acc=1.56%
+Step 2700/3000 | Loss: 5.1318 | LR: 2.62e-05 | Needle Acc: 0.00% | Speed: 11.96 steps/s
+  → Fixed Eval: Loss=5.0574, Acc=2.15%
+Step 2850/3000 | Loss: 4.9676 | LR: 6.59e-06 | Needle Acc: 6.25% | Speed: 11.91 steps/s
+Step 3000/3000 | Loss: 4.8852 | LR: 0.00e+00 | Needle Acc: 0.00% | Speed: 11.87 steps/s
+  → Fixed Eval: Loss=5.0534, Acc=1.95%
+  → Checkpoint saved: 03ae09a01857b8f5_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 270.54s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=5.0534, Acc=1.95%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.0886 → 4.8852
+  Improvement: 2.2034
+
+⚠️ Needle Accuracy (Robust):
+  0.00% → 0.00%
+  Improvement: +0.00%
+
+📈 Evaluation:
+  ⚠️  Loss >= 3.0: Limited learning
+  ⚠️  Needle Acc < 50%: Needs improvement
+
+============================================================
+
+
+✓ Final model saved: 03ae09a01857b8f5_model_robust_needle.pt
+✓ Stats saved: 03ae09a01857b8f5_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=1.95%, Loss=5.0534
+
+
+############################################################
+# Running seed=5 (6/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 5
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 78a70cc433f70d0e
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0512, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 6.8273 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 7.48 steps/s
+Step  150/3000 | Loss: 6.9890 | LR: 9.99e-04 | Needle Acc: 6.25% | Speed: 13.34 steps/s
+  → Fixed Eval: Loss=7.0450, Acc=0.29%
+Step  300/3000 | Loss: 3.8878 | LR: 9.88e-04 | Needle Acc: 50.00% | Speed: 13.44 steps/s
+  → Fixed Eval: Loss=1.5840, Acc=85.25%
+Step  450/3000 | Loss: 0.9785 | LR: 9.64e-04 | Needle Acc: 93.75% | Speed: 13.46 steps/s
+Step  600/3000 | Loss: 0.0945 | LR: 9.28e-04 | Needle Acc: 100.00% | Speed: 13.46 steps/s
+  → Fixed Eval: Loss=0.1281, Acc=98.83%
+Step  750/3000 | Loss: 0.0071 | LR: 8.81e-04 | Needle Acc: 100.00% | Speed: 13.47 steps/s
+  → Checkpoint saved: 78a70cc433f70d0e_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=0.0069, Acc=100.00%
+Step  900/3000 | Loss: 0.0036 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.45 steps/s
+  → Fixed Eval: Loss=0.0029, Acc=100.00%
+Step 1050/3000 | Loss: 0.0028 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.47 steps/s
+Step 1200/3000 | Loss: 0.0018 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.45 steps/s
+  → Fixed Eval: Loss=0.0020, Acc=100.00%
+Step 1350/3000 | Loss: 0.0018 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.44 steps/s
+  → Fixed Eval: Loss=0.0016, Acc=100.00%
+Step 1500/3000 | Loss: 0.0016 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 13.44 steps/s
+  → Checkpoint saved: 78a70cc433f70d0e_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0014, Acc=100.00%
+Step 1650/3000 | Loss: 0.0014 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 13.40 steps/s
+Step 1800/3000 | Loss: 0.0012 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 13.39 steps/s
+  → Fixed Eval: Loss=0.0012, Acc=100.00%
+Step 1950/3000 | Loss: 0.0012 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 13.38 steps/s
+  → Fixed Eval: Loss=0.0011, Acc=100.00%
+Step 2100/3000 | Loss: 0.0010 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 13.39 steps/s
+  → Fixed Eval: Loss=0.0011, Acc=100.00%
+Step 2250/3000 | Loss: 0.0012 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 13.39 steps/s
+  → Checkpoint saved: 78a70cc433f70d0e_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0011 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 13.39 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2550/3000 | Loss: 0.0009 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 13.39 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2700/3000 | Loss: 0.0010 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.37 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2850/3000 | Loss: 0.0010 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.36 steps/s
+Step 3000/3000 | Loss: 0.0010 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.35 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+  → Checkpoint saved: 78a70cc433f70d0e_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 242.38s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0010, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  6.8273 → 0.0010
+  Improvement: 6.8263
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 78a70cc433f70d0e_model_robust_needle.pt
+✓ Stats saved: 78a70cc433f70d0e_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0010
+
+
+############################################################
+# Running seed=6 (7/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 6
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 167c5aacd25d3846
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0584, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.0696 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 13.88 steps/s
+Step  150/3000 | Loss: 7.1105 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.51 steps/s
+  → Fixed Eval: Loss=7.4889, Acc=0.00%
+Step  300/3000 | Loss: 6.8364 | LR: 9.88e-04 | Needle Acc: 6.25% | Speed: 13.52 steps/s
+  → Fixed Eval: Loss=6.5600, Acc=1.17%
+Step  450/3000 | Loss: 6.0285 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 13.25 steps/s
+Step  600/3000 | Loss: 2.7604 | LR: 9.28e-04 | Needle Acc: 62.50% | Speed: 13.07 steps/s
+  → Fixed Eval: Loss=2.1644, Acc=75.49%
+Step  750/3000 | Loss: 0.5467 | LR: 8.81e-04 | Needle Acc: 93.75% | Speed: 12.66 steps/s
+  → Checkpoint saved: 167c5aacd25d3846_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=0.1503, Acc=99.61%
+Step  900/3000 | Loss: 0.0118 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 12.54 steps/s
+  → Fixed Eval: Loss=0.0148, Acc=99.90%
+Step 1050/3000 | Loss: 0.0074 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 12.45 steps/s
+Step 1200/3000 | Loss: 0.0042 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 12.32 steps/s
+  → Fixed Eval: Loss=0.0041, Acc=100.00%
+Step 1350/3000 | Loss: 0.0034 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 12.08 steps/s
+  → Fixed Eval: Loss=0.0028, Acc=100.00%
+Step 1500/3000 | Loss: 0.0028 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 11.88 steps/s
+  → Checkpoint saved: 167c5aacd25d3846_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0022, Acc=100.00%
+Step 1650/3000 | Loss: 0.0024 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 11.73 steps/s
+Step 1800/3000 | Loss: 0.0021 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 11.61 steps/s
+  → Fixed Eval: Loss=0.0019, Acc=100.00%
+Step 1950/3000 | Loss: 0.0017 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 11.51 steps/s
+  → Fixed Eval: Loss=0.0017, Acc=100.00%
+Step 2100/3000 | Loss: 0.0015 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 11.42 steps/s
+  → Fixed Eval: Loss=0.0016, Acc=100.00%
+Step 2250/3000 | Loss: 0.0017 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 11.34 steps/s
+  → Checkpoint saved: 167c5aacd25d3846_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0014 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 11.27 steps/s
+  → Fixed Eval: Loss=0.0015, Acc=100.00%
+Step 2550/3000 | Loss: 0.0015 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 11.22 steps/s
+  → Fixed Eval: Loss=0.0015, Acc=100.00%
+Step 2700/3000 | Loss: 0.0015 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 11.17 steps/s
+  → Fixed Eval: Loss=0.0014, Acc=100.00%
+Step 2850/3000 | Loss: 0.0015 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 11.13 steps/s
+Step 3000/3000 | Loss: 0.0014 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 11.11 steps/s
+  → Fixed Eval: Loss=0.0014, Acc=100.00%
+  → Checkpoint saved: 167c5aacd25d3846_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 288.03s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0014, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.0696 → 0.0014
+  Improvement: 7.0682
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 167c5aacd25d3846_model_robust_needle.pt
+✓ Stats saved: 167c5aacd25d3846_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0014
+
+
+############################################################
+# Running seed=7 (8/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 7
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 65c6dd933b9847eb
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0968, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.3269 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 12.24 steps/s
+Step  150/3000 | Loss: 7.1966 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.24 steps/s
+  → Fixed Eval: Loss=7.1938, Acc=0.10%
+Step  300/3000 | Loss: 7.0448 | LR: 9.88e-04 | Needle Acc: 0.00% | Speed: 13.32 steps/s
+  → Fixed Eval: Loss=7.0988, Acc=0.10%
+Step  450/3000 | Loss: 7.1063 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 13.33 steps/s
+Step  600/3000 | Loss: 6.2684 | LR: 9.28e-04 | Needle Acc: 6.25% | Speed: 13.29 steps/s
+  → Fixed Eval: Loss=6.2332, Acc=1.56%
+Step  750/3000 | Loss: 3.6891 | LR: 8.81e-04 | Needle Acc: 50.00% | Speed: 13.24 steps/s
+  → Checkpoint saved: 65c6dd933b9847eb_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=2.0037, Acc=79.69%
+Step  900/3000 | Loss: 0.2204 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.23 steps/s
+  → Fixed Eval: Loss=0.1985, Acc=98.05%
+Step 1050/3000 | Loss: 0.1450 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.23 steps/s
+Step 1200/3000 | Loss: 0.0109 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.20 steps/s
+  → Fixed Eval: Loss=0.0225, Acc=99.71%
+Step 1350/3000 | Loss: 0.0059 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.20 steps/s
+  → Fixed Eval: Loss=0.0045, Acc=100.00%
+Step 1500/3000 | Loss: 0.0034 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Checkpoint saved: 65c6dd933b9847eb_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0033, Acc=100.00%
+Step 1650/3000 | Loss: 0.0030 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+Step 1800/3000 | Loss: 0.0029 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 13.18 steps/s
+  → Fixed Eval: Loss=0.0027, Acc=100.00%
+Step 1950/3000 | Loss: 0.0022 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Fixed Eval: Loss=0.0024, Acc=100.00%
+Step 2100/3000 | Loss: 0.0024 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Fixed Eval: Loss=0.0022, Acc=100.00%
+Step 2250/3000 | Loss: 0.0021 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Checkpoint saved: 65c6dd933b9847eb_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0020 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 13.17 steps/s
+  → Fixed Eval: Loss=0.0020, Acc=100.00%
+Step 2550/3000 | Loss: 0.0021 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 13.18 steps/s
+  → Fixed Eval: Loss=0.0020, Acc=100.00%
+Step 2700/3000 | Loss: 0.0020 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.20 steps/s
+  → Fixed Eval: Loss=0.0019, Acc=100.00%
+Step 2850/3000 | Loss: 0.0023 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.20 steps/s
+Step 3000/3000 | Loss: 0.0018 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.18 steps/s
+  → Fixed Eval: Loss=0.0019, Acc=100.00%
+  → Checkpoint saved: 65c6dd933b9847eb_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 245.30s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0019, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.3269 → 0.0018
+  Improvement: 7.3250
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 65c6dd933b9847eb_model_robust_needle.pt
+✓ Stats saved: 65c6dd933b9847eb_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0019
+
+
+############################################################
+# Running seed=8 (9/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 8
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: 1d1574b1b5786ae3
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0643, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.3758 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 12.53 steps/s
+Step  150/3000 | Loss: 7.0404 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.50 steps/s
+  → Fixed Eval: Loss=6.9260, Acc=1.17%
+Step  300/3000 | Loss: 3.7271 | LR: 9.88e-04 | Needle Acc: 62.50% | Speed: 13.39 steps/s
+  → Fixed Eval: Loss=1.5588, Acc=86.33%
+Step  450/3000 | Loss: 0.9782 | LR: 9.64e-04 | Needle Acc: 93.75% | Speed: 13.30 steps/s
+Step  600/3000 | Loss: 0.0801 | LR: 9.28e-04 | Needle Acc: 100.00% | Speed: 13.32 steps/s
+  → Fixed Eval: Loss=0.1468, Acc=98.44%
+Step  750/3000 | Loss: 0.0085 | LR: 8.81e-04 | Needle Acc: 100.00% | Speed: 13.27 steps/s
+  → Checkpoint saved: 1d1574b1b5786ae3_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=0.0059, Acc=100.00%
+Step  900/3000 | Loss: 0.0034 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.31 steps/s
+  → Fixed Eval: Loss=0.0027, Acc=100.00%
+Step 1050/3000 | Loss: 0.0025 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.29 steps/s
+Step 1200/3000 | Loss: 0.0019 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.29 steps/s
+  → Fixed Eval: Loss=0.0020, Acc=100.00%
+Step 1350/3000 | Loss: 0.0018 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0016, Acc=100.00%
+Step 1500/3000 | Loss: 0.0013 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 13.24 steps/s
+  → Checkpoint saved: 1d1574b1b5786ae3_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0013, Acc=100.00%
+Step 1650/3000 | Loss: 0.0015 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 13.27 steps/s
+Step 1800/3000 | Loss: 0.0012 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0012, Acc=100.00%
+Step 1950/3000 | Loss: 0.0012 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0011, Acc=100.00%
+Step 2100/3000 | Loss: 0.0010 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 13.25 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2250/3000 | Loss: 0.0011 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 13.24 steps/s
+  → Checkpoint saved: 1d1574b1b5786ae3_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0010 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 13.25 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2550/3000 | Loss: 0.0010 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0010, Acc=100.00%
+Step 2700/3000 | Loss: 0.0010 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+Step 2850/3000 | Loss: 0.0010 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 13.27 steps/s
+Step 3000/3000 | Loss: 0.0009 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=0.0009, Acc=100.00%
+  → Checkpoint saved: 1d1574b1b5786ae3_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 243.90s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0009, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.3758 → 0.0009
+  Improvement: 7.3748
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: 1d1574b1b5786ae3_model_robust_needle.pt
+✓ Stats saved: 1d1574b1b5786ae3_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0009
+
+
+############################################################
+# Running seed=9 (10/10)
+############################################################
+
+🎲 Data seed (FIXED for all runs): 42
+🔧 Model seed (varies per run): 9
+
+📊 Data Type: Needle in a Haystack (Robust Version)
+   Strategy: Special tokens + SEP-based loss
+   Avoids: Shift problem completely
+   Format: [KEY] key [VAL] val ... [QUERY] key [SEP]
+============================================================
+SRSM v2.0 Robust Training
+Config: tiny
+Vocab Size: 1000
+Device: cpu
+Model Type: transformer
+Data Type: needle
+Steps: 3000
+Seq Length: 32
+============================================================
+
+✅ Data Generator initialized: seed=42
+✓ Model initialized: tiny
+  Parameters: 4,720,128
+  Device: cpu
+  Model type: transformer
+  Run ID: c736e5d2fff1294b
+  Needle (Robust): [KEY] at pos 8, [QUERY] at pos 22, [SEP] at pos 24
+  Special tokens: KEY=996, VAL=997, QUERY=998, SEP=999
+Pre-training Fixed Eval: Loss=7.0400, Acc=0.00%
+
+✓ LR Scheduler created: warmup=100, total=3000
+
+============================================================
+Starting Robust Needle Training
+============================================================
+
+======================================================================
+DIAGNOSTIC INFO (Step 1 only)
+======================================================================
+Model type: transformer
+logits.shape: torch.Size([16, 32, 1000])
+Expected shape: (batch_size=16, seq_len=32, vocab_size=1000)
+sep_pos: 24
+logits_at_sep.shape: torch.Size([16, 1000])
+target_ids.shape: torch.Size([16])
+Using evaluation position: sep_pos = 24
+✅ FIXED: Train and Eval now use SAME position (sep_pos)
+======================================================================
+
+Step    1/3000 | Loss: 7.1847 | LR: 1.00e-05 | Needle Acc: 0.00% | Speed: 11.76 steps/s
+Step  150/3000 | Loss: 7.1528 | LR: 9.99e-04 | Needle Acc: 0.00% | Speed: 13.11 steps/s
+  → Fixed Eval: Loss=7.2435, Acc=0.49%
+Step  300/3000 | Loss: 7.3366 | LR: 9.88e-04 | Needle Acc: 0.00% | Speed: 13.23 steps/s
+  → Fixed Eval: Loss=7.1012, Acc=0.10%
+Step  450/3000 | Loss: 7.1498 | LR: 9.64e-04 | Needle Acc: 0.00% | Speed: 13.25 steps/s
+Step  600/3000 | Loss: 6.5837 | LR: 9.28e-04 | Needle Acc: 0.00% | Speed: 13.26 steps/s
+  → Fixed Eval: Loss=6.1661, Acc=3.52%
+Step  750/3000 | Loss: 3.0308 | LR: 8.81e-04 | Needle Acc: 68.75% | Speed: 13.24 steps/s
+  → Checkpoint saved: c736e5d2fff1294b_robust_transformer_tiny_needle_step750.pt
+  → Fixed Eval: Loss=1.4650, Acc=87.79%
+Step  900/3000 | Loss: 0.1102 | LR: 8.24e-04 | Needle Acc: 100.00% | Speed: 13.22 steps/s
+  → Fixed Eval: Loss=0.1234, Acc=99.22%
+Step 1050/3000 | Loss: 0.0875 | LR: 7.58e-04 | Needle Acc: 100.00% | Speed: 13.16 steps/s
+Step 1200/3000 | Loss: 0.0061 | LR: 6.85e-04 | Needle Acc: 100.00% | Speed: 13.10 steps/s
+  → Fixed Eval: Loss=0.0116, Acc=100.00%
+Step 1350/3000 | Loss: 0.0049 | LR: 6.07e-04 | Needle Acc: 100.00% | Speed: 13.00 steps/s
+  → Fixed Eval: Loss=0.0042, Acc=100.00%
+Step 1500/3000 | Loss: 0.0032 | LR: 5.27e-04 | Needle Acc: 100.00% | Speed: 12.95 steps/s
+  → Checkpoint saved: c736e5d2fff1294b_robust_transformer_tiny_needle_step1500.pt
+  → Fixed Eval: Loss=0.0031, Acc=100.00%
+Step 1650/3000 | Loss: 0.0029 | LR: 4.46e-04 | Needle Acc: 100.00% | Speed: 12.91 steps/s
+Step 1800/3000 | Loss: 0.0028 | LR: 3.66e-04 | Needle Acc: 100.00% | Speed: 12.87 steps/s
+  → Fixed Eval: Loss=0.0026, Acc=100.00%
+Step 1950/3000 | Loss: 0.0021 | LR: 2.90e-04 | Needle Acc: 100.00% | Speed: 12.85 steps/s
+  → Fixed Eval: Loss=0.0022, Acc=100.00%
+Step 2100/3000 | Loss: 0.0022 | LR: 2.19e-04 | Needle Acc: 100.00% | Speed: 12.79 steps/s
+  → Fixed Eval: Loss=0.0020, Acc=100.00%
+Step 2250/3000 | Loss: 0.0020 | LR: 1.56e-04 | Needle Acc: 100.00% | Speed: 12.74 steps/s
+  → Checkpoint saved: c736e5d2fff1294b_robust_transformer_tiny_needle_step2250.pt
+Step 2400/3000 | Loss: 0.0019 | LR: 1.02e-04 | Needle Acc: 100.00% | Speed: 12.69 steps/s
+  → Fixed Eval: Loss=0.0019, Acc=100.00%
+Step 2550/3000 | Loss: 0.0018 | LR: 5.82e-05 | Needle Acc: 100.00% | Speed: 12.70 steps/s
+  → Fixed Eval: Loss=0.0018, Acc=100.00%
+Step 2700/3000 | Loss: 0.0018 | LR: 2.62e-05 | Needle Acc: 100.00% | Speed: 12.70 steps/s
+  → Fixed Eval: Loss=0.0018, Acc=100.00%
+Step 2850/3000 | Loss: 0.0021 | LR: 6.59e-06 | Needle Acc: 100.00% | Speed: 12.71 steps/s
+Step 3000/3000 | Loss: 0.0017 | LR: 0.00e+00 | Needle Acc: 100.00% | Speed: 12.72 steps/s
+  → Fixed Eval: Loss=0.0018, Acc=100.00%
+  → Checkpoint saved: c736e5d2fff1294b_robust_transformer_tiny_needle_step3000.pt
+
+============================================================
+Training completed in 253.36s (3000 steps)
+============================================================
+
+✅ Post-training Fixed Eval: Loss=0.0018, Acc=100.00%
+
+============================================================
+📊 Training Summary (Robust Version)
+============================================================
+
+✅ Loss:
+  7.1847 → 0.0017
+  Improvement: 7.1830
+
+✅ Needle Accuracy (Robust):
+  0.00% → 100.00%
+  Improvement: +100.00%
+
+📈 Evaluation:
+  ✅ Loss < 1.0: Excellent learning!
+  ✅ Needle Acc > 80%: Excellent retrieval!
+
+============================================================
+
+
+✓ Final model saved: c736e5d2fff1294b_model_robust_needle.pt
+✓ Stats saved: c736e5d2fff1294b_stats_robust_needle.json
+
+🎯 Next Steps:
+  1. Check Needle Acc improvement
+  2. Compare with Transformer baseline
+  3. Test on longer sequences (1024, 2048)
+
+→ Result: Fixed Eval Acc=100.00%, Loss=0.0018
+
+
+======================================================================
+📊 SEED SWEEP SUMMARY (Fixed Eval)
+======================================================================
+Model: transformer
+Seeds: 0..9  (n=10)
+Eval: eval_seed=12345, eval_batches=64, batch_size=16
+Task: needle, Seq Length: 32, Steps: 3000
+
+📈 Results:
+  Post Eval Acc : mean=80.20%, std=41.75%
+  Post Eval Loss: mean=1.1972, std=2.5585
+  Success rate (acc≥90%): 80.0% (8/10)
+
+Individual results:
+  ✅ Seed  0: Acc=100.00%, Loss=0.0009
+  ❌ Seed  1: Acc= 0.00%, Loss=6.9073
+  ✅ Seed  2: Acc=100.00%, Loss=0.0029
+  ✅ Seed  3: Acc=100.00%, Loss=0.0009
+  ❌ Seed  4: Acc= 1.95%, Loss=5.0534
+  ✅ Seed  5: Acc=100.00%, Loss=0.0010
+  ✅ Seed  6: Acc=100.00%, Loss=0.0014
+  ✅ Seed  7: Acc=100.00%, Loss=0.0019
+  ✅ Seed  8: Acc=100.00%, Loss=0.0009
+  ✅ Seed  9: Acc=100.00%, Loss=0.0018
+======================================================================
+
+✓ Sweep results saved: seed_sweep_transformer_needle_L32_steps3000.json
+

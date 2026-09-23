@@ -1,0 +1,42 @@
+/mnt/d/SRSMv2/srsm_test/srsm_env/lib/python3.10/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 11040). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+
+############################################################
+# Seed 0
+############################################################
+
+============================================================
+SRSM V5.1 Phase 3B FINAL
+============================================================
+Model: transformer, Seed: 0
+============================================================
+
+
+============================================================
+🚀 V5.1 Phase 3B FINAL VERIFIED
+============================================================
+Model: transformer
+
+Phase 3B Features (ALL ENABLED):
+  - EMA: True (decay=0.999)
+  - Label smoothing: 0.1
+  - Grad accum: 4 steps
+  - Dynamic thresholds: True
+  - Key distance curriculum: True
+  - Lookahead alpha anneal: True
+
+Data/Eval seeds: 42/12345
+============================================================
+
+Traceback (most recent call last):
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1141, in <module>
+    main()
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1111, in main
+    r = run_once(s)
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 1012, in run_once
+    trainer = V51Phase3BTrainer(
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 430, in __init__
+    self.update_needle_positions()
+  File "/mnt/d/SRSMv2/srsm_test/SRSMv2/quick_train.py", line 503, in update_needle_positions
+    raise ValueError(f"seq_length must be >= 32, got {L}")
+ValueError: seq_length must be >= 32, got 16
