@@ -1,0 +1,2 @@
+source_id,cobol_program,java_class,description,severity,status
+NONE,,,No Java code has been generated in this trial (SRSM_TRANSLATION_NOT_YET_TRAINED). This file is a placeholder with the required schema and will be populated once a first SRSM (or SRSM+repair) Java output exists to diff against the Original COBOL Oracle (03_oracle/test_run_stdout.log).,N/A,NOT_APPLICABLE

@@ -1,0 +1,150 @@
+{
+  "trial_name": "SRSM COBOL-to-Java Independent Verification Trial - VAULT-CBS Phase 1",
+  "run_date_utc": "2026-09-23",
+  "repositories": {
+    "original_repository_path_windows": "C:\\Project\\SRSMv2",
+    "original_repository_path_gitbash": "/c/Project/SRSMv2",
+    "original_repository_git_status": "NOT_A_GIT_REPOSITORY",
+    "original_repository_file_count": 250,
+    "original_repository_size": "1.4G",
+    "trial_repository_path_windows": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL",
+    "trial_repository_path_gitbash": "/c/Project/SRSMv2_COBOL_JAVA_TRIAL",
+    "trial_repository_baseline_commit": "5e79ff948487d20210238fbcc37c0c07a964f4d2",
+    "trial_repository_experiment_branch": "experiment/cobol-java-vault-cbs",
+    "copy_method": "cp -a (rsync not available in this environment)",
+    "copy_verification": {
+      "file_count_match": true,
+      "size_match": true,
+      "source_file_count": 250,
+      "trial_file_count": 250
+    },
+    "post_run_contamination_check": {
+      "original_file_count_unchanged": true,
+      "original_size_unchanged": true,
+      "original_git_status_unchanged": true,
+      "input_archive_sha256_unchanged": true,
+      "verdict": "NO_CONTAMINATION"
+    }
+  },
+  "input_archives": {
+    "cobol-banking-system-main.zip": {
+      "sha256": "4ab2380da12bc9b0e27b5073720b07ef4f72f46f48e0b2cb1fc54103edad20bd",
+      "source": "<LOCAL_DOWNLOADS>\\cobol-banking-system-main.zip"
+    },
+    "gnucobol-3.2_win.7z": {
+      "sha256": "2d2aacf80cbff1c5328d7896b31e27c5a760c38a863d4474aba37be9a6f0884f",
+      "source": "<LOCAL_DOWNLOADS>\\gnucobol-3.2_win.7z",
+      "note": "Windows source distribution only (VS2005-2022 project files, configure/make), no prebuilt cobc.exe. Not usable directly. GnuCOBOL 3.1.2 was instead installed via 'sudo apt install gnucobol' in the user's existing WSL Ubuntu 24.04 distro, per user decision, to unblock Phase 16."
+    }
+  },
+  "cobol_inventory": {
+    "total_files_in_archive": 79,
+    "cobol_files": 73,
+    "src_programs": 24,
+    "test_suites": 31,
+    "copybooks": 18,
+    "total_cobol_loc": 32455,
+    "src_loc": 6388,
+    "tests_loc": 25356,
+    "copybooks_loc": 711,
+    "note_loc": "src_loc (6,388) and copybooks_loc (711) match README exactly. tests_loc measured as 25,356 vs README's claimed 25,512 (delta 156 lines, ~0.6%); not investigated further, recorded as OPEN discrepancy rather than silently reconciled."
+  },
+  "gnucobol_environment": {
+    "version_used": "GnuCOBOL 3.1.2.0 (WSL Ubuntu 24.04, apt package gnucobol3)",
+    "version_provided_by_user": "gnucobol-3.2 (Windows source archive, not built)",
+    "deviation_note": "3.1.2 used instead of 3.2 because the provided archive had no prebuilt binary and building GnuCOBOL from the Windows VS project source was judged higher-risk/slower than using the already-present WSL Ubuntu distribution's package manager, per explicit user instruction during this run.",
+    "blocked_before_user_decision": "BASELINE_ENVIRONMENT_BLOCKED (recorded, then resolved by user running apt install)"
+  },
+  "original_cobol_oracle": {
+    "build_command": "make test (== ./run-tests.sh)",
+    "compile_errors": 0,
+    "suites_run": 30,
+    "total_tests": 612,
+    "tests_passed": 612,
+    "tests_failed": 0,
+    "wall_clock_seconds": 11.37,
+    "verdict": "ALL TESTS PASSED",
+    "log_file": "03_oracle/test_run_stdout.log",
+    "known_limitation_found": "Generic `make all` target fails for 23 of 24 src/*.cob modules with cobc error 'executable program requested but PROCEDURE/ENTRY has USING clause', because those modules are subroutines (CALLed, not top-level programs) and require -m compilation, not -x. Only src/hello.cob (the only PROCEDURE DIVISION without USING) compiles under `make all` as-is. This is a limitation of the repository's generic Makefile target, not exercised by the README's documented `make test` path, and was NOT modified (original COBOL untouched per absolute principle #4)."
+  },
+  "srsm_capability_audit": {
+    "architecture": "SRSM v2.0 (Semantic Renewal Sequential Model) - Transformer-alternative with O(kN) Renewal Event Kernel attention, K41 scaling bias, Leray-Hopf projection, regularity monitoring (Q, tau)",
+    "softmax_free": false,
+    "note_softmax": "README architecture diagram explicitly includes a Softmax step inside SRSM Attention; SRSM is NOT softmax-free.",
+    "tiny_preset_config": {
+      "d_model": 256,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 1024,
+      "renewal_k_default_in_SRSMConfig": 32,
+      "claimed_param_count": "~5M (docstring claim in config_presets.py, NOT empirically verified: torch is not installed in this Python environment, so checkpoints could not be loaded to confirm)"
+    },
+    "tokenizer": "SimpleTokenizer (tokenizer_utils.py) - character-level tokenizer built from whatever text is passed to create_char_tokenizer(); not a code-aware or COBOL/Java-aware tokenizer.",
+    "checkpoints_found": 29,
+    "checkpoint_task_types": ["robust_srsm_tiny_needle", "robust_transformer_tiny_needle"],
+    "checkpoint_naming_evidence": "All 29 .pt files under checkpoints/ are named *_needle_step<N>.pt, i.e. synthetic needle-in-haystack retrieval benchmark runs (SRSM vs a Transformer baseline). Zero occurrences of 'cobol' or 'java' (case-insensitive) were found in any filename or in any .py source file in the trial repository outside of the experiments/ directory this trial created.",
+    "verdict": "SRSM_TRANSLATION_NOT_YET_TRAINED",
+    "implication": "No SRSM checkpoint in this repository has ever seen COBOL or Java. Any COBOL->Java output produced by 'running SRSM' at this stage would not reflect a trained translation capability. No such run was attempted or claimed as SRSM output in this trial."
+  },
+  "source_manifest": {
+    "total_source_ids": 6041,
+    "method": "Mechanical regex-based structural scan (11_tools/build_source_manifest.py) over all 73 COBOL files (src+tests+copybooks). Detects PROGRAM-ID, SECTION, PARAGRAPH, COPY, CALL, PERFORM (incl. THRU), IF, EVALUATE, GO TO, READ, WRITE, REWRITE, OPEN, CLOSE, PIC, COMP, COMP-3, REDEFINES, OCCURS (incl. DEPENDING ON), and 88-level items.",
+    "construct_counts": {
+      "PROGRAM-ID": 55, "SECTION": 80, "PARAGRAPH": 843, "COPY": 103,
+      "CALL": 723, "PERFORM": 987, "PERFORM_THRU": 22, "IF": 1361,
+      "EVALUATE": 82, "GO_TO": 97, "READ": 51, "WRITE": 22, "REWRITE": 14,
+      "OPEN": 39, "CLOSE": 21, "PIC": 1519, "COMP": 11, "COMP-3": 0,
+      "REDEFINES": 4, "OCCURS": 5, "OCCURS_DEPENDING_ON": 0, "LEVEL-88": 2
+    },
+    "note_comp3": "No COMP-3 usage was detected by the regex scan across the VAULT-CBS codebase; all fixed-point money fields use PIC S9(13)V99 (display/zoned decimal per README), consistent with 0 COMP-3 hits.",
+    "note_level88": "Only 2 raw '88 <name>' matches found; this regex is a simple heuristic and may undercount continuation-line or non-standard-indentation 88-level items - flagged as a manifest-tool limitation, not a claim that VAULT-CBS only has 2 condition names.",
+    "files": {
+      "jsonl": "02_inventory/source_manifest.jsonl",
+      "csv": "02_inventory/source_manifest.csv",
+      "dependency_graph": "02_inventory/dependency_graph.json"
+    }
+  },
+  "silent_omission_accounting": {
+    "total": 6041,
+    "translated": 0,
+    "open": 6041,
+    "ignored_with_reason": 0,
+    "silently_omitted": 0,
+    "formula_check": "TOTAL == TRANSLATED + OPEN + IGNORED_WITH_REASON + SILENTLY_OMITTED -> 6041 == 0 + 6041 + 0 + 0 : TRUE",
+    "reason_for_all_open": "SRSM_TRANSLATION_NOT_YET_TRAINED - no translation attempt has been made for any Source ID yet in this trial."
+  },
+  "first_program_selection": {
+    "bootstrap_pair_candidate_for_SRSM_step_A": {
+      "program": "hello.cob",
+      "path": "src/hello.cob",
+      "loc": 6,
+      "reason": "Trivial DISPLAY + STOP RUN, zero COPY/CALL/file-I-O dependencies, the only PROCEDURE DIVISION without a USING clause. Ideal minimal COBOL->Java memorization pair per instructions section 26 Step A."
+    },
+    "first_real_module_candidate": {
+      "program": "REGDCHK0",
+      "path": "src/REGDCHK0.cob",
+      "loc": 96,
+      "copy_dependencies": ["CPYCONST", "CPYACCT"],
+      "call_dependencies": 0,
+      "file_io": 0,
+      "control_flow": "Linear IF/GOBACK chain, no PERFORM, no EVALUATE, no loops",
+      "reason": "Smallest real business-logic module (Reg D transfer-limit check) meeting all selection criteria in instructions section 22: short LOC, few COPY deps, zero external file deps, zero CALL deps, simple PROCEDURE DIVISION."
+    },
+    "not_selected_but_considered": ["AUDTLOG0.cob (91 LOC, uses EVALUATE+PERFORM+ON SIZE ERROR, more control-flow complexity than REGDCHK0)"]
+  },
+  "repair_accounting": {
+    "srsm_first_pass": 0,
+    "srsm_plus_auto_repair": 0,
+    "manual_repair_claude_code": 0,
+    "note": "No translation has occurred yet in this trial; all counters are 0 by definition, not by omission."
+  },
+  "final_phase_verdict": "BLOCKED",
+  "blocked_at": "SRSM checkpoint / training",
+  "blocked_reason": "Phases -1 through 22 (repo protection, copy+verify, branch, directory structure, input hashing, VAULT-CBS extraction, COBOL inventory, GnuCOBOL environment, original-COBOL Oracle establishment via 612/612 passing tests, SRSM capability audit, Source Manifest with 0 silent omissions, first-program selection) are complete. The trial cannot proceed to an actual SRSM COBOL->Java translation attempt because the current SRSM checkpoints have never been trained on COBOL or Java data (see srsm_capability_audit). Per instructions section 26, large-scale translation training must not begin before a Bootstrap Step A/B/C/D sequence; that sequence has not yet been run in this trial.",
+  "next_steps": [
+    "Run Bootstrap Step A: attempt to have SRSM memorize the single hello.cob -> Java pair.",
+    "If Step A succeeds, proceed to Step B (20-100 simple MOVE/IF/PERFORM/PIC pairs).",
+    "Only after Step C (held-out pair) succeeds should REGDCHK0.cob be attempted as the first real VAULT-CBS translation target.",
+    "Every future Java generation MUST carry a provenance record (see 10_reports/FINAL_REPORT.md Provenance Schema) distinguishing SRSM-generated output from any Claude Code repair."
+  ]
+}
