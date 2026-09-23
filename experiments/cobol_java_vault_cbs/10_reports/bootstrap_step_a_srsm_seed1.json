@@ -1,0 +1,56 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_A_HELLO",
+  "model_init": "random",
+  "checkpoint_input": null,
+  "seed": 1,
+  "source": "hello.cob",
+  "reference_target_author": "Claude Code",
+  "param_count": 3694600,
+  "training_steps": 100,
+  "final_loss": 0.008724375627934933,
+  "teacher_forced_accuracy": 1.0,
+  "free_generation_terminated_with_close_tag": true,
+  "free_generation_exact_match": true,
+  "first_mismatch_position": null,
+  "levenshtein_distance": 0,
+  "char_accuracy": 1.0,
+  "javac": true,
+  "java_execution": true,
+  "semantic_equivalence": true,
+  "claude_repair_count": 0,
+  "generated_output_sha256": "edfe6f86bc3e815ad86fee1ccc9d53b3f402d430d73a24138d67073b4fc834fd",
+  "gate_pass": true,
+  "history": [
+    {
+      "step": 1,
+      "loss": 4.049979209899902,
+      "target_accuracy": 0.013698630034923553,
+      "grad_norm": 5.579936981201172,
+      "Q": 0.017732619075104594,
+      "tau": 0.04927152441814542,
+      "laminar_fraction": 1.0
+    },
+    {
+      "step": 50,
+      "loss": 0.03621816635131836,
+      "target_accuracy": 0.9931507110595703,
+      "grad_norm": 0.9346320033073425,
+      "Q": 0.01821542321704328,
+      "tau": 0.04423827305436134,
+      "laminar_fraction": 1.0
+    },
+    {
+      "step": 100,
+      "loss": 0.008724375627934933,
+      "target_accuracy": 1.0,
+      "grad_norm": 0.4111934006214142,
+      "Q": 0.018433405552059412,
+      "tau": 0.044933076947927475,
+      "laminar_fraction": 1.0
+    }
+  ],
+  "position_audit_pass": true,
+  "tokenizer_roundtrip_pass": true,
+  "vocab_size": 58
+}

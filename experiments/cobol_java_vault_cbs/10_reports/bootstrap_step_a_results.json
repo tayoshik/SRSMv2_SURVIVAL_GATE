@@ -1,0 +1,89 @@
+{
+  "trial_name": "SRSM COBOL->Java Bootstrap Step A - hello.cob single-pair memorization test",
+  "run_date_utc": "2026-09-23",
+  "repository": {
+    "path": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL",
+    "branch": "experiment/cobol-java-vault-cbs",
+    "original_repository_untouched": true
+  },
+  "environment": {
+    "pytorch": {
+      "status": "was NOT found in any pre-existing environment (Windows Python 3.13, WSL system Python 3.12, testpython/.venv, titanic/.venv all lacked torch)",
+      "action_taken_after_user_decision": "created new venv at experiments/cobol_java_vault_cbs/11_tools/venv_bootstrap inside WSL Ubuntu, installed torch 2.14.0+cpu (CPU-only wheel) and numpy 2.5.3 via pip",
+      "no_preexisting_venv_was_reused": true,
+      "no_silent_reinstall": "user was asked (AskUserQuestion) before any install was performed"
+    },
+    "jdk": {
+      "status": "was NOT found anywhere on the system (Windows or WSL)",
+      "action_taken_after_user_decision": "user ran `sudo apt install default-jdk` in WSL Ubuntu themselves (openjdk-21)",
+      "version": "OpenJDK 21.0.12.1"
+    },
+    "gnucobol_reused_from_prior_phase": "GnuCOBOL 3.1.2.0 (WSL Ubuntu, installed during VAULT-CBS inventory phase)"
+  },
+  "architecture_audit_note": {
+    "finding": "regularity_monitor.py's _tail_energy_fft() computes torch.fft.rfft over the FULL sequence dimension (dim=1) and collapses the high-frequency tail into a single scalar per batch that is broadcast identically to every position via .expand(B,T). This value feeds directly into Q(i) = w_geom*dh2 + w_freq*tail, which determines is_laminar (renewal 'event') status for every position, including early COBOL positions. During teacher-forced training, this FFT sees the entire fixed COBOL+Java sequence (i.e. events are selected using information from token positions that are causally in the future relative to the query). During autoregressive generation, each step's forward pass only ever sees the prefix generated so far, so the FFT there only sees the true past. This is a real train/inference distributional mismatch in the existing (unmodified) SRSM architecture.",
+    "action_taken": "NONE - per absolute instruction to not modify attention.py/model.py/regularity_monitor.py/renewal_kernel.py during Step A. Recorded as an audit finding only.",
+    "observed_impact_in_this_run": "No impact was observed in Step A: teacher-forced accuracy (100%) and free-running generation (exact match) agreed perfectly across all 3 SRSM seeds. This is plausibly because the single 6-line hello.cob example is far too short/simple to expose the mismatch (renewal_k=16 exceeds the laminar-event count needed, and eps_star=0.05 keeps essentially 100% of tokens laminar per the logged laminar_fraction=1.0 in all seeds - so the renewal mask degenerates to 'attend to everything causal', hiding the FFT leak in this Step A test). This is flagged as a risk to watch in Step B/C where longer, more varied sequences may expose it."
+  },
+  "gate_definition": "final_loss<=0.01 AND teacher_forced_accuracy==100% AND free_generation_exact_match==PASS AND javac==PASS AND java_execution==PASS AND stdout==COBOL_oracle_stdout AND claude_repair_count==0",
+  "runs": [
+    {"model": "SRSM", "seed": 1, "result_file": "bootstrap_step_a_srsm_seed1.json"},
+    {"model": "SRSM", "seed": 2, "result_file": "bootstrap_step_a_srsm_seed2.json"},
+    {"model": "SRSM", "seed": 3, "result_file": "bootstrap_step_a_srsm_seed3.json"},
+    {"model": "TransformerControl", "seed": 1, "result_file": "bootstrap_step_a_transformer_seed1.json"}
+  ],
+  "srsm_summary": {
+    "seed_1": {"training_steps": 100, "final_loss": 0.008724375627934933, "teacher_forced_accuracy": 1.0, "free_generation_exact_match": true, "javac": true, "java_execution": true, "semantic_equivalence": true, "gate_pass": true},
+    "seed_2": {"training_steps": 50, "final_loss": 0.0064255185425281525, "teacher_forced_accuracy": 1.0, "free_generation_exact_match": true, "javac": true, "java_execution": true, "semantic_equivalence": true, "gate_pass": true},
+    "seed_3": {"training_steps": 50, "final_loss": 0.00701433839276433, "teacher_forced_accuracy": 1.0, "free_generation_exact_match": true, "javac": true, "java_execution": true, "semantic_equivalence": true, "gate_pass": true},
+    "A_PASS": true,
+    "A_ROBUST_PASS": true,
+    "note": "3/3 SRSM seeds fully passed every gate criterion with zero Claude Code repair."
+  },
+  "transformer_control_summary": {
+    "seed_1": {"training_steps": 50, "final_loss": 0.0011817006161436439, "teacher_forced_accuracy": 1.0, "free_generation_exact_match": true, "javac": true, "java_execution": true, "semantic_equivalence": true, "gate_pass": true},
+    "interpretation": "Transformer PASS + SRSM PASS -> training pipeline (tokenizer/loss-masking/generation/trainer) is healthy; the SRSM Step A success is not an artifact of a broken/trivial pipeline that would pass regardless of model."
+  },
+  "param_counts": {
+    "srsm_tiny": 3694600,
+    "transformer_control": 3713536,
+    "note": "Architecture-matched (d_model=256, n_layers=4, n_heads=4) for both; parameter counts are close (within 0.5%), so the comparison is not confounded by capacity differences."
+  },
+  "sequence_stats": {
+    "vocab_size": 58,
+    "prefix_token_count": 193,
+    "target_token_count": 146,
+    "full_sequence_token_count": 339,
+    "tokenizer": "SimpleTokenizer (char-level, unmodified), vocab built via create_char_tokenizer([full_sequence_text])",
+    "tokenizer_roundtrip_pass": true
+  },
+  "srsm_tiny_config_actually_used": {
+    "d_model": 256, "n_layers": 4, "n_heads": 4, "d_ff": 1024, "dropout": 0.1,
+    "eps_star": 0.05, "sigma_q": 0.01, "renewal_k": 16, "k41_alpha": 1.6666666666666667,
+    "leray_eta": 0.05, "w_geom_init": 4e-05, "w_freq_init": 0.0001, "seed": 1337, "version": "2.0.0",
+    "correction_vs_prior_VAULT_CBS_FINAL_REPORT": "The VAULT-CBS FINAL_REPORT.md listed renewal_k=32 as the SRSMConfig dataclass DEFAULT (correct, from config.py). This run shows the tiny PRESET in config_presets.py actually overrides renewal_k to 16. Both facts are true; the earlier report described the dataclass default, not the tiny preset's override. Recorded here to avoid the two numbers being silently reconciled."
+  },
+  "training_hyperparameters_deviated_from_defaults": {
+    "learning_rate": {"used": 0.001, "training_config_py_default": 0.0003, "reason": "single-example overfit sanity test, faster convergence permitted per instructions section 13"},
+    "weight_decay": {"used": 0.0, "training_config_py_default": 0.01, "reason": "no regularization needed/wanted when intentionally overfitting one example"},
+    "betas": {"used": [0.9, 0.95], "training_config_py_default": [0.9, 0.95], "reason": "unchanged, reused as-is"},
+    "grad_clip": {"used": 1.0, "training_config_py_default": 1.0, "reason": "unchanged, reused as-is"}
+  },
+  "diagnostic_checks": {
+    "position_audit_pass": true,
+    "gradient_check_step1_pass": true,
+    "tokenizer_roundtrip_pass": true
+  },
+  "claude_repair_count": 0,
+  "verdict": {
+    "A_PASS": true,
+    "A_ROBUST_PASS": true,
+    "gate": "A-ROBUST-PASS",
+    "next_action": "STOP per instructions section 28. Do NOT proceed to REGDCHK0.cob. Bootstrap Step B (20-100 small COBOL->Java pairs covering MOVE/DISPLAY/ADD/SUBTRACT/MULTIPLY/DIVIDE/IF/EVALUATE/PERFORM/PIC/88-level, tested on held-out pairs) is the next authorized step, pending user direction."
+  },
+  "what_this_does_not_prove": [
+    "SRSM can translate COBOL in general (single 6-line trivial program, no COPY/CALL/IF/PERFORM/arithmetic exercised)",
+    "SRSM can migrate VAULT-CBS",
+    "SRSM generalizes to unseen COBOL (this was pure memorization of one fixed pair, by design)"
+  ]
+}
