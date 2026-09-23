@@ -1,0 +1,2 @@
+4ab2380da12bc9b0e27b5073720b07ef4f72f46f48e0b2cb1fc54103edad20bd *00_inputs/cobol-banking-system-main.zip
+2d2aacf80cbff1c5328d7896b31e27c5a760c38a863d4474aba37be9a6f0884f *00_inputs/gnucobol-3.2_win.7z
