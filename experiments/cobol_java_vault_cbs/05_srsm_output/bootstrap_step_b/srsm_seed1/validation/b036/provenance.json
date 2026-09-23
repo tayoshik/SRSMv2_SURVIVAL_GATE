@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_VALIDATION",
+  "source": "b036",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b036",
+  "family": "EVALUATE+MULTIPLY",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "9ebd6d5fb1b719c5227568fcdd0daa98ec9fffa5778db945446f5c95d3e9ca2a"
+}

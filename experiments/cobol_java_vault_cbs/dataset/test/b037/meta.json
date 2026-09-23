@@ -1,0 +1,10 @@
+{
+  "id": "b037",
+  "family": "MOVE+IF+ADD",
+  "split": "test",
+  "java_class_name": "Holdout1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "3b566517edabc0e40065e4d8b0be3157e7b4b6e0cbf8bb9c77c7898dad7d9847",
+  "java_sha256": "d576c0eee396c79d7b34489dc6c5ec9a61287bcf45f3381163c8d724187d747d",
+  "oracle_stdout_sha256": "1429cb52fadec06cb3fe33546c8aa3e6db51d225ef5276a0d99c0df8f6719b8f"
+}

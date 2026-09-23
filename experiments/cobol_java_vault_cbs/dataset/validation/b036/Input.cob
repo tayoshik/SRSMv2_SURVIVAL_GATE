@@ -1,0 +1,18 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. VALCOMBO4.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-TIER PIC 9(1) VALUE 2.
+       01 WS-BASE PIC 9(4) VALUE 100.
+       01 WS-RESULT PIC 9(5).
+       PROCEDURE DIVISION.
+           EVALUATE WS-TIER
+               WHEN 1
+                   MULTIPLY WS-BASE BY 1 GIVING WS-RESULT
+               WHEN 2
+                   MULTIPLY WS-BASE BY 2 GIVING WS-RESULT
+               WHEN OTHER
+                   MULTIPLY WS-BASE BY 3 GIVING WS-RESULT
+           END-EVALUATE.
+           DISPLAY WS-RESULT.
+           STOP RUN.

@@ -1,0 +1,33 @@
+=== Bootstrap Step B | model=transformer seed=1 ===
+dataset: train=32 validation=4 test=4
+vocab_size=97 (built from TRAIN cobol+java + tags + ASCII/punct safety net only)
+max_train_sequence_length=959
+Transformer control config: d_model=256 n_layers=4 n_heads=4 (matched to SRSM tiny)
+param_count=3733504
+optimizer=AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0
+step=200 train_loss~0.5945 train_tf_acc~82.37% val_tf_acc~57.68%
+step=400 train_loss~0.1754 train_tf_acc~94.57% val_tf_acc~54.06%
+step=600 train_loss~0.1106 train_tf_acc~96.42% val_tf_acc~56.86%
+step=800 train_loss~0.0729 train_tf_acc~97.84% val_tf_acc~57.74%
+step=1000 train_loss~0.0584 train_tf_acc~97.97% val_tf_acc~57.32%
+step=1200 train_loss~0.0454 train_tf_acc~98.60% val_tf_acc~57.53%
+step=1400 train_loss~0.0413 train_tf_acc~98.87% val_tf_acc~57.13%
+step=1600 train_loss~0.0501 train_tf_acc~98.48% val_tf_acc~56.67%
+step=1800 train_loss~0.0139 train_tf_acc~99.68% val_tf_acc~57.52%
+step=2000 train_loss~0.0393 train_tf_acc~98.83% val_tf_acc~54.29%
+training finished at step=2000 converged=False
+FINAL train_teacher_forced_accuracy_mean = 98.929%
+checkpoint saved: /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b/transformer_seed1/checkpoint.pt
+=== HOLD-OUT TEST RESULTS ===
+  b037 (MOVE+IF+ADD): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False
+  b038 (PERFORM_VARYING+COMPUTE): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False
+  b039 (NESTED_IF+LEVEL88): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False
+  b040 (EVALUATE+SUBTRACT+DIVIDE): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False
+Exact Source Match: 0/4
+Compile Success Rate: 0/4
+Execution Success Rate: 0/4
+Behavioral Equivalence Rate: 0/4
+OPEN (non-terminating generation): 4/4
+Silent Omission Rate: 0/4 (every test id has an explicit status)
+Claude Repair Count: 0 (no repairs attempted in this script)
+result written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b_transformer_seed1.json

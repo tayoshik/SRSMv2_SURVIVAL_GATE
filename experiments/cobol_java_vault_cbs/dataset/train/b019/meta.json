@@ -1,0 +1,10 @@
+{
+  "id": "b019",
+  "family": "IF",
+  "split": "train",
+  "java_class_name": "Iftest1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "8e57747d9bf01aeaa38579d5590879b25dcf6643b51c948213531eeb6c8353dc",
+  "java_sha256": "dbe85491fda66fd4a08421c6973e0f48dd1b54b3393d41ed41aa595cc748a172",
+  "oracle_stdout_sha256": "a512f9f032ef5064ff69b3cb46c47e574e2a92b2b9b1b39dde1ad61ea748019c"
+}

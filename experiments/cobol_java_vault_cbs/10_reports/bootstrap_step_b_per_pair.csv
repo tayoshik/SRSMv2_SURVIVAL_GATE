@@ -1,0 +1,17 @@
+run,id,family,status,exact_match,compile,execute,behavior_equivalent
+srsm_seed1,b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+srsm_seed1,b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+srsm_seed1,b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+srsm_seed1,b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+srsm_seed2,b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+srsm_seed2,b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+srsm_seed2,b039,NESTED_IF+LEVEL88,COMPILE_FAIL,False,False,False,False
+srsm_seed2,b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+srsm_seed3,b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+srsm_seed3,b038,PERFORM_VARYING+COMPUTE,OPEN,False,False,False,False
+srsm_seed3,b039,NESTED_IF+LEVEL88,COMPILE_FAIL,False,False,False,False
+srsm_seed3,b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+transformer_seed1,b037,MOVE+IF+ADD,OPEN,False,False,False,False
+transformer_seed1,b038,PERFORM_VARYING+COMPUTE,OPEN,False,False,False,False
+transformer_seed1,b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+transformer_seed1,b040,EVALUATE+SUBTRACT+DIVIDE,OPEN,False,False,False,False

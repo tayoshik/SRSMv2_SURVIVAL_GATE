@@ -1,0 +1,16 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b040",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b040",
+  "family": "EVALUATE+SUBTRACT+DIVIDE",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "11e9a64d8c06a795927744768aae2127089e3876137f7e0f0dce15916f6ca884"
+}

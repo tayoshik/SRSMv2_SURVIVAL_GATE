@@ -1,0 +1,10 @@
+{
+  "id": "b040",
+  "family": "EVALUATE+SUBTRACT+DIVIDE",
+  "split": "test",
+  "java_class_name": "Holdout4",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "5cafd3865ae102a9be11f9cd47a673462a355660f80c6c229244d29e44ef251a",
+  "java_sha256": "4886a5d61b2c8daaf6d9601910ba066398511215a089076f834191f136706f4d",
+  "oracle_stdout_sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22"
+}

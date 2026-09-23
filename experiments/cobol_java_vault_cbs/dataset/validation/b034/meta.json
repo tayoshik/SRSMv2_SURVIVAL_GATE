@@ -1,0 +1,10 @@
+{
+  "id": "b034",
+  "family": "IF+COMPUTE",
+  "split": "validation",
+  "java_class_name": "Valcombo2",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "0727e01160d1a26a755974458b39d40d664bd84365d5a80cef61a12fc4f65617",
+  "java_sha256": "de82489774cb52e43e06b2728cb1ff398a52a8b23499c6ecc8f1e00469b43c5d",
+  "oracle_stdout_sha256": "300f68e0576b79eee162e6f9b9359a928445342423342226f6f0e26edfd6779d"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "b032",
+  "family": "OCCURS",
+  "split": "train",
+  "java_class_name": "Occurstest1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "e16d343570ad1a43ed775371e63c467c02261f31765433e9abc8ad6f7f9d2b8b",
+  "java_sha256": "7b7d37608d6635a641d6227a64bfc21ecef726a990ac802c2d657c9be6fadf29",
+  "oracle_stdout_sha256": "d97db31de5cd1cfcc6452f934a6e43011fda60085dc726c13ad700c984e63fe9"
+}

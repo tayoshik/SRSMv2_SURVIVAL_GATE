@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b040",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b040",
+  "family": "EVALUATE+SUBTRACT+DIVIDE",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "57798e89ffe6c40bd36f2a1c9eeeb9d969ab8b06824e6bda4f501097646ceabe"
+}

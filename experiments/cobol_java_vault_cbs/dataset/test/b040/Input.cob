@@ -1,0 +1,20 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HOLDOUT4.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-TYPE PIC X(1) VALUE "S".
+       01 WS-AMOUNT PIC 9(5) VALUE 500.
+       01 WS-FEE PIC 9(4) VALUE 50.
+       01 WS-SHARES PIC 9(3) VALUE 5.
+       01 WS-NET PIC 9(5).
+       01 WS-PERSHARE PIC 9(5).
+       PROCEDURE DIVISION.
+           EVALUATE WS-TYPE
+               WHEN "S"
+                   SUBTRACT WS-FEE FROM WS-AMOUNT GIVING WS-NET
+                   DIVIDE WS-NET BY WS-SHARES GIVING WS-PERSHARE
+               WHEN OTHER
+                   MOVE 0 TO WS-PERSHARE
+           END-EVALUATE.
+           DISPLAY WS-PERSHARE.
+           STOP RUN.

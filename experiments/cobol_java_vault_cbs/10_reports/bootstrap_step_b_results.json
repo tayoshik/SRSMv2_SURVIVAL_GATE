@@ -1,0 +1,103 @@
+{
+  "trial_name": "Bootstrap Step B - Compositional Hold-out Generalization Trial",
+  "run_date_utc": "2026-09-24",
+  "branch": "experiment/cobol-java-vault-cbs-causal-fix",
+  "prerequisite_gates_confirmed": {
+    "B0_CAUSALITY_AUDIT": "PASS",
+    "CAUSAL_PREFIX_INVARIANCE": "PASS (100/100, exact 0.0)",
+    "STEP_A_RERUN": "A-CAUSAL-ROBUST-PASS (3/3 seeds)"
+  },
+  "dataset": {
+    "total_pairs_defined": 40,
+    "total_accepted_after_oracle_verification": 40,
+    "total_rejected": 0,
+    "train": 32,
+    "validation": 4,
+    "test_holdout": 4,
+    "reference_target_author": "CLAUDE_CODE for every Java pair",
+    "oracle_verification": "Every pair required COBOL_COMPILE and COBOL_EXECUTE (GnuCOBOL 3.1.2) and JAVA_COMPILE and JAVA_EXECUTE (OpenJDK 21) and BEHAVIOR_EQUIVALENT (stdout bytes + exit code) to pass before being accepted; 40/40 passed on first construction, 0 rejected.",
+    "families_covered": ["MOVE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "COMPUTE", "IF", "NESTED_IF",
+                          "EVALUATE", "PERFORM_TIMES", "PERFORM_VARYING", "LEVEL88", "PICX", "OCCURS"],
+    "compositional_holdout_design": "Train = single-construct programs (14 families, 1-3 variants each, 32 total). Validation = 2-construct combinations not present in train (MOVE+ADD, IF+COMPUTE, PERFORM_TIMES+ADD, EVALUATE+MULTIPLY). Test/hold-out = genuinely novel 2-3-construct compositions never seen in train or validation (MOVE+IF+ADD, PERFORM_VARYING+COMPUTE, NESTED_IF+LEVEL88, EVALUATE+SUBTRACT+DIVIDE) - template-family-level split, no near-duplicate variant of a held-out family appears in train.",
+    "split_file": "10_reports/bootstrap_step_b_split.json",
+    "quality_gate_csv": "10_reports/bootstrap_step_b_dataset_quality_gate.csv",
+    "rejected_pairs_ledger": "10_reports/bootstrap_step_b_rejected_dataset_pairs.csv (empty - 0 rejected)",
+    "raw_pair_source": "experiments/cobol_java_vault_cbs/11_tools/step_b_dataset_pairs.py",
+    "dataset_directories": "experiments/cobol_java_vault_cbs/dataset/{train,validation,test}/<id>/"
+  },
+  "tokenizer": {
+    "type": "SimpleTokenizer (char-level, unmodified)",
+    "vocab_built_from": "TRAIN cobol + TRAIN java + <COBOL>/</COBOL>/<JAVA>/</JAVA> tags + a predefined ASCII letters/digits/punctuation/whitespace safety net",
+    "no_holdout_leakage": "validation and test Java target text was never read when building the vocabulary",
+    "vocab_size": 97
+  },
+  "training_configuration": {
+    "renewal_k": 16,
+    "renewal_k_note": "fixed at the tiny preset's official value for all official runs, per instructions section 35; no renewal_k diagnostic sweep was run in this trial",
+    "optimizer": "AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0",
+    "loss": "masked cross-entropy on Java target tokens only (COBOL input + tags excluded via label=-100), identical scheme to Step A",
+    "max_steps_budget": 2000,
+    "max_steps_deviation_note": "An initial run was attempted with an 8000-step budget (matching Step A's order of magnitude). It was terminated after ~20 minutes at step 600 because validation teacher-forced accuracy had already plateaued at ~70-71% across 3 consecutive 200-step checkpoints while train accuracy kept climbing (classic overfitting-onset signature on a 32-example training set) and the causal_reference FFT's O(T) per-forward-pass cost made 8000 steps impractical (~2+ hours projected). All 4 official runs below instead used a 2000-step budget, chosen from this direct evidence, not an arbitrary cut.",
+    "threading_note": "torch.set_num_threads(1) was required after the first 2000-step attempt was OOM-killed (exit 137) during the free-generation evaluation phase - autoregressive generation with the causal_reference FFT recomputes O(T) FFT calls per forward pass, once per generated token, and multi-threaded FFT buffer allocation across that volume of calls exhausted WSL2's 7.6GB+2GB-swap memory budget. Single-threading resolved it with no further OOM.",
+    "checkpoint_ordering_fix": "The script was restructured to save the checkpoint immediately after training completes and BEFORE the (expensive, failure-prone) free-generation evaluation phase, so a crash during evaluation never loses a completed training run.",
+    "max_new_tokens_generation_cap": "min(len(reference_java) + 40, 250) per test/validation example"
+  },
+  "srsm_results": {
+    "seed_1": {"training_steps": 2000, "train_tf_acc": 0.99591, "final_val_tf_acc_last_checkpoint": 0.7299,
+               "test_exact_match": 0, "test_compile": 0, "test_execute": 0, "test_behavior_equivalent": 0, "test_open": 1, "test_n": 4},
+    "seed_2": {"training_steps": 2000, "train_tf_acc": 0.99551, "final_val_tf_acc_last_checkpoint": 0.7347,
+               "test_exact_match": 0, "test_compile": 0, "test_execute": 0, "test_behavior_equivalent": 0, "test_open": 0, "test_n": 4},
+    "seed_3": {"training_steps": 2000, "train_tf_acc": 0.99589, "final_val_tf_acc_last_checkpoint": 0.7339,
+               "test_exact_match": 0, "test_compile": 0, "test_execute": 0, "test_behavior_equivalent": 0, "test_open": 1, "test_n": 4},
+    "silent_omission_rate": "0/4 for every seed - every hold-out id received an explicit status (OPEN/COMPILE_FAIL/EXECUTE_FAIL/BEHAVIOR_MISMATCH/SUCCESS)",
+    "claude_repair_count": 0
+  },
+  "transformer_control_results": {
+    "seed_1": {"training_steps": 2000, "train_tf_acc": 0.98929, "final_val_tf_acc_last_checkpoint": 0.5429,
+               "test_exact_match": 0, "test_compile": 0, "test_execute": 0, "test_behavior_equivalent": 0, "test_open": 4, "test_n": 4},
+    "note": "Transformer control's validation teacher-forced accuracy (54-58% across checkpoints) was consistently LOWER than every SRSM seed (70-74%) at the identical 2000-step budget, same dataset, same tokenizer, same optimizer. All 4 Transformer hold-out generations were OPEN (never emitted a well-formed </JAVA> closing tag within the token budget), versus 0-1/4 OPEN for SRSM (the rest of SRSM's failures were COMPILE_FAIL, i.e. structurally closer to a complete program). This trial does not declare a winner - both architectures failed the primary hold-out behavioral-equivalence metric identically (0/4) - but it does record this measured asymmetry rather than omitting it.",
+    "claude_repair_count": 0
+  },
+  "aggregate_primary_metrics": {
+    "total_holdout_attempts": 16,
+    "total_holdout_attempts_note": "4 runs (srsm seed1/2/3 + transformer seed1) x 4 test pairs each",
+    "exact_source_match_rate": "0/16",
+    "compile_success_rate": "0/16",
+    "execution_success_rate": "0/16",
+    "behavioral_equivalence_rate": "0/16",
+    "silent_omission_rate": "0/16 (every attempt logged an explicit status)",
+    "open_rate": "6/16 (1 srsm_seed1, 0 srsm_seed2, 1 srsm_seed3, 4 transformer_seed1)",
+    "claude_repair_count_total": 0
+  },
+  "failure_category_breakdown": {
+    "by_family_and_status": {
+      "EVALUATE+SUBTRACT+DIVIDE (b040)": {"COMPILE_FAIL": 3, "OPEN": 1},
+      "MOVE+IF+ADD (b037)": {"COMPILE_FAIL": 3, "OPEN": 1},
+      "NESTED_IF+LEVEL88 (b039)": {"COMPILE_FAIL": 2, "OPEN": 2},
+      "PERFORM_VARYING+COMPUTE (b038)": {"COMPILE_FAIL": 2, "OPEN": 2}
+    },
+    "qualitative_observation": "Inspected generated Java for b037 and b039 (srsm_seed1): both showed garbled pastiche of fragments from DIFFERENT training examples spliced together (e.g. a class named 'Provel8' mixing brace/method syntax from at least two different train templates; a class named 'Occurstestif1' whose name alone concatenates the OCCURS and IF-family train class-name roots). This is evidence the model is interpolating/blending memorized surface patterns from train rather than executing a coherent novel composition - consistent with the hypothesis that 2000 steps over 32 examples was enough to memorize train (99%+ teacher-forced accuracy) but not enough (or not architecturally sufficient at this scale) to generalize compositionally.",
+    "generated_samples_location": "05_srsm_output/bootstrap_step_b/{model}_seed{N}/test/{id}/*.java"
+  },
+  "regularity_stats_diagnostic": {
+    "note": "laminar_fraction was not separately logged per-generation-step in this run's evaluate_holdout path (only captured during the teacher-forced training loop, where it was consistently ~1.0 as in Step A). A teacher-forced-vs-free-generation laminar/turbulent divergence analysis, as instructions section 34 suggests, was not performed due to the time budget consumed by the OOM recovery and retraining; recorded here as an explicit OPEN item rather than omitted silently."
+  },
+  "gate": {
+    "B_MINIMAL_PASS": {
+      "requirement": "hold-out compile success > 0 AND hold-out execution success > 0 AND hold-out behavioral equivalence > 0 AND Claude repair count = 0 for successful examples",
+      "result": "FAIL - hold-out compile success = 0 across all 16 attempts (4 runs x 4 test pairs), so the first conjunct alone already fails.",
+      "verdict": "BLOCKED (B-MINIMAL-PASS not achieved)"
+    },
+    "B_GENERALIZATION_PASS": {
+      "requirement": ">=75% hold-out behavioral equivalence for each of 3 seeds",
+      "result": "FAIL (0% for every seed, far below B-MINIMAL-PASS which itself was not met)",
+      "verdict": "BLOCKED"
+    }
+  },
+  "honest_claim_this_trial_supports": "At a 2000-step / 32-train-example / tiny (3.7M param) scale, with the causality-fixed SRSM, free-running compositional hold-out generation did not produce a single compiling Java program across 3 seeds x 4 hold-out pairs (0/12), and an architecture-matched Transformer control under identical conditions also produced 0/4. This is a genuine negative result at this scale/budget, not evidence that generalization is impossible at larger scale/budget - see 'what was not controlled for' below.",
+  "what_was_not_controlled_for_next_time": [
+    "Training budget was capped at 2000 steps for practical/compute reasons (see training_configuration.max_steps_deviation_note), well short of exhausting train-set memorization headroom or validation teacher-forced accuracy's visible upward trend (val_tf_acc was still slowly rising at step 2000, not clearly plateaued the way it was at step 600 in the killed 8000-step run).",
+    "Dataset size (32 train examples across 14 families) is at the low end of the instructed 20-100 pair range; more examples per family, and more families, were not attempted in this trial.",
+    "No hyperparameter search (learning rate, training budget, or renewal_k per instructions section 35's diagnostic-only allowance) was performed after the B-MINIMAL-PASS failure, per instructions section 35 restricting such diagnostics to separate, clearly-labeled runs not mixed with the official result - none were run in this trial due to time budget."
+  ]
+}

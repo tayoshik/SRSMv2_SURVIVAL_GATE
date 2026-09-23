@@ -1,0 +1,10 @@
+{
+  "id": "b039",
+  "family": "NESTED_IF+LEVEL88",
+  "split": "test",
+  "java_class_name": "Holdout3",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "89f7fc57e5a8cb2850edf435a188472ba8d49688b3dd9e91eed7a18d46915458",
+  "java_sha256": "658a2adf3fe0753516d91ca9bbed15177a6ff127b315b0f850b6f1fa59da7d05",
+  "oracle_stdout_sha256": "0ad2a487679e18ac60263ffba64fb2c46f836740e43b7014be5d3cb209939f68"
+}

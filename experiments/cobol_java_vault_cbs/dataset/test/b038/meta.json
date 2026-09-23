@@ -1,0 +1,10 @@
+{
+  "id": "b038",
+  "family": "PERFORM_VARYING+COMPUTE",
+  "split": "test",
+  "java_class_name": "Holdout2",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "8133f69eff18c128e3090ab8bd841fc4c691fe50234db5d83b5a33936a3e9f2b",
+  "java_sha256": "d747a5c5c027fd866d2920341682c81264740189e3f4a087f273319ac60b42ec",
+  "oracle_stdout_sha256": "fa45286b5f4ae658f4711ad365c0c8bf72c4dfb48b1d9a519e664708587ee519"
+}

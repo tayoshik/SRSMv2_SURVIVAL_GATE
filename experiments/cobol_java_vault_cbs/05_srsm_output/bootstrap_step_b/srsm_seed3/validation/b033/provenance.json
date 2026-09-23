@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_VALIDATION",
+  "source": "b033",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b033",
+  "family": "MOVE+ADD",
+  "terminated": true,
+  "exact_match": false,
+  "status": "BEHAVIOR_MISMATCH",
+  "compile_pass": true,
+  "execute_pass": true,
+  "behavior_equivalent": false,
+  "generated_sha256": "909cb5be6283aa5097c473302065f941d455ac16d4c4c1e205bef67477e52193"
+}

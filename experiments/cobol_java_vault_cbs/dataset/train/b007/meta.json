@@ -1,0 +1,10 @@
+{
+  "id": "b007",
+  "family": "SUBTRACT",
+  "split": "train",
+  "java_class_name": "Subnum1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "27548d57e367e087ed4f922295f38cd54a40f37b8002d64ac4570619df94f220",
+  "java_sha256": "af59b88eca8409813d3ac9e324732829e4817e9d8667007f714c0631608be88b",
+  "oracle_stdout_sha256": "3a6cf28925f3f575af4bde43b10a2a1899ebd20a76d28eb477cd67c23b58883e"
+}

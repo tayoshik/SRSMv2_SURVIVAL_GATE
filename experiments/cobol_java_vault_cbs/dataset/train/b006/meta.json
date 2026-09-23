@@ -1,0 +1,10 @@
+{
+  "id": "b006",
+  "family": "ADD",
+  "split": "train",
+  "java_class_name": "Addnum3",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "f357d73eb3be3ff65d612ac3982411e746f6de5a328b4419bd9818c62f0f6a48",
+  "java_sha256": "0548d1fd476fd4b71149b55f672af708fecaec7a6050e3003d4daadd762e14c3",
+  "oracle_stdout_sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62"
+}

@@ -1,0 +1,16 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b037",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b037",
+  "family": "MOVE+IF+ADD",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "780f07bd7595058b0404fec7848b81832b7299c2fc2b003b84ae96a93ed494b0"
+}

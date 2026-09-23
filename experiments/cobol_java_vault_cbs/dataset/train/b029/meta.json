@@ -1,0 +1,10 @@
+{
+  "id": "b029",
+  "family": "PERFORM_VARYING",
+  "split": "train",
+  "java_class_name": "Perfvar2",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "4731def46f4b8b1838850f02b116f0dbc2f2d439975d820ce6854ddf37e01aa4",
+  "java_sha256": "b42f73d7eed27c65b529a09cc473dd0c0f79067f54cb6e1275eb341bbc43cc3c",
+  "oracle_stdout_sha256": "53297f5efc977db65802d6df5562066a257f09ca9e45c84c6861e5c4eba6d531"
+}

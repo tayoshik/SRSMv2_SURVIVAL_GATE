@@ -1,0 +1,10 @@
+{
+  "id": "b010",
+  "family": "MULTIPLY",
+  "split": "train",
+  "java_class_name": "Mulnum1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "d98feddb648f6f4a6f9b915273d9ec876ddf21fb7b54c72dbffc91abcc374999",
+  "java_sha256": "77fdf42aae1666f4458210383c873ae7dfcfbd7d223db13a8e5b6fcbbecda20a",
+  "oracle_stdout_sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a"
+}

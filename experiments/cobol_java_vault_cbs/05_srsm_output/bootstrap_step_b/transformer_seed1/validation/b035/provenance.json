@@ -1,0 +1,16 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B_VALIDATION",
+  "source": "b035",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b035",
+  "family": "PERFORM_TIMES+ADD",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "67dd52184bd67dc8d0717f596f0a05c42fcaf5ef6d34b7d0f0ef6603c99b33ec"
+}

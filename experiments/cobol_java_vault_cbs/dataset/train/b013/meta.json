@@ -1,0 +1,10 @@
+{
+  "id": "b013",
+  "family": "DIVIDE",
+  "split": "train",
+  "java_class_name": "Divnum1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "100229441026a223d0017603b97ae9bfa6f9a979f7b8c3cacefaa1383b2aa78a",
+  "java_sha256": "6e683bb18ec87993493da148eb4b950cf2dd5ec33d85ec88115c28e391807c6c",
+  "oracle_stdout_sha256": "f62c45f96693d062e4587e18a9d9600176641affc741005a5f300284a2c3c7fa"
+}

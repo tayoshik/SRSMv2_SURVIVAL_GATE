@@ -1,0 +1,10 @@
+{
+  "id": "b018",
+  "family": "COMPUTE",
+  "split": "train",
+  "java_class_name": "Compute3",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "71686b1351bc2fa689b084d99d0b672db0e168f08e65c79cd8b7525f3de0bddc",
+  "java_sha256": "c61fb4ceb385670abe296f719afe694e939666b34cd4fe4f87d6bb89bb2cf089",
+  "oracle_stdout_sha256": "0f4f18deb918a2c85425124509f4979608ac07c68fd4c443d0610891116c8320"
+}

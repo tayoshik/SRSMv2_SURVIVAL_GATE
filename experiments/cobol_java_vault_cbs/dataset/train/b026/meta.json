@@ -1,0 +1,10 @@
+{
+  "id": "b026",
+  "family": "PERFORM_TIMES",
+  "split": "train",
+  "java_class_name": "Perftime1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "89aed1ab5837258cda3912e970b51c422b943b2997b68685f570e839441045ad",
+  "java_sha256": "f4b8603e82aac994274481c6138a94cef7417c87bbb1a0da778f39129938789e",
+  "oracle_stdout_sha256": "11dfe39a2553406754c2995b514053d5bd483433673d2d15f2a7646719673de5"
+}

@@ -1,0 +1,33 @@
+=== Bootstrap Step B | model=srsm seed=1 ===
+dataset: train=32 validation=4 test=4
+vocab_size=97 (built from TRAIN cobol+java + tags + ASCII/punct safety net only)
+max_train_sequence_length=959
+SRSM tiny config: {"d_model": 256, "n_layers": 4, "n_heads": 4, "d_ff": 1024, "dropout": 0.1, "eps_star": 0.05, "sigma_q": 0.01, "renewal_k": 16, "k41_alpha": 1.6666666666666667, "leray_eta": 0.05, "w_geom_init": 4e-05, "w_freq_init": 0.0001, "seed": 1337, "version": "2.0.0"}
+param_count=3704584
+optimizer=AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0
+step=200 train_loss~0.5136 train_tf_acc~84.88% val_tf_acc~70.71%
+step=400 train_loss~0.2538 train_tf_acc~92.44% val_tf_acc~70.42%
+step=600 train_loss~0.1955 train_tf_acc~94.11% val_tf_acc~74.07%
+step=800 train_loss~0.1255 train_tf_acc~95.88% val_tf_acc~72.69%
+step=1000 train_loss~0.0981 train_tf_acc~96.82% val_tf_acc~70.94%
+step=1200 train_loss~0.0609 train_tf_acc~97.98% val_tf_acc~73.26%
+step=1400 train_loss~0.0590 train_tf_acc~98.38% val_tf_acc~73.90%
+step=1600 train_loss~0.0696 train_tf_acc~97.83% val_tf_acc~72.86%
+step=1800 train_loss~0.0424 train_tf_acc~98.63% val_tf_acc~74.30%
+step=2000 train_loss~0.0514 train_tf_acc~98.54% val_tf_acc~72.99%
+training finished at step=2000 converged=False
+FINAL train_teacher_forced_accuracy_mean = 99.591%
+checkpoint saved: /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b/srsm_seed1/checkpoint.pt
+=== HOLD-OUT TEST RESULTS ===
+  b037 (MOVE+IF+ADD): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False
+  b038 (PERFORM_VARYING+COMPUTE): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False
+  b039 (NESTED_IF+LEVEL88): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False
+  b040 (EVALUATE+SUBTRACT+DIVIDE): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False
+Exact Source Match: 0/4
+Compile Success Rate: 0/4
+Execution Success Rate: 0/4
+Behavioral Equivalence Rate: 0/4
+OPEN (non-terminating generation): 1/4
+Silent Omission Rate: 0/4 (every test id has an explicit status)
+Claude Repair Count: 0 (no repairs attempted in this script)
+result written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b_srsm_seed1.json

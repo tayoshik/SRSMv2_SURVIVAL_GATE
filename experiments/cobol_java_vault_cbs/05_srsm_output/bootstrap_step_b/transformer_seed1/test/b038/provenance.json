@@ -1,0 +1,16 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b038",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b038",
+  "family": "PERFORM_VARYING+COMPUTE",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "75ddb980891933330ce666e204f47124a3f1fca325fef3288c5a327fa087b6ae"
+}

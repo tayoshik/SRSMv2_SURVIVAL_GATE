@@ -1,0 +1,10 @@
+{
+  "id": "b031",
+  "family": "PICX",
+  "split": "train",
+  "java_class_name": "Picxtest1",
+  "reference_target_author": "CLAUDE_CODE",
+  "cobol_sha256": "e9cf94293c5cc380fd6ba9e6b63f21bb52af46d54d9a619d7fdf1ed01e5988ce",
+  "java_sha256": "d69a380a5845a6cfec431bdb5e12c566133c664d68329e0b8d96424d390022e2",
+  "oracle_stdout_sha256": "f8698b5053bdecbcda31bd7b94a08fd2d6ec3764f664ef8a773cccf773675539"
+}
