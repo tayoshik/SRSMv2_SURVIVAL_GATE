@@ -7,16 +7,16 @@ input_token_count(prefix) = 193
 target_token_count = 146
 full_sequence_token_count = 339
 SRSM tiny config (from source, not guessed): {"d_model": 256, "n_layers": 4, "n_heads": 4, "d_ff": 1024, "dropout": 0.1, "eps_star": 0.05, "sigma_q": 0.01, "renewal_k": 16, "k41_alpha": 1.6666666666666667, "leray_eta": 0.05, "w_geom_init": 4e-05, "w_freq_init": 0.0001, "seed": 1337, "version": "2.0.0"}
+attention normalization = shifted_l1
 param_count = 3694600
 optimizer = AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0 (betas/grad_clip taken from training_config.py defaults; lr/weight_decay tuned for single-example overfit sanity test)
 POSITION AUDIT: logits[:, 192, :] must predict input_ids[:, 193] (token_id=49)
 position_audit_pass = True
-STEP 1 GRADIENT CHECK: loss=4.049979 finite=True
-STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=5.579936
-step=1 loss=4.049979 target_acc=1.370% grad_norm=5.579937 Q=0.008751764427870512 tau=0.020439767511561513 laminar_frac=1.0
-step=50 loss=0.036209 target_acc=99.315% grad_norm=0.934882 Q=0.0080595170147717 tau=0.018302223877981305 laminar_frac=1.0
-step=100 loss=0.007069 target_acc=100.000% grad_norm=0.286556 Q=0.008441524696536362 tau=0.018969179363921285 laminar_frac=1.0
-Early stop: loss<=0.01 and target_acc=100% at step 100
+STEP 1 GRADIENT CHECK: loss=4.032470 finite=True
+STEP 1 GRADIENT CHECK: any_grad_exists=True grad_norm=6.007567
+step=1 loss=4.032470 target_acc=3.425% grad_norm=6.007566 Q=0.009440841618925333 tau=0.021701141959056258 laminar_frac=1.0
+step=50 loss=0.008500 target_acc=100.000% grad_norm=0.062926 Q=0.00883674609940499 tau=0.01976469182409346 laminar_frac=1.0
+Early stop: loss<=0.01 and target_acc=100% at step 50
 FINAL teacher_forced_target_accuracy = 100.000%
 free_generation_terminated_with_close_tag = True
 free_generation_exact_match = True

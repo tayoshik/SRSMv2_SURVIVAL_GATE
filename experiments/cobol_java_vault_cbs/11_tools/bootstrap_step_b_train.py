@@ -18,9 +18,11 @@ import argparse
 import hashlib
 import json
 import random
+import resource
 import string
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -246,12 +248,17 @@ def main():
     ap.add_argument("--max_steps", type=int, default=MAX_STEPS)
     ap.add_argument("--eval_only", action="store_true",
                      help="Skip training; load the seed's existing checkpoint and only run hold-out evaluation.")
+    ap.add_argument("--normalization", choices=["softmax", "shifted_l1"], default="softmax")
     args = ap.parse_args()
 
     set_seed(args.seed)
     device = torch.device("cpu")
 
-    log_dir = EXP_ROOT / "09_logs" / "bootstrap_step_b"
+    # Step B-SF: route shifted_l1 runs to separate _softmaxfree directories
+    # so the Softmax baseline's Step B artifacts are never overwritten.
+    run_tag = "bootstrap_step_b" if args.normalization == "softmax" else "bootstrap_step_b_softmaxfree"
+
+    log_dir = EXP_ROOT / "09_logs" / run_tag
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"training_{args.model}_seed{args.seed}.log"
     log_f = open(log_path, "w", encoding="utf-8")
@@ -268,7 +275,7 @@ def main():
     test_pairs = load_split("test")
     log(f"dataset: train={len(train_pairs)} validation={len(val_pairs)} test={len(test_pairs)}")
 
-    ckpt_dir = EXP_ROOT / "12_checkpoints" / "bootstrap_step_b" / f"{args.model}_seed{args.seed}"
+    ckpt_dir = EXP_ROOT / "12_checkpoints" / run_tag / f"{args.model}_seed{args.seed}"
     ckpt_path = ckpt_dir / "checkpoint.pt"
 
     if args.eval_only:
@@ -279,6 +286,8 @@ def main():
         if args.model == "srsm":
             config = SRSMConfigPresets.tiny()
             model = SRSMForLM(config, vocab_size).to(device)
+            for block in model.model.blocks:
+                block.attention.normalization = args.normalization
         else:
             model = VanillaTransformerLM(vocab_size=vocab_size, d_model=256, n_layers=4, n_heads=4, max_seq_len=2048).to(device)
         model.load_state_dict(ckpt["state_dict"])
@@ -287,6 +296,7 @@ def main():
         converged = None
         train_accs = []
         history = []
+        training_wall_seconds = None
         log(f"loaded checkpoint: seed={ckpt['seed']} final_step={step} vocab_size={vocab_size} param_count={param_count}")
     else:
         tokenizer = build_vocab(train_pairs)  # NOT using val/test Java text
@@ -301,8 +311,11 @@ def main():
             config = SRSMConfigPresets.tiny()
             assert config.renewal_k == RENEWAL_K_OFFICIAL, f"official Step B run must use renewal_k={RENEWAL_K_OFFICIAL}, got {config.renewal_k}"
             model = SRSMForLM(config, vocab_size).to(device)
+            for block in model.model.blocks:
+                block.attention.normalization = args.normalization
             param_count = model.model.get_num_params()
             log(f"SRSM tiny config: {json.dumps(config.to_dict())}")
+            log(f"attention normalization = {args.normalization}")
         else:
             model = VanillaTransformerLM(vocab_size=vocab_size, d_model=256, n_layers=4, n_heads=4, max_seq_len=2048).to(device)
             param_count = sum(p.numel() for p in model.parameters())
@@ -317,6 +330,7 @@ def main():
         history = []
         step = 0
         converged = False
+        training_start_time = time.time()
         while step < args.max_steps and not converged:
             random.shuffle(order)
             epoch_losses = []
@@ -349,7 +363,8 @@ def main():
                 if step >= args.max_steps:
                     break
 
-        log(f"training finished at step={step} converged={converged}")
+        training_wall_seconds = time.time() - training_start_time
+        log(f"training finished at step={step} converged={converged} wall_seconds={training_wall_seconds:.1f}")
 
         # --- Final teacher-forced accuracy on train (diagnostic) ---
         model.eval()
@@ -378,10 +393,10 @@ def main():
     model.eval()
 
     # --- Primary evaluation: free-running generation on hold-out TEST ---
-    test_out_dir = EXP_ROOT / "05_srsm_output" / "bootstrap_step_b" / f"{args.model}_seed{args.seed}" / "test"
+    test_out_dir = EXP_ROOT / "05_srsm_output" / run_tag / f"{args.model}_seed{args.seed}" / "test"
     test_results = evaluate_holdout(model, args.model, tokenizer, test_pairs, test_out_dir, "test", device)
 
-    val_out_dir = EXP_ROOT / "05_srsm_output" / "bootstrap_step_b" / f"{args.model}_seed{args.seed}" / "validation"
+    val_out_dir = EXP_ROOT / "05_srsm_output" / run_tag / f"{args.model}_seed{args.seed}" / "validation"
     val_results = evaluate_holdout(model, args.model, tokenizer, val_pairs, val_out_dir, "validation", device)
 
     n_test = len(test_results)
@@ -403,9 +418,25 @@ def main():
     log(f"Silent Omission Rate: 0/{n_test} (every test id has an explicit status)")
     log(f"Claude Repair Count: 0 (no repairs attempted in this script)")
 
+    # --- Attention diagnostics (section 10): run one forward pass on a
+    # validation example and average last_attention_diagnostics across
+    # blocks/layers. Diagnostic only - never used for any pass/fail gate.
+    attn_diag = None
+    if args.model == "srsm" and val_pairs:
+        sample = make_example(tokenizer, val_pairs[0])
+        with torch.no_grad():
+            _ = get_logits(model, args.model, torch.tensor([sample["ids"]], dtype=torch.long, device=device))
+        per_block = [b.attention.last_attention_diagnostics for b in model.model.blocks
+                     if b.attention.last_attention_diagnostics is not None]
+        if per_block:
+            keys = per_block[0].keys()
+            attn_diag = {k: sum(d[k] for d in per_block) / len(per_block) for k in keys}
+            log(f"attention_diagnostics (avg over {len(per_block)} blocks): {json.dumps(attn_diag)}")
+
     result = {
         "generator": "SRSM" if args.model == "srsm" else "TransformerControl",
         "task": "BOOTSTRAP_STEP_B",
+        "normalization": args.normalization,
         "seed": args.seed,
         "param_count": param_count,
         "vocab_size": vocab_size,
@@ -422,9 +453,13 @@ def main():
         "test_open": opened,
         "test_silent_omission": 0,
         "claude_repair_count": 0,
+        "attention_diagnostics": attn_diag,
+        "training_wall_seconds": training_wall_seconds,
+        "peak_ram_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "history": history,
     }
-    out_path = EXP_ROOT / "10_reports" / f"bootstrap_step_b_{args.model}_seed{args.seed}.json"
+    result_tag = "bootstrap_step_b" if args.normalization == "softmax" else "bootstrap_step_b_softmaxfree"
+    out_path = EXP_ROOT / "10_reports" / f"{result_tag}_{args.model}_seed{args.seed}.json"
     json.dump(result, open(out_path, "w", encoding="utf-8"), indent=2, default=str)
     log(f"result written to {out_path}")
     log_f.close()

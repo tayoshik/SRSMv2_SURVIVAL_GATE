@@ -45,10 +45,11 @@ class SRSMAttention(nn.Module):
         renewal: RenewalEventKernel,
         projector: LerayHopfProjector,
         dropout: float = 0.1,
+        normalization: str = "softmax",
     ):
         """
         Initialize SRSM attention.
-        
+
         Args:
             d_model: Model dimension
             n_heads: Number of attention heads
@@ -57,13 +58,23 @@ class SRSMAttention(nn.Module):
             renewal: RenewalEventKernel instance
             projector: LerayHopfProjector instance
             dropout: Dropout probability
-        
+            normalization: "softmax" (default - unchanged production
+                behavior) or "shifted_l1" (mask-aware, softmax-free
+                normalization used only by the Step B-SF controlled A/B
+                experiment - see attention_normalization_diagnostics
+                below and 10_reports/SOFTMAXFREE_AB_REPORT.md). Changing
+                this is the ONLY architectural difference the Step B-SF
+                trial introduces; every other component is untouched.
+
         Raises:
             ValueError: If d_model is not divisible by n_heads
         """
         super().__init__()
         if d_model % n_heads != 0:
             raise ValueError("d_model must be divisible by n_heads")
+        if normalization not in ("softmax", "shifted_l1"):
+            raise ValueError(f"normalization must be 'softmax' or 'shifted_l1', got {normalization!r}")
+        self.normalization = normalization
         
         self.d_model = int(d_model)
         self.n_heads = int(n_heads)
@@ -88,6 +99,7 @@ class SRSMAttention(nn.Module):
         self.last_turbulence_gates = None
         self.last_event_info = None
         self.last_complexity = None
+        self.last_attention_diagnostics = None
     
     def _qkv(
         self,
@@ -191,6 +203,100 @@ class SRSMAttention(nn.Module):
 
         return masked, mask, info, complexity
     
+    def _normalize_attention(self, scores: torch.Tensor, allowed_mask: torch.Tensor) -> torch.Tensor:
+        """
+        Convert masked attention scores into attention probabilities.
+
+        Dispatches on self.normalization. `allowed_mask` uses the same
+        semantics as the renewal mask returned by _apply_renewal: True =
+        attention to that key position is allowed. Always includes the
+        diagonal (renewal_kernel.py's RenewalEventKernel.create_event_mask_vectorized
+        already ORs in `eye`, so self-attention is guaranteed allowed here
+        too - no need to redo it).
+
+        Args:
+            scores: Attention scores [B, H, T, T], already masked-filled at
+                disallowed positions by _apply_renewal (softmax mode reads
+                this directly; shifted_l1 mode also works correctly on it -
+                see docstring below).
+            allowed_mask: Boolean mask [B, 1, T, T], True = allowed.
+
+        Returns:
+            Attention probabilities [B, H, T, T].
+        """
+        if self.normalization == "softmax":
+            probs = torch.softmax(scores, dim=-1)
+            with torch.no_grad():
+                self.last_attention_diagnostics = self._compute_diagnostics(probs, allowed_mask, fallback_mask=None)
+            return probs
+        return self._shifted_l1_normalize(scores, allowed_mask)
+
+    def _shifted_l1_normalize(self, scores: torch.Tensor, allowed_mask: torch.Tensor) -> torch.Tensor:
+        """
+        Mask-aware shifted-L1 normalization (softmax-free).
+
+        For each row: shift allowed scores by the row's minimum ALLOWED
+        score so every allowed entry is >= 0, clamp to >=0 (a no-op after
+        the shift except for float rounding), zero out disallowed entries,
+        then L1-normalize. Rows with (near-)zero total mass after shifting
+        (all allowed scores equal, so shifted==0 everywhere) fall back to a
+        uniform distribution over allowed positions rather than dividing by
+        ~0. This never touches a disallowed position: it is masked to 0.0
+        both before and after normalization, and the fallback (uniform) is
+        also restricted to allowed positions only, so causality established
+        by the Bootstrap Step B0 fix is preserved by construction (verified
+        empirically too - see test_srsm_causality.py results for this mode).
+        """
+        scores_for_min = scores.masked_fill(~allowed_mask, float("inf"))
+        min_allowed = scores_for_min.min(dim=-1, keepdim=True).values
+        min_allowed = torch.where(
+            torch.isfinite(min_allowed), min_allowed, torch.zeros_like(min_allowed)
+        )
+
+        shifted = scores - min_allowed
+        shifted = shifted.masked_fill(~allowed_mask, 0.0)
+        shifted = torch.clamp(shifted, min=0.0)
+
+        denom = shifted.sum(dim=-1, keepdim=True)
+
+        mask_f = allowed_mask.to(dtype=shifted.dtype)
+        allowed_count = mask_f.sum(dim=-1, keepdim=True)
+        uniform = mask_f / torch.clamp(allowed_count, min=1.0)
+
+        eps = max(torch.finfo(shifted.dtype).eps, 1e-6)
+        fallback_mask = denom <= eps
+        normalized = shifted / (denom + eps)
+
+        attn_probs = torch.where(fallback_mask, uniform, normalized)
+
+        with torch.no_grad():
+            self.last_attention_diagnostics = self._compute_diagnostics(attn_probs, allowed_mask, fallback_mask)
+        return attn_probs
+
+    def _compute_diagnostics(self, attn_probs: torch.Tensor, allowed_mask: torch.Tensor, fallback_mask) -> dict:
+        """Attention diagnostics for the Step B-SF A/B comparison. Never used for any pass/fail gate."""
+        eps = 1e-12
+        p = attn_probs.clamp(min=0.0)
+        entropy = -(p * (p + eps).log()).sum(dim=-1)  # [B, H, T]
+        max_prob = p.max(dim=-1).values  # [B, H, T]
+        allowed_count = allowed_mask.to(dtype=p.dtype).sum(dim=-1)  # [B, 1, T] -> broadcast
+        row_sum = p.sum(dim=-1)
+        nan_count = int(torch.isnan(attn_probs).sum().item())
+        inf_count = int(torch.isinf(attn_probs).sum().item())
+        zero_row_count = int((row_sum < 1e-9).sum().item())
+        masked_leak = float(p.masked_select(~allowed_mask.expand_as(p)).abs().sum().item()) if (~allowed_mask).any() else 0.0
+        return {
+            "attention_max_probability_mean": float(max_prob.mean().item()),
+            "attention_entropy_mean": float(entropy.mean().item()),
+            "fallback_rate": float(fallback_mask.float().mean().item()) if fallback_mask is not None else 0.0,
+            "allowed_count_mean": float(allowed_count.float().mean().item()),
+            "row_sum_mean": float(row_sum.mean().item()),
+            "nan_count": nan_count,
+            "inf_count": inf_count,
+            "zero_probability_row_count": zero_row_count,
+            "masked_position_probability_leak": masked_leak,
+        }
+
     def _apply_leray_hopf(self, attn_probs: torch.Tensor, valid_mask: torch.Tensor) -> torch.Tensor:
         """
         Apply Leray-Hopf projection to attention probabilities.
@@ -255,8 +361,9 @@ class SRSMAttention(nn.Module):
         # Step 4: Renewal mask (O(kN) sparsity)
         scores, renewal_mask, event_info, complexity = self._apply_renewal(scores, is_laminar)
 
-        # Step 5: Softmax
-        attn_probs = torch.softmax(scores, dim=-1)  # [B, H, T, T]
+        # Step 5: Normalize (softmax, or mask-aware shifted-L1 for the
+        # Step B-SF controlled A/B experiment - see self.normalization)
+        attn_probs = self._normalize_attention(scores, renewal_mask)  # [B, H, T, T]
 
         # Step 6: Leray-Hopf projection
         attn_probs = self._apply_leray_hopf(attn_probs, renewal_mask)

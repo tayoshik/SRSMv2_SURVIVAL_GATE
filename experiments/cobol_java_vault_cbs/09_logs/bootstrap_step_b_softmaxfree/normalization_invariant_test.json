@@ -1,0 +1,10 @@
+{
+  "test_cases": 120,
+  "passed": 120,
+  "failed": 0,
+  "violations": [],
+  "total_checked_rows": 6976,
+  "fallback_rows": 1408,
+  "fallback_rate_overall": 0.2018348623853211,
+  "verdict": "PASS"
+}

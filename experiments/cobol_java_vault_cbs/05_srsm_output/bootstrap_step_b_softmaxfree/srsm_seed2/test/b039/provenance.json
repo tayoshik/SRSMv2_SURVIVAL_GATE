@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b039",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b039",
+  "family": "NESTED_IF+LEVEL88",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "1a625a4a2df413d6324b4ae434919fe9e37ea9eb7bf194d23d486fb74213dd2d"
+}

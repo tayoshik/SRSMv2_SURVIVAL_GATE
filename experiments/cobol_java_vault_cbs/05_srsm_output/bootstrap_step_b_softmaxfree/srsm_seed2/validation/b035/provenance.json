@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_VALIDATION",
+  "source": "b035",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b035",
+  "family": "PERFORM_TIMES+ADD",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "e6bd0ea9060dff2dd722dc72852e3dcd0a20a2b73d3d9f8228c841f5e37485ba"
+}

@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_TEST",
+  "source": "b038",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b038",
+  "family": "PERFORM_VARYING+COMPUTE",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "e5999ff512087a765a3b8722c4f579e3e4af3e563ab501bc5f3e1a29c1e17cde"
+}

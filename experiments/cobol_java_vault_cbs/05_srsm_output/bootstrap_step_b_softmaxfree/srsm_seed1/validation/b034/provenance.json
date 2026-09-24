@@ -1,0 +1,16 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B_VALIDATION",
+  "source": "b034",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "b034",
+  "family": "IF+COMPUTE",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "generated_sha256": "44fa5dfb7092c8f6d801415b9ddd1e3f279128aa703cddfd80ecfb046e0c79f1"
+}

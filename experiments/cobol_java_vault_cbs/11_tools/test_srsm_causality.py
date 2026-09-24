@@ -60,13 +60,15 @@ def set_seed(seed):
     torch.manual_seed(seed)
 
 
-def build_srsm_model(seed, fft_mode):
+def build_srsm_model(seed, fft_mode, normalization="softmax"):
     set_seed(seed)
     config = SRSMConfigPresets.tiny()
     model = SRSMForLM(config, vocab_size=64)
     if fft_mode is not None:
         for block in model.model.blocks:
             block.attention.regularity.fft_mode = fft_mode
+    for block in model.model.blocks:
+        block.attention.normalization = normalization
     model.eval()
     return model, config
 
@@ -130,7 +132,8 @@ def run_prefix_invariance_case(model, model_kind, prefix_ids, future_a_ids, futu
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["srsm", "transformer"], required=True)
-    ap.add_argument("--fft_mode", choices=["legacy_global", "causal_reference"], default=None)
+    ap.add_argument("--fft_mode", choices=["legacy_global", "causal_reference"], default="causal_reference")
+    ap.add_argument("--normalization", choices=["softmax", "shifted_l1"], default="softmax")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
 
@@ -140,8 +143,8 @@ def main():
     vocab_size = 64
 
     if args.model == "srsm":
-        model, config = build_srsm_model(args.seed, args.fft_mode)
-        mode_label = args.fft_mode
+        model, config = build_srsm_model(args.seed, args.fft_mode, args.normalization)
+        mode_label = f"{args.fft_mode}+{args.normalization}"
     else:
         model = build_transformer_model(args.seed)
         mode_label = "n/a (causal by construction, explicit triangular mask)"
@@ -172,9 +175,9 @@ def main():
     if args.model == "srsm":
         set_seed(args.seed)
         real_model = SRSMForLM(SRSMConfigPresets.tiny(), real_vocab_size)
-        if args.fft_mode is not None:
-            for block in real_model.model.blocks:
-                block.attention.regularity.fft_mode = args.fft_mode
+        for block in real_model.model.blocks:
+            block.attention.regularity.fft_mode = args.fft_mode
+            block.attention.normalization = args.normalization
         real_model.eval()
     else:
         set_seed(args.seed)

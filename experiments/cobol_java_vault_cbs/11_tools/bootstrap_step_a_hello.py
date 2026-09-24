@@ -158,6 +158,7 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weight_decay", type=float, default=0.0)
     ap.add_argument("--max_steps", type=int, default=MAX_STEPS)
+    ap.add_argument("--normalization", choices=["softmax", "shifted_l1"], default="softmax")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -215,6 +216,9 @@ def main():
         config = SRSMConfigPresets.tiny()
         log(f"SRSM tiny config (from source, not guessed): {json.dumps(config.to_dict())}")
         model = SRSMForLM(config, vocab_size).to(device)
+        for block in model.model.blocks:
+            block.attention.normalization = args.normalization
+        log(f"attention normalization = {args.normalization}")
         param_count = model.model.get_num_params()
     else:
         d_model, n_layers, n_heads = 256, 4, 4  # matches SRSM tiny preset for architecture-matched control

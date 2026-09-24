@@ -1,0 +1,29 @@
+run,normalization,id,family,status,exact_match,compile,execute,behavior_equivalent
+softmax_seed1,n/a (transformer),b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+softmax_seed1,n/a (transformer),b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+softmax_seed1,n/a (transformer),b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+softmax_seed1,n/a (transformer),b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+softmax_seed2,n/a (transformer),b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+softmax_seed2,n/a (transformer),b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+softmax_seed2,n/a (transformer),b039,NESTED_IF+LEVEL88,COMPILE_FAIL,False,False,False,False
+softmax_seed2,n/a (transformer),b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+softmax_seed3,n/a (transformer),b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+softmax_seed3,n/a (transformer),b038,PERFORM_VARYING+COMPUTE,OPEN,False,False,False,False
+softmax_seed3,n/a (transformer),b039,NESTED_IF+LEVEL88,COMPILE_FAIL,False,False,False,False
+softmax_seed3,n/a (transformer),b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed1,shifted_l1,b037,MOVE+IF+ADD,OPEN,False,False,False,False
+softmaxfree_seed1,shifted_l1,b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed1,shifted_l1,b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+softmaxfree_seed1,shifted_l1,b040,EVALUATE+SUBTRACT+DIVIDE,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed2,shifted_l1,b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed2,shifted_l1,b038,PERFORM_VARYING+COMPUTE,OPEN,False,False,False,False
+softmaxfree_seed2,shifted_l1,b039,NESTED_IF+LEVEL88,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed2,shifted_l1,b040,EVALUATE+SUBTRACT+DIVIDE,OPEN,False,False,False,False
+softmaxfree_seed3,shifted_l1,b037,MOVE+IF+ADD,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed3,shifted_l1,b038,PERFORM_VARYING+COMPUTE,COMPILE_FAIL,False,False,False,False
+softmaxfree_seed3,shifted_l1,b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+softmaxfree_seed3,shifted_l1,b040,EVALUATE+SUBTRACT+DIVIDE,OPEN,False,False,False,False
+transformer_control,n/a (transformer),b037,MOVE+IF+ADD,OPEN,False,False,False,False
+transformer_control,n/a (transformer),b038,PERFORM_VARYING+COMPUTE,OPEN,False,False,False,False
+transformer_control,n/a (transformer),b039,NESTED_IF+LEVEL88,OPEN,False,False,False,False
+transformer_control,n/a (transformer),b040,EVALUATE+SUBTRACT+DIVIDE,OPEN,False,False,False,False

@@ -168,5 +168,17 @@
       "train_tf_acc": 0.9866344332695007,
       "val_tf_acc": 0.7338935434818268
     }
-  ]
+  ],
+  "attention_diagnostics": {
+    "attention_max_probability_mean": 0.6561044007539749,
+    "attention_entropy_mean": 1.0333266407251358,
+    "fallback_rate": 0.0,
+    "allowed_count_mean": 15.791304588317871,
+    "row_sum_mean": 1.0,
+    "nan_count": 0.0,
+    "inf_count": 0.0,
+    "zero_probability_row_count": 0.0,
+    "masked_position_probability_leak": 0.0
+  },
+  "attention_diagnostics_retrofit_note": "Captured after the fact via capture_softmax_baseline_diagnostics.py (single forward pass over validation pair b033 using the already-trained checkpoint) since the original softmax baseline run predates diagnostics instrumentation. training_wall_seconds and peak_ram_kb were NOT captured during the original run and are not retroactively available - left absent rather than fabricated."
 }

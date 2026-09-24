@@ -8,7 +8,7 @@
   "reference_target_author": "Claude Code",
   "param_count": 3694600,
   "training_steps": 50,
-  "final_loss": 0.00703806895762682,
+  "final_loss": 0.006701599340885878,
   "teacher_forced_accuracy": 1.0,
   "free_generation_terminated_with_close_tag": true,
   "free_generation_exact_match": true,
@@ -24,20 +24,20 @@
   "history": [
     {
       "step": 1,
-      "loss": 4.113708972930908,
+      "loss": 4.092117786407471,
       "target_accuracy": 0.034246575087308884,
-      "grad_norm": 5.217228889465332,
-      "Q": 0.009169964701868594,
-      "tau": 0.0214555102866143,
+      "grad_norm": 5.620695114135742,
+      "Q": 0.00986171467229724,
+      "tau": 0.022782909218221903,
       "laminar_fraction": 1.0
     },
     {
       "step": 50,
-      "loss": 0.00703806895762682,
+      "loss": 0.006701599340885878,
       "target_accuracy": 1.0,
-      "grad_norm": 0.03823452815413475,
-      "Q": 0.008100581238977611,
-      "tau": 0.018340241629630327,
+      "grad_norm": 0.02317447029054165,
+      "Q": 0.008892815792933106,
+      "tau": 0.019969129003584385,
       "laminar_fraction": 1.0
     }
   ],
