@@ -1,0 +1,19 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B2_VALIDATION",
+  "source": "c074",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c074",
+  "family": "OCCURS+PERFORM_VARYING+IF",
+  "layer": "B",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "OPEN",
+  "generated_sha256": "0c829ec9404b83ba9b9681ea24f9cbb71c0cf6a2b93fc9f06eb25f63119ef196"
+}

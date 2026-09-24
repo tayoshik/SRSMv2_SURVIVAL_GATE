@@ -1,0 +1,12 @@
+{
+  "id": "c052",
+  "family": "PERFORM_VARYING+IF+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Pvifadd4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "effc83b60bd7f518316fd7bab6dbf48862b41ea2d39013573a57069c85509e1f",
+  "java_sha256": "eb1ebb9f7869b186ab151392aecc30b2dbfab0ef89b2ee5656f054b3fdd2245f",
+  "oracle_stdout_sha256": "23674dfa584ca47b7510dd5109a3a62dd76f418b86b1ca04959d981b625f03c6"
+}

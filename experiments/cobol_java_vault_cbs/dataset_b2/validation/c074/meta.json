@@ -1,0 +1,12 @@
+{
+  "id": "c074",
+  "family": "OCCURS+PERFORM_VARYING+IF",
+  "layer": "B",
+  "split": "validation",
+  "java_class_name": "Occifsch2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "b0c64ce4ed9ff0d48d22a2ecf99a77688db74fb590c8204b453954e75f854edf",
+  "java_sha256": "ec03f04c5924dd535cfb7646f6f04c51e0ee392a5fb9952b0f0268f8ced5799a",
+  "oracle_stdout_sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe"
+}

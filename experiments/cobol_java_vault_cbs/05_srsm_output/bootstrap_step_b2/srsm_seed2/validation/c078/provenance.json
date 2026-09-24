@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_VALIDATION",
+  "source": "c078",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c078",
+  "family": "LEVEL88+EVALUATE",
+  "layer": "B",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "OPEN",
+  "generated_sha256": "e90878c6503bcd2ab99d445260ac143d2fb35b2ea98a6e8f25a00e313c3954b2"
+}

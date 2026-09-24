@@ -1,0 +1,12 @@
+{
+  "id": "c002",
+  "family": "MOVE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Movestr1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "b9b13f22a00d5e26fa0e7fb1699458d0267779db9a08afbfa47f6bcac66d8cc9",
+  "java_sha256": "9fd2c4500cc28034829b911f0b7e37033e267219439cac44a80d06b15991f61a",
+  "oracle_stdout_sha256": "88009858ee87db9afd10ca26630d53c230fa2b2a072bb62efe29690ad17fbed6"
+}

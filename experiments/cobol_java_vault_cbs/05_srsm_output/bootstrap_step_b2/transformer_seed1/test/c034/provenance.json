@@ -1,0 +1,19 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c034",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c034",
+  "family": "EVALUATE+MULTIPLY",
+  "layer": "B",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "OPEN",
+  "generated_sha256": "29e35d61e72557e1f9c9de2d620ec7a575149e950a4ebcafce2ecf5a86945d8f"
+}

@@ -1,0 +1,19 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c091",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c091",
+  "family": "LONG_DEPENDENCY_ADD_target128",
+  "layer": "C",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "REPETITION_LOOP",
+  "generated_sha256": "59b79d15334a8c4a8b88ceffbd2976ec74b2eab3962cb1d95f18111ceb014da3"
+}

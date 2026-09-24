@@ -1,0 +1,2 @@
+publifasss {
+     public static void  matring           wsC =                                                                                                                                                                                                                                               

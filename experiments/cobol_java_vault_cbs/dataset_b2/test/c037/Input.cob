@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MVIFADD3.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-BASE PIC 9(5).
+       01 WS-BONUS PIC 9(4) VALUE 400.
+       01 WS-RESULT PIC 9(5).
+       PROCEDURE DIVISION.
+           MOVE 200 TO WS-BASE.
+           IF WS-BASE > 100
+               ADD WS-BONUS TO WS-BASE
+           END-IF.
+           MOVE WS-BASE TO WS-RESULT.
+           DISPLAY WS-RESULT.
+           STOP RUN.

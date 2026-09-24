@@ -1,0 +1,10 @@
+run,normalization,model,train_tf_acc,target_tokens_seen,training_wall_seconds,peak_ram_kb,peak_ram_mb,test_compile,test_execute,test_behavior_equivalent,test_open,attention_max_probability_mean,attention_entropy_mean,fallback_rate,allowed_count_mean,row_sum_mean,nan_count,inf_count,zero_probability_row_count,masked_position_probability_leak
+srsm_softmax_seed1,softmax,SRSM,0.0,335319,,7048552,6883.4,0,0,0,9,0.6570913344621658,1.0555716753005981,0.0,16.118277072906494,1.0,0.0,0.0,0.0,0.0
+srsm_softmax_seed2,softmax,SRSM,0.0,335823,,6230896,6084.9,2,2,0,1,0.6489109098911285,1.0675924941897392,0.0,16.088878870010376,1.0,0.0,0.0,0.0,0.0
+srsm_softmax_seed3,softmax,SRSM,0.0,336305,,7046424,6881.3,2,2,0,1,0.6694267392158508,1.0081423074007034,0.0,16.148586750030518,1.0,0.0,0.0,0.0,0.0
+srsm_softmaxfree_seed1,shifted_l1,SRSM,0.0,335319,,7002408,6838.3,0,0,0,10,0.1639321967959404,2.479182481765747,0.0009115770226344466,15.95715594291687,1.0,0.0,0.0,0.0,0.0
+srsm_softmaxfree_seed2,shifted_l1,SRSM,0.0,335823,,7052644,6887.3,2,2,0,1,0.1625693179666996,2.482002317905426,0.0009115770226344466,15.955332517623901,1.0,0.0,0.0,0.0,0.0
+srsm_softmaxfree_seed3,shifted_l1,SRSM,0.0,336305,,6924400,6762.1,0,0,0,9,0.16472915560007095,2.4809284806251526,0.0009115770226344466,15.948951482772827,1.0,0.0,0.0,0.0,0.0
+transformer_seed1,softmax,TransformerControl,0.9568274304270744,335319,218.56617164611816,497792,486.1,0,0,0,2,,,,,,,,,
+transformer_seed2,softmax,TransformerControl,0.9519155599176884,335823,216.87016129493713,504264,492.4,0,0,0,8,,,,,,,,,
+transformer_seed3,softmax,TransformerControl,0.9275663331151008,336305,218.35040473937988,500948,489.2,0,0,0,8,,,,,,,,,

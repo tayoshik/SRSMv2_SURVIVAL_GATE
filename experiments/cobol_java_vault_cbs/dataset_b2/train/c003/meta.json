@@ -1,0 +1,12 @@
+{
+  "id": "c003",
+  "family": "MOVE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Movemult1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "3303151ec6af67b3b30f0d3b214966e09dfc9536d3dc31846686f7a5f7d81302",
+  "java_sha256": "af0c98c176b0b86381805ae4576e529f4ac84e11388f99f465a8a65bd288d8d7",
+  "oracle_stdout_sha256": "edef05f1bf394caa63fc60d0d83bf9f6d1a265fc68aee6e59d13eb2e40ffc49f"
+}

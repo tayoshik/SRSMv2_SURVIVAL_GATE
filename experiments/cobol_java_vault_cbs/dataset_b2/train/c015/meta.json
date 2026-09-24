@@ -1,0 +1,12 @@
+{
+  "id": "c015",
+  "family": "DIVIDE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Divnum3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "16e29d8e41d417772df090deac8c37d723487fca524d2717fbab5abd786cd8b4",
+  "java_sha256": "9d5b51892303ace4d4fccef5e223aaa8292827f73f8fe7c693817610b44c10c2",
+  "oracle_stdout_sha256": "f5455e0555dd92d3f8210b5946eb52caebcfaafa3abb6fffe545160c1bd9543a"
+}

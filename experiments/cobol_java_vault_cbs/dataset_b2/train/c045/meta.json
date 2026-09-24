@@ -1,0 +1,12 @@
+{
+  "id": "c045",
+  "family": "LEVEL88+NESTED_IF+MOVE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "L88Ifm2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "df8f4da84f8e250071bc22c8898f55c72570aa1f787e4a5a81476928eb00b76c",
+  "java_sha256": "71447acbc4a3a9ecff389680ab5844523aa41f82870814bae119b2683e8ea208",
+  "oracle_stdout_sha256": "60fcd601c004a796b3b2e9f8a49b011754db3c22f23375e42d67e99ee6bc2525"
+}

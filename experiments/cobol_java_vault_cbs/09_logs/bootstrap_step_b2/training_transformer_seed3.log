@@ -1,0 +1,58 @@
+=== Bootstrap Step B2 | model=transformer seed=3 normalization=softmax ===
+dataset: train=80 validation=10 test=10
+vocab_size=97 (built from TRAIN cobol+java + tags + ASCII/punct safety net only)
+UNK audit [train]: unk_count=0 chars=[]
+UNK audit [validation_cobol]: unk_count=0 chars=[]
+UNK audit [test_cobol]: unk_count=0 chars=[]
+UNK audit [validation_java_eval_only]: unk_count=0 chars=[]
+UNK audit [test_java_eval_only]: unk_count=0 chars=[]
+max_train_sequence_length=1410
+Transformer control config: d_model=256 n_layers=4 n_heads=4 (matched to SRSM tiny)
+param_count=3733504
+optimizer=AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0
+step=250 target_tokens_seen=84154 train_loss~1.0324 train_tf_acc~71.75% val_tf_acc~62.08%
+step=500 target_tokens_seen=168420 train_loss~0.5099 train_tf_acc~85.01% val_tf_acc~66.22%
+step=750 target_tokens_seen=252140 train_loss~0.2946 train_tf_acc~90.48% val_tf_acc~67.63%
+step=1000 target_tokens_seen=336305 train_loss~0.2068 train_tf_acc~93.43% val_tf_acc~68.76%
+training finished at step=1000 target_tokens_seen=336305 converged=False wall_seconds=218.4
+FINAL train_teacher_forced_accuracy_mean = 92.757%
+checkpoint saved: /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b2/transformer_seed3/checkpoint.pt
+  [test 1/10] c034: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 2/10] c035: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 3/10] c036: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 4/10] c037: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 5/10] c038: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 6/10] c039: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 7/10] c081: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [test 8/10] c086: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [test 9/10] c091: status=OPEN compile=False execute=False behavior_equiv=False
+  [test 10/10] c096: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 1/10] c073: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 2/10] c074: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 3/10] c077: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 4/10] c078: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 5/10] c079: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 6/10] c080: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 7/10] c082: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 8/10] c087: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 9/10] c092: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 10/10] c097: status=OPEN compile=False execute=False behavior_equiv=False
+=== HOLD-OUT TEST RESULTS ===
+  c034 (EVALUATE+MULTIPLY/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=OPEN
+  c035 (MOVE+IF+ADD/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c036 (MOVE+IF+ADD/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c037 (MOVE+IF+ADD/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c038 (MOVE+IF+ADD/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c039 (MOVE+IF+ADD/B): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c081 (LONG_DEPENDENCY_ADD_target32/C): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=MISSING_BRACE gen_fail=OTHER
+  c086 (LONG_DEPENDENCY_ADD_target64/C): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=MISSING_BRACE gen_fail=OTHER
+  c091 (LONG_DEPENDENCY_ADD_target128/C): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+  c096 (LONG_DEPENDENCY_ADD_target256/C): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=REPETITION_LOOP
+Exact Source Match: 0/10
+Compile Success Rate: 0/10
+Execution Success Rate: 0/10
+Behavioral Equivalence Rate: 0/10
+OPEN: 8/10
+Silent Omission Rate: 0/10
+Claude Repair Count: 0
+result written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b2_transformer_seed3.json

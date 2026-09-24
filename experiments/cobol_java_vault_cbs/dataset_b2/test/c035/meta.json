@@ -1,0 +1,12 @@
+{
+  "id": "c035",
+  "family": "MOVE+IF+ADD",
+  "layer": "B",
+  "split": "test",
+  "java_class_name": "Mvifadd1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "5f8a332400c6b6fd824aef04e78d1815cfab9eaa7378527709b4752687b9fc1d",
+  "java_sha256": "1afac6894b11ec391a16c37f9cf5ed55a6aedd97d8667a218092fbe6fd741515",
+  "oracle_stdout_sha256": "ca8fb8f74ac4b85293486a874915a0c4f5f1fd893d1dcd1875b05e626d4379fb"
+}

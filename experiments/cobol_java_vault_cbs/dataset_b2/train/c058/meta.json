@@ -1,0 +1,12 @@
+{
+  "id": "c058",
+  "family": "NESTED_IF+COMPUTE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Nifcomp2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "375834348eb31c400abb67714cb9c6a6100bdc366d149e6bd000423178d09348",
+  "java_sha256": "a4feb3a5821a334633c9c9f5e25fcb361fc87e5d564e4f9510bc7e52e4e7a7b0",
+  "oracle_stdout_sha256": "82c3ffbef7e7640522e9d1eda88b246188ba1aaf57b40c5b0cda33f2aba7d2d3"
+}

@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_VALIDATION",
+  "source": "c082",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c082",
+  "family": "LONG_DEPENDENCY_ADD_target32",
+  "layer": "C",
+  "terminated": false,
+  "exact_match": false,
+  "status": "OPEN",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "OPEN",
+  "generated_sha256": "a599397b590de4c35b2b4f542e9e4e1c93b620846f197593bfd05abe4eee9548"
+}

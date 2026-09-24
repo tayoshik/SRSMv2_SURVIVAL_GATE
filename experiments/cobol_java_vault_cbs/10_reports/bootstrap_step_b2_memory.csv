@@ -1,0 +1,10 @@
+run,peak_ram_mb,training_wall_seconds,target_tokens_seen
+srsm_softmax_seed1,6883.4,,335319
+srsm_softmax_seed2,6084.9,,335823
+srsm_softmax_seed3,6881.3,,336305
+srsm_softmaxfree_seed1,6838.3,,335319
+srsm_softmaxfree_seed2,6887.3,,335823
+srsm_softmaxfree_seed3,6762.1,,336305
+transformer_seed1,486.1,218.56617164611816,335319
+transformer_seed2,492.4,216.87016129493713,335823
+transformer_seed3,489.2,218.35040473937988,336305

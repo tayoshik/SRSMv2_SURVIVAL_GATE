@@ -1,0 +1,12 @@
+{
+  "id": "c034",
+  "family": "EVALUATE+MULTIPLY",
+  "layer": "B",
+  "split": "test",
+  "java_class_name": "Valcombo4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "1eb43fa29913a53de6ad9b0bead7200c4540a95ab61dc72d8ef48718655c75b2",
+  "java_sha256": "0f3b1733116e512f5080807b58ecfdd955b19fd37023d9e7bc73e40bca134179",
+  "oracle_stdout_sha256": "4ba4f1b02c353fd3221d28feb3abd48a3f95d14b8bb65ae803da9f2f536157c2"
+}

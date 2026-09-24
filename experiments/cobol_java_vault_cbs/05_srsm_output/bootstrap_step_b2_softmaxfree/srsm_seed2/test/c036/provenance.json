@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c036",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c036",
+  "family": "MOVE+IF+ADD",
+  "layer": "B",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "UNDEFINED_VARIABLE",
+  "generation_failure_category": "TRAINING_FRAGMENT_BLEND",
+  "generated_sha256": "8ea7568b24b78a7c891fd1b4b0a248f6b70cc9c372b97cdea1e12e1680784901"
+}

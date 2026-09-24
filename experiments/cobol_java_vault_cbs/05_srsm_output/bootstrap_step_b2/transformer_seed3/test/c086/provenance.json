@@ -1,0 +1,19 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c086",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c086",
+  "family": "LONG_DEPENDENCY_ADD_target64",
+  "layer": "C",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "MISSING_BRACE",
+  "generation_failure_category": "OTHER",
+  "generated_sha256": "001863f4792c2a56ede982a4ede9d00218cd380af7e314a26ccc10201877df11"
+}

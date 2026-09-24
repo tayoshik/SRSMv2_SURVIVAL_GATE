@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c091",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c091",
+  "family": "LONG_DEPENDENCY_ADD_target128",
+  "layer": "C",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "MISSING_BRACE",
+  "generation_failure_category": "OTHER",
+  "generated_sha256": "77efbe2dfb2141bd20392825041a27350a800b85e4f93152425846066c88d0c2"
+}

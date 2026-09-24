@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c034",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c034",
+  "family": "EVALUATE+MULTIPLY",
+  "layer": "B",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "MISSING_BRACE",
+  "generation_failure_category": "TRAINING_FRAGMENT_BLEND",
+  "generated_sha256": "d330d3ff4bfe21196492450010bd999b1d23e98de882e1064ac8971868d7b450"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "c062",
+  "family": "EVALUATE+SUBTRACT+DIVIDE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Evsubdiv2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "da22a43851deb3bd4053c1590425c55469ada3c789afa397715a41cfd75b1dd9",
+  "java_sha256": "29ab70e8a7f00bc5ab2e6ea1b419ff4908ceea5b065d8f2e01d5fec99b775944",
+  "oracle_stdout_sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+}

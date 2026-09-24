@@ -1,0 +1,12 @@
+{
+  "id": "c041",
+  "family": "EVALUATE+PERFORM_TIMES+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Evperf2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "834c7694aeaaf6fbb0f92a29c967c8b46e4bf11930fa407cce1550e676b6e06d",
+  "java_sha256": "3ba80219c502dcb4b60a1a55104a2a8d81072af10b6c1b25370e2f9dc0c5b407",
+  "oracle_stdout_sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+}

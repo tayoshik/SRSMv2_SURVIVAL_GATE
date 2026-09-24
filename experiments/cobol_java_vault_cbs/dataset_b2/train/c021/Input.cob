@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. IFTEST3.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-SCORE PIC 9(3) VALUE 70.
+       PROCEDURE DIVISION.
+           IF WS-SCORE = 70
+               DISPLAY "EXACT"
+           END-IF.
+           STOP RUN.

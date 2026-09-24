@@ -1,0 +1,19 @@
+{
+  "generator": "TransformerControl",
+  "task": "BOOTSTRAP_STEP_B2_VALIDATION",
+  "source": "c087",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c087",
+  "family": "LONG_DEPENDENCY_ADD_target64",
+  "layer": "C",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "MISSING_SEMICOLON",
+  "generation_failure_category": "OTHER",
+  "generated_sha256": "fdbf0f20ef3acc742dbd7b0f7f37bb3820d85e7ca88ea4fd098e995562d2c4eb"
+}

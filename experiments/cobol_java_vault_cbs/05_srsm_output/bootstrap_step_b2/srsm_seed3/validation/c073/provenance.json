@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_VALIDATION",
+  "source": "c073",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c073",
+  "family": "OCCURS+PERFORM_VARYING+IF",
+  "layer": "B",
+  "terminated": true,
+  "exact_match": false,
+  "status": "COMPILE_FAIL",
+  "compile_pass": false,
+  "execute_pass": false,
+  "behavior_equivalent": false,
+  "compile_error_category": "MISSING_BRACE",
+  "generation_failure_category": "TRAINING_FRAGMENT_BLEND",
+  "generated_sha256": "eada4bea918b1e7f32312302f9d12938da4f0f9b057329d2f32497cf64ab81d3"
+}

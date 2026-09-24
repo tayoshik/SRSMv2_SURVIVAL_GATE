@@ -1,0 +1,12 @@
+{
+  "id": "c066",
+  "family": "MOVE+EVALUATE+COMPUTE+NESTED_IF",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Mvevcomp2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "1a5b39141f405a2bc85300bfb39a3bfb1d0ada00301b1aad2be1299ecd2d1510",
+  "java_sha256": "439722fe046fd66b52d30bbec73fa87880143d13cf007fbbcc085d642dca0b92",
+  "oracle_stdout_sha256": "6b3e4947e5621383faa7a12b182087553f0c90c0940b1cfa0ed96915ff39264e"
+}

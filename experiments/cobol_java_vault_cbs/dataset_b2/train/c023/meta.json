@@ -1,0 +1,12 @@
+{
+  "id": "c023",
+  "family": "NESTED_IF",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Nestif2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "65c79745ba74a6e0a5c70a0b8bb5ac9b76a54e8a6a94cf869d0be00cd7e2a197",
+  "java_sha256": "48071b4e00ab0edccfb3a8cbbd86ec6c815833a532fdf15d55673b7f4abab8e7",
+  "oracle_stdout_sha256": "db52c4f0d52d7ecd01fba3eb796ed031f14c3f02454d2b4998df1d1bddc1a2ba"
+}

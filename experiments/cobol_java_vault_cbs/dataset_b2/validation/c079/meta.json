@@ -1,0 +1,12 @@
+{
+  "id": "c079",
+  "family": "LEVEL88+EVALUATE",
+  "layer": "B",
+  "split": "validation",
+  "java_class_name": "L88Eval3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "e45974b2d87f62dc4bd38afeb1662af3a793378813c3c9a5ecd56025b75944c3",
+  "java_sha256": "3f11178e7de7eecb87d0c4c24001e76714429b4bffbc3640e6592b1fa2f7641b",
+  "oracle_stdout_sha256": "1aa91fb6857de0ba877063283e1f511e1a1ffd52d594daec20df71467ced154b"
+}

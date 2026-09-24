@@ -1,0 +1,12 @@
+{
+  "id": "c033",
+  "family": "PERFORM_TIMES+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Valcombo3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "7ed04726abfe85a139ad67b26f867042840b6cd2581885841f9b38ed1b089a6f",
+  "java_sha256": "5002ecf031f4edf7fe35b89621871f89f513b2d33634ac03d8a0b022b62e029e",
+  "oracle_stdout_sha256": "8344b71c25a21d78b4f8c03f0ef9e33ce7888fa580c05285c3d381f4dfe7ad2f"
+}

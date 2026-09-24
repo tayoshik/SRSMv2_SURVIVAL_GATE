@@ -1,0 +1,12 @@
+{
+  "id": "c031",
+  "family": "MOVE+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Valcombo1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "262c69cc689d06782736c93d935519ca2f8cacc38d8e6564200893acc0d0701a",
+  "java_sha256": "07415330e910cf375edbd067f24e117579f620e7110c5cf9963acb7a4818b668",
+  "oracle_stdout_sha256": "d27f565a308523b4cbd42ee72c46a8fda4f2862dae12e2dcb0f9cc75cd42bea4"
+}

@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LEVEL881.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-STATUS PIC X(1) VALUE "A".
+           88 WS-ACTIVE VALUE "A".
+           88 WS-CLOSED VALUE "C".
+       PROCEDURE DIVISION.
+           IF WS-ACTIVE
+               DISPLAY "ACCOUNT IS ACTIVE"
+           END-IF.
+           IF WS-CLOSED
+               DISPLAY "ACCOUNT IS CLOSED"
+           END-IF.
+           STOP RUN.

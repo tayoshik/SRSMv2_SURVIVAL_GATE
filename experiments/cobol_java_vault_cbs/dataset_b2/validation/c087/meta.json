@@ -1,0 +1,12 @@
+{
+  "id": "c087",
+  "family": "LONG_DEPENDENCY_ADD_target64",
+  "layer": "C",
+  "split": "validation",
+  "java_class_name": "Longdep7",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 87,
+  "cobol_sha256": "d019c1e9a6151929fb6a17d999240ccc02fd072e6643c7b0ee69ffbb37a5c032",
+  "java_sha256": "727664b649f13adffe6401ccb6809a9fd820b051100702133e289dd3b7cdb789",
+  "oracle_stdout_sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+}

@@ -1,0 +1,19 @@
+{
+  "generator": "SRSM",
+  "task": "BOOTSTRAP_STEP_B2_TEST",
+  "source": "c091",
+  "reference_target_author": "CLAUDE_CODE",
+  "claude_repair_count": 0,
+  "id": "c091",
+  "family": "LONG_DEPENDENCY_ADD_target128",
+  "layer": "C",
+  "terminated": true,
+  "exact_match": false,
+  "status": "BEHAVIOR_MISMATCH",
+  "compile_pass": true,
+  "execute_pass": true,
+  "behavior_equivalent": false,
+  "compile_error_category": null,
+  "generation_failure_category": "VALID_JAVA_WRONG_BEHAVIOR",
+  "generated_sha256": "f0ab6be251c9556191e193b849e969c027d2be4b5741e83e7630bd21ce35529c"
+}

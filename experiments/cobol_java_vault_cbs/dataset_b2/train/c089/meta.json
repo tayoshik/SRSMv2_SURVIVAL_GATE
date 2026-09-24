@@ -1,0 +1,12 @@
+{
+  "id": "c089",
+  "family": "LONG_DEPENDENCY_ADD_target64",
+  "layer": "C",
+  "split": "train",
+  "java_class_name": "Longdep9",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 87,
+  "cobol_sha256": "e8e641337563e5f1b1584363b837e79b069a20fc8a26cd527a261314620d53d4",
+  "java_sha256": "5350a476d9be1334281103b791f986738efcd93c11e928908cdaa17e7c64cf28",
+  "oracle_stdout_sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+}

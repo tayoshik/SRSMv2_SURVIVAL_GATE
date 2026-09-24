@@ -1,0 +1,44 @@
+=== Bootstrap Step B2 | model=srsm seed=2 normalization=shifted_l1 ===
+dataset: train=80 validation=10 test=10
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b2_softmaxfree/srsm_seed2/checkpoint.pt
+loaded checkpoint: seed=2 final_step=1000 vocab_size=97 param_count=3704584
+  [test 1/10] c034: RESUMED from prior provenance.json (status=BEHAVIOR_MISMATCH)
+  [test 2/10] c035: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 3/10] c036: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 4/10] c037: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 5/10] c038: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 6/10] c039: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 7/10] c081: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 8/10] c086: RESUMED from prior provenance.json (status=COMPILE_FAIL)
+  [test 9/10] c091: RESUMED from prior provenance.json (status=BEHAVIOR_MISMATCH)
+  [test 10/10] c096: status=OPEN compile=False execute=False behavior_equiv=False
+  [validation 1/10] c073: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 2/10] c074: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 3/10] c077: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 4/10] c078: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 5/10] c079: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 6/10] c080: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 7/10] c082: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 8/10] c087: status=COMPILE_FAIL compile=False execute=False behavior_equiv=False
+  [validation 9/10] c092: status=BEHAVIOR_MISMATCH compile=True execute=True behavior_equiv=False
+  [validation 10/10] c097: status=OPEN compile=False execute=False behavior_equiv=False
+=== HOLD-OUT TEST RESULTS ===
+  c034 (EVALUATE+MULTIPLY/B): status=BEHAVIOR_MISMATCH exact_match=False compile=True execute=True behavior_equiv=False compile_err=None gen_fail=VALID_JAVA_WRONG_BEHAVIOR
+  c035 (MOVE+IF+ADD/B): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c036 (MOVE+IF+ADD/B): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c037 (MOVE+IF+ADD/B): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c038 (MOVE+IF+ADD/B): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=OTHER
+  c039 (MOVE+IF+ADD/B): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c081 (LONG_DEPENDENCY_ADD_target32/C): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c086 (LONG_DEPENDENCY_ADD_target64/C): status=COMPILE_FAIL exact_match=False compile=False execute=False behavior_equiv=False compile_err=UNDEFINED_VARIABLE gen_fail=TRAINING_FRAGMENT_BLEND
+  c091 (LONG_DEPENDENCY_ADD_target128/C): status=BEHAVIOR_MISMATCH exact_match=False compile=True execute=True behavior_equiv=False compile_err=None gen_fail=VALID_JAVA_WRONG_BEHAVIOR
+  c096 (LONG_DEPENDENCY_ADD_target256/C): status=OPEN exact_match=False compile=False execute=False behavior_equiv=False compile_err=None gen_fail=OPEN
+Exact Source Match: 0/10
+Compile Success Rate: 2/10
+Execution Success Rate: 2/10
+Behavioral Equivalence Rate: 0/10
+OPEN: 1/10
+Silent Omission Rate: 0/10
+Claude Repair Count: 0
+attention_diagnostics (avg over 4 blocks): {"attention_max_probability_mean": 0.1625693179666996, "attention_entropy_mean": 2.482002317905426, "fallback_rate": 0.0009115770226344466, "allowed_count_mean": 15.955332517623901, "row_sum_mean": 1.0, "nan_count": 0.0, "inf_count": 0.0, "zero_probability_row_count": 0.0, "masked_position_probability_leak": 0.0}
+result written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b2_softmaxfree_srsm_seed2.json

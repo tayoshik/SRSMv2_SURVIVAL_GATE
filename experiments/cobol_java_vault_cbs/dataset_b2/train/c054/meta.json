@@ -1,0 +1,12 @@
+{
+  "id": "c054",
+  "family": "OCCURS+PERFORM_VARYING+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Occperf2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "d022a171785756f30b9a90bf76467c61dd71e1df67e91657df4fd3fa3b210221",
+  "java_sha256": "13fb4413b8b87c07c51bab74d8352ce31fd85e3c0c6268d0595819629e725298",
+  "oracle_stdout_sha256": "f5a91a38b548935f50d52210cb85c6b275082b5dffb14940fc5fceabf89f65ef"
+}

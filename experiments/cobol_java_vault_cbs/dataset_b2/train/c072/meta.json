@@ -1,0 +1,12 @@
+{
+  "id": "c072",
+  "family": "IF+PERFORM_TIMES+COMPUTE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Ifperfmul4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "90e261d479f03ea99d685697bc902a4893969f8a5db41fb322b80457d6737d9a",
+  "java_sha256": "9fb5dd2a5da9125084265f32267e8d32984363314bd1b3ed8c6da8e1da6cebe3",
+  "oracle_stdout_sha256": "847b901ca1aa332cd41c3a18a05e7d3ed0889101e72c929b38455ec795110bb4"
+}
