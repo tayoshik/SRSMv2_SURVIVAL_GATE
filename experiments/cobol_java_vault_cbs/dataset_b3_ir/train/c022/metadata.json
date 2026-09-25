@@ -1,0 +1,13 @@
+{
+  "id": "c022",
+  "family": "NESTED_IF",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Nestif1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "5f77c271cad59eb8087a6c3bb1d1e1c13747f2d79a5fedf7bd57a5cb8ca8815c",
+  "java_sha256": "1d653408832a9836ad9326c7a30b1f3919d97b2b38797fde12fe6208051c0429",
+  "oracle_stdout_sha256": "eb05a1bc8f810698fa11cfb8fd41e5b90d7cd440606baae5b7c99bac6c423cfb",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

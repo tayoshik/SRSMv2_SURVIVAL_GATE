@@ -1,0 +1,13 @@
+{
+  "id": "c064",
+  "family": "EVALUATE+SUBTRACT+DIVIDE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Evsubdiv4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "981344761aa7735f51190ec5dcd606ec34a98d3bc0146bc150a7b7d5f449953c",
+  "java_sha256": "9b42198db11260aac867c3568cb406bc6acbadb5b5a8d30f65650d3939cd1bb4",
+  "oracle_stdout_sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "c025",
+  "family": "EVALUATE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Evaltest2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "63c25dd6d7fd38217a75107a946ce0fc86d5bec0e41dcc4467d7967df8a63690",
+  "java_sha256": "e00ba9a6633e8a30e6cb36264c89c63ad031a0c45fab03ff6896b9b1ff409edb",
+  "oracle_stdout_sha256": "c0cde77fa8fef97d476c10aad3d2d54fcc2f336140d073651c2dcccf1e379fd6",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

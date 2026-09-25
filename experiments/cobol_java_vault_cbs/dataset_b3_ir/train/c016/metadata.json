@@ -1,0 +1,13 @@
+{
+  "id": "c016",
+  "family": "COMPUTE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Compute1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "e23a9f246c93c5df6c2af4f811e3933bd0cb243a017aa66c1623527f4534852e",
+  "java_sha256": "b03d06bda1294cb7e97020baeb59d7a266b66e4b3de7016bd82883086eece745",
+  "oracle_stdout_sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

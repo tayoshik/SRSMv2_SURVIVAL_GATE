@@ -1,0 +1,13 @@
+{
+  "id": "c080",
+  "family": "LEVEL88+EVALUATE",
+  "layer": "B",
+  "split": "validation",
+  "java_class_name": "L88Eval4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "4b80e1ad048d9268b47f7c88c28d4ea634b5549dc725457e984b8b060f10cf04",
+  "java_sha256": "ca9c0b7f9278ce02a9236db64f072cbb21e018d482de59049da268cded51a19d",
+  "oracle_stdout_sha256": "b547dd0e1f8bb6eb2983b6396199c39b3b563c424e89ecaf75673b9a94d7b336",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

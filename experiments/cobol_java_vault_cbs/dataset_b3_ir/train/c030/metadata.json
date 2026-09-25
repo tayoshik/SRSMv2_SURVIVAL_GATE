@@ -1,0 +1,13 @@
+{
+  "id": "c030",
+  "family": "LEVEL88",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Level881",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "9d10e16d155f4d2059ea457552f893efb31e556713ef6a69c30a9ae66baf39fc",
+  "java_sha256": "a2d76ad4c0ac897b97e0764ab370b506619a7757ee4a6ba115db1a8c5199ee6d",
+  "oracle_stdout_sha256": "51a50108d5fdfffba66bbc9fec74dc14ee08700a62e4a992d7579b1221e01da5",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

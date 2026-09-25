@@ -1,0 +1,13 @@
+{
+  "id": "c067",
+  "family": "MOVE+EVALUATE+COMPUTE+NESTED_IF",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Mvevcomp3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "08951c368891c503f4bfbdca9ad8b0155746d58cff2467ace557843078adb175",
+  "java_sha256": "57bcaaa95bec11f4c40c2b341e47856ae310f4442fc9f637b662483e12c1379c",
+  "oracle_stdout_sha256": "98cd9d42c6ec51be1f9f719efa48c084c45fbaa8177df0e3202663df07e54b31",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

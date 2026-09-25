@@ -1,0 +1,13 @@
+{
+  "id": "c014",
+  "family": "DIVIDE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Divnum2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "74b9e49bb31624ceb851e0e4a3f64102f32e2be1e4bc8b6fa65f9d905a40bb16",
+  "java_sha256": "24a8b9d1012a95cdd9768c37a9adf369f5dd62c1fd4e073c362106f18891cdca",
+  "oracle_stdout_sha256": "eb590993ead017129ddc183560412bd0d6c9e44972b86921c37620998b32b841",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

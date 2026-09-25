@@ -1,0 +1,13 @@
+{
+  "id": "c095",
+  "family": "LONG_DEPENDENCY_ADD_target128",
+  "layer": "C",
+  "split": "train",
+  "java_class_name": "Longdep15",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 228,
+  "cobol_sha256": "f4bef95483021070b6477c9152a48a5d5ef61045d31dba59b47b797c41097ce4",
+  "java_sha256": "d023a958856a32735b8821e6a26474750ebc27df61c51b6bbe8095918a8b0998",
+  "oracle_stdout_sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

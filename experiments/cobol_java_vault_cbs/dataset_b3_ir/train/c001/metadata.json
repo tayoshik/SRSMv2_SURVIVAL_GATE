@@ -1,0 +1,13 @@
+{
+  "id": "c001",
+  "family": "MOVE",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Movenum1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "be8afbff372f229aea4b4efdda76cd35a5ede10869be48f271c48aa6feb59c62",
+  "java_sha256": "341005e5b56c048cfa3b84e066937e91b3b2d3d3d3e758910ade3d7c7ed226cb",
+  "oracle_stdout_sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

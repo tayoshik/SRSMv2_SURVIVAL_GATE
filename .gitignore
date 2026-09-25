@@ -2,3 +2,4 @@ experiments/cobol_java_vault_cbs/11_tools/venv_bootstrap/
 __pycache__/
 experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b/dataset_build/
 experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b2/dataset_build/
+experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b3/ir_build/

@@ -1,0 +1,114 @@
+{
+  "trial_name": "Bootstrap Step B3 - Canonical Migration IR Generalization Trial (B3-SCREEN)",
+  "run_date_utc": "2026-09-25",
+  "branch": "experiment/cobol-java-vault-cbs-step-b3-ir",
+  "baseline_branch": "experiment/cobol-java-vault-cbs-step-b2 @ b9ddd31",
+  "independent_variable": "Target representation: Java source text (Step B2) -> CMIR v0.1 text (Step B3). Dataset (100 pairs, 80/10/10 split), architecture, causality fix, attention normalization formulas, renewal_k=16, tokenizer family, and generation algorithm all UNCHANGED from Step B2.",
+
+  "cmir_infrastructure_validation": {
+    "cmir_version": "0.1",
+    "reference_pairs": 100,
+    "reference_ir_source": "generate_reference_cmir.py - deterministic restricted-COBOL parser reading ONLY Input.cob (never Input.java) for every one of the 100 Step B2 pairs, per instructions section 19's second-choice method (metadata-derived extraction was not available as a separate store, so the sanctioned COBOL-source fallback was used)",
+    "parse_success": "100/100",
+    "canonicalization_idempotence": "100/100",
+    "java_emit_success": "100/100",
+    "javac_success": "100/100",
+    "java_execute_success": "100/100",
+    "behavioral_equivalence_vs_real_gnucobol_oracle": "100/100",
+    "gate": "PASS",
+    "two_bugs_found_and_fixed_during_validation": [
+      "cmir_parser.py::parse_expr had an unreachable dead branch that unconditionally raised on any '(' token before reaching the real handling code - removed.",
+      "generate_reference_cmir.py's COBOL tokenizer did not split '(' from an immediately-adjacent identifier (as in COMPUTE's '(WS-A + WS-B)'), while also needing 'NAME(IDX)' array-subscript syntax to stay glued as one token - fixed via a tokenizer regex that matches the glued array-subscript form first, then bare parens.",
+      "generate_reference_cmir.py's DIVIDE...BY...GIVING extraction swapped dividend and divisor (took the token after BY as the CMIR 'target'/dividend instead of the operand parsed before BY) - fixed; verified by the actual failing case (c014: 17/5 must be 3, was computing 5/17=0) before and after the fix."
+    ],
+    "validation_report_file": "10_reports/bootstrap_step_b3_infrastructure_validation.json"
+  },
+
+  "dataset": {
+    "total": 100, "train": 80, "validation": 10, "test": 10,
+    "split_changed": false,
+    "split_source": "IDENTICAL to Step B2's bootstrap_step_b2_split.json - re-read, not regenerated",
+    "dataset_directory": "experiments/cobol_java_vault_cbs/dataset_b3_ir/{train,validation,test}/<id>/{source.cob,reference.cmir,oracle_stdout.bin,metadata.json}"
+  },
+
+  "tokenizer": {
+    "vocab_size": 97,
+    "unk_audit": "0 unknown characters across train (cobol+cmir), validation COBOL, test COBOL, validation CMIR (eval-only visibility), test CMIR (eval-only visibility) - confirmed in every run's log before training"
+  },
+
+  "training_configuration": {
+    "max_steps": 1000,
+    "max_steps_source": "Read directly from bootstrap_step_b2_train.py's actual invocation (--max_steps 1000), not the script's raw MAX_STEPS=3000 constant - reused exactly, not guessed, per instructions section 31",
+    "optimizer": "AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0 (identical to Step B2)",
+    "renewal_k": 16,
+    "max_train_sequence_length": 1660,
+    "max_train_sequence_length_note": "Longer than Step B2's 1410 - CMIR's explicit, verbose, unambiguous grammar (every operand fully type-tagged, every block explicitly closed) produces longer target text than the equivalent Java for the same program. This is a genuine confound noted honestly in the conclusion (see below), not hidden."
+  },
+
+  "operational_incidents": "Same two classes as Step B2 (WSL2 E_UNEXPECTED instability, recovered via wsl --shutdown; background-task SIGTERM/OOM during long evaluations, mitigated by the pre-existing checkpoint-before-eval and resumable-per-pair-evaluation code already built for Step B2 and reused here unchanged). One run (softmax-free seed1) was OOM-killed (exit 137) during evaluation but resumed cleanly via --eval_only with only the one in-flight pair lost.",
+
+  "screening_results": {
+    "srsm_softmax_seed1": {
+      "train_teacher_forced_accuracy": 0.85405,
+      "training_wall_seconds": 3242.3,
+      "test_parse_success": 0, "test_exact_match": 0, "test_mean_node_f1": 0.0,
+      "test_compile_success": 0, "test_execution_success": 0, "test_behavior_equivalence": 0, "test_open": 1,
+      "attention_entropy_mean": 0.8933, "attention_max_probability_mean": 0.7083,
+      "failure_categories": {"UNKNOWN_OPCODE": 8, "TRUNCATED": 1, "CMIR_PARSE_FAIL": 1}
+    },
+    "srsm_softmaxfree_seed1": {
+      "train_teacher_forced_accuracy": 0.88734,
+      "training_wall_seconds": 3390.3,
+      "test_parse_success": 0, "test_exact_match": 0, "test_mean_node_f1": 0.0,
+      "test_compile_success": 0, "test_execution_success": 0, "test_behavior_equivalence": 0, "test_open": 4,
+      "attention_entropy_mean": 2.4518, "attention_max_probability_mean": 0.1896,
+      "failure_categories": {"UNKNOWN_OPCODE": 5, "TRUNCATED": 4, "CMIR_PARSE_FAIL": 1}
+    },
+    "transformer_seed1": {
+      "train_teacher_forced_accuracy": 0.9325,
+      "training_wall_seconds": 242.26,
+      "test_parse_success": 0, "test_exact_match": 0, "test_mean_node_f1": 0.0,
+      "test_compile_success": 0, "test_execution_success": 0, "test_behavior_equivalence": 0, "test_open": 6,
+      "failure_categories": {"CMIR_PARSE_FAIL": 4, "TRUNCATED": 6}
+    }
+  },
+
+  "aggregate_screening": {
+    "total_holdout_attempts": 30,
+    "total_holdout_attempts_note": "3 models x 1 seed (screening only, per instructions section 32/41) x 10 test pairs",
+    "parse_success": "0/30",
+    "exact_match": "0/30",
+    "compile_success": "0/30",
+    "behavioral_equivalence": "0/30",
+    "claude_repair_count": 0
+  },
+
+  "comparison_with_step_b2": {
+    "step_b2_direct_java_screening_equivalent_seed1_only": {"srsm_softmax": {"compile": "0/10"}, "note": "at matched seed1/1000-step: B2 SRSM softmax seed1 was 0/10 compile too (see bootstrap_step_b2_srsm_seed1.json) - B2's nonzero compile successes (6/90 total) came from seed2/seed3, not seed1"},
+    "step_b2_direct_java_full_90": {"compile": "6/90", "behavior_equivalent": "0/90"},
+    "step_b3_cmir_screening_30": {"parse_success": "0/30", "compile": "0/30", "behavior_equivalent": "0/30"},
+    "interpretation": "At the SAME 1000-step budget, CMIR's screening run did not even reach the syntactic milestone (valid parse) that direct Java reached for some Step B2 seeds - but this is confounded by CMIR's longer target sequences (max 1660 vs 1410 chars) and correspondingly lower train/val teacher-forced accuracy at the same step count (SRSM softmax: 85.4% here vs ~94% for B2's seed1 direct-Java at the same 1000 steps). The comparison is NOT apples-to-apples at equal step count; it has not been run at equal target-token budget or extended step count."
+  },
+
+  "gates": {
+    "B3_IR_MINIMAL_PASS": {
+      "requirement": "at least 1 of 3 screened models with test holdout behavioral_equivalence >= 1 AND Claude repair = 0",
+      "result": "FAIL - behavioral_equivalence = 0 for all 3 models (and parse_success = 0 for all 3, an even more basic failure than B2's direct-Java screening)",
+      "verdict": "BLOCKED (screening stage)"
+    }
+  },
+
+  "case_classification": "Case C (instructions section 55): 'IRでもほぼ学習しない' - not simply an output-format problem. At this step budget, none of the 3 screened models produced a single parseable CMIR program on held-out compositions, let alone a behaviorally-correct one. Per instructions, seed2/seed3 expansion is NOT triggered (that step is conditioned on a nonzero screening result, which was not observed).",
+
+  "confound_disclosed": "CMIR target sequences are longer than the equivalent Java (max 1660 vs 1410 chars in this dataset) because the grammar is deliberately verbose/unambiguous (every operand type-tagged, every block explicitly closed - see 13_cmir/CMIR_V0_1_SPEC.md section 1). At the SAME 1000-step budget reused from Step B2, this means less training signal per unit of target complexity was available to the CMIR runs than to the B2 direct-Java runs. The zero-parse-success screening result is real and reported in full, but should not be read as decisive evidence that CMIR is a worse target representation than Java in general - it has only been tested at a step budget that was not equalized for CMIR's greater verbosity.",
+
+  "not_claimed": [
+    "That CMIR is inferior to direct Java generation in general - the screening budget was not adjusted for CMIR's longer target length.",
+    "That the CMIR grammar, parser, canonicalizer, or emitter are flawed - all four passed 100/100 infrastructure validation against the real GnuCOBOL oracle before any model training.",
+    "Anything about seed2/seed3 behavior for any model - screening does not extend to further seeds when the result is zero, per instructions."
+  ],
+
+  "recommended_next_action": "Per instructions section 55 Case C: reconsider training objective / model capacity / tokenization / structural architecture rather than assuming the representation itself is the problem. A specific, low-risk first follow-up (not implemented in this trial, reported only): re-run B3-SCREEN with a step budget equalized to CMIR's actual target-token volume (matching total target tokens seen, not raw step count) before concluding anything about IR vs. direct-Java as representations. REGDCHK0.cob and any architecture change remain out of scope.",
+
+  "original_repository_contamination_check": "NO_CONTAMINATION - see BOOTSTRAP_STEP_B3_REPORT.md final section"
+}

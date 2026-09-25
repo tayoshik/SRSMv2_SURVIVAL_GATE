@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. VALCOMBO2.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-QTY PIC 9(3) VALUE 12.
+       01 WS-PRICE PIC 9(3) VALUE 8.
+       01 WS-TOTAL PIC 9(5).
+       PROCEDURE DIVISION.
+           IF WS-QTY > 10
+               COMPUTE WS-TOTAL = WS-QTY * WS-PRICE - 20
+           ELSE
+               COMPUTE WS-TOTAL = WS-QTY * WS-PRICE
+           END-IF.
+           DISPLAY WS-TOTAL.
+           STOP RUN.

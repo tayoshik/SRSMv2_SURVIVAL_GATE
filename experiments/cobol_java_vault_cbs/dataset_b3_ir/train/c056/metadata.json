@@ -1,0 +1,13 @@
+{
+  "id": "c056",
+  "family": "OCCURS+PERFORM_VARYING+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Occperf4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "94fe2f079b19547997ba8c5e7aba5e6844d35b46a9fc425b01d25a9f84128a3f",
+  "java_sha256": "fc6fc61a86a3c349f978f5bd4219e4e477af8881a50a58a41867ab052b3f970d",
+  "oracle_stdout_sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

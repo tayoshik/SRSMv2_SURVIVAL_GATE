@@ -1,0 +1,13 @@
+{
+  "id": "c044",
+  "family": "LEVEL88+NESTED_IF+MOVE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "L88Ifm1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "5dd6cdf29d139b98841d5244b1ee74120463145df7f7dfb71a9c6a78b5aa7683",
+  "java_sha256": "57a721784e3b834884af4935bb8547e7798f6f05bcf6d64df9b36e9dbfb21724",
+  "oracle_stdout_sha256": "6241ecfc58dbe83fb438ef71c7143a548324e291fe374ed4e7ee8083b65693ef",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

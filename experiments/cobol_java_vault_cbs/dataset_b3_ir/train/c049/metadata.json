@@ -1,0 +1,13 @@
+{
+  "id": "c049",
+  "family": "PERFORM_VARYING+IF+ADD",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Pvifadd1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "f9460fba843111ec067d1193b61e6e6c058918c643510ae492bcb1954305afde",
+  "java_sha256": "db828b59a37b14861307e49dca3bbf77abeb1225c4e65285890056abce288bd4",
+  "oracle_stdout_sha256": "9d861d73658ee8ab94276533d64544e8351aeef403c9d696d15b5f4ba5513dad",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

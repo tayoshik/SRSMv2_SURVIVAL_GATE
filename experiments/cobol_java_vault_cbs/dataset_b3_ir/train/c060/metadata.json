@@ -1,0 +1,13 @@
+{
+  "id": "c060",
+  "family": "NESTED_IF+COMPUTE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Nifcomp4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "f238318162dc693bbf2e3998fe454d559abb793b5548aecbd3986b4f21384102",
+  "java_sha256": "d592bb6fc4fa61b4ce84e00cbb2968883b09e98a0a859fd818d5667ff238420e",
+  "oracle_stdout_sha256": "fc76ea0995c2fe9a2c4511e2760905a049b87a73bbfdbb0afa151b83c641b960",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

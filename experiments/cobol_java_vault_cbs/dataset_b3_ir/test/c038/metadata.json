@@ -1,0 +1,13 @@
+{
+  "id": "c038",
+  "family": "MOVE+IF+ADD",
+  "layer": "B",
+  "split": "test",
+  "java_class_name": "Mvifadd4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "524721389f4c1e10de91f537b910811a0ee0fa8743024fd28f5decb9668165fb",
+  "java_sha256": "6df83592392bc641f331e118c23bb39428f8185eeb9581472f903f28e3227c4a",
+  "oracle_stdout_sha256": "e621b00e04e35902627e74db08413fec5e307d459866a67a3a0b1a6fcaed05fd",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

@@ -1,0 +1,51 @@
+CMIR v0.1 grammar (informal EBNF, see CMIR_V0_1_SPEC.md for prose rules)
+
+program        ::= "CMIR_VERSION 0.1" NEWLINE
+                    "PROGRAM" ID NEWLINE
+                    decl*
+                    stmt*
+                    "END_PROGRAM"
+
+decl           ::= var_decl | array_decl | const88_decl
+
+var_decl       ::= "VAR" NAME "DECIMAL" INT INT ("SIGNED"|"UNSIGNED") init?
+                  | "VAR" NAME "STRING" INT init_str?
+init           ::= "INIT_INT" INT | "INIT_DECIMAL" DECIMAL
+init_str       ::= "INIT_STRING" STRLIT
+array_decl     ::= "ARRAY" NAME "DECIMAL" INT INT ("SIGNED"|"UNSIGNED") "SIZE" INT
+const88_decl   ::= "CONST88" NAME "PARENT" NAME condop operand
+
+operand        ::= "VAR" NAME | "INT" INT | "DECIMAL" DECIMAL | "STRING" STRLIT
+condop         ::= "EQ" | "NE" | "GT" | "GE" | "LT" | "LE"
+cond           ::= condop operand operand | "TRUE_88" NAME | "NOT_88" NAME
+
+stmt           ::= move | add | sub | mul | div | compute
+                  | display | display_list
+                  | if_stmt | evaluate | evaluate_true
+                  | perform_times | perform_varying | perform_para
+                  | array_get | array_set | stop | open_node
+
+move           ::= "MOVE" operand "TO" "VAR" NAME
+add            ::= "ADD" operand "TO" "VAR" NAME
+sub            ::= "SUBTRACT" operand "FROM" "VAR" NAME
+mul            ::= "MULTIPLY" "VAR" NAME "BY" operand
+div            ::= "DIVIDE" "VAR" NAME "BY" operand ("GIVING" "VAR" NAME ("REMAINDER" "VAR" NAME)?)?
+compute        ::= "COMPUTE" "VAR" NAME "EXPR" expr
+expr           ::= operand | "(" ("ADD"|"SUB"|"MUL"|"DIV") expr expr ")"
+
+display        ::= "DISPLAY" operand
+display_list   ::= "DISPLAY_LIST" INT ("DISPLAY_ITEM" operand)+ "END_DISPLAY_LIST"
+
+if_stmt        ::= "IF" cond stmt* ("ELSE" stmt*)? "END_IF"
+evaluate       ::= "EVALUATE" operand ("WHEN" operand stmt*)+ ("WHEN_OTHER" stmt*)? "END_EVALUATE"
+evaluate_true  ::= "EVALUATE_TRUE" ("WHEN" cond stmt*)+ ("WHEN_OTHER" stmt*)? "END_EVALUATE"
+
+perform_times  ::= "PERFORM_TIMES" operand stmt* "END_PERFORM"
+perform_varying::= "PERFORM_VARYING" "VAR" NAME "FROM" operand "BY" operand "UNTIL" cond stmt* "END_PERFORM"
+perform_para   ::= "PERFORM" NAME
+
+array_get      ::= "ARRAY_GET" "VAR" NAME "INDEX" operand "INTO" "VAR" NAME
+array_set      ::= "ARRAY_SET" "VAR" NAME "INDEX" operand "FROM" operand
+
+stop           ::= "STOP"
+open_node      ::= "OPEN" NAME

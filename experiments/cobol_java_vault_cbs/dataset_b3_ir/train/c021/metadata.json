@@ -1,0 +1,13 @@
+{
+  "id": "c021",
+  "family": "IF",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Iftest3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "e10ea749b781e5f8105a8ad8ba70ff53a1fdfb1a7e2e4bb3db7a9d545d7d4ba3",
+  "java_sha256": "ed2cdac795594e02e69df9bcbf90f6d45c470acac7a4fb1772eb4ab902cad50e",
+  "oracle_stdout_sha256": "c1f3824f6a6829a715fa2e8ff67ef25329e5f1a7e40f09f9e84e81dad76ab835",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

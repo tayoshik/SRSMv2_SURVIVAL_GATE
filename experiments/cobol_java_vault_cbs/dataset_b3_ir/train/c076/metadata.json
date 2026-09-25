@@ -1,0 +1,13 @@
+{
+  "id": "c076",
+  "family": "OCCURS+PERFORM_VARYING+IF",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Occifsch4",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "74f6c825d8631b063a1074fe61d1f3dd4edea251135054f6615b8d5b4638f530",
+  "java_sha256": "0d85f398778399a180340664a35b238674ba6ce622f9c59b640fc06ea4fb0f1b",
+  "oracle_stdout_sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

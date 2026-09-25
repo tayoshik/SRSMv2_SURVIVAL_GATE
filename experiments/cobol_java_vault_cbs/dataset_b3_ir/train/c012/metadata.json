@@ -1,0 +1,13 @@
+{
+  "id": "c012",
+  "family": "MULTIPLY",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Mulnum3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "e2ffa77ab4e9f6ad9fadf7814bee4831509202f5005baa7c4658d53500e18157",
+  "java_sha256": "9aa79c196f99e2bac265bd699f374f1b68eee7b431c04e611180ba543c574d55",
+  "oracle_stdout_sha256": "f5cc025d32c6808a63e9099388ea45e55723d271c9bb01dc73d3c78cb19de7bc",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

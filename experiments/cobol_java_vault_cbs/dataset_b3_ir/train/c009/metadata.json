@@ -1,0 +1,13 @@
+{
+  "id": "c009",
+  "family": "SUBTRACT",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Subnum3",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "df2794cc15c08f4a62354ff1bbb3c103f4721d116a5c78d40a1e2076023731c9",
+  "java_sha256": "8ff3475bc7b1ef7939d88ae234066b91c80a6edc427a5201d22e25a0590937ea",
+  "oracle_stdout_sha256": "3f68b950ff26632c1c5671673bbfa9983011683dc74bed6240f5c932a855432c",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

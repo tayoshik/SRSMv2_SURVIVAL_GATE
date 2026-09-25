@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ADDNUM2.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-A PIC 9(4) VALUE 12.
+       01 WS-B PIC 9(4) VALUE 34.
+       01 WS-C PIC 9(4).
+       PROCEDURE DIVISION.
+           ADD WS-A WS-B GIVING WS-C.
+           DISPLAY WS-C.
+           STOP RUN.

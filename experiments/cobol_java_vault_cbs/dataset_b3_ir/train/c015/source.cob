@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DIVNUM3.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-A PIC 9(4) VALUE 17.
+       01 WS-B PIC 9(4) VALUE 5.
+       01 WS-Q PIC 9(4).
+       01 WS-R PIC 9(4).
+       PROCEDURE DIVISION.
+           DIVIDE WS-A BY WS-B GIVING WS-Q REMAINDER WS-R.
+           DISPLAY WS-Q.
+           DISPLAY WS-R.
+           STOP RUN.

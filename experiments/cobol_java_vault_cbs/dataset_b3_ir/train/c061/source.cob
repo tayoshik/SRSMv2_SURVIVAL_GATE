@@ -1,0 +1,20 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. EVSUBDIV1.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-KIND PIC X(1) VALUE "S".
+       01 WS-AMOUNT PIC 9(6) VALUE 500.
+       01 WS-FEE PIC 9(5) VALUE 50.
+       01 WS-DIVISOR PIC 9(3) VALUE 5.
+       01 WS-NET PIC 9(6).
+       01 WS-RESULT PIC 9(6).
+       PROCEDURE DIVISION.
+           EVALUATE WS-KIND
+               WHEN "S"
+                   SUBTRACT WS-FEE FROM WS-AMOUNT GIVING WS-NET
+                   DIVIDE WS-NET BY WS-DIVISOR GIVING WS-RESULT
+               WHEN OTHER
+                   MOVE 0 TO WS-RESULT
+           END-EVALUATE.
+           DISPLAY WS-RESULT.
+           STOP RUN.

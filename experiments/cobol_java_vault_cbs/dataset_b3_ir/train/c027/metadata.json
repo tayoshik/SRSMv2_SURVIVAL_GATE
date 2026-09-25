@@ -1,0 +1,13 @@
+{
+  "id": "c027",
+  "family": "PERFORM_TIMES",
+  "layer": "A",
+  "split": "train",
+  "java_class_name": "Perftime2",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "d1bcf493ac31ecb01d5cba12bc9ff4c4b7d5de32ff96a105f0c20bc44d301809",
+  "java_sha256": "8dd63b62e323c1342d4854fb7d9fd3059e132c2a643fe4cab6a75104b3006a59",
+  "oracle_stdout_sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}

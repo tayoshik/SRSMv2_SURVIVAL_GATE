@@ -1,0 +1,13 @@
+{
+  "id": "c069",
+  "family": "IF+PERFORM_TIMES+COMPUTE",
+  "layer": "B",
+  "split": "train",
+  "java_class_name": "Ifperfmul1",
+  "reference_target_author": "CLAUDE_CODE",
+  "long_dependency_chars": 0,
+  "cobol_sha256": "482e0e641542c78481ef9d3e31d561788e385a9c4c4b3be4f866ce37889615a8",
+  "java_sha256": "527b9c7a31fd2775397514a72c6ef69e9990369a449bf5f3068a3b36467d5b64",
+  "oracle_stdout_sha256": "190575c63ef46df8ac81afe8a532e15b4520460bb3256b7b823cd3aabeb1c595",
+  "reference_ir_author": "DETERMINISTIC_EXTRACTOR (generate_reference_cmir.py, COBOL source only, no Java read)"
+}
