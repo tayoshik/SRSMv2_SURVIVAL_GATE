@@ -73,3 +73,33 @@ operating model: autonomous node-by-node resolution within each turn/
 wakeup per the decision hierarchy (section 16 of the instruction),
 checkpointed and resumable, continuing across many turns/sessions rather
 than one continuous unattended run.
+
+---
+
+## D004 — 2026-09-26 — N14's tokenizer fix retroactively regenerated N12/N13's already-closed artifacts
+
+**Context:** N14 (Local Fact Extraction) enriches N13's unified facts by
+resolving every identifier reference against N09's symbol table. First
+run: 96.3% resolution rate (2714/2818), with 104 unresolved references.
+Inspecting the top unresolved names showed they were overwhelmingly
+COBOL reserved keywords N12's tokenizer had not excluded (`END-ADD`,
+`END-COMPUTE`, `END-START`, `END-REWRITE`, `END-DELETE`, `CONTINUE`,
+`GO`, `START`, `DELETE`, `REWRITE`, `KEY`, `DELIMITED`) plus one
+figurative constant (`LOW-VALUES`) and a handful of FILE-CONTROL
+file-handle names (`ACCT-FILE` etc., a distinct kind of symbol N09 does
+not model at all, not a bug - out of scope, not chased further).
+
+**Action taken (matches the DAG's own section 24: deterministic-
+converter bug fixes are allowed, but must be recorded with the bug and a
+verification test, not silently applied):** fixed `n12_dataflow_graph.py`'s
+`TOP_VERBS`/`CLAUSE_WORDS` exclusion sets to include the missing
+keywords, re-ran `n12_dataflow_graph.py` -> `n13_semantic_fact_schema.py`
+-> `n14_local_fact_extraction.py` in sequence. Final result: **100.0%
+resolution rate (2700/2700), 0 unresolved, 0 ambiguous.** N12 and N13's
+committed artifact files were regenerated in place (their total fact
+counts were unchanged - 2307 and 5399 respectively - only the def/use
+identifier lists inside individual facts changed, since the fix only
+affects which tokens get excluded from clause captures, not which
+statements are recognized). Their DAG node status remains CLOSED; this
+entry is the disclosure required for that regeneration, per instructions
+- not a silent retroactive change.

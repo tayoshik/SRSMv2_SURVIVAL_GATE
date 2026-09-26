@@ -29,14 +29,19 @@ OUT = OUT_DIR / "N12_dataflow_graph.json"
 TOP_VERBS = {"MOVE", "COMPUTE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE",
              "INITIALIZE", "STRING", "UNSTRING", "IF", "EVALUATE", "WHEN",
              "PERFORM", "CALL", "DISPLAY", "OPEN", "READ", "WRITE", "CLOSE",
+             "START", "DELETE", "REWRITE", "GO",
              "ELSE", "END-IF", "END-EVALUATE", "END-PERFORM", "END-STRING",
-             "END-UNSTRING", "GOBACK", "STOP", "EXIT"}
+             "END-UNSTRING", "END-ADD", "END-SUBTRACT", "END-MULTIPLY",
+             "END-DIVIDE", "END-COMPUTE", "END-CALL", "END-READ", "END-WRITE",
+             "END-START", "END-DELETE", "END-REWRITE",
+             "GOBACK", "STOP", "EXIT", "CONTINUE"}
 CLAUSE_WORDS = {"TO", "FROM", "BY", "GIVING", "INTO", "TIMES", "UNTIL",
                 "VARYING", "THRU", "THROUGH", "DEPENDING", "ON", "REMAINDER",
                 "NOT", "AND", "OR", "IS", "ARE", "THEN", "ALSO", "VALUE",
                 "TRUE", "FALSE", "OTHER", "END", "RUN", "PARAGRAPH", "SPACES",
                 "ZERO", "ZEROS", "ZEROES", "ALL", "FUNCTION", "SIZE",
-                "ERROR", "ROUNDED"}
+                "ERROR", "ROUNDED", "KEY", "DELIMITED", "INVALID", "AT",
+                "LOW-VALUES", "LOW-VALUE", "HIGH-VALUES", "HIGH-VALUE"}
 # every intrinsic FUNCTION name actually used in this codebase, verified
 # by exhaustive `grep -ohE 'FUNCTION\s+[A-Za-z0-9-]+'` before excluding -
 # without this, e.g. "COMPUTE X = FUNCTION MOD(Y Z)" would misrecord the
