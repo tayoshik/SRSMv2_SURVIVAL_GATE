@@ -369,15 +369,18 @@
       ],
       "phase": "C",
       "critical_gate": true,
-      "status": "PENDING",
-      "attempt_count": 0,
-      "start_time": null,
-      "end_time": null,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T06:53:16.949710+00:00",
+      "end_time": "2026-09-26T06:53:55.368464+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "14_autonomous_78dag/FACT_GRAPH/N18_BASELINE.json",
+        "11_tools/n18_semantic_fact_graph_baseline.py"
+      ]
     },
     "N19": {
       "id": "N19",
@@ -1524,5 +1527,5 @@
       "artifact_paths": []
     }
   },
-  "last_updated": "2026-09-26T06:51:17.573692+00:00"
+  "last_updated": "2026-09-26T06:53:55.368464+00:00"
 }
