@@ -131,3 +131,30 @@ plus three deferred-via-OPEN-marker categories (file I/O, REDEFINES
 aliasing semantics, STRING). Whether emitted `.cmir` text eventually
 bumps `CMIR_VERSION` to `0.2` is left to N31 (the first node that will
 actually emit real `.cmir` text), not decided here.
+
+---
+
+## D006 — 2026-09-26 — N20 surfaced a bigger CMIR gap than N19 identified: no composite/group type
+
+**Context:** While implementing N20 (Data/PIC Deterministic Mapper),
+checked how many real WORKING-STORAGE fields are group headers (no PIC
+clause) versus scalars, and how many statements target a group name
+directly (e.g. `MOVE FUNCTION CURRENT-DATE TO WS-CURRENT-DATE-DATA`,
+already found once during N17). Result: 76/581 fields (13.1%) are group
+headers, and 47/1690 DATA_DEPENDENCY facts (2.8%) target one directly.
+CMIR v0.1's `var_decl`/`array_decl` are scalar-only - there is no
+composite/record type in the grammar at all, so none of these 76 group
+declarations or their direct-target statements can be represented by
+N19's already-specified delta.
+
+**Interpretation applied (source evidence -> conservative choice):**
+this needs an actual composite-type design (nested named fields +
+byte-level group-MOVE semantics) that is materially bigger than a single
+new leaf production, and is not something to design under time pressure
+inside N20. Added a sixth deferred category, `GROUP_LEVEL_COMPOSITE_NOT_MODELED`,
+to the existing OPEN-marker mechanism (both `CMIR_DAG_EXTENSION_DELTA.md`
+and `cmir_dag_extension_grammar.json` updated - N19 itself stays CLOSED,
+this is an amendment to its artifact, disclosed here, matching the same
+pattern as D004's retroactive N12 fix). N20 proceeds to map the 505/581
+scalar fields now; the 76 group fields become explicit OPEN items, not
+silently skipped.

@@ -64,6 +64,19 @@ though `perform_para` can already reference one by name)
   builds real STRING support. UNSTRING needs no entry - verified 0
   occurrences in this codebase (N08's feature scan already confirmed
   this; re-verified here, not assumed).
+- **Group-level (composite) fields and statements that target them
+  directly** - found during N20, not N19 (see DECISION_LOG D006):
+  `var_decl`/`array_decl` are scalar-only (DECIMAL or STRING, no nested
+  record type exists in v0.1's grammar at all). 76/581 real
+  WORKING-STORAGE fields (13.1%) are group headers with no PIC clause,
+  and 47 DATA_DEPENDENCY facts (2.8%) have a group name as their direct
+  MOVE/COMPUTE target (e.g. `MOVE FUNCTION CURRENT-DATE TO
+  WS-CURRENT-DATE-DATA`, confirmed in N17). This is a materially bigger
+  gap than anything else on this list - it needs an actual composite/
+  record type design (nested named fields + byte-level group-MOVE
+  semantics), not just a new leaf production - deliberately NOT
+  attempted here. Emit `OPEN "GROUP_LEVEL_COMPOSITE_NOT_MODELED"` for
+  any declaration or statement that involves a group-level field.
 
 ## Versioning decision (recorded per DECISION_LOG D005)
 

@@ -25,7 +25,11 @@
     {"reason_code": "REDEFINES_ALIASING_NOT_MODELED", "covers": ["writes through a REDEFINES target"],
      "justified_by": "N16: 30 DATA_DECLARATION facts AMBIGUOUS due to REDEFINES"},
     {"reason_code": "STRING_COARSE_NOT_MODELED", "covers": ["STRING"],
-     "justified_by": "N12/N16: coarse (undifferentiated use/def) extraction only; UNSTRING has 0 occurrences, verified, no entry needed"}
+     "justified_by": "N12/N16: coarse (undifferentiated use/def) extraction only; UNSTRING has 0 occurrences, verified, no entry needed"},
+    {"reason_code": "GROUP_LEVEL_COMPOSITE_NOT_MODELED", "covers": ["group-level (no-PIC) field declarations", "statements whose def target is a group name"],
+     "justified_by": "N20 (found here, not N19 - see DECISION_LOG D006): 76/581 real WORKING-STORAGE fields (13.1%) are group headers; CMIR var_decl/array_decl are scalar-only, no composite/record type exists; 47 DATA_DEPENDENCY facts (2.8%) target a group name directly. Needs a real composite-type design, deliberately deferred."},
+    {"reason_code": "STRING_ARRAY_NOT_IN_GRAMMAR", "covers": ["a STRING field with OCCURS"],
+     "justified_by": "N20: 1 real field is a STRING with OCCURS; CMIR's array_decl production is DECIMAL-only per v0.1's actual grammar (verified, not assumed) - not anticipated by N19, added here as a new deferred category"}
   ],
   "versioning_decision": "see DECISION_LOG.md D005 - this is an informal superset kept separate from CMIR v0.1's frozen files; whether emitted .cmir text bumps CMIR_VERSION to 0.2 is deferred to N31"
 }
