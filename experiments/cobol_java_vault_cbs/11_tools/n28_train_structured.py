@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""N28 (continued) - training loop for StructuredSRSM over the rendered
+N26/N28 corpus.
+
+Scope of THIS pass, disclosed: trains the classification heads
+(decision, operation, condition_operator) via multi-task loss,
+normalized by active-task count per example (F01/F02), no scheduled
+sampling (F03). Pointer heads (source/target/control_target operand
+selection) are NOT yet wired into the loss here - implementing them
+requires locating each candidate symbol's exact token position in the
+rendered input, a separate, more involved step deferred to a follow-up
+pass so this one can be verified small first, per the user's explicit
+"implement carefully, verify in small steps" instruction.
+
+Also discloses a real corpus gap found while building this: N26's
+positive-example builders only used `cmir_node != OPEN` entries from
+N21/N22/N23, so EVERY example in the corpus has decision=ACCEPT or
+decision=CORRECT - none has decision=OPEN. The OPEN class in
+decision_head's vocabulary is therefore never actually trained on by
+real examples in this pass. Recorded as a follow-up for N26, not
+silently worked around here.
+"""
+import json
+import random
+import sys
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+
+sys.path.insert(0, str(Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL")))
+sys.path.insert(0, str(Path(__file__).parent))
+
+from config_presets import SRSMConfigPresets  # noqa: E402
+from tokenizer_utils import SimpleTokenizer  # noqa: E402
+from optimizer import configure_optimizers  # noqa: E402
+from n28_structured_srsm_model import (  # noqa: E402
+    StructuredSRSM, DECISION_VOCAB, OPERATION_VOCAB, CONDITION_OP_VOCAB,
+)
+
+FACT_GRAPH = Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/14_autonomous_78dag/FACT_GRAPH")
+CORPUS_PATH = FACT_GRAPH / "N28_rendered_corpus.jsonl"
+OUT = FACT_GRAPH / "N28_training_smoke_result.json"
+
+import string as _string  # noqa: E402
+
+DECISION_IDX = {v: i for i, v in enumerate(DECISION_VOCAB)}
+OPERATION_IDX = {v: i for i, v in enumerate(OPERATION_VOCAB)}
+CONDOP_IDX = {v: i for i, v in enumerate(CONDITION_OP_VOCAB)}
+
+
+def build_vocab(texts):
+    pool = "".join(texts) + "<COBOL></COBOL><LOCAL_FACTS></LOCAL_FACTS><DECIDE>"
+    pool += _string.ascii_letters + _string.digits + _string.punctuation + " \n\t"
+    vocab = sorted(set(pool))
+    return SimpleTokenizer(vocab)
+
+
+def load_corpus():
+    examples = []
+    for line in open(CORPUS_PATH, encoding="utf-8"):
+        examples.append(json.loads(line))
+    return examples
+
+
+def example_labels(ex):
+    labels = {}
+    if ex.get("decision") in DECISION_IDX:
+        labels["decision"] = DECISION_IDX[ex["decision"]]
+    if ex.get("operation") in OPERATION_IDX:
+        labels["operation"] = OPERATION_IDX[ex["operation"]]
+    if ex.get("condition_operator") in CONDOP_IDX:
+        labels["condition_operator"] = CONDOP_IDX[ex["condition_operator"]]
+    return labels
+
+
+def training_step(model, optimizer, tokenizer, ex, max_len=2000):
+    text = ex["rendered_input"]
+    if len(text) > max_len:
+        return None  # skip pathologically long ones in this smoke pass, disclosed via skipped_count
+    ids = tokenizer.encode(text)
+    input_ids = torch.tensor([ids], dtype=torch.long)
+    decide_position = len(ids) - 1  # <DECIDE> is always the last rendered token
+
+    labels = example_labels(ex)
+    if not labels:
+        return None
+
+    optimizer.zero_grad()
+    outputs, _ = model(input_ids, decide_position)
+    losses = []
+    if "decision" in labels:
+        losses.append(F.cross_entropy(outputs["decision_logits"].unsqueeze(0),
+                                        torch.tensor([labels["decision"]])))
+    if "operation" in labels:
+        losses.append(F.cross_entropy(outputs["operation_logits"].unsqueeze(0),
+                                        torch.tensor([labels["operation"]])))
+    if "condition_operator" in labels:
+        losses.append(F.cross_entropy(outputs["condition_operator_logits"].unsqueeze(0),
+                                        torch.tensor([labels["condition_operator"]])))
+    loss = sum(losses) / len(losses)  # F01: normalized by active-task count
+    loss.backward()
+    optimizer.step()
+    return loss.item()
+
+
+def main():
+    import os
+    examples = load_corpus()
+    rng = random.Random(20260927)
+    rng.shuffle(examples)
+    n_smoke = int(os.environ.get("N28_SMOKE_N", "50"))
+    max_len_env = int(os.environ.get("N28_MAX_LEN", "2000"))
+    examples = [e for e in examples if len(e["rendered_input"]) <= max_len_env]
+    smoke_set = examples[:n_smoke]  # small, verified-first subset per the user's instruction
+    print(f"smoke_set_size={len(smoke_set)} max_len={max_len_env}", flush=True)
+
+    tokenizer = build_vocab([ex["rendered_input"] for ex in smoke_set])
+    config = SRSMConfigPresets.tiny()
+    model = StructuredSRSM(config, tokenizer.vocab_size)
+    for block in model.model.blocks:
+        block.attention.normalization = "softmax"
+    optimizer = configure_optimizers(model, learning_rate=1e-3, weight_decay=0.0, betas=(0.9, 0.95))
+
+    losses = []
+    skipped = 0
+    n_epochs = int(__import__("os").environ.get("N28_EPOCHS", "3"))
+    for epoch in range(n_epochs):
+        epoch_losses = []
+        for i, ex in enumerate(smoke_set):
+            loss = training_step(model, optimizer, tokenizer, ex, max_len=max_len_env)
+            if loss is None:
+                skipped += 1
+                continue
+            epoch_losses.append(loss)
+            print(f"  epoch={epoch} ex={i} loss={loss:.4f}", flush=True)
+        losses.append(sum(epoch_losses) / len(epoch_losses) if epoch_losses else None)
+        print(f"epoch={epoch} mean_loss={losses[-1]}", flush=True)
+
+    result = {
+        "node": "N28-train-smoke",
+        "smoke_set_size": len(smoke_set),
+        "epochs": n_epochs,
+        "epoch_mean_losses": losses,
+        "loss_decreased": losses[0] is not None and losses[-1] is not None and losses[-1] < losses[0],
+        "skipped_per_epoch": skipped // n_epochs,
+        "scope_note": ("classification heads (decision/operation/condition_operator) only - pointer heads "
+                        "NOT yet trained in this pass, disclosed as a follow-up. All corpus examples have "
+                        "decision=ACCEPT/CORRECT, none OPEN - the OPEN class is untrained in this pass, a "
+                        "real N26 corpus gap, disclosed not hidden."),
+    }
+    json.dump(result, open(OUT, "w", encoding="utf-8"), indent=2)
+    print(json.dumps(result, indent=2))
+    print("wrote:", OUT)
+
+
+if __name__ == "__main__":
+    main()
