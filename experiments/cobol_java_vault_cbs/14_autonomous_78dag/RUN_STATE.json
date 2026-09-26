@@ -261,15 +261,18 @@
       ],
       "phase": "C",
       "critical_gate": false,
-      "status": "PENDING",
-      "attempt_count": 0,
-      "start_time": null,
-      "end_time": null,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T05:38:35.718276+00:00",
+      "end_time": "2026-09-26T05:41:09.243747+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "11_tools/n13_semantic_fact_schema.py",
+        "14_autonomous_78dag/FACT_GRAPH/N13_unified_semantic_facts.json"
+      ]
     },
     "N14": {
       "id": "N14",
@@ -1508,5 +1511,5 @@
       "artifact_paths": []
     }
   },
-  "last_updated": "2026-09-26T04:02:34.312457+00:00"
+  "last_updated": "2026-09-26T05:41:09.243747+00:00"
 }
