@@ -115,6 +115,35 @@ def positive_from_n23(program, para, stmt, src_ids, seq):
 OPERATION_FROM_VERB = {"MOVE": "MOVE", "COMPUTE": "COMPUTE", "ADD": "ADD",
                        "SUBTRACT": "SUB", "MULTIPLY": "MUL", "DIVIDE": "DIV"}
 
+SPLIT_SEED = 20260927
+SPLIT_TARGET_FRACTION = {"train": 0.70, "validation": 0.15, "test": 0.15}
+
+
+def assign_program_splits(programs_with_counts):
+    """Program-LEVEL split (never statement-level) so no two statements
+    from the same COBOL program can land in different splits - avoids
+    leaking near-duplicate paragraph context between train and eval,
+    the same discipline B0-B3.2 used (splitting by whole synthetic
+    pair/program, never by individual token). Deterministic greedy
+    bin-packing by descending size, fixed seed only for tie-breaking
+    among equal-size programs (24 programs have few/no exact ties in
+    practice, but seeded for reproducibility regardless)."""
+    rng = random.Random(SPLIT_SEED)
+    items = list(programs_with_counts.items())
+    rng.shuffle(items)  # tie-break order for equal counts
+    items.sort(key=lambda kv: -kv[1])
+    totals = sum(c for _, c in items)
+    targets = {k: v * totals for k, v in SPLIT_TARGET_FRACTION.items()}
+    current = {"train": 0.0, "validation": 0.0, "test": 0.0}
+    assignment = {}
+    for prog, count in items:
+        # assign to whichever split is furthest below its target share
+        deficit = {k: targets[k] - current[k] for k in current}
+        best = max(deficit, key=deficit.get)
+        assignment[prog] = best
+        current[best] += count
+    return assignment, current
+
 
 def open_from_n21(program, para, stmt, src_ids, seq):
     seq[0] += 1
@@ -207,6 +236,26 @@ def main():
     negatives = [n for n in (make_operand_reversal_negative(p, seq) for p in sampled) if n]
 
     all_examples = positives + open_examples + negatives
+
+    # Program-LEVEL train/val/test split (N29 prerequisite, added after
+    # discovering N26/N28 had no held-out split at all - every number
+    # reported for N28 so far was training loss, not a generalization
+    # measure). Negatives inherit their POSITIVE twin's split (not an
+    # independent random assignment) - a negative and its positive share
+    # the same underlying statement/paragraph, so splitting them apart
+    # would leak the paragraph across train/eval exactly as much as
+    # splitting by statement would.
+    counts_by_program = {}
+    for ex in positives + open_examples:
+        counts_by_program[ex["source_path"]] = counts_by_program.get(ex["source_path"], 0) + 1
+    program_split, split_totals = assign_program_splits(counts_by_program)
+    for ex in positives + open_examples:
+        ex["split"] = program_split[ex["source_path"]]
+    positive_by_id = {p["example_id"]: p for p in positives}
+    for neg in negatives:
+        src_pos = positive_by_id.get(neg["corrupted_from_example_id"])
+        neg["split"] = src_pos["split"] if src_pos else program_split[neg["source_path"]]
+
     with open(OUT, "w", encoding="utf-8") as f:
         for ex in all_examples:
             f.write(json.dumps(ex) + "\n")
@@ -215,10 +264,12 @@ def main():
     by_family = {}
     by_decision = {}
     open_reason_counts = {}
+    by_split = {}
     for ex in all_examples:
         by_origin[ex["reference_origin"]] = by_origin.get(ex["reference_origin"], 0) + 1
         by_family[ex["construct_family"]] = by_family.get(ex["construct_family"], 0) + 1
         by_decision[ex["decision"]] = by_decision.get(ex["decision"], 0) + 1
+        by_split[ex["split"]] = by_split.get(ex["split"], 0) + 1
         if ex.get("open_reason"):
             open_reason_counts[ex["open_reason"]] = open_reason_counts.get(ex["open_reason"], 0) + 1
 
@@ -232,16 +283,19 @@ def main():
         "by_construct_family": by_family,
         "by_decision": by_decision,
         "open_reason_counts": open_reason_counts,
+        "by_split": by_split,
+        "program_split_assignment": program_split,
         "negative_corruption_types_implemented": ["OPERAND_REVERSAL"],
         "negative_corruption_types_not_yet_implemented": [
             "WRONG_OPCODE", "WRONG_TARGET", "WRONG_SOURCE", "WRONG_CONDITION",
             "MISSING_OPERATION", "INVALID_SYMBOL", "WRONG_CONTROL_TARGET"],
-        "acceptance": (f"CLOSED (partial corpus, second pass) - {len(positives)} verified ACCEPT/CORRECT "
-                       f"positives from N21/N22/N23, {len(open_examples)} real decision=OPEN examples "
-                       f"(from N21/N23's own unresolved-mapping records, N22 contributed 0 since its "
-                       f"open_reason_counts is empty), {len(negatives)} mechanical OPERAND_REVERSAL "
-                       f"negatives from a {NEGATIVE_SAMPLE_FRACTION:.0%} sample of eligible positives. "
-                       f"7/8 negative corruption types still NOT_YET_IMPLEMENTED, disclosed not silently "
+        "acceptance": (f"CLOSED (third pass: added program-level train/val/test split) - {len(positives)} "
+                       f"verified ACCEPT/CORRECT positives from N21/N22/N23, {len(open_examples)} real "
+                       f"decision=OPEN examples, {len(negatives)} mechanical OPERAND_REVERSAL negatives. "
+                       f"Split by SOURCE PROGRAM (never by statement) so no COBOL program's statements "
+                       f"appear in more than one split - by_split={by_split}, target was "
+                       f"{SPLIT_TARGET_FRACTION}. Negatives inherit their positive twin's split. 7/8 "
+                       f"negative corruption types still NOT_YET_IMPLEMENTED, disclosed not silently "
                        f"skipped."),
     }
     json.dump(summary, open(OUT_SUMMARY, "w", encoding="utf-8"), indent=2)

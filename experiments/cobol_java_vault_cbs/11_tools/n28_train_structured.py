@@ -157,6 +157,15 @@ def main():
     import os
     torch.manual_seed(20260927)  # fixed seed for reproducible model init, matching this trials established discipline
     examples = load_corpus()
+    # N26's program-level train/val/test split (added after discovering
+    # N28 had been training on the WHOLE corpus with no held-out data -
+    # every prior "mean_loss" number was training loss only, not a
+    # generalization measure). This script trains on split=="train"
+    # ONLY; N29 evaluates on validation/test separately.
+    n_before_split = len(examples)
+    examples = [e for e in examples if e.get("split") == "train"]
+    print(f"train-split filter: {n_before_split} -> {len(examples)} examples "
+          f"(validation/test held out for N29)", flush=True)
     rng = random.Random(20260927)
     rng.shuffle(examples)
     n_smoke = int(os.environ.get("N28_SMOKE_N", "50"))

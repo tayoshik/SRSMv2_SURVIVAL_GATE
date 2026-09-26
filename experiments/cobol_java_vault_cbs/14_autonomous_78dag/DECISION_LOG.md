@@ -541,3 +541,54 @@ full pre-registered metric tables today; N29 is the concrete next step
 that unblocks RESEARCH-DOE-01 specifically. Added H1-H5 and H-IR1-H-IR4
 to `EVIDENCE_REGISTRY.jsonl` as HYPOTHESIS entries, each pointing at the
 RESEARCH-DOE scenario and DAG node(s) that will resolve it.
+
+---
+
+## D017 — 2026-09-27 — N26 had no train/val/test split; N28's prior training used the whole corpus (autonomous, bounded, found while starting N29)
+
+**Context:** Starting N29 (Structured Semantic Generalization
+Evaluation - the next runnable node, and the concrete blocker for
+RESEARCH-DOE-01 per D016), checked what data N29 would evaluate on.
+Found that `N26_teacher_corpus.jsonl` had no `split` field at all - every
+N28 training run so far (including the 1059-example/1-epoch scale-up in
+D014) trained on examples drawn from the WHOLE corpus with no held-out
+data. Those runs' "mean_loss" numbers remain valid as TRAINING-loss/
+can-it-train-without-diverging checks (which is all CLM-N28-TRAIN-001
+ever claimed), but there was no way to measure genuine generalization,
+and RESEARCH-DOE-01's pre-registered gate explicitly needs a genuine
+held-out test split.
+
+**Action taken:** added a program-LEVEL train/validation/test split to
+`n26_teacher_corpus_builder.py` (`assign_program_splits()`) - split by
+WHOLE SOURCE PROGRAM (24 programs), never by individual statement, so no
+COBOL program's statements can appear in more than one split (the same
+discipline B0-B3.2 used, splitting by whole synthetic pair rather than
+by token). Deterministic greedy bin-packing by descending program size
+against a 70/15/15 target, fixed seed for reproducibility. Negatives
+inherit their positive twin's split (they share the same underlying
+statement, so splitting them apart would leak exactly as much as
+splitting by statement). Result: train=1632 (70.0%), validation=357
+(15.3%), test=342 (14.7%) of 2331 total - close to target.
+
+Updated `n28_train_structured.py`'s `main()` to filter to
+`split=="train"` only before building the smoke_set/vocabulary (disclosed
+via a printed line: "train-split filter: 2331 -> 1632 examples").
+Started a fresh training run on the corrected, leak-free train split
+(581 train examples with rendered_input<=1500 chars, 5 epochs) - the
+old checkpoint safely does not collide, since its recorded
+`smoke_set_size` (1059, from the pre-split corpus) will not match the
+new run's, and the existing resume-mismatch check already handles this
+by starting fresh rather than silently resuming into the wrong data.
+
+Wrote `n29_structured_eval.py` (not yet run - waiting on the fresh
+training run) to evaluate the resulting checkpoint on the held-out
+validation/test splits: per-field accuracy (decision/operation/
+condition_operator/open_reason/error_type), source/target pointer
+accuracy, exact semantic tuple accuracy, ACCEPT/CORRECT/REJECT/OPEN
+confusion matrix, OPEN precision/recall, and FALSE_ACCEPT_RATE (known-
+incorrect/negative examples predicted ACCEPT / all known-incorrect
+examples) - exactly the metric set N29's DAG note specifies. Disclosed
+in the script itself: REJECT never appears in the corpus (structurally
+zero row/column, not a bug); control_target_accuracy is N/A (no such
+field exists in N26 yet); error_type has only 1 of 8 designed classes
+implemented.
