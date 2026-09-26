@@ -193,3 +193,30 @@ command to `dag78_ledger.py` to register the new node into the
 already-running `RUN_STATE.json`/`NODE_LEDGER.jsonl` without disturbing
 any of the 20 already-CLOSED nodes' recorded history - verified N24B
 correctly shows as gated (not runnable) until N24 closes.
+
+---
+
+## D008 — 2026-09-26 — N22 found CMIR has no compound-condition support; extended via delta (autonomous, bounded)
+
+**Context:** Before implementing N22 (IF/EVALUATE Mapper), checked
+whether real IF conditions ever combine relational tests with AND/OR
+(CMIR v0.1's `cond` grammar only supports a single relop-pair or an
+88-level test). Verified by grep: real conditions use AND/OR at least
+29 times, one parenthesized, none with 3+ chained operators.
+
+**Interpretation applied (bounded autonomous extension, not escalated
+to the user):** unlike D006/D007's composite-type gap - which needed an
+actual type-system redesign and a new dedicated node - a compound
+condition is a small, self-contained grammar addition in the same shape
+as N19's original delta (new leaf productions justified by a specific
+finding, recursive on the existing `cond` production, no redesign of
+anything else). Added `and_cond`/`or_cond`/`not_cond` to
+`CMIR_DAG_EXTENSION_DELTA.md` and `cmir_dag_extension_grammar.json`
+(simple binary recursion, not general precedence-climbing, since no 3+
+chain was found in real source). Proceeding to implement N22 against
+this extended `cond` grammar without a separate user decision, since
+this is squarely within N19's own established "extend via delta,
+disclose, don't touch frozen v0.1" pattern already used three times
+(D005 for the original delta, and implicitly for every new production
+N19 itself specified) rather than a new architectural category like the
+composite-type gap.

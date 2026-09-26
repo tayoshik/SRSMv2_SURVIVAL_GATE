@@ -17,7 +17,9 @@
     {"name": "return_stmt", "grammar": "\"RETURN\"",
      "justified_by": "GOBACK (return to caller) is not a synonym for STOP RUN once inter-program CALL exists"},
     {"name": "var_decl.redefines_suffix", "grammar": "(\"REDEFINES\" NAME)?",
-     "justified_by": "N09: 3 real REDEFINES fields; N16 classified AMBIGUOUS, declaration still must be representable"}
+     "justified_by": "N09: 3 real REDEFINES fields; N16 classified AMBIGUOUS, declaration still must be representable"},
+    {"name": "and_cond / or_cond / not_cond", "grammar": "\"AND_COND\" cond cond | \"OR_COND\" cond cond | \"NOT_COND\" cond (recursive on cond)",
+     "justified_by": "N22: v0.1's cond grammar has no compound-condition support; real IF conditions use AND/OR ~29+ times, verified by grep, one parenthesized case, no 3+ chains found - simple binary recursion suffices"}
   ],
   "deferred_via_open_node": [
     {"reason_code": "FILE_IO_NOT_MODELED", "covers": ["OPEN", "READ", "WRITE", "CLOSE", "START", "DELETE", "REWRITE"],
