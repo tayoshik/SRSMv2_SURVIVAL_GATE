@@ -525,15 +525,17 @@
       ],
       "phase": "E",
       "critical_gate": false,
-      "status": "RUNNING",
+      "status": "CLOSED",
       "attempt_count": 1,
       "start_time": "2026-09-26T12:13:56.841456+00:00",
-      "end_time": null,
+      "end_time": "2026-09-26T12:36:04.259893+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "14_autonomous_78dag/CMIR/N25_STRUCTURED_DECISION_SCHEMA.md"
+      ]
     },
     "N26": {
       "id": "N26",
@@ -1570,5 +1572,5 @@
       ]
     }
   },
-  "last_updated": "2026-09-26T12:13:56.841456+00:00"
+  "last_updated": "2026-09-26T12:36:04.259893+00:00"
 }
