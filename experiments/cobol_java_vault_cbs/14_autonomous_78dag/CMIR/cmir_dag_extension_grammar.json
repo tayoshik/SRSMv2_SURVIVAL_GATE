@@ -1,0 +1,31 @@
+{
+  "base_grammar": "CMIR v0.1, frozen, unchanged - 13_cmir/cmir_grammar.txt",
+  "reused_as_is": [
+    {"production": "var_decl (DECIMAL)", "note": "int_digits/dec_digits already both present; N20 must populate dec_digits from N09 PIC metadata instead of leaving it 0"},
+    {"production": "perform_para", "note": "PERFORM NAME already supported"},
+    {"production": "if_stmt", "note": "unchanged"},
+    {"production": "evaluate / evaluate_true", "note": "unchanged"},
+    {"production": "move / add / sub / mul / div / compute", "note": "unchanged"},
+    {"production": "open_node", "note": "existing OPEN NAME escape hatch, reused for all deferred constructs below - no grammar change"}
+  ],
+  "new_productions": [
+    {"name": "paragraph_def", "grammar": "\"PARAGRAPH\" NAME stmt* \"END_PARAGRAPH\"",
+     "justified_by": "N10: 157 real paragraphs, order-significant fall-through semantics"},
+    {"name": "goto_stmt", "grammar": "\"GOTO\" NAME", "justified_by": "N10/N11: 8 real single-target GOTOs"},
+    {"name": "call_program", "grammar": "\"CALL_PROGRAM\" STRLIT \"USING\" NAME*",
+     "justified_by": "N11/N15: 14 real CALL sites, all bound with 0 mismatches"},
+    {"name": "return_stmt", "grammar": "\"RETURN\"",
+     "justified_by": "GOBACK (return to caller) is not a synonym for STOP RUN once inter-program CALL exists"},
+    {"name": "var_decl.redefines_suffix", "grammar": "(\"REDEFINES\" NAME)?",
+     "justified_by": "N09: 3 real REDEFINES fields; N16 classified AMBIGUOUS, declaration still must be representable"}
+  ],
+  "deferred_via_open_node": [
+    {"reason_code": "FILE_IO_NOT_MODELED", "covers": ["OPEN", "READ", "WRITE", "CLOSE", "START", "DELETE", "REWRITE"],
+     "justified_by": "N16: 6/6 FILE_DEPENDENCY facts UNSUPPORTED"},
+    {"reason_code": "REDEFINES_ALIASING_NOT_MODELED", "covers": ["writes through a REDEFINES target"],
+     "justified_by": "N16: 30 DATA_DECLARATION facts AMBIGUOUS due to REDEFINES"},
+    {"reason_code": "STRING_COARSE_NOT_MODELED", "covers": ["STRING"],
+     "justified_by": "N12/N16: coarse (undifferentiated use/def) extraction only; UNSTRING has 0 occurrences, verified, no entry needed"}
+  ],
+  "versioning_decision": "see DECISION_LOG.md D005 - this is an informal superset kept separate from CMIR v0.1's frozen files; whether emitted .cmir text bumps CMIR_VERSION to 0.2 is deferred to N31"
+}

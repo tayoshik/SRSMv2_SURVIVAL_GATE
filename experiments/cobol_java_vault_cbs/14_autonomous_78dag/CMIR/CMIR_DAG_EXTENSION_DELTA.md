@@ -1,0 +1,78 @@
+# CMIR DAG Extension Delta (N19)
+
+**CMIR v0.1 (`13_cmir/CMIR_V0_1_SPEC.md`, `13_cmir/cmir_grammar.txt`,
+`11_tools/cmir_parser.py`, `11_tools/cmir_to_java.py`) is frozen and
+NOT modified by this node or any later node in this program.** Its own
+header says so explicitly ("Status: frozen for Bootstrap Step B3. Do
+not extend this grammar beyond what dataset_b2 requires... New syntax
+needs are recorded as OPEN, not silently added"), and Steps
+B3/B3.1/B3.2's already-committed, already-reported results depend on
+that exact frozen grammar/parser/emitter never changing underneath them.
+
+This document is the DELTA needed for real-program straight conversion,
+kept as a separate, clearly-versioned artifact under this DAG's own
+directory. Every addition below is justified by a specific N07-N18
+finding, not invented speculatively.
+
+## What v0.1 already covers, verified by reading its actual grammar (not assumed)
+
+- **Fractional decimals**: `var_decl ::= "VAR" NAME "DECIMAL" INT INT
+  (SIGNED|UNSIGNED) init?` already has two INT fields (int_digits,
+  dec_digits) and `DECIMAL` literals - **PIC S9(n)V9(m) needs no grammar
+  extension at all**, only N20's mapper needs to populate both INT
+  fields from N09's already-extracted PIC metadata instead of leaving
+  the second one at 0. (OPEN-N08-005 is resolved by USING v0.1 as-is,
+  not by extending it.)
+- **PERFORM of a named paragraph**: `perform_para ::= "PERFORM" NAME`
+  already exists.
+- **IF/EVALUATE/EVALUATE_TRUE/arithmetic/arrays/88-levels**: already
+  fully specified and already exercised by 100/100 infrastructure
+  validation in Step B3.
+- **A generic escape-hatch node**: `open_node ::= "OPEN" NAME` already
+  exists - this is exactly the mechanism used below for constructs
+  Phase D chooses not to model yet, with no grammar change required.
+
+## What is genuinely missing (verified: `program ::= decl* stmt* "END_PROGRAM"`
+has no way to define a NAMED paragraph's own statement list, even
+though `perform_para` can already reference one by name)
+
+| New production | Grammar | Justified by |
+|---|---|---|
+| `paragraph_def` | `"PARAGRAPH" NAME stmt* "END_PARAGRAPH"` | N10: 157 real paragraphs across 25 programs, including the synthetic `(IMPLICIT-MAIN)` pre-first-paragraph block N10 had to introduce. Paragraph ORDER in the emitted list is significant: absent an explicit PERFORM/GOTO/GOBACK/STOP redirecting control, execution falls through to the NEXT `paragraph_def` in program order (matches N10's verified fall-through semantics exactly - no new "FALLTHROUGH" node needed, it is implicit in sequence). |
+| `goto_stmt` | `"GOTO" NAME` | N10/N11: 8 real GOTO occurrences, all single-target, all to a `-EXIT` idiom paragraph. |
+| `call_program` | `"CALL_PROGRAM" STRLIT "USING" NAME*` | N11/N15: 14 real inter-program CALL sites, all literal-string targets, all now bound positionally to callee LINKAGE parameters with 0 mismatches. |
+| `return_stmt` | `"RETURN"` (distinct from existing `"STOP"`) | Real programs overwhelmingly end with `GOBACK` (return to caller), not `STOP RUN` (terminate the whole process) - these are NOT synonyms once inter-program CALL exists (v0.1's dataset never called between programs, so `STOP` alone was sufficient; it no longer is). Per design principle 5 (no synonyms), this is a new, distinct node, not a reuse of `STOP`. |
+| `redefines` suffix on `var_decl` | append `("REDEFINES" NAME)?` | N09: 3 real REDEFINES fields (N16: classified AMBIGUOUS - aliasing semantics deferred, but the DECLARATION itself must still be representable so N20 does not have to silently drop the field). |
+
+## What is deferred via the EXISTING `open_node` escape hatch (no grammar change)
+
+- File I/O statement semantics (`OPEN`/`READ`/`WRITE`/`CLOSE`/`START`/
+  `DELETE`/`REWRITE` as COBOL statements - not to be confused with
+  CMIR's own unrelated `open_node ::= "OPEN" NAME` marker, which reuses
+  the keyword coincidentally). N16 classified all 6 FILE_DEPENDENCY
+  facts UNSUPPORTED for exactly this reason. Represented for now as
+  `OPEN "FILE_IO_NOT_MODELED"` wherever one of these statements would
+  otherwise need a CMIR node - explicit, never silently dropped.
+- REDEFINES storage-aliasing *semantics* (the declaration is now
+  representable per above, but no mapper reasons about what writing
+  through the alias does to the base field yet) - `OPEN
+  "REDEFINES_ALIASING_NOT_MODELED"` at any statement that writes through
+  a REDEFINES target, until a later node addresses it.
+- STRING statement fine-grained semantics (N12/N16 already flagged this
+  "coarse") - emit `OPEN "STRING_COARSE_NOT_MODELED"` rather than a
+  best-effort CMIR STRING node, until N21 (or a dedicated follow-up)
+  builds real STRING support. UNSTRING needs no entry - verified 0
+  occurrences in this codebase (N08's feature scan already confirmed
+  this; re-verified here, not assumed).
+
+## Versioning decision (recorded per DECISION_LOG D005)
+
+This delta is informally "CMIR v0.1 + DAG extensions," not a bumped
+`CMIR_VERSION` header inside actual `.cmir` text yet - no `.cmir` file
+has been emitted by this program (that starts at N31/N32). When N31
+first emits real straight-conversion CMIR text, it must decide whether
+to bump the `CMIR_VERSION` line to `0.2` (marking these additions in the
+text format itself) or keep `0.1` and treat the additions as this
+program's own private superset. That choice is deferred to N31, not
+made here - N19's job is only to specify what the additions ARE, not
+how the eventual text format announces them.

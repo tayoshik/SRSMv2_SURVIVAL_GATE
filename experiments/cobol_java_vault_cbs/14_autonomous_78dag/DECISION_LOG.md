@@ -103,3 +103,31 @@ affects which tokens get excluded from clause captures, not which
 statements are recognized). Their DAG node status remains CLOSED; this
 entry is the disclosure required for that regeneration, per instructions
 - not a silent retroactive change.
+
+---
+
+## D005 — 2026-09-26 — CMIR extended via a separate delta document, not by modifying the frozen v0.1 files
+
+**Context:** N19 (CMIR Straight-Conversion Schema) needs to reuse CMIR
+v0.1 for real-program conversion, but `13_cmir/CMIR_V0_1_SPEC.md` itself
+says "Status: frozen for Bootstrap Step B3. Do not extend this grammar
+beyond what dataset_b2 requires." Steps B3/B3.1/B3.2's already-committed
+results depend on that exact grammar/parser/emitter never changing.
+
+**Interpretation applied (source evidence -> conservative choice, no
+user question needed - this is a standard "how do I extend a frozen
+interface" situation with an obvious safe answer, not a reversal of a
+hard prohibition the way the REGDCHK0 question was):** treat CMIR v0.1
+as a base to build a versioned superset on top of, in a new location
+(`14_autonomous_78dag/CMIR/CMIR_DAG_EXTENSION_DELTA.md` and
+`cmir_dag_extension_grammar.json`), never touching
+`13_cmir/CMIR_V0_1_SPEC.md`, `cmir_grammar.txt`, `cmir_parser.py`, or
+`cmir_to_java.py`. Verified by actually reading v0.1's real grammar
+first (not assumed): several needs turned out to already be covered
+(fractional decimals, PERFORM-by-name, an existing OPEN escape hatch),
+narrowing the real delta to five new productions (paragraph_def,
+goto_stmt, call_program, return_stmt, a REDEFINES suffix on var_decl)
+plus three deferred-via-OPEN-marker categories (file I/O, REDEFINES
+aliasing semantics, STRING). Whether emitted `.cmir` text eventually
+bumps `CMIR_VERSION` to `0.2` is left to N31 (the first node that will
+actually emit real `.cmir` text), not decided here.
