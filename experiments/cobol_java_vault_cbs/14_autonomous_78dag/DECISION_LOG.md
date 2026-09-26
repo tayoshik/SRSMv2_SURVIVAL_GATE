@@ -442,3 +442,41 @@ heads under single-example (batch=1) SGD, or the residual 12
 conflicting-duplicate example groups disclosed in D012, not yet
 root-caused further. Recorded as a known, disclosed characteristic of
 production-scale training, not claimed as fully resolved.
+
+---
+
+## D015 — 2026-09-27 — User's interim report cross-checked against real registry/ledger state; 6 cited claim IDs formalized, 1 node-count discrepancy found (autonomous, bounded)
+
+**Context:** The user shared a full Japanese-language interim report
+(「COBOL→Straight Java 高信頼移行研究 中間報告書」) summarizing the
+research to date. Per this trial's own established discipline (verify
+against real artifacts before trusting any number, including numbers I
+myself am implicitly responsible for since I authored the underlying
+work), checked the report's specific quantitative claims against the
+actual `NODE_LEDGER`/DAG status and `EVIDENCE_REGISTRY.jsonl` rather than
+accepting them at face value.
+
+**Found:**
+1. The report's "26/79 nodes CLOSED" does not match the actual ledger
+   state at the time of the check: **28 CLOSED, 1 PARTIAL (N28), 50
+   PENDING** (79 total). Reported to the user as a correction.
+2. Section 36 of the report cites 7 claim IDs as if they were entries in
+   the formal evidence registry. Checking `EVIDENCE_REGISTRY.jsonl`
+   directly, only `CLM-SRSM-SF-001` actually existed there.
+   `CLM-B32-LONGSER-001`, `CLM-B32-SRSM-001`, `CLM-N21-FUNC-001`,
+   `CLM-N21-FUNC-002`, `CLM-N25-STRUCT-001`, and `CLM-N28-TRAIN-001` were
+   accurate narratives already substantiated elsewhere (D011, D012, D014,
+   N28's ledger notes) but had never been promoted to their own
+   registered claim.
+
+**Action taken:** rather than just flagging the gap, formalized all 6
+missing claims into `EVIDENCE_REGISTRY.jsonl`/`.md` using the exact IDs
+and scope the report already established, each citing its real
+supporting evidence (D011 for the FUNCTION bug pair, the 3-model B3.2
+comparison for the SRSM-specificity claim, the current N26 corpus
+composition for the structured-interface claim, D014's 1059-example
+pass for the training-at-scale claim - explicitly marked `OBSERVED`, not
+`VERIFIED`, since no acceptance gate/threshold has been defined for
+that metric yet). This makes the report's own citations verifiable
+against the real registry going forward, rather than leaving them as
+prose-only claims that happen to be true.
