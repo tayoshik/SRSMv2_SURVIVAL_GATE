@@ -321,3 +321,51 @@ while-loop with no `VARYING` clause at all) - v0.1's grammar only has
 added `perform_until ::= "PERFORM_UNTIL" cond stmt* "END_PERFORM"` to
 the CMIR delta documents. A small, self-contained addition, not escalated
 to the user - same category as D008, not D006/D007.
+
+---
+
+## D012 — 2026-09-27 — N28 loss spikes traced to a real missing-segment bug in the N28 renderer, not model instability (autonomous, bounded)
+
+**Context:** After extending N26 with 80 real `decision=OPEN` examples
+(fixing the disclosed 0-OPEN-examples gap) and re-running N28's training
+smoke test, per-example losses spiked as high as 29.0 on specific
+examples in specific epochs, while most examples stayed under 0.05. The
+temptation was to attribute this to normal small-dataset/high-LR SGD
+noise (as an earlier, smaller spike had correctly been diagnosed as
+seed-initialization variance, see the N28 ledger note). Before accepting
+that explanation, checked for a structural cause: searched the 2331
+rendered examples for byte-identical `rendered_input` text carrying
+contradictory labels. Found 67 such conflicting groups, e.g. a positive
+MOVE (decision=ACCEPT) and its OPERAND_REVERSAL negative twin (decision
+=CORRECT, per E03) rendering to the exact same text - an unanswerable
+question for any model, and the actual cause of the spikes.
+
+**Root cause:** N25's own schema (`N25_STRUCTURED_DECISION_SCHEMA.md`
+section 1 and its worked Example 3) specifies a `<CANDIDATE>` input
+segment carrying the specific proposed mapping under judgment
+(`operation=... source_operand=... target_operand=...`) - this is
+precisely the information that distinguishes a positive from its
+negative twin. `n28_render_corpus_inputs.py`'s `render_example()` never
+implemented this segment at all; it only ever rendered `<COBOL>`,
+`<LOCAL_FACTS>`, and `<DECIDE>`. This is a genuine bug against the
+project's own written design, not a data-granularity limitation and not
+model/architecture instability.
+
+**Action taken (bounded, in-scope engineering fix, not escalated):**
+added `candidate_line()` to `n28_render_corpus_inputs.py`, rendering
+`<CANDIDATE>` from `candidate_source_operand`/`candidate_target_operand`
+for negatives, or from the example's own `operation`/`source_operand`/
+`target_operand`/`condition_operator` for ACCEPT positives that have
+them; omitted (per the schema's own "optional") for OPEN examples and
+operand-less constructs (CONTROL_FLOW_LOOP, most file-I/O verbs).
+Conflicting-duplicate groups fell from 67 to 12 (of 2331 examples) after
+the fix; the residual 12 stem from genuine upstream N21/N23 fact-capture
+gaps (some OPEN/CONTROL_FLOW_LOOP entries record no distinguishing field
+at all in the mapper output itself) - disclosed in N28's ledger note as
+a follow-up, not silently patched here. Re-ran the training smoke test
+after the fix: loss trajectory is now a clean monotonic decrease
+(0.78→0.42→0.15→0.14→0.09) with no spikes, confirming the fix - not the
+model - was the fault. This bug-finding and fix is Claude Code's own
+deterministic engineering work; SRSM had no role in diagnosing or
+correcting it (consistent with every prior N19-N27 finding in this
+trial).

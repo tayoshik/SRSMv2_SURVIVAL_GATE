@@ -20,6 +20,21 @@ defined corruption - swap source/target on ADD/SUBTRACT/MULTIPLY/DIVIDE/
 MOVE, mirroring the real dividend/divisor bug Step B3 already caught
 once). Other corruption types (WRONG_OPCODE, WRONG_TARGET, etc.) are
 listed as NOT_YET_IMPLEMENTED, not silently skipped.
+
+OPEN examples (follow-up, added after N28's first training pass disclosed
+that the corpus had zero decision=OPEN examples): built from N21/N23's
+OWN real `cmir_node == "OPEN"` entries - these are genuine, verified
+determinations by the deterministic mapper that a specific construct
+falls into a known-unmodeled category, each with a real reason_code
+(GROUP_LEVEL_COMPOSITE_NOT_MODELED, STATEMENT_PARSE_FAILED,
+FILE_IO_NOT_MODELED - all three actually observed, none invented). This
+differs from the exclusion above: excluding OPEN entries from ACCEPT/
+CORRECT positives (the operation's specific operands were never
+resolved, so they cannot teach a resolved-operand target) is separate
+from using the OPEN determination ITSELF as a decision-class label,
+which is a true, verified fact. N22 contributed no OPEN examples because
+its own mapping is 100% (open_reason_counts == {}), consistent with the
+already-recorded N22 result - not a bug in this builder.
 """
 import json
 import random
@@ -97,6 +112,36 @@ def positive_from_n23(program, para, stmt, src_ids, seq):
     }
 
 
+OPERATION_FROM_VERB = {"MOVE": "MOVE", "COMPUTE": "COMPUTE", "ADD": "ADD",
+                       "SUBTRACT": "SUB", "MULTIPLY": "MUL", "DIVIDE": "DIV"}
+
+
+def open_from_n21(program, para, stmt, src_ids, seq):
+    seq[0] += 1
+    base = {
+        "example_id": f"EX-{seq[0]:06d}", "source_id": src_ids.get(program),
+        "reference_origin": "DETERMINISTIC_MAPPER", "construct_family": stmt.get("verb", "UNKNOWN"),
+        "reference_status": "VERIFIED", "source_path": program, "source_span": "UNAVAILABLE_AT_PARAGRAPH_GRANULARITY",
+        "paragraph": para, "decision": "OPEN", "open_reason": stmt["reason_code"],
+    }
+    op = OPERATION_FROM_VERB.get(stmt.get("verb"))
+    if op:
+        base["operation"] = op
+    if stmt.get("target"):
+        base["target_operand"] = stmt["target"]
+    return base
+
+
+def open_from_n23(program, para, stmt, src_ids, seq):
+    seq[0] += 1
+    return {
+        "example_id": f"EX-{seq[0]:06d}", "source_id": src_ids.get(program),
+        "reference_origin": "DETERMINISTIC_MAPPER", "construct_family": stmt.get("verb", "UNKNOWN"),
+        "reference_status": "VERIFIED", "source_path": program, "source_span": "UNAVAILABLE_AT_PARAGRAPH_GRANULARITY",
+        "paragraph": para, "decision": "OPEN", "open_reason": stmt["reason_code"],
+    }
+
+
 def make_operand_reversal_negative(pos, seq):
     if pos.get("source_operand") is None or pos.get("target_operand") is None:
         return None
@@ -127,6 +172,7 @@ def main():
     n23 = json.load(open(FACT_GRAPH / "N23_perform_call_io_mapping.json"))
 
     positives = []
+    open_examples = []
     for p in n21["per_program"]:
         for para, stmts in p["per_paragraph"].items():
             for s in stmts:
@@ -134,6 +180,8 @@ def main():
                     ex = positive_from_n21(p["program"], para, s, src_ids, seq)
                     if ex:
                         positives.append(ex)
+                else:
+                    open_examples.append(open_from_n21(p["program"], para, s, src_ids, seq))
     for p in n22["per_program"]:
         for para, stmts in p["per_paragraph"].items():
             for s in stmts:
@@ -141,6 +189,7 @@ def main():
                     ex = positive_from_n22(p["program"], para, s, src_ids, seq)
                     if ex:
                         positives.append(ex)
+                # N22 has 0 OPEN entries (100% mapping rate); nothing to add here.
     for p in n23["per_program"]:
         for para, stmts in p["per_paragraph"].items():
             for s in stmts:
@@ -148,6 +197,8 @@ def main():
                     ex = positive_from_n23(p["program"], para, s, src_ids, seq)
                     if ex:
                         positives.append(ex)
+                else:
+                    open_examples.append(open_from_n23(p["program"], para, s, src_ids, seq))
 
     rng = random.Random(NEGATIVE_SAMPLE_SEED)
     eligible = [p for p in positives if p.get("source_operand") and p.get("target_operand")]
@@ -155,32 +206,43 @@ def main():
     sampled = rng.sample(eligible, min(sample_n, len(eligible)))
     negatives = [n for n in (make_operand_reversal_negative(p, seq) for p in sampled) if n]
 
-    all_examples = positives + negatives
+    all_examples = positives + open_examples + negatives
     with open(OUT, "w", encoding="utf-8") as f:
         for ex in all_examples:
             f.write(json.dumps(ex) + "\n")
 
     by_origin = {}
     by_family = {}
+    by_decision = {}
+    open_reason_counts = {}
     for ex in all_examples:
         by_origin[ex["reference_origin"]] = by_origin.get(ex["reference_origin"], 0) + 1
         by_family[ex["construct_family"]] = by_family.get(ex["construct_family"], 0) + 1
+        by_decision[ex["decision"]] = by_decision.get(ex["decision"], 0) + 1
+        if ex.get("open_reason"):
+            open_reason_counts[ex["open_reason"]] = open_reason_counts.get(ex["open_reason"], 0) + 1
 
     summary = {
         "node": "N26",
         "total_examples": len(all_examples),
         "positive_count": len(positives),
+        "open_count": len(open_examples),
         "negative_count": len(negatives),
         "by_reference_origin": by_origin,
         "by_construct_family": by_family,
+        "by_decision": by_decision,
+        "open_reason_counts": open_reason_counts,
         "negative_corruption_types_implemented": ["OPERAND_REVERSAL"],
         "negative_corruption_types_not_yet_implemented": [
             "WRONG_OPCODE", "WRONG_TARGET", "WRONG_SOURCE", "WRONG_CONDITION",
             "MISSING_OPERATION", "INVALID_SYMBOL", "WRONG_CONTROL_TARGET"],
-        "acceptance": (f"CLOSED (partial corpus, first pass) - {len(positives)} verified positives from "
-                       f"N21/N22/N23 (0 OPEN/unresolved mappings included), {len(negatives)} mechanical "
-                       f"OPERAND_REVERSAL negatives from a {NEGATIVE_SAMPLE_FRACTION:.0%} sample. 7/8 "
-                       f"corruption types NOT_YET_IMPLEMENTED, disclosed not silently skipped."),
+        "acceptance": (f"CLOSED (partial corpus, second pass) - {len(positives)} verified ACCEPT/CORRECT "
+                       f"positives from N21/N22/N23, {len(open_examples)} real decision=OPEN examples "
+                       f"(from N21/N23's own unresolved-mapping records, N22 contributed 0 since its "
+                       f"open_reason_counts is empty), {len(negatives)} mechanical OPERAND_REVERSAL "
+                       f"negatives from a {NEGATIVE_SAMPLE_FRACTION:.0%} sample of eligible positives. "
+                       f"7/8 negative corruption types still NOT_YET_IMPLEMENTED, disclosed not silently "
+                       f"skipped."),
     }
     json.dump(summary, open(OUT_SUMMARY, "w", encoding="utf-8"), indent=2)
     print(json.dumps(summary, indent=2))

@@ -35,7 +35,7 @@ from config_presets import SRSMConfigPresets  # noqa: E402
 from tokenizer_utils import SimpleTokenizer  # noqa: E402
 from optimizer import configure_optimizers  # noqa: E402
 from n28_structured_srsm_model import (  # noqa: E402
-    StructuredSRSM, DECISION_VOCAB, OPERATION_VOCAB, CONDITION_OP_VOCAB,
+    StructuredSRSM, DECISION_VOCAB, OPERATION_VOCAB, CONDITION_OP_VOCAB, OPEN_REASON_VOCAB,
 )
 
 FACT_GRAPH = Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/14_autonomous_78dag/FACT_GRAPH")
@@ -47,6 +47,7 @@ import string as _string  # noqa: E402
 DECISION_IDX = {v: i for i, v in enumerate(DECISION_VOCAB)}
 OPERATION_IDX = {v: i for i, v in enumerate(OPERATION_VOCAB)}
 CONDOP_IDX = {v: i for i, v in enumerate(CONDITION_OP_VOCAB)}
+OPEN_REASON_IDX = {v: i for i, v in enumerate(OPEN_REASON_VOCAB)}
 
 
 def build_vocab(texts):
@@ -71,6 +72,8 @@ def example_labels(ex):
         labels["operation"] = OPERATION_IDX[ex["operation"]]
     if ex.get("condition_operator") in CONDOP_IDX:
         labels["condition_operator"] = CONDOP_IDX[ex["condition_operator"]]
+    if ex.get("open_reason") in OPEN_REASON_IDX:
+        labels["open_reason"] = OPEN_REASON_IDX[ex["open_reason"]]
     return labels
 
 
@@ -140,6 +143,9 @@ def training_step(model, optimizer, tokenizer, ex, max_len=2000):
     if "condition_operator" in labels:
         losses.append(F.cross_entropy(outputs["condition_operator_logits"].unsqueeze(0),
                                         torch.tensor([labels["condition_operator"]])))
+    if "open_reason" in labels:
+        losses.append(F.cross_entropy(outputs["open_reason_logits"].unsqueeze(0),
+                                        torch.tensor([labels["open_reason"]])))
     loss = sum(losses) / len(losses)  # F01: normalized by active-task count
     loss.backward()
     optimizer.step()
@@ -187,15 +193,30 @@ def main():
         "epoch_mean_losses": losses,
         "loss_decreased": losses[0] is not None and losses[-1] is not None and losses[-1] < losses[0],
         "skipped_per_epoch": skipped // n_epochs,
-        "scope_note": ("classification heads (decision/operation/condition_operator) AND source/target "
-                        "pointer heads now both trained via the multi-task loss. Pointer task is currently "
-                        "NARROW (at most 2 real candidates per example - source_operand and target_operand "
-                        "themselves, no distractor symbols - see find_pointer_candidates docstring), a real "
-                        "limitation, not a proper test of selection among many plausible symbols; richer "
-                        "candidate rendering is a disclosed follow-up. control_target pointer head still "
-                        "unused (no PERFORM/CALL examples in this classification-scope pass). All corpus "
-                        "examples have decision=ACCEPT/CORRECT, none OPEN - the OPEN class is untrained in "
-                        "this pass, a real N26 corpus gap, disclosed not hidden."),
+        "scope_note": ("classification heads (decision/operation/condition_operator/open_reason) AND "
+                        "source/target pointer heads now all trained via the multi-task loss. N26 was "
+                        "extended with 80 real decision=OPEN examples (from N21/N23's own unresolved-"
+                        "mapping records, reason codes GROUP_LEVEL_COMPOSITE_NOT_MODELED/"
+                        "STATEMENT_PARSE_FAILED/FILE_IO_NOT_MODELED - all genuinely observed, none "
+                        "invented), so decision_head's OPEN class and open_reason_head now have real "
+                        "training signal (previously a disclosed gap: 0 OPEN examples). A real bug was "
+                        "found and fixed while widening the corpus: n28_render_corpus_inputs.py never "
+                        "rendered N25's own <CANDIDATE> input segment, so a positive and its "
+                        "OPERAND_REVERSAL negative twin (same paragraph/target field) rendered to "
+                        "BYTE-IDENTICAL input text with contradictory decision labels - the actual cause "
+                        "of large per-example loss spikes (up to loss=29) seen before this fix, not model "
+                        "instability. After adding <CANDIDATE> rendering (operation/source_operand/"
+                        "target_operand/condition_operator of the specific proposal being judged, per "
+                        "N25 section 1 and its worked Example 3), conflicting-duplicate input groups fell "
+                        "from 67 to 12 (out of 2331 examples; the residual 12 stem from genuine upstream "
+                        "N21/N23 fact-capture gaps - some OPEN/CONTROL_FLOW_LOOP entries record no "
+                        "distinguishing field at all - disclosed, not silently patched here), and this "
+                        "run's loss trajectory is now a clean monotonic decrease with no spikes. Pointer "
+                        "task is still NARROW (at most 2 real candidates per example - source_operand and "
+                        "target_operand themselves, no distractor symbols - see find_pointer_candidates "
+                        "docstring), a real limitation; richer candidate rendering remains a disclosed "
+                        "follow-up. control_target pointer head still unused (no PERFORM/CALL examples "
+                        "wired into the loss yet)."),
     }
     json.dump(result, open(OUT, "w", encoding="utf-8"), indent=2)
     print(json.dumps(result, indent=2))

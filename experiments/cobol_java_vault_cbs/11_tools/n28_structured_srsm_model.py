@@ -44,7 +44,11 @@ CONDITION_OP_VOCAB = ["EQ", "NE", "GT", "GE", "LT", "LE", "AND_COND", "OR_COND",
 OPEN_REASON_VOCAB = ["FILE_IO_NOT_MODELED", "GROUP_LEVEL_COMPOSITE_NOT_MODELED",
                       "REDEFINES_ALIASING_NOT_MODELED", "STRING_COARSE_NOT_MODELED",
                       "STRING_ARRAY_NOT_IN_GRAMMAR", "OPEN_REDEFINES_RUNTIME_SEMANTICS",
-                      "AMBIGUOUS_BINDING", "UNKNOWN"]
+                      "AMBIGUOUS_BINDING", "STATEMENT_PARSE_FAILED", "UNKNOWN"]
+# STATEMENT_PARSE_FAILED added after inspecting N21's real open_reason_counts
+# (2 real occurrences in OFACCHK0.cob) - not anticipated when N27's design
+# first listed this vocabulary; added because real corpus evidence required
+# it, not invented ahead of evidence (same discipline as N24B's ODO handling).
 
 
 class StructuredSRSM(nn.Module):

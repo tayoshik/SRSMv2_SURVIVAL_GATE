@@ -11,6 +11,12 @@ For each N26 example, renders:
   <LOCAL_FACTS>  PIC/type facts for the source_operand and target_operand
              specifically (not the whole symbol table - keeps input
              length bounded and directly relevant)
+  <CANDIDATE>  the specific proposed mapping under judgment, per N25's
+             schema section 1 and worked Example 3 - REQUIRED for the
+             decision task to be answerable when multiple statements in
+             one paragraph share a target field (see candidate_line()
+             docstring for the bug this fixes - a second-pass addition,
+             not present in the original render_example()).
   <DECIDE>   the query marker
 
 Tags reuse the exact same literal-text convention every prior step of
@@ -31,6 +37,52 @@ OUT = FACT_GRAPH / "N28_rendered_corpus.jsonl"
 TAG_COBOL_OPEN, TAG_COBOL_CLOSE = "<COBOL>\n", "\n</COBOL>\n"
 TAG_FACTS_OPEN, TAG_FACTS_CLOSE = "<LOCAL_FACTS>\n", "\n</LOCAL_FACTS>\n"
 TAG_DECIDE = "<DECIDE>"
+
+
+def candidate_line(ex):
+    """N25's schema (section 1, and the worked Example 3) requires a
+    <CANDIDATE> segment carrying the SPECIFIC proposed mapping under
+    judgment - without it, a positive and its OPERAND_REVERSAL negative
+    twin (same paragraph, same target field) render to BYTE-IDENTICAL
+    input text while carrying opposite decision labels (ACCEPT vs
+    CORRECT), an unresolvable contradiction for the model. Confirmed as
+    the root cause of large, erratic per-example losses seen in N28
+    smoke training (up to loss=29 on specific examples) after adding
+    real OPEN examples widened the corpus - not scheduled-sampling-style
+    generation instability, a real missing-segment bug in THIS renderer
+    relative to its own spec.
+
+    For a negative (has candidate_source_operand/candidate_target_operand,
+    E03's mechanical corruption): renders the corrupted candidate.
+    For an ACCEPT positive with resolved operands: renders its own
+    (correct) mapping as the thing being judged - decision=ACCEPT means
+    this exact candidate was confirmed.
+    For OPEN examples or constructs without operand fields (CONDITION_TEST,
+    CONTROL_FLOW_LOOP): no candidate to judge - omitted, per C02 ("not
+    every section is required") and the schema's own "optional" marking.
+    """
+    is_negative = ex.get("candidate_source_operand") is not None or ex.get("candidate_target_operand") is not None
+    if is_negative:
+        src = ex.get("candidate_source_operand")
+        tgt = ex.get("candidate_target_operand")
+    elif ex.get("decision") == "ACCEPT" and (ex.get("source_operand") or ex.get("target_operand")
+                                             or ex.get("condition_operator")):
+        src = ex.get("source_operand")
+        tgt = ex.get("target_operand")
+    else:
+        return None
+    parts = []
+    if ex.get("operation"):
+        parts.append(f"operation={ex['operation']}")
+    if src:
+        parts.append(f"source_operand={src}")
+    if tgt:
+        parts.append(f"target_operand={tgt}")
+    if ex.get("condition_operator"):
+        parts.append(f"condition_operator={ex['condition_operator']}")
+    if not parts:
+        return None
+    return "<CANDIDATE> " + " ".join(parts) + "\n"
 
 
 def field_lookup(program_fields_by_name, name):
@@ -76,9 +128,11 @@ def render_example(ex, para_text, field_by_name):
         if line:
             facts_lines.append(line)
     facts_text = "\n".join(facts_lines)
+    cand_line = candidate_line(ex)
 
     rendered = (TAG_COBOL_OPEN + cobol_text + TAG_COBOL_CLOSE
                 + (TAG_FACTS_OPEN + facts_text + TAG_FACTS_CLOSE if facts_text else "")
+                + (cand_line if cand_line else "")
                 + TAG_DECIDE)
     return rendered
 
