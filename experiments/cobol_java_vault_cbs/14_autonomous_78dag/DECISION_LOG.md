@@ -220,3 +220,18 @@ disclose, don't touch frozen v0.1" pattern already used three times
 (D005 for the original delta, and implicitly for every new production
 N19 itself specified) rather than a new architectural category like the
 composite-type gap.
+
+---
+
+## D009 — 2026-09-26 — N23 found a second small gap: no standalone PERFORM UNTIL
+
+**Context:** Before implementing N23 (PERFORM/CALL/Basic IO Mapper),
+checked real PERFORM VARYING/TIMES/UNTIL syntax by grep. Found 2 real
+occurrences of a bare `PERFORM UNTIL <cond> ... END-PERFORM` (a plain
+while-loop with no `VARYING` clause at all) - v0.1's grammar only has
+`perform_times` and `perform_varying`, neither of which fits this shape.
+
+**Action taken (same bounded-autonomous-extension pattern as D008):**
+added `perform_until ::= "PERFORM_UNTIL" cond stmt* "END_PERFORM"` to
+the CMIR delta documents. A small, self-contained addition, not escalated
+to the user - same category as D008, not D006/D007.
