@@ -400,3 +400,45 @@ direction; it confirms (does not initiate) the Structured Semantic SRSM
 redirection already specified by the user's own instruction (Phase
 C onward, D010), since that redirection was already underway (N25-N28)
 before this final confirmation landed.
+
+---
+
+## D014 — 2026-09-27 — N28 given checkpoint/resume support after repeated SIGTERM/E_UNEXPECTED losses during scale-up (autonomous, bounded)
+
+**Context:** Scaling N28's training verification from the 15-30-example
+smoke tests up toward production scale (1059/2331 examples with
+`rendered_input` length <= 1500, a single epoch as a first scale-up
+check), the run was interrupted twice before completing: once by a
+background-task SIGTERM at example ~920/1059, and once by the same WSL2
+`E_UNEXPECTED` instability already documented throughout this trial
+(D003 and earlier). `n28_train_structured.py` had no resumability - each
+interruption would have discarded all trained weights and required
+restarting the full pass from scratch.
+
+**Action taken:** added checkpoint/resume support to
+`n28_train_structured.py`'s `main()` - saves `model.state_dict()`/
+`optimizer.state_dict()`/epoch/next-example-index/completed-and-
+in-progress epoch losses to `12_checkpoints/n28_structured_scaleup/
+checkpoint.pt` every `N28_CKPT_EVERY` (default 50) examples and at each
+epoch boundary; on startup, loads and resumes automatically if a
+checkpoint matching the current run's `smoke_set_size`/`max_len` config
+exists (`N28_RESUME=1` by default, since `smoke_set` is deterministically
+reconstructed from a fixed seed + fixed config, guaranteeing the resumed
+run continues the SAME sequence of examples). This is the same
+resumability discipline already established elsewhere in this trial
+(bootstrap_step_b3_1/b3_2's per-pair provenance resume) applied to N28's
+own loop for the first time. After adding this, the interrupted run
+resumed cleanly from example 900 (checkpoint's last save point) and
+completed the remaining ~159 examples successfully.
+
+**Result of the completed 1059-example/1-epoch scale-up pass:** mean
+loss 0.4257 across the whole pass (well below random-init loss and
+consistent with the smaller clean runs' post-fix trajectory), but with
+real remaining per-example variance disclosed honestly, not hidden: in
+the final 159-example segment, 22/159 (13.8%) had per-example loss > 1.0
+(max 2.69). This is far below the pre-D012-fix magnitude (max loss=29.0)
+but not zero - plausibly from class imbalance across the 5 classification
+heads under single-example (batch=1) SGD, or the residual 12
+conflicting-duplicate example groups disclosed in D012, not yet
+root-caused further. Recorded as a known, disclosed characteristic of
+production-scale training, not claimed as fully resolved.

@@ -41,6 +41,7 @@ from n28_structured_srsm_model import (  # noqa: E402
 FACT_GRAPH = Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/14_autonomous_78dag/FACT_GRAPH")
 CORPUS_PATH = FACT_GRAPH / "N28_rendered_corpus.jsonl"
 OUT = FACT_GRAPH / "N28_training_smoke_result.json"
+CKPT_PATH = FACT_GRAPH.parent.parent / "12_checkpoints" / "n28_structured_scaleup" / "checkpoint.pt"
 
 import string as _string  # noqa: E402
 
@@ -171,20 +172,58 @@ def main():
         block.attention.normalization = "softmax"
     optimizer = configure_optimizers(model, learning_rate=1e-3, weight_decay=0.0, betas=(0.9, 0.95))
 
+    n_epochs = int(os.environ.get("N28_EPOCHS", "3"))
     losses = []
+    epoch_losses = []
     skipped = 0
-    n_epochs = int(__import__("os").environ.get("N28_EPOCHS", "3"))
-    for epoch in range(n_epochs):
-        epoch_losses = []
+    start_epoch, start_i = 0, 0
+
+    # Resumability against the recurring SIGTERM/host-interruption pattern
+    # already documented throughout this trial (bootstrap_step_b3_1/b3_2's
+    # per-pair provenance resume, .partial_generation.json checkpointing) -
+    # this is the same discipline applied to N28's own loop, not present
+    # before this scale-up pass. Deterministic because smoke_set is built
+    # from a fixed seed + fixed n_smoke/max_len, so the SAME run config
+    # reconstructs an identical smoke_set/tokenizer on resume.
+    if CKPT_PATH.exists() and os.environ.get("N28_RESUME", "1") == "1":
+        ckpt = torch.load(CKPT_PATH, map_location="cpu")
+        if ckpt.get("smoke_set_size") == len(smoke_set) and ckpt.get("max_len") == max_len_env:
+            model.load_state_dict(ckpt["model_state"])
+            optimizer.load_state_dict(ckpt["optimizer_state"])
+            losses = ckpt["completed_epoch_losses"]
+            start_epoch = ckpt["epoch"]
+            start_i = ckpt["next_i"]
+            epoch_losses = ckpt.get("in_progress_epoch_losses", [])
+            print(f"RESUMED from checkpoint: epoch={start_epoch} next_i={start_i} "
+                  f"completed_epochs={len(losses)} in_progress_losses={len(epoch_losses)}", flush=True)
+        else:
+            print("checkpoint found but config mismatch (smoke_set_size/max_len differ) - starting fresh", flush=True)
+
+    CKPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CKPT_SAVE_EVERY = int(os.environ.get("N28_CKPT_EVERY", "50"))
+
+    for epoch in range(start_epoch, n_epochs):
         for i, ex in enumerate(smoke_set):
+            if epoch == start_epoch and i < start_i:
+                continue
             loss = training_step(model, optimizer, tokenizer, ex, max_len=max_len_env)
             if loss is None:
                 skipped += 1
                 continue
             epoch_losses.append(loss)
             print(f"  epoch={epoch} ex={i} loss={loss:.4f}", flush=True)
+            if (i + 1) % CKPT_SAVE_EVERY == 0:
+                torch.save({"model_state": model.state_dict(), "optimizer_state": optimizer.state_dict(),
+                            "epoch": epoch, "next_i": i + 1, "completed_epoch_losses": losses,
+                            "in_progress_epoch_losses": epoch_losses,
+                            "smoke_set_size": len(smoke_set), "max_len": max_len_env}, CKPT_PATH)
         losses.append(sum(epoch_losses) / len(epoch_losses) if epoch_losses else None)
         print(f"epoch={epoch} mean_loss={losses[-1]}", flush=True)
+        epoch_losses = []
+        start_i = 0
+        torch.save({"model_state": model.state_dict(), "optimizer_state": optimizer.state_dict(),
+                    "epoch": epoch + 1, "next_i": 0, "completed_epoch_losses": losses,
+                    "smoke_set_size": len(smoke_set), "max_len": max_len_env}, CKPT_PATH)
 
     result = {
         "node": "N28-train-smoke",
