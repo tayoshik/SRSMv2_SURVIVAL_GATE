@@ -131,15 +131,17 @@
       ],
       "phase": "B",
       "critical_gate": false,
-      "status": "PENDING",
-      "attempt_count": 0,
-      "start_time": null,
-      "end_time": null,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:24:29.794252+00:00",
+      "end_time": "2026-09-26T03:25:32.222415+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N07_source_inventory.json"
+      ]
     },
     "N08": {
       "id": "N08",
@@ -149,15 +151,18 @@
       ],
       "phase": "B",
       "critical_gate": false,
-      "status": "PENDING",
-      "attempt_count": 0,
-      "start_time": null,
-      "end_time": null,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:25:54.415401+00:00",
+      "end_time": "2026-09-26T03:27:52.203602+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N08_parser_coverage.json",
+        "14_autonomous_78dag/OPEN/N08_open_items.jsonl"
+      ]
     },
     "N09": {
       "id": "N09",
@@ -1491,5 +1496,5 @@
       "artifact_paths": []
     }
   },
-  "last_updated": "2026-09-26T03:22:32.044262+00:00"
+  "last_updated": "2026-09-26T03:27:52.203602+00:00"
 }

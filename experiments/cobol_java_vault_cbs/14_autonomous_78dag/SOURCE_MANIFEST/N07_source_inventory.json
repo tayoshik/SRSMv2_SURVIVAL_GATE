@@ -1,0 +1,608 @@
+{
+  "node": "N07",
+  "base_path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/01_cobol_original/cobol-banking-system-main",
+  "total_program_files": 24,
+  "total_toy_example_files": 1,
+  "total_copybook_files": 18,
+  "total_test_driver_files": 30,
+  "no_jcl_found": true,
+  "note_jcl": "This VAULT-CBS is a GnuCOBOL-based repo (Makefile + shell test harness), not a mainframe/JCL shop - 0 .jcl files exist. Not a silent omission: absence verified by exhaustive glob over the whole tree, recorded here explicitly.",
+  "non_cobol_files_out_of_scope": [
+    ".gitignore",
+    "cobol-core-banking-architecture.md",
+    "Makefile",
+    "README.md",
+    "run-tests.sh",
+    "TODO.md",
+    "data/accounts.dat",
+    "data/audit.dat",
+    "data/customers.dat"
+  ],
+  "entries": [
+    {
+      "src_id": "SRC-PROGRAM-0001",
+      "category": "PROGRAM",
+      "path": "src/ACCTMGMT.cob",
+      "size_bytes": 9803,
+      "line_count": 308,
+      "sha256": "3cbbb01abc145f02de2989a860c85c73d6bd3c2af706743f034a963165375700"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0002",
+      "category": "PROGRAM",
+      "path": "src/ACHRECV0.cob",
+      "size_bytes": 13790,
+      "line_count": 395,
+      "sha256": "f21b6f8dacff63d226b95b5c5a173877a31ac0d3e94bd8dd2e328be220cf7e1a"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0003",
+      "category": "PROGRAM",
+      "path": "src/APYCALC0.cob",
+      "size_bytes": 4430,
+      "line_count": 139,
+      "sha256": "979f01ffce05d3debcf81cf9053c16d0ed064199c7f7d90bc0b833f98716a6a1"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0004",
+      "category": "PROGRAM",
+      "path": "src/AUDTLOG0.cob",
+      "size_bytes": 3232,
+      "line_count": 91,
+      "sha256": "d225e9488d12c7cbe2b4f759a92c6391072e3f300178802539924e3900ea68a5"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0005",
+      "category": "PROGRAM",
+      "path": "src/BSACTRO.cob",
+      "size_bytes": 8584,
+      "line_count": 241,
+      "sha256": "820b951b8f006370e14f18adab576b4d8b7140e14391c1c1ec399b05e5a9245e"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0006",
+      "category": "PROGRAM",
+      "path": "src/CIFMGMT.cob",
+      "size_bytes": 4912,
+      "line_count": 158,
+      "sha256": "33ec7571c25d096a7c3f00b3afd48b7382bd1c6adbb9a8d8553fdc7451264b4e"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0007",
+      "category": "PROGRAM",
+      "path": "src/CTRFIL0.cob",
+      "size_bytes": 6091,
+      "line_count": 181,
+      "sha256": "4b4085f8e2be13ec153f165973eb1debb11f9452ce7784c08489ad7a7ceb1632"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0008",
+      "category": "PROGRAM",
+      "path": "src/DATEUTIL.cob",
+      "size_bytes": 13600,
+      "line_count": 376,
+      "sha256": "a69ae53aae6f3acc33e5393f53743b1290e04230d72e6750207eb72e1b7d48f9"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0009",
+      "category": "PROGRAM",
+      "path": "src/DISPMGT0.cob",
+      "size_bytes": 12076,
+      "line_count": 339,
+      "sha256": "eda5cb8beeb5033122d3dc379178dfdafb0aef99e4ff74c1f48a1529595c01c1"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0010",
+      "category": "PROGRAM",
+      "path": "src/DORMANT0.cob",
+      "size_bytes": 5070,
+      "line_count": 146,
+      "sha256": "eac92bfb45e54c4cb9cdc72d6b8c24afffa0e17c4fdb4dd08cbf564c347e4c85"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0011",
+      "category": "PROGRAM",
+      "path": "src/EODPROC0.cob",
+      "size_bytes": 15270,
+      "line_count": 429,
+      "sha256": "9f0b142d6e67c8386da6f0644702333afc5359c215ba52eaa7116d13fe27cedb"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0012",
+      "category": "PROGRAM",
+      "path": "src/EOMPROC0.cob",
+      "size_bytes": 10036,
+      "line_count": 292,
+      "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0013",
+      "category": "PROGRAM",
+      "path": "src/FEECALC0.cob",
+      "size_bytes": 6984,
+      "line_count": 211,
+      "sha256": "56d912d4ebbaf9b16f2c7d0c3cc9bcfe8d97d54585728c706ffee52916784db2"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0014",
+      "category": "PROGRAM",
+      "path": "src/FILEIO0.cob",
+      "size_bytes": 16677,
+      "line_count": 489,
+      "sha256": "d5be6659a969d9fbd5cb649bbc4eabbeb4c5803e47a975ed70517358c8d4b3de"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0015",
+      "category": "PROGRAM",
+      "path": "src/GLPOST0.cob",
+      "size_bytes": 12858,
+      "line_count": 320,
+      "sha256": "e60a8c2f342be6a0491e0c2d13b211640c313316f423460d30a1116b832ebd0a"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0016",
+      "category": "PROGRAM",
+      "path": "src/HOLDCALC0.cob",
+      "size_bytes": 8194,
+      "line_count": 236,
+      "sha256": "3dff61e78a8b76730315d736b369201bb1849752b45fa744ad4fd391efcdf4c3"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0017",
+      "category": "PROGRAM",
+      "path": "src/INTCALC0.cob",
+      "size_bytes": 6818,
+      "line_count": 206,
+      "sha256": "0b4c43c982cc38c59db22899defbe89269b447c433c6a3d13741d5d865d66d69"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0018",
+      "category": "PROGRAM",
+      "path": "src/LOANPMT0.cob",
+      "size_bytes": 13962,
+      "line_count": 381,
+      "sha256": "c4cd33dfd77dc8f6146020d8b5cd3ee6826872e3bc8bcb5976d750e837c42aec"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0019",
+      "category": "PROGRAM",
+      "path": "src/ODMGMT0.cob",
+      "size_bytes": 6106,
+      "line_count": 189,
+      "sha256": "aa2436a6bc811f2bfc3d75de550fc4efb6e0f70ed687c65917c20e44740ba9c3"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0020",
+      "category": "PROGRAM",
+      "path": "src/OFACCHK0.cob",
+      "size_bytes": 7072,
+      "line_count": 201,
+      "sha256": "c269064232d9d524fa0540f51f95d761c612f78a3b4d122847eba1e6c9d5e1f5"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0021",
+      "category": "PROGRAM",
+      "path": "src/REGDCHK0.cob",
+      "size_bytes": 3052,
+      "line_count": 96,
+      "sha256": "2328cfd2f7aa198062b4cf3e9c0d3fca47e04369baf96c7f9eeb4b1855cf1bc2"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0022",
+      "category": "PROGRAM",
+      "path": "src/SARFIL0.cob",
+      "size_bytes": 6974,
+      "line_count": 213,
+      "sha256": "bf4368edbfe26bb73a974fdb006ef9a13186a85bd79714c4dd5e5ddfd8120187"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0023",
+      "category": "PROGRAM",
+      "path": "src/TXNPOST0.cob",
+      "size_bytes": 12000,
+      "line_count": 320,
+      "sha256": "15b5938ecfbe770c203e7e3ce8c0b2df5cf246b18fefa6fbf18fe115055ecaf3"
+    },
+    {
+      "src_id": "SRC-PROGRAM-0024",
+      "category": "PROGRAM",
+      "path": "src/WIREXFR0.cob",
+      "size_bytes": 14208,
+      "line_count": 425,
+      "sha256": "c2149b4a045794f9321803eeaadfe6c69b9bad3bbb793416c6a8f00e96b9762c"
+    },
+    {
+      "src_id": "SRC-TOY_EXAMPLE-0025",
+      "category": "TOY_EXAMPLE",
+      "path": "src/hello.cob",
+      "size_bytes": 168,
+      "line_count": 6,
+      "sha256": "ad89b5a2ff52ee25ccd9fcaf4bcab252848054b201bf8a0a0df52ef3378e2ea8"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0026",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYACCT.cpy",
+      "size_bytes": 5630,
+      "line_count": 122,
+      "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0027",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYAUDT.cpy",
+      "size_bytes": 948,
+      "line_count": 23,
+      "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0028",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYBATCH.cpy",
+      "size_bytes": 1026,
+      "line_count": 23,
+      "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0029",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYCIF.cpy",
+      "size_bytes": 2740,
+      "line_count": 63,
+      "sha256": "af4774a0960f269e9a8b92549c1a7116601cfe3359f925ecdc40d9de6fda2a42"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0030",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYCONST.cpy",
+      "size_bytes": 1823,
+      "line_count": 38,
+      "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0031",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYCTR.cpy",
+      "size_bytes": 1450,
+      "line_count": 34,
+      "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0032",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYDSP.cpy",
+      "size_bytes": 1084,
+      "line_count": 24,
+      "sha256": "d116845469ff2456d200c93bf80fcacaf99b612063077034640b8b81444c7d30"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0033",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYERR.cpy",
+      "size_bytes": 5576,
+      "line_count": 108,
+      "sha256": "748de9b3ae3d4a45970f0df4416223e2ffce295ba1100696775a073af10016a5"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0034",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYFEE.cpy",
+      "size_bytes": 1128,
+      "line_count": 24,
+      "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0035",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYFIO.cpy",
+      "size_bytes": 640,
+      "line_count": 14,
+      "sha256": "a60784662d99d70a176e980a74ab982b2d12a8be15b7e45a85eab0299ca4119f"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0036",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYGL.cpy",
+      "size_bytes": 1446,
+      "line_count": 33,
+      "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0037",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYHOLD.cpy",
+      "size_bytes": 1075,
+      "line_count": 24,
+      "sha256": "4f67a6c6fa32c6f4b0947df7242216344df030a919873826f1f632439ffdb356"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0038",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYOFAC.cpy",
+      "size_bytes": 824,
+      "line_count": 19,
+      "sha256": "65f7c8edec08f3c52d9c2fbe6fb6bf96fa5059c9295ffd67a859596a6cb405f0"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0039",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYPROD.cpy",
+      "size_bytes": 1129,
+      "line_count": 24,
+      "sha256": "b6d15082ad5e2077d036269be56bad37e69c7cc2ee467ff026123b98ddc36730"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0040",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYRATE.cpy",
+      "size_bytes": 976,
+      "line_count": 22,
+      "sha256": "106cd5a164dc946864535c70f65c58de04c29d30f98de83c56ed8b68c995c426"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0041",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYSAR.cpy",
+      "size_bytes": 932,
+      "line_count": 21,
+      "sha256": "6ecd3c2664ade8fc9341b0fb2ed826a22ca63eebf7bd73efdc4b3935ec8592a3"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0042",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYTXN.cpy",
+      "size_bytes": 2717,
+      "line_count": 64,
+      "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9"
+    },
+    {
+      "src_id": "SRC-COPYBOOK-0043",
+      "category": "COPYBOOK",
+      "path": "copybooks/CPYWIRE.cpy",
+      "size_bytes": 1281,
+      "line_count": 31,
+      "sha256": "4b78b5b5fd5164c6405bee166a25e547f9bbf419f126d0ee88b18009f9d5c68a"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0044",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-ACCTMGMT.cob",
+      "size_bytes": 34217,
+      "line_count": 992,
+      "sha256": "19fd102f44486679ec42646a6a76f71ea0a6b2fc6413c5942362a10bce673ed7"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0045",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-ACHRECV.cob",
+      "size_bytes": 81155,
+      "line_count": 2099,
+      "sha256": "f068dc38b9104c8e0019e918e3c2b2cbe3d409e2ec03ffdaae582bf850be210b"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0046",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-APYCALC.cob",
+      "size_bytes": 16173,
+      "line_count": 471,
+      "sha256": "a48f2ec94c0b30ade635d65e448c35dcaac4f85c25d6ab59f5b3c9ee118020ca"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0047",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-AUDTLOG.cob",
+      "size_bytes": 10668,
+      "line_count": 301,
+      "sha256": "032b6f2dc6cb0cd92dfd49f4424390bd1a6ab978c30d8fa5d7372ac9eb2d7d49"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0048",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-BATCH-EOD.cob",
+      "size_bytes": 30970,
+      "line_count": 843,
+      "sha256": "6c74c2248a101bc6c079a847b2def5baea4fc65590460385fcc5678b0b352dae"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0049",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-BATCH-EOM.cob",
+      "size_bytes": 33083,
+      "line_count": 912,
+      "sha256": "7d8953145db86d8521dc747253b4926abcca7c0b84a7a5852eab158f1b9be0c4"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0050",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-BSAAML.cob",
+      "size_bytes": 26301,
+      "line_count": 730,
+      "sha256": "6a5eb95ed7a95106d767d203f86be11a07aafd7f219944d7f4e50e90ddd10b56"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0051",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-CIFMGMT.cob",
+      "size_bytes": 23272,
+      "line_count": 678,
+      "sha256": "434ed7abdc5fcaba58e1d119ddeb83b830a20d894811f2a958821a0a555a4a83"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0052",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-CTRFIL.cob",
+      "size_bytes": 13317,
+      "line_count": 385,
+      "sha256": "e8862c552b0d9e6abcb4bd16cdf0c5038b9983379cb7f914847bd22e62ec51e9"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0053",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-DATEUTIL.cob",
+      "size_bytes": 27045,
+      "line_count": 776,
+      "sha256": "ae861249b2e6052b0ebf8fbdb28e8ca66f12d9066acfd4016b84292201722ae0"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0054",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-DISPMGT.cob",
+      "size_bytes": 42042,
+      "line_count": 1153,
+      "sha256": "d8cba7746723281c5ab0bf76e4d16aa70dfdcdb522d9a5fbaaeb1de48603a20b"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0055",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-DORMANT.cob",
+      "size_bytes": 19627,
+      "line_count": 539,
+      "sha256": "91a8841f054b6e282b24de6c5443c0777a3c6864b1fc3421c8650ef6761dcaec"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0056",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-FEECALC.cob",
+      "size_bytes": 33757,
+      "line_count": 968,
+      "sha256": "50ef64a0802ca417e3eae27975662538ef8c00695c44c45b64009b197d41fc61"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0057",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-FILEIO.cob",
+      "size_bytes": 23664,
+      "line_count": 671,
+      "sha256": "f05cef12e46253c545afa7ad20178bda4d601faafc8cccd9eb7b10ce72720b17"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0058",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-GLPOST.cob",
+      "size_bytes": 39567,
+      "line_count": 1114,
+      "sha256": "7b2ac3c59cafeeb39d8ac5371a7b051fb04f21953a9c71ed741bf2faf78d501d"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0059",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-HOLDCALC.cob",
+      "size_bytes": 29116,
+      "line_count": 794,
+      "sha256": "d85bf958b182344d94f1a40a0f18ae425f86d3a45071fa076a12ca7fb4df28e0"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0060",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-HOLDDATE.cob",
+      "size_bytes": 7331,
+      "line_count": 203,
+      "sha256": "5057620f9ed17b3069d328dafcc45fb001bc05b0fbb69628a361bbc752eaf794"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0061",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-INTCALC.cob",
+      "size_bytes": 40620,
+      "line_count": 1130,
+      "sha256": "dd20b1f9025f70b693773e55330972a4fb6d4e74cb332f9d9f5b14a8a6d2e3b6"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0062",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-INTEG-EOD.cob",
+      "size_bytes": 24541,
+      "line_count": 645,
+      "sha256": "6fb5558c2296aefd9756858528bc6a733229dfc50fb5076550dda42cfbe308f7"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0063",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-INTEG-EOM.cob",
+      "size_bytes": 7117,
+      "line_count": 202,
+      "sha256": "489a539c54e3a2b2a01611f4c4e0c0c428e7e9dfeeebc60526413fdc230ec915"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0064",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-INTEG-FULL.cob",
+      "size_bytes": 53133,
+      "line_count": 1435,
+      "sha256": "728f44f82bc1c87026e4bb09f0ddd5dc1b772f7fd763ce996b11668d46a735b2"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0065",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-LOANPMT.cob",
+      "size_bytes": 50637,
+      "line_count": 1417,
+      "sha256": "23979200bab53e2619858e888d49ee12d5c0f5bd59c8005eec30356ba018575d"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0066",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-ODMGMT.cob",
+      "size_bytes": 37120,
+      "line_count": 1064,
+      "sha256": "8958c73beaec8f1405945a2116de223169255d11558df590fb3a2e04519b0070"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0067",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-OFAC.cob",
+      "size_bytes": 15296,
+      "line_count": 429,
+      "sha256": "779a6715c6a54406833b860e6e1eb21d01cd9e26fc1a071868b7220e30db116e"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0068",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-OVERFLOW.cob",
+      "size_bytes": 16310,
+      "line_count": 462,
+      "sha256": "94e182d6bfc23d0486ff5fd2611e596035e23da3ecf583a4248b2dbff5dc566a"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0069",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-REGD.cob",
+      "size_bytes": 16257,
+      "line_count": 474,
+      "sha256": "80bf8c637f42ad05effe1c960df69ccafe8c5763fe134af4a44f6e084605e714"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0070",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-SAR.cob",
+      "size_bytes": 12989,
+      "line_count": 352,
+      "sha256": "7a71999dd79f0e9f8d3ddb77d9c29349ffb4a3ecf20ec5c46622761614748f70"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0071",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-SARFIL.cob",
+      "size_bytes": 17434,
+      "line_count": 503,
+      "sha256": "fcb54259152fe72529765c2c584a837be131677db6cf6be1987b4973f7afc30d"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0072",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-TXNPOST.cob",
+      "size_bytes": 57569,
+      "line_count": 1633,
+      "sha256": "95a4fab440e2bc3b57dbf3e2612aa102afbd0283ba85a0a28a17f076cea2ea20"
+    },
+    {
+      "src_id": "SRC-TEST_DRIVER-0073",
+      "category": "TEST_DRIVER",
+      "path": "tests/TEST-WIREXFR.cob",
+      "size_bytes": 77960,
+      "line_count": 1981,
+      "sha256": "890e8de74bdf42cf55c202a10cd0a5bb54bb355dc6213b110793891b7c9d74bd"
+    }
+  ],
+  "acceptance": "CLOSED - 73 SRC-IDs assigned (file-level), 0 files silently skipped (9 non-COBOL files explicitly listed as out-of-scope-for-parsing rather than omitted)"
+}

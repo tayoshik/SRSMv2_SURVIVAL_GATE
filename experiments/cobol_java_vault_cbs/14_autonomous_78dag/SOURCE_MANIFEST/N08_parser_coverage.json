@@ -1,0 +1,480 @@
+{
+  "node": "N08",
+  "parser_under_test": "generate_reference_cmir.py (built for the 100-pair SYNTHETIC dataset, not for real production COBOL)",
+  "programs_tested": 25,
+  "parse_success": 0,
+  "parse_unsupported": 25,
+  "parse_crash": 0,
+  "coverage_rate": 0.0,
+  "expected_finding": "LOW coverage - stated in this script's own docstring before running. Not a bug: this parser has zero COPY-expansion, FILE SECTION, paragraph-PERFORM, CALL, STRING/UNSTRING, or SORT support.",
+  "feature_frequency_among_failures": {
+    "SECTION_HEADER": 24,
+    "LINKAGE_SECTION": 24,
+    "USING_CLAUSE": 24,
+    "COPY": 23,
+    "PARAGRAPH_PERFORM": 20,
+    "PIC_V9": 14,
+    "CALL_STMT": 6,
+    "STRING_STMT": 5,
+    "REDEFINES": 3,
+    "88_LEVEL": 1,
+    "FILE_SECTION": 1,
+    "SELECT_ASSIGN": 1,
+    "OPEN_STMT": 1,
+    "READ_STMT": 1,
+    "WRITE_STMT": 1,
+    "CLOSE_STMT": 1
+  },
+  "per_program": [
+    {
+      "file": "ACCTMGMT.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 2,
+        "PARAGRAPH_PERFORM": 5,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'ACCT-RECORD' at token 0"
+    },
+    {
+      "file": "ACHRECV0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 3,
+        "CALL_STMT": 3,
+        "PARAGRAPH_PERFORM": 8,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 4,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'ACCT-RECORD' at token 0"
+    },
+    {
+      "file": "APYCALC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 5,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported PIC clause: 'V9(18)' in line '01  WS-PERIOD-RATE            PIC V9(18)'"
+    },
+    {
+      "file": "AUDTLOG0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "STRING_STMT": 1,
+        "PARAGRAPH_PERFORM": 2,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'AUDIT-RECORD' at token 0"
+    },
+    {
+      "file": "BSACTRO.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 2,
+        "PARAGRAPH_PERFORM": 4,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 4,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'CTR-RECORD' at token 0"
+    },
+    {
+      "file": "CIFMGMT.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 2,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'CIF-RECORD' at token 0"
+    },
+    {
+      "file": "CTRFIL0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "STRING_STMT": 3,
+        "PARAGRAPH_PERFORM": 4,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'CTR-RECORD' at token 0"
+    },
+    {
+      "file": "DATEUTIL.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "PARAGRAPH_PERFORM": 14,
+        "SECTION_HEADER": 2,
+        "88_LEVEL": 2,
+        "REDEFINES": 1,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported 88-level clause: '88 WS-DOW-SATURDAY            VALUE 0'"
+    },
+    {
+      "file": "DISPMGT0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 2,
+        "CALL_STMT": 1,
+        "STRING_STMT": 3,
+        "PARAGRAPH_PERFORM": 4,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'DISPUTE-RECORD' at token 0"
+    },
+    {
+      "file": "DORMANT0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 3,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'ACCT-RECORD' at token 0"
+    },
+    {
+      "file": "EODPROC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 8,
+        "CALL_STMT": 4,
+        "PARAGRAPH_PERFORM": 7,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 20,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "PIC V (fractional decimal) not used by any of the 100 pairs, extractor does not support it: '05  WS-DAILY-INT-AMT        PIC S9(11)V9(6)'"
+    },
+    {
+      "file": "EOMPROC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 7,
+        "CALL_STMT": 3,
+        "PARAGRAPH_PERFORM": 6,
+        "SECTION_HEADER": 2,
+        "REDEFINES": 1,
+        "PIC_V9": 5,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'ACCT-RECORD' at token 0"
+    },
+    {
+      "file": "FEECALC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 2,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'FEE-SCHEDULE-RECORD' at token 0"
+    },
+    {
+      "file": "FILEIO0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "ENVIRONMENT",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "FILE_SECTION": 1,
+        "SELECT_ASSIGN": 6,
+        "OPEN_STMT": 18,
+        "READ_STMT": 12,
+        "WRITE_STMT": 6,
+        "CLOSE_STMT": 12,
+        "STRING_STMT": 1,
+        "PARAGRAPH_PERFORM": 16,
+        "SECTION_HEADER": 4,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'LS-RECORD-AREA' at token 0"
+    },
+    {
+      "file": "GLPOST0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 6,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 6,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'LS-GL-ENTRY' at token 0"
+    },
+    {
+      "file": "HOLDCALC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 3,
+        "CALL_STMT": 1,
+        "PARAGRAPH_PERFORM": 12,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 5,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'HOLD-RECORD' at token 0"
+    },
+    {
+      "file": "INTCALC0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 1,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 4,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "PIC V (fractional decimal) not used by any of the 100 pairs, extractor does not support it: '01  WS-DAILY-INTEREST          PIC S9(11)V9(6)'"
+    },
+    {
+      "file": "LOANPMT0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 4,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 10,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "PIC V (fractional decimal) not used by any of the 100 pairs, extractor does not support it: '01  WS-REMAINING-INT           PIC S9(11)V9(6)'"
+    },
+    {
+      "file": "ODMGMT0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 3,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 6,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'LS-OD-REQUEST' at token 0"
+    },
+    {
+      "file": "OFACCHK0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "PARAGRAPH_PERFORM": 3,
+        "SECTION_HEADER": 2,
+        "REDEFINES": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'OFAC-CHECK-RECORD' at token 0"
+    },
+    {
+      "file": "REGDCHK0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 2,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'LS-REGD-REQUEST' at token 0"
+    },
+    {
+      "file": "SARFIL0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 1,
+        "STRING_STMT": 2,
+        "PARAGRAPH_PERFORM": 5,
+        "SECTION_HEADER": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'SAR-RECORD' at token 0"
+    },
+    {
+      "file": "TXNPOST0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 3,
+        "PARAGRAPH_PERFORM": 14,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 1,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'ACCT-RECORD' at token 0"
+    },
+    {
+      "file": "WIREXFR0.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "DATA",
+        "PROCEDURE"
+      ],
+      "features_detected": {
+        "COPY": 3,
+        "CALL_STMT": 2,
+        "PARAGRAPH_PERFORM": 5,
+        "SECTION_HEADER": 2,
+        "PIC_V9": 2,
+        "LINKAGE_SECTION": 1,
+        "USING_CLAUSE": 1
+      },
+      "parse_result": "UNSUPPORTED",
+      "error": "unsupported statement keyword 'WIRE-RECORD' at token 0"
+    },
+    {
+      "file": "hello.cob",
+      "divisions_present": [
+        "IDENTIFICATION",
+        "PROCEDURE"
+      ],
+      "features_detected": {},
+      "parse_result": "UNSUPPORTED",
+      "error": "missing WORKING-STORAGE SECTION or PROCEDURE DIVISION"
+    }
+  ],
+  "acceptance": "CLOSED - real coverage measured and recorded per program with per-construct feature detection, no result silently assumed. Unsupported constructs become OPEN items feeding a later real-front-end-build decision, not force-fixed here."
+}
