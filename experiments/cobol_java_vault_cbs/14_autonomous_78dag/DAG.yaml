@@ -56,17 +56,19 @@ nodes:
   - {id: N22, title: "IF / EVALUATE Mapper", deps: [N19, N10, N14], phase: D}
   - {id: N23, title: "PERFORM / CALL / Basic IO Mapper", deps: [N19, N10, N11], phase: D}
   - {id: N24, title: "88 / OCCURS / REDEFINES Semantic Mapper", deps: [N19, N09, N12], phase: D}
+  - {id: N24B, title: "Composite/Group Type Design and Mapping", deps: [N09, N16, N20, N24], phase: D,
+     note: "USER DECISION 2026-09-26 (see DECISION_LOG D007): added after N20 found CMIR v0.1 has no composite/record type at all (76/581 WORKING-STORAGE fields, 2.8% of DATA_DEPENDENCY facts, previously deferred to GROUP_LEVEL_COMPOSITE_NOT_MODELED). Placed at the end of Phase D, not right before Phase L, so N31/N32 (CMIR assembly) and N37-42 (Java emitter, a critical gate) are built against a resolved type system rather than needing to reopen N42 later."}
 
   # PHASE E — Softmax-Free SRSM semantic resolver
   - {id: N25, title: "SRSM Semantic Decision Interface", deps: [N18, N19], phase: E}
-  - {id: N26, title: "Semantic Decision Training Corpus", deps: [N20, N21, N22, N23, N24, N25], phase: E}
+  - {id: N26, title: "Semantic Decision Training Corpus", deps: [N20, N21, N22, N23, N24, N24B, N25], phase: E}
   - {id: N27, title: "Short-Output Training Objective", deps: [N26], phase: E}
   - {id: N28, title: "Softmax-Free SRSM Training", deps: [N27], phase: E}
   - {id: N29, title: "Ambiguous Semantic Evaluation", deps: [N28, N16], phase: E}
   - {id: N30, title: "Confidence-Gated SRSM Integration", deps: [N29], phase: E}
 
   # PHASE F — CMIR assembly and audit
-  - {id: N31, title: "CMIR Node Builder", deps: [N20, N21, N22, N23, N24, N30], phase: F}
+  - {id: N31, title: "CMIR Node Builder", deps: [N20, N21, N22, N23, N24, N24B, N30], phase: F}
   - {id: N32, title: "CMIR Program Assembler", deps: [N31, N10], phase: F}
   - {id: N33, title: "CMIR Type and Numeric Validator", deps: [N32, N09], phase: F}
   - {id: N34, title: "CMIR Control-Flow Validator", deps: [N32, N10], phase: F}

@@ -62,11 +62,44 @@ def cmd_init():
             "input_hashes": {}, "output_hashes": {}, "acceptance_result": None,
             "open_reasons": [], "artifact_paths": [],
         }
-    state = {"nodes": nodes, "last_updated": datetime.now(timezone.utc).isoformat()}
-    save_run_state(state)
+    save_run_state({"nodes": nodes, "last_updated": datetime.now(timezone.utc).isoformat()})
     for nid in nodes:
-        append_ledger({"ts": state["last_updated"], "node": nid, "status": "PENDING", "note": "initialized"})
+        append_ledger({"ts": datetime.now(timezone.utc).isoformat(), "node": nid, "status": "PENDING", "note": "initialized"})
     print(f"Initialized {len(nodes)} nodes as PENDING.")
+    return
+
+
+def cmd_add_node(node_id, note=None):
+    """Adds ONE new node from DAG.yaml into an already-initialized
+    RUN_STATE.json without touching any existing node's recorded state -
+    for a DAG amendment made mid-run (e.g. a node the user asked to
+    insert after seeing earlier results), not a fresh scheduler init."""
+    state = load_run_state()
+    if state is None:
+        print("RUN_STATE.json missing - run 'init' first.", file=sys.stderr)
+        sys.exit(1)
+    dag = load_dag()
+    match = next((n for n in dag["nodes"] if n["id"] == node_id), None)
+    if match is None:
+        print(f"{node_id} not found in DAG.yaml - add it there first.", file=sys.stderr)
+        sys.exit(1)
+    if node_id in state["nodes"]:
+        print(f"{node_id} already present in RUN_STATE.json - not overwriting.", file=sys.stderr)
+        sys.exit(1)
+    state["nodes"][node_id] = {
+        "id": match["id"], "title": match["title"], "deps": match["deps"], "phase": match["phase"],
+        "critical_gate": match.get("critical_gate", False),
+        "status": "PENDING", "attempt_count": 0, "start_time": None, "end_time": None,
+        "input_hashes": {}, "output_hashes": {}, "acceptance_result": None,
+        "open_reasons": [], "artifact_paths": [],
+    }
+    now = datetime.now(timezone.utc).isoformat()
+    state["last_updated"] = now
+    save_run_state(state)
+    append_ledger({"ts": now, "node": node_id, "status": "PENDING",
+                    "note": note or "node added to DAG mid-run"})
+    print(f"Added {node_id} ({match['title']}) as PENDING.")
+    return
 
 
 def cmd_transition(node_id, new_status, note=None, artifact_paths=None):
@@ -135,6 +168,9 @@ if __name__ == "__main__":
     p_t.add_argument("--artifact", action="append", default=None, dest="artifact_paths")
     sub.add_parser("runnable")
     sub.add_parser("status")
+    p_a = sub.add_parser("add_node")
+    p_a.add_argument("node_id")
+    p_a.add_argument("--note", default=None)
     args = ap.parse_args()
 
     if args.cmd == "init":
@@ -145,3 +181,5 @@ if __name__ == "__main__":
         cmd_runnable()
     elif args.cmd == "status":
         cmd_status()
+    elif args.cmd == "add_node":
+        cmd_add_node(args.node_id, args.note)

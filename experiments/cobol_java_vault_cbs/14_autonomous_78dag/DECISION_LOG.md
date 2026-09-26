@@ -158,3 +158,38 @@ this is an amendment to its artifact, disclosed here, matching the same
 pattern as D004's retroactive N12 fix). N20 proceeds to map the 505/581
 scalar fields now; the 76 group fields become explicit OPEN items, not
 silently skipped.
+
+---
+
+## D007 — 2026-09-26 — New node N24B added: Composite/Group Type Design and Mapping (USER DECISION, not autonomous)
+
+**Context:** After D006 surfaced that CMIR v0.1 has no composite/record
+type at all (76/581 real WORKING-STORAGE fields, 2.8% of DATA_DEPENDENCY
+facts affected), asked the user whether to (a) accept this permanently
+as an OPEN category - defensible under the DAG's own "not every element
+needs CLOSED" philosophy - or (b) add a dedicated design task for it.
+The user chose **(b)**, and specified placement as "Phase D終盤かPhase
+L直前" (end of Phase D, or right before Phase L).
+
+**Placement decision (within the range the user authorized, not a new
+autonomous scope decision):** end of Phase D. Reasoning: N31/N32 (CMIR
+assembly) and N37-N42 (the Straight Java Emitter, ending in N42's own
+CRITICAL GATE) all sit between Phase D and Phase L. Deferring composite-
+type design to "right before Phase L" would mean N42's critical gate
+closes against an unresolved type system, then has to be reopened once
+composite types are designed - placing it at the end of Phase D instead
+means every later phase, including the N42 gate, is built against a
+resolved type system from the start.
+
+**Action taken:** added node `N24B` ("Composite/Group Type Design and
+Mapping") to `DAG.yaml`, depending on N09 (symbol table), N16
+(ambiguity classification - already knows exactly which facts are
+affected), N20 (the PIC mapper that first quantified the gap), and N24
+(88/OCCURS/REDEFINES mapper, the closest sibling in scope). Updated
+N26 (SRSM training corpus) and N31 (CMIR Node Builder) to also depend on
+N24B, since both would otherwise assemble their inputs/outputs without
+knowing how composite types are represented. Added a `cmd_add_node`
+command to `dag78_ledger.py` to register the new node into the
+already-running `RUN_STATE.json`/`NODE_LEDGER.jsonl` without disturbing
+any of the 20 already-CLOSED nodes' recorded history - verified N24B
+correctly shows as gated (not runnable) until N24 closes.
