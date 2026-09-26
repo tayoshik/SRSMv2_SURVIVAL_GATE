@@ -480,3 +480,64 @@ pass for the training-at-scale claim - explicitly marked `OBSERVED`, not
 that metric yet). This makes the report's own citations verifiable
 against the real registry going forward, rather than leaving them as
 prose-only claims that happen to be true.
+
+---
+
+## D016 — 2026-09-27 — Research DOE plan (RESEARCH-DOE-01..05) captured as a durable artifact (USER INSTRUCTION, not autonomous)
+
+**Context:** the user specified a 5-scenario DOE plan (H1-H5) to
+demonstrate WHICH factor of the B3.2->Structured-SRSM pivot actually
+helps, rather than reporting only an aggregate accuracy improvement:
+RESEARCH-DOE-01 (long generation vs structured decision, the pivot
+itself), RESEARCH-DOE-02 (Transformer vs SRSM-Softmax vs SRSM-
+SoftmaxFree, isolating long-range/cross-context advantage), RESEARCH-
+DOE-03 (free-text vs classifier+pointer output, isolating structural
+hallucination suppression), RESEARCH-DOE-04 (originally: raw COBOL vs
+static facts vs GnuCOBOL-derived facts), RESEARCH-DOE-05 (end-to-end
+LLM+validator+SRSM+CMIR system comparison). Recommended sequence:
+01->03->02->04->05, explicitly to stabilize task formulation and output
+constraints before comparing backbones.
+
+**In a follow-up message the same day, the user revised RESEARCH-DOE-04
+and RESEARCH-DOE-05**: RESEARCH-DOE-04 becomes an intermediate-
+representation comparison (CMIR vs LLVM IR vs JVM bytecode, crossed with
+direct-lowering vs CMIR-mediated-lowering as a second factor), with new
+hypotheses H-IR1..H-IR4 about CMIR's value as a canonical semantic IR
+independent of target language. RESEARCH-DOE-05 becomes a 5-way system
+comparison (P0 baseline through P4 full GnuCOBOL+LLM+SoftmaxFree+CMIR
+multi-backend pipeline).
+
+**Action taken:** captured the full plan (both messages, as revised) in
+`14_autonomous_78dag/CMIR/RESEARCH_DOE_PLAN.md`, since a plan of this
+significance living only in chat would violate this trial's own "every
+major instruction gets captured in artifacts" discipline. Renamed the
+scenarios `RESEARCH-DOE-01..05` (not `DOE-01..05`) to avoid collision
+with the DAG's own pre-existing N51-N54 nodes, which are ALREADY named
+"DOE" for a different purpose (combinatorial covering-array TEST-CASE
+design over N43-N48's test factors, not architecture/ablation
+comparison) - disclosed to the user directly, not silently renamed.
+
+**Concrete fact-finding done before agreeing to build toward
+RESEARCH-DOE-04's LLVM branch (not a judgment call):** checked this
+environment for LLVM tooling. Result: `clang`/`llc`/`opt`/`llvm-as` are
+ALL absent from PATH; the `llvmlite` Python package is not installed.
+`javac`/`javap` ARE available (already used throughout this trial's
+existing Java compile/execute checks). Recorded RESEARCH-DOE-04's D1
+(LLVM IR) branch and RESEARCH-DOE-05's P2 as `BLOCKED_EXTERNAL` rather
+than attempting to install a new toolchain unprompted - deferred rather
+than done, since LLVM is 4th in the user's own recommended sequence and
+not yet reached; installing it (e.g. `apt install llvm clang`) remains
+an available, fairly reversible option to revisit when RESEARCH-DOE-04
+is actually reached, not before.
+
+**Scope reality check, disclosed:** RESEARCH-DOE-01's own key metric
+(structured-pipeline CMIR reconstruction/compile/execute/behavior rate)
+does not exist yet - it requires N29 (Structured Semantic Generalization
+Evaluation, currently the next runnable node per the ledger), N30
+(Confidence-Gated Correction), N31 (CMIR Node Builder), N32 (CMIR
+Program Assembler), and N33-N36 (validators/release gate) to all be
+built first. None of the 5 RESEARCH-DOE scenarios can produce their
+full pre-registered metric tables today; N29 is the concrete next step
+that unblocks RESEARCH-DOE-01 specifically. Added H1-H5 and H-IR1-H-IR4
+to `EVIDENCE_REGISTRY.jsonl` as HYPOTHESIS entries, each pointing at the
+RESEARCH-DOE scenario and DAG node(s) that will resolve it.

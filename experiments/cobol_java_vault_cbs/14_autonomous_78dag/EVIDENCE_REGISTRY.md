@@ -24,6 +24,15 @@ its result here.
 | CLM-N21-FUNC-002 | Revised N21 implementation handles the 19 identified real FUNCTION-related cases | **VERIFIED** | current regression corpus; N22/N23 re-verified byte-identical, no regression |
 | CLM-N25-STRUCT-001 | N25's structured interface can represent ACCEPT/FUNCTION_CALL/CORRECT/OPEN decisions | **VERIFIED** | within current N26 teacher corpus (2214 ACCEPT + 37 CORRECT + 80 OPEN examples) |
 | CLM-N28-TRAIN-001 | The corrected structured pipeline can train at >1000-example scale without diverging | OBSERVED | 1059/2331 examples, 1 epoch, mean_loss=0.4257; no acceptance gate defined yet - not a passed gate, just an observation |
+| CLM-RDOE-H1 | Structured semantic decisions (vs long autoregressive CMIR) itself improves free-running reconstruction | HYPOTHESIS | tested by RESEARCH-DOE-01; blocked on N29-N36 |
+| CLM-RDOE-H2 | SoftmaxFree improves long-range/cross-context decisions specifically (stratified) | HYPOTHESIS | tested by RESEARCH-DOE-02 |
+| CLM-RDOE-H3 | Classifier+pointer output structurally eliminates hallucination vs free-text | HYPOTHESIS | tested by RESEARCH-DOE-03; free-text baseline not yet built |
+| CLM-RDOE-H4 | Static/GnuCOBOL-derived facts improve a learned model's semantic decision accuracy | HYPOTHESIS | tested by RESEARCH-DOE-04; related to but distinct from N20-N24B's deterministic-mapping success |
+| CLM-RDOE-H5 | Integrated LLM+validator+SoftmaxFree+CMIR pipeline improves final behavioral equivalence | HYPOTHESIS | tested by RESEARCH-DOE-05; longest lead time |
+| CLM-RDOE-HIR1 | CMIR-mediated lowering beats direct lowering on behavioral equivalence | HYPOTHESIS | tested by RESEARCH-DOE-04; LLVM branch BLOCKED_EXTERNAL (no toolchain) |
+| CLM-RDOE-HIR2 | CMIR-mediated lowering beats direct lowering on traceability/auditability | HYPOTHESIS | tested by RESEARCH-DOE-04 |
+| CLM-RDOE-HIR3 | Direct lowering may win on performance; CMIR wins on semantic preservation | HYPOTHESIS | tested by RESEARCH-DOE-04 |
+| CLM-RDOE-HIR4 | SoftmaxFree SRSM's value is target-language-independent (pre-CMIR semantic layer) | HYPOTHESIS | tested by RESEARCH-DOE-04; most consequential if verified |
 
 ## Update discipline
 
