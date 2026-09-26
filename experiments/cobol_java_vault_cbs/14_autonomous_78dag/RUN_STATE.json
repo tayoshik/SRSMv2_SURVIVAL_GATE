@@ -525,9 +525,9 @@
       ],
       "phase": "E",
       "critical_gate": false,
-      "status": "PENDING",
-      "attempt_count": 0,
-      "start_time": null,
+      "status": "RUNNING",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T12:13:56.841456+00:00",
       "end_time": null,
       "input_hashes": {},
       "output_hashes": {},
@@ -1570,5 +1570,5 @@
       ]
     }
   },
-  "last_updated": "2026-09-26T11:49:56.974459+00:00"
+  "last_updated": "2026-09-26T12:13:56.841456+00:00"
 }

@@ -223,6 +223,55 @@ composite-type gap.
 
 ---
 
+## D011 — 2026-09-26 — N21 COMPUTE bug found while preparing the Phase C corpus: FUNCTION calls inside arithmetic expressions were silently mis-parsed
+
+**Context:** While pulling real N21 examples to design N25's structured
+decision schema against (per C02/C03, and per the user's E01 rule that
+only independently-validated deterministic mappings may enter the
+teacher corpus), found `COMPUTE WS-CALC-YEAR = FUNCTION INTEGER-PART(...)`
+mapped to `{"kind": "VAR", "name": "FUNCTION"}` - the literal word
+"FUNCTION" captured as if it were a bare variable, with the real
+intrinsic-function call silently dropped. Root cause: N21's COMPUTE
+branch called `parse_arith_expr` imported directly from
+`generate_reference_cmir.py`; that module's own `parse_atom` resolves
+`parse_operand_tok` in **its own** module globals at call time, not
+whatever name N21 aliases it to - so N21's FUNCTION-aware operand
+wrapper (already used correctly by MOVE/ADD/SUBTRACT/MULTIPLY/DIVIDE)
+was silently bypassed by every COMPUTE expression. Affected 19 real
+statements across 7 programs (ACCTMGMT/DATEUTIL/DORMANT0/EOMPROC0/
+HOLDCALC0/INTCALC0/LOANPMT0.cob) - all COUNTED as "compute" successes
+in N21's original 98.91% figure, none of them flagged as suspicious by
+any automated check, only found by manually inspecting real output
+before trusting it as corpus material.
+
+**Fix:** wrote local `parse_arith_expr`/`parse_add_sub`/`parse_mul_div`/
+`parse_atom` in `n21_move_arithmetic_mapper.py` itself (mirroring
+`generate_reference_cmir.py`'s structure exactly, still not modifying
+that frozen file), with `parse_atom`'s leaf case calling this file's own
+FUNCTION-aware operand parser. While testing the fix, found a second,
+narrower bug in the same area: a function argument can itself be a full
+arithmetic expression (`FUNCTION INTEGER-PART(LS-CALC-DATE / 10000)`),
+not just a bare operand - the args-parsing loop originally called itself
+recursively (operand-only); changed it to call the new `parse_arith_expr`
+per argument.
+
+**Verified after fixing:** 0 remaining `FUNCTION`-as-bare-`VAR` cases
+(checked exhaustively). N21's overall rate improved from 98.91% to
+99.03% (net fewer OPEN items, since the fix also correctly resolves
+cases that previously failed differently). Re-ran N22 and N23 (both
+import this file's operand parser) to check for regression - both
+unchanged (N22 still 100.0%, N23 still 100% of attempted constructs) -
+confirms the fix was additive, not disruptive.
+
+**Disposition:** this is exactly a `PARSER_BUG_FIX` (per the user's
+Phase P classification) in this program's own tooling, not a defect in
+any COBOL source or in the frozen `generate_reference_cmir.py`/
+`13_cmir/` files. N21's DAG node remains CLOSED (already-reported); this
+entry discloses the regeneration, matching the D004/D006 precedent for
+retroactive fixes to already-closed nodes' artifacts.
+
+---
+
 ## D010 — 2026-09-26 — N25-N30 redefined from long-generation SRSM to Structured Semantic SRSM (USER INSTRUCTION, not autonomous)
 
 **Context:** After B3.2's SRSM-Softmax seed1 fully completed (parse=0/10
