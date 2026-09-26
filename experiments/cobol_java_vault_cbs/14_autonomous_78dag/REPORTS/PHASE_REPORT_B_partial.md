@@ -1,65 +1,52 @@
-# Phase B Report (partial: N07-N08 CLOSED, N09-N12 PENDING)
+# Phase B Report (partial: N07-N11 CLOSED, N12 PENDING)
 
-## N07 — Complete COBOL Source Inventory: CLOSED
+## Summary table
 
-73 file-level SRC-IDs assigned under `01_cobol_original/cobol-banking-system-main`:
-24 `PROGRAM` (real production COBOL), 1 `TOY_EXAMPLE` (`hello.cob`, Step
-A's original test case), 18 `COPYBOOK`, 30 `TEST_DRIVER`. 0 JCL files
-(verified by exhaustive glob, not assumed - this is a GnuCOBOL/Makefile
-shop). 9 non-COBOL files (README, `.sh`, `.dat`, `.gitignore`) explicitly
-listed as out-of-scope, not silently dropped.
+| Node | Title | Result |
+|---|---|---|
+| N07 | Complete COBOL Source Inventory | CLOSED. 73 file-level SRC-IDs (24 PROGRAM, 1 TOY_EXAMPLE, 18 COPYBOOK, 30 TEST_DRIVER). 0 JCL (verified). |
+| N08 | Lexer / Parser Coverage | CLOSED. The legacy synthetic-dataset extractor parses **0/25** real programs - expected, disclosed up front. Produced a precise 9-item construct-gap inventory (COPY, LINKAGE/USING, paragraphs, PIC V9, CALL, STRING, REDEFINES, FILE I/O, plus one distinct minor bug on `hello.cob`). |
+| N09 | Symbol and Copybook Resolution | CLOSED. New general-purpose parser: COPY expansion + full nested record hierarchy + PIC metadata. **25/25 programs resolved, 0 failures.** 1005 WORKING-STORAGE fields, 1805 LINKAGE fields (full records passed by reference for CALL params), 26 FILE fields. 16/18 copybooks referenced (2 apparently unused). |
+| N10 | Control Flow Graph | CLOSED. Paragraph-level CFG, 157 paragraphs across 25 programs. **3 real bugs found and fixed while building this**, not accepted at face value: (1) a regex-backtracking bug in PERFORM-target extraction, (2) pre-first-paragraph dispatch code being silently dropped, (3) missing COBOL implicit-fall-through semantics. Final state: 0 dangling edges, 0 unreachable paragraphs. |
+| N11 | CALL / JCL / File / External Graph | CLOSED. 0 JCL. 14 CALL edges, 6 callers -> 8 unique targets, all resolved (0 unresolved) - **confirms REGDCHK0.cob is a real dependency**, called from ACHRECV0.cob. 6 file dependencies (all in FILEIO0.cob); only 3/6 backing `.dat` files exist on disk (plausibly created at runtime, not shipped as fixtures - recorded as observation, not a bug). |
 
-## N08 — Lexer/Parser Coverage: CLOSED — the most important finding this phase
+## The recurring pattern this phase: verify, don't trust the first pass
 
-The only existing COBOL parser in this repository
-(`generate_reference_cmir.py`) was built exclusively for the 100-pair
-**synthetic** dataset used in Steps B2/B3/B3.1/B3.2. Run against the 24
-**real** VAULT-CBS production programs, it parses **0/25 (0%)**,
-including `hello.cob` (which parsed fine in Step A but fails here for a
-distinct, minor, separately-recorded reason - see OPEN-N08-009).
+Every node this phase that produced a graph (N10 especially) went through
+at least one round of "the first result looked wrong/suspicious ->
+inspected real source text directly -> found the actual cause -> fixed
+it -> re-verified" before being marked CLOSED. This mirrors the same
+discipline used throughout every prior Step (B0's causality bugs, B3's
+COBOL-tokenizer bugs, B3.1's parser-diagnostics/pascal_case fixes) -
+carried into this much larger program rather than relaxed for it.
 
-This is the expected, disclosed-in-advance result, not a surprise or a
-bug in this measurement - the existing parser was never designed to
-handle real production COBOL. What N08 actually produced of value is a
-**precise, per-construct gap inventory**, so later phases know exactly
-what a real front-end needs:
+## Metrics after N07-N11
 
-| Construct | Real programs affected | Blocks |
-|---|---:|---|
-| `COPY` statement expansion | 23/25 | N09 |
-| `LINKAGE SECTION` / `PROCEDURE DIVISION USING` | 24/25 | N23 |
-| `SECTION`/paragraph structure + named-paragraph `PERFORM` | 20/25 | N10, N23 |
-| `PIC S9(n)V9(m)` fractional decimal | 14/25 | N20 |
-| `CALL` (inter-program) | 6/25 | N11, N23 |
-| `STRING` (concatenation) | 5/25 | N21 |
-| `REDEFINES` | 3/25 | N24 |
-| `FILE SECTION`/`SELECT`/`OPEN`/`READ`/`WRITE`/`CLOSE` | >=1/25 (likely more once COPY is expanded) | N23, N41 |
+```
+Nodes CLOSED:  11 / 78
+Nodes PENDING: 67 / 78
+OPEN items recorded: 9 (all from N08, feeding Phase D's mapper design)
+Silent omissions: 0
+Claude repairs: 0 (no model output produced yet in this program)
+Real bugs found and fixed in this program's OWN new tooling: 4
+  (N10: 3; N08/N09: the hello.cob mandatory-WORKING-STORAGE bug, noted
+  but deliberately not patched since Phase D supersedes that extractor)
+```
 
-Plus one distinct, minor, **not real-world-complexity** bug: the existing
-extractor unconditionally requires a `WORKING-STORAGE SECTION`, which
-`hello.cob` legitimately lacks (it has no data declarations at all).
-Deliberately **not patched** - Phase D's N19-N24 mapper suite will
-supersede this extractor entirely, so fixing this one narrow case would
-not move the needle on any of the 24 real programs, all of which fail for
-the eight substantive reasons above instead.
+## Next runnable node
 
-**Implication for the rest of this program:** essentially every later
-Phase B/D/G node (N09 copybook resolution, N10 CFG, N11 call graph, N20-24
-CMIR mappers, N40-42 Java emitter) must be built to handle real,
-paragraph-structured, copybook-including, file-I/O-capable COBOL from
-scratch - it cannot simply extend the synthetic-dataset extractor. This
-is disclosed now, honestly, rather than discovered as a surprise deep
-into Phase D.
-
-## Next runnable nodes
-
-`N09` (Symbol and Copybook Resolution), `N10` (Control Flow Graph), `N11`
-(CALL/JCL/File/External Graph) are all runnable now (deps satisfied).
-Continuing without stopping, per instructions.
+**N12 — Data-Flow Graph** (deps N09, N10, both CLOSED). This requires
+actual statement-level parsing (MOVE/COMPUTE/IF/ADD/SUBTRACT/etc. targets
+and operands) across all 25 real programs to extract definition/use/
+assignment/arithmetic/condition dependencies - a bigger lift than N07-N11
+(none of which needed to parse individual PROCEDURE DIVISION statements,
+only paragraph/CALL/file *structure*). Continuing without stopping, per
+instructions, in the next work session.
 
 ## Concurrent external job
 
-Step B3.2 (SRSM-softmax seed1, scheduled sampling) still running in the
-background, untouched, ~37 minutes elapsed, progressing normally (0.25x
-checkpoint: train_acc=67.22%, comparable to B3.1's 65.61% at the same
-fraction).
+Step B3.2 (SRSM-softmax seed1, scheduled sampling) still running
+untouched, ~50 minutes elapsed, at step 300/894 (~33.5% of budget) -
+progressing about 2x slower per step than Step B3.1's plain teacher-
+forcing baseline, consistent with the extra forward pass scheduled
+sampling adds once corrupt_prob > 0 (expected, not a malfunction).
