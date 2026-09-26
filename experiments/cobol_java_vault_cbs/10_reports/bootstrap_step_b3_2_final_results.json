@@ -1,0 +1,159 @@
+{
+  "node": "A03",
+  "task": "BOOTSTRAP_STEP_B3_2_FINAL_RESULTS",
+  "models": {
+    "srsm_softmax": {
+      "generator": "SRSM",
+      "normalization": "softmax",
+      "param_count": 3704584,
+      "training_steps": 892,
+      "train_teacher_forced_accuracy_mean": 0.84354,
+      "claude_repair_count": 0,
+      "attention_diagnostics": {
+        "attention_max_probability_mean": 0.7168731838464737,
+        "attention_entropy_mean": 0.8888064920902252,
+        "fallback_rate": 0.0,
+        "allowed_count_mean": 16.26907444000244,
+        "row_sum_mean": 1.0,
+        "nan_count": 0.0,
+        "inf_count": 0.0,
+        "zero_probability_row_count": 0.0,
+        "masked_position_probability_leak": 0.0
+      },
+      "training_wall_seconds": null,
+      "train_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "train_failure_categories": {
+        "TRUNCATED": 7,
+        "UNKNOWN_OPCODE": 3
+      },
+      "validation_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "validation_failure_categories": {
+        "TRUNCATED": 4,
+        "CMIR_PARSE_FAIL": 4,
+        "UNKNOWN_OPCODE": 2
+      },
+      "test_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "test_failure_categories": {
+        "TRUNCATED": 8,
+        "UNKNOWN_OPCODE": 2
+      }
+    },
+    "srsm_softmaxfree": {
+      "generator": "SRSM",
+      "normalization": "shifted_l1",
+      "param_count": 3704584,
+      "training_steps": 892,
+      "train_teacher_forced_accuracy_mean": 0.8624299999999999,
+      "claude_repair_count": 0,
+      "attention_diagnostics": {
+        "attention_max_probability_mean": 0.18953290954232216,
+        "attention_entropy_mean": 2.4559571146965027,
+        "fallback_rate": 0.000811688310932368,
+        "allowed_count_mean": 16.136769771575928,
+        "row_sum_mean": 1.0,
+        "nan_count": 0.0,
+        "inf_count": 0.0,
+        "zero_probability_row_count": 0.0,
+        "masked_position_probability_leak": 0.0
+      },
+      "training_wall_seconds": null,
+      "train_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "train_failure_categories": {
+        "TRUNCATED": 9,
+        "CMIR_PARSE_FAIL": 1
+      },
+      "validation_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "validation_failure_categories": {
+        "TRUNCATED": 8,
+        "UNKNOWN_OPCODE": 1,
+        "CMIR_PARSE_FAIL": 1
+      },
+      "test_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "test_failure_categories": {
+        "TRUNCATED": 10
+      }
+    },
+    "transformer": {
+      "generator": "TransformerControl",
+      "normalization": "softmax",
+      "param_count": 3733504,
+      "training_steps": 892,
+      "train_teacher_forced_accuracy_mean": 0.902547799795866,
+      "claude_repair_count": 0,
+      "attention_diagnostics": null,
+      "training_wall_seconds": 424.6231994628906,
+      "train_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "train_failure_categories": {
+        "UNKNOWN_OPCODE": 4,
+        "CMIR_PARSE_FAIL": 3,
+        "TRUNCATED": 3
+      },
+      "validation_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "validation_failure_categories": {
+        "TRUNCATED": 5,
+        "CMIR_PARSE_FAIL": 4,
+        "UNKNOWN_OPCODE": 1
+      },
+      "test_summary": {
+        "n": 10,
+        "parse": 0,
+        "exact": 0,
+        "behavior": 0,
+        "mean_node_f1": 0.0
+      },
+      "test_failure_categories": {
+        "CMIR_PARSE_FAIL": 8,
+        "TRUNCATED": 2
+      }
+    }
+  },
+  "summary_claim": "All three seed1 backbones (SRSM-Softmax, SRSM-SoftmaxFree, Transformer-control) reach parse=0/10 on train, validation, AND test splits under identical B3.2 protocol (scheduled sampling, ss_prob_max=0.15). Long-form autoregressive CMIR generation is unstable regardless of backbone or attention normalization; the failure is not SRSM-specific."
+}

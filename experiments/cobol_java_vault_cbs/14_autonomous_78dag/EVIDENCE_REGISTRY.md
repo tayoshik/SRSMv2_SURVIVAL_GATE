@@ -14,6 +14,10 @@ its result here.
 | CLM-CMIR-N24-001 | Current CMIR fully supports observed OCCURS usage | **CONTRADICTED** | 0/2 real OCCURS-array usages succeeded |
 | CLM-SRSM-STRUCT-001 | Replacing long CMIR generation with structured semantic decisions improves free-running reconstruction | HYPOTHESIS | to be tested by B3.3 |
 | CLM-SRSM-SF-001 | SoftmaxFree SRSM improves cross-context semantic decisions vs Softmax | HYPOTHESIS | to be tested by B3.3, Case E/F |
+| CLM-CMIR-N24B-001 | N24B's composite/group type extension represents all real group/OCCURS/REDEFINES declarations at the schema level | **VERIFIED** | 119/119 groups, 2/2 group-OCCURS, 4/4 REDEFINES structurally representable; statement-parser integration and REDEFINES runtime-alias semantics remain a disclosed follow-up |
+| CLM-B32-002 | Scheduled/mixed-prefix sampling improved SRSM SoftmaxFree (shifted_l1) seed1 free-running CMIR generation | **CONTRADICTED** | B3.2 SRSM SoftmaxFree seed1 only |
+| CLM-B32-003 | A standard Transformer control (same scale, same protocol) achieves stable free-running CMIR generation where SRSM does not | **CONTRADICTED** | B3.2 Transformer seed1 only - had the highest teacher-forced acc (90.26%) of all three yet still parse=0/10 |
+| CLM-B32-FINAL | B3.2 long-autoregressive-CMIR path is viable for at least one backbone under the scheduled-sampling protocol | **CONTRADICTED** | all 3 seed1 backbones (SRSM-Softmax/SoftmaxFree, Transformer), identical protocol → formal decision: **B3.2 LONG-AUTOREGRESSIVE-CMIR PATH = NOT SUPPORTED** (see `10_reports/BOOTSTRAP_STEP_B3_2_FINAL_REPORT.md`) |
 
 ## Update discipline
 

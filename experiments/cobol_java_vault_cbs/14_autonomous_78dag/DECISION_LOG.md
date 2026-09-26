@@ -369,3 +369,34 @@ model - was the fault. This bug-finding and fix is Claude Code's own
 deterministic engineering work; SRSM had no role in diagnosing or
 correcting it (consistent with every prior N19-N27 finding in this
 trial).
+
+---
+
+## D013 — 2026-09-27 — Phase A04 formal decision: B3.2 LONG-AUTOREGRESSIVE-CMIR PATH = NOT SUPPORTED (per explicit instruction, not autonomous judgment call)
+
+**Context:** Phase A02 required completing SRSM-SoftmaxFree seed1 and
+Transformer seed1 as controls alongside the already-completed
+SRSM-Softmax seed1 (CLM-B32-001, CONTRADICTED). All three finished under
+the identical protocol (same budget, same splits, same eval pipeline,
+no retuning per A01).
+
+**Result:** SRSM-Softmax (84.35% teacher-forced acc), SRSM-SoftmaxFree
+(86.24%), and Transformer (90.25%, the HIGHEST of the three) all reach
+**parse=0/10 on train, validation, AND test** identically. Teacher-forced
+accuracy ranking has no relationship to free-running stability for any
+of the three - the highest-teacher-forced-accuracy model (Transformer)
+failed exactly as completely as the lowest (SRSM-Softmax).
+
+**Action taken (the instruction's own explicit decision rule, not a
+judgment call):** recorded the formal decision **`B3.2
+LONG-AUTOREGRESSIVE-CMIR PATH = NOT SUPPORTED`** in
+`10_reports/BOOTSTRAP_STEP_B3_2_FINAL_REPORT.md` and
+`EVIDENCE_REGISTRY.jsonl`/`.md` (CLM-B32-002, CLM-B32-003, CLM-B32-FINAL).
+Per Phase A04's explicit prohibition, did NOT retry different
+scheduled-sampling probabilities (p=0.05/0.10/0.20/0.25/0.40) "merely
+because p=0.15 failed" - no such retry was attempted or considered.
+This closes the long-form autoregressive CMIR generation research
+direction; it confirms (does not initiate) the Structured Semantic SRSM
+redirection already specified by the user's own instruction (Phase
+C onward, D010), since that redirection was already underway (N25-N28)
+before this final confirmation landed.
