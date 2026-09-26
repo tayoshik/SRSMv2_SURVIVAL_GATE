@@ -1,0 +1,10 @@
+{
+  "node": "N28-D01",
+  "tolerance": 1e-05,
+  "total_cases": 100,
+  "passed": 100,
+  "failed": 0,
+  "max_difference_any_component": 0.0,
+  "causal_prefix_invariance": "PASS",
+  "note": "StructuredSRSM's new heads/decide_hidden checked in addition to logits-equivalent outputs; backbone (SRSMModel) itself unmodified from the already-verified original."
+}

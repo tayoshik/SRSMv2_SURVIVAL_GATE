@@ -74,6 +74,39 @@ def example_labels(ex):
     return labels
 
 
+def find_pointer_candidates(text, ex):
+    """Locates each candidate symbol's position within the <LOCAL_FACTS>
+    segment specifically (not <COBOL>, to avoid ambiguous multiple
+    occurrences of a short name inside source code) and returns
+    (candidate_positions, correct_index_for_source, correct_index_for_target).
+
+    SCOPE NOTE, disclosed: the current renderer (n28_render_corpus_inputs.py)
+    only lists source_operand's and target_operand's OWN fact lines in
+    <LOCAL_FACTS> - so this pointer task currently has at most 2 real
+    candidates (no distractor symbols), which is a real, narrow limitation,
+    not a proper test of selection among many plausible symbols. A richer
+    version would render ALL symbols referenced in the enclosing paragraph
+    as candidates - not done in this pass; noted as a follow-up."""
+    facts_start = text.find("<LOCAL_FACTS>")
+    facts_end = text.find("</LOCAL_FACTS>")
+    if facts_start == -1 or facts_end == -1:
+        return [], None, None
+    facts_start += len("<LOCAL_FACTS>\n")
+
+    candidates = []  # list of (name, char_position)
+    for name in (ex.get("source_operand"), ex.get("target_operand")):
+        if name is None:
+            continue
+        pos = text.find(name, facts_start, facts_end)
+        if pos != -1 and name not in [c[0] for c in candidates]:
+            candidates.append((name, pos))
+
+    source_idx = next((i for i, (n, _) in enumerate(candidates) if n == ex.get("source_operand")), None)
+    target_idx = next((i for i, (n, _) in enumerate(candidates) if n == ex.get("target_operand")), None)
+    positions = [pos for _, pos in candidates]
+    return positions, source_idx, target_idx
+
+
 def training_step(model, optimizer, tokenizer, ex, max_len=2000):
     text = ex["rendered_input"]
     if len(text) > max_len:
@@ -95,6 +128,15 @@ def training_step(model, optimizer, tokenizer, ex, max_len=2000):
     if "operation" in labels:
         losses.append(F.cross_entropy(outputs["operation_logits"].unsqueeze(0),
                                         torch.tensor([labels["operation"]])))
+    positions, source_idx, target_idx = find_pointer_candidates(text, ex)
+    positions = [min(p, len(ids) - 1) for p in positions]  # char offset == token index (char-level tokenizer)
+    if positions:
+        if source_idx is not None:
+            scores = model.pointer_scores(outputs["hidden_states"], outputs["decide_hidden"], positions, "source")
+            losses.append(F.cross_entropy(scores.unsqueeze(0), torch.tensor([source_idx])))
+        if target_idx is not None:
+            scores = model.pointer_scores(outputs["hidden_states"], outputs["decide_hidden"], positions, "target")
+            losses.append(F.cross_entropy(scores.unsqueeze(0), torch.tensor([target_idx])))
     if "condition_operator" in labels:
         losses.append(F.cross_entropy(outputs["condition_operator_logits"].unsqueeze(0),
                                         torch.tensor([labels["condition_operator"]])))
@@ -106,6 +148,7 @@ def training_step(model, optimizer, tokenizer, ex, max_len=2000):
 
 def main():
     import os
+    torch.manual_seed(20260927)  # fixed seed for reproducible model init, matching this trials established discipline
     examples = load_corpus()
     rng = random.Random(20260927)
     rng.shuffle(examples)
@@ -144,10 +187,15 @@ def main():
         "epoch_mean_losses": losses,
         "loss_decreased": losses[0] is not None and losses[-1] is not None and losses[-1] < losses[0],
         "skipped_per_epoch": skipped // n_epochs,
-        "scope_note": ("classification heads (decision/operation/condition_operator) only - pointer heads "
-                        "NOT yet trained in this pass, disclosed as a follow-up. All corpus examples have "
-                        "decision=ACCEPT/CORRECT, none OPEN - the OPEN class is untrained in this pass, a "
-                        "real N26 corpus gap, disclosed not hidden."),
+        "scope_note": ("classification heads (decision/operation/condition_operator) AND source/target "
+                        "pointer heads now both trained via the multi-task loss. Pointer task is currently "
+                        "NARROW (at most 2 real candidates per example - source_operand and target_operand "
+                        "themselves, no distractor symbols - see find_pointer_candidates docstring), a real "
+                        "limitation, not a proper test of selection among many plausible symbols; richer "
+                        "candidate rendering is a disclosed follow-up. control_target pointer head still "
+                        "unused (no PERFORM/CALL examples in this classification-scope pass). All corpus "
+                        "examples have decision=ACCEPT/CORRECT, none OPEN - the OPEN class is untrained in "
+                        "this pass, a real N26 corpus gap, disclosed not hidden."),
     }
     json.dump(result, open(OUT, "w", encoding="utf-8"), indent=2)
     print(json.dumps(result, indent=2))
