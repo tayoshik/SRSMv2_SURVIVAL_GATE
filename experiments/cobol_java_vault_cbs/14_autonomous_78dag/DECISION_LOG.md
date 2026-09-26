@@ -592,3 +592,98 @@ in the script itself: REJECT never appears in the corpus (structurally
 zero row/column, not a bug); control_target_accuracy is N/A (no such
 field exists in N26 yet); error_type has only 1 of 8 designed classes
 implemented.
+
+---
+
+## D018 — 2026-09-27 — IR22 22-layer boundary-centric overlay bootstrapped (USER INSTRUCTION, not autonomous)
+
+**Context:** the user issued a large instruction ("22-Layer IR
+Boundary-Centric DOE and Multi-Backend COBOL Migration Research")
+introducing a formal 22-layer reference taxonomy (L01-L22) and 21
+inter-layer transformation boundaries (T01-T21) as a common verification
+coordinate system, explicitly NOT a requirement that every artifact
+physically traverse all 22 formats. Mandates: never renumber/replace the
+existing 79-node DAG; build a pure overlay under
+`14_autonomous_78dag/IR22/`; treat CMIR as a FAMILY of related
+representations (Core/Structural/Logic/Storage/Lowering bands) rather
+than one text format; register formal claims CLM-IR22-001..006;
+integrate B3.2 and N19-N28 into the taxonomy without reinterpreting
+prior results; continue N28's existing training (do not pause it);
+define a 22-task IR22 sub-DAG (IR22-01..22) executed autonomously.
+
+**Action taken this pass (IR22-01/02/03/07/10/12, the bootstrap/
+governance layer):**
+1. Repository safety check (Section 1): confirmed the original repo
+   (`C:\Project\SRSMv2`) is untouched and remains a non-git directory
+   distinct from the trial repo; recorded in
+   `IR22/00_governance/REPO_SAFETY_CHECK.md`. Also disclosed (not
+   fixed, out of scope): ~15 pre-existing files with CRLF/LF-only diffs
+   and a few pre-existing garbled-filename debris files under
+   `05_srsm_output/`, neither introduced by this session.
+2. Created the `IR22/` directory overlay exactly as specified, under
+   the correct existing autonomous workspace (`14_autonomous_78dag/`),
+   with no changes to `DAG.yaml`/`NODE_LEDGER.jsonl`/`RUN_STATE.json`.
+3. `IR22_LAYER_REGISTRY.yaml`/`.md`: all 22 layers registered, each with
+   a real, inspected mapping to existing trial nodes where one exists
+   (L03=N09-18, L04=N25-29, L06=N24B, L07=N09/N20, L08=N22/N24,
+   L09=N21, L10=N10/N23, L11=N12/N14, L12/L13=N24/N24B partial,
+   L14=N23 partial) and explicit `materialized_in_this_trial: false`
+   plus a stated reason where none exists (L01/L02/L15-18/L21).
+   Gate `IR22-REGISTRY-PASS`: 22/22 layers - PASS.
+4. `IR22_BOUNDARY_REGISTRY.jsonl`/`.md` (built via
+   `02_boundary_registry/build_boundary_registry.py` for
+   reproducibility): all 21 canonical adjacent boundaries T01-T21
+   registered (most PENDING/OPEN - this trial has not isolated
+   single-adjacent-layer transformations for most of the range), PLUS
+   11 composite boundaries (T03_04, T03_06, T03_07, T03_08, T03_09,
+   T03_10, T03_12, T03_13, T03_14, T04_19, T04_20, T14_19) carrying REAL
+   evidence from N20-N24B/N28, per Section 6's explicit rule that
+   layer-skipping transitions must be represented honestly as composites
+   rather than mis-filed as a single adjacent boundary. Gate
+   `IR22-REGISTRY-PASS`: 21/21 adjacent, 0 duplicate IDs - PASS.
+5. `CMIR_FAMILY_REGISTRY.yaml`: 5 families defined (Core=L04,
+   Structural=L05-07, Logic=L08-11, Storage=L12-14, Lowering=L15-18,
+   the last entirely unmaterialized and disclosed as such). Explicitly
+   recorded `existing_artifacts_modified: false` and
+   `existing_artifacts_renamed: false` - no CMIR file touched.
+6. **Concrete LLVM toolchain re-check (IR22-10), more thorough than
+   D016's first pass:** confirmed absent: `clang`, `llc`, `opt`,
+   `llvm-as`, `llvm-dis`, `lli`; `llvmlite` not installed. Found and
+   disclosed a nuance D016 did not check: `libllvm20` (1:20.1.2, the
+   LLVM *runtime shared library*, not a compiler toolchain) IS installed
+   via `dpkg` as an indirect dependency of some other package - recorded
+   precisely so this is not later misread as "LLVM is present." L19/L21
+   recorded `BLOCKED_EXTERNAL_TOOLCHAIN`. No toolchain installation
+   attempted (Section 25's explicit rule: do not modify the machine
+   globally unless project policy explicitly permits it - it does not,
+   yet).
+7. **JVM bytecode baseline (IR22-12):** confirmed `javac`/`javap`
+   available (OpenJDK 21.0.12.1) and inspected a REAL existing `.class`
+   file (`Evompute1.class`, from the earlier Step B synthetic-pair
+   corpus - NOT yet from this trial's own CMIR->Straight-Java emitter,
+   which does not exist yet) via `javap -c -v` as concrete baseline
+   evidence that the indirect L20 route is materializable with zero new
+   tooling.
+8. Registered `CLM-IR22-001` through `CLM-IR22-006` plus
+   `CLM-IR22-B32-001` in `EVIDENCE_REGISTRY.jsonl`/`.md`.
+   `CLM-IR22-B32-001` formally records Section 31's mandatory
+   distinction: B3.2 is evidence against the COUPLED long-serialization
+   route, explicitly NOT evidence that every individual CMIR
+   layer/boundary is defective (recorded CONTRADICTED, since the claim
+   "B3.2 proves every layer is defective" is itself false).
+9. Wrote `IR22/13_reports/IR22_EXISTING_ARTIFACT_MAPPING.md` and
+   `IR22_ARCHITECTURE_REPORT.md`, and `IR22/00_governance/IR22_LEDGER.md`
+   (a SEPARATE overlay ledger for IR22-01..22, never touching the
+   existing `NODE_LEDGER.jsonl`).
+
+**Explicitly NOT done this pass (disclosed, not silently deferred):**
+IR22-04 (source-layer trace schema - premature before a real evaluation
+run exists), IR22-06 (leakage analyzer - needs boundary data at scale),
+IR22-08 (deterministic sufficiency audit - CLM-IR22-004 remains OPEN,
+do not assume L04 is sufficient), IR22-09/15-19 (the AI-boundary DOE and
+all 5 RESEARCH-DOE scenarios - all genuinely blocked on N29-N42 not
+existing yet), IR22-11 (LLVM prototype - BLOCKED_EXTERNAL, no
+toolchain), IR22-13/14/20/21/22. N28's own training continued
+UNINTERRUPTED and in parallel throughout this IR22 bootstrap, per
+Section 16's explicit instruction (see D017's clean-corpus retraining
+run, still in progress as of this entry).

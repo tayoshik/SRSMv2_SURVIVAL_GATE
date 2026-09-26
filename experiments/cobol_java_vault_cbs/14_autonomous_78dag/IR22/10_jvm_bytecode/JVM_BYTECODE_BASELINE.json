@@ -1,0 +1,26 @@
+{
+  "node": "IR22-12",
+  "task": "JVM_BYTECODE_BASELINE_EVIDENCE",
+  "route": "R1 (CMIR-family-adjacent) via javac - INDIRECT route only, per Section 26's priority rule (use the existing proven route first)",
+  "javac_javap_available": true,
+  "javac_version": "javac 21.0.12.1 (OpenJDK)",
+  "important_scope_caveat": "The .class file inspected below is from the EARLIER synthetic Step B/B2 pair corpus (bootstrap_step_b/srsm_seed3/.../Evompute1.class), NOT from the CMIR->Straight-Java pipeline this research program's N37-N42 (Java Compatibility Runtime + Emitter, all still PENDING) will eventually produce for the 24 real business programs. This is disclosed evidence that javac/javap WORK and produce real, inspectable bytecode in this environment - it is NOT yet evidence about the Straight Java Contract's own emitter, which does not exist yet.",
+  "example_artifact": {
+    "path": "05_srsm_output/bootstrap_step_b/srsm_seed3/validation/b033/run/Evompute1.class",
+    "sha256": "7b722fbde4b0b4d3a8a6f013093a576bbd5c3a9d02d303ccc0bb2d9807800a80",
+    "class_version": "major=65 minor=0 (Java 21)",
+    "flags": "ACC_PUBLIC, ACC_SUPER",
+    "methods_count": 2,
+    "fields_count": 0,
+    "constant_pool_highlights": [
+      "java/lang/Object.<init>:()V",
+      "java/lang/System.out:Ljava/io/PrintStream;",
+      "java/lang/Integer.valueOf:(I)Ljava/lang/Integer;",
+      "java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+      "java/io/PrintStream.println:(Ljava/lang/String;)V"
+    ]
+  },
+  "conclusion": "L20 (JVM Bytecode IR) is materializable TODAY via the indirect javac route with zero new tooling. Direct deterministic bytecode emission (Route R3/D2-E0) remains experimental and NOT built, per Section 26's explicit priority ('only after the indirect route is stable may a direct bytecode emitter be introduced') - the indirect route's stability for the REAL 24-program corpus specifically still depends on N37-N42, not yet built.",
+  "action_taken": "Inspected an existing artifact with javap -c -v; did not implement any new emitter or library.",
+  "full_javap_output_note": "Full disassembly available by re-running: javap -c -v 05_srsm_output/bootstrap_step_b/srsm_seed3/validation/b033/run/Evompute1.class"
+}

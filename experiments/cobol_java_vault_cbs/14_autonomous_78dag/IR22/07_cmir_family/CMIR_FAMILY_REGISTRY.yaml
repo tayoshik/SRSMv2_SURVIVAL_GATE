@@ -1,0 +1,75 @@
+# CMIR Family Registry (Section 7 of the governing IR22 instruction).
+#
+# Existing CMIR files are NOT renamed. This registry adds a family
+# classification ON TOP of the existing, unmodified artifacts:
+#   13_cmir/CMIR_V0_1_SPEC.md, 13_cmir/cmir_grammar.txt (frozen, D005)
+#   14_autonomous_78dag/CMIR/CMIR_DAG_EXTENSION_DELTA.md +
+#     cmir_dag_extension_grammar.json (the versioned superset, D005/D008/D009)
+
+schema_version: "1.0"
+
+families:
+  - family_name: CMIR-Core
+    layer_start: L04
+    layer_end: L04
+    representation: "N25's structured decision tuple (decision/operation/source_operand/target_operand/condition_operator/control_target/error_type/open_reason)"
+    schema_version: "N25 v1 (N25_STRUCTURED_DECISION_SCHEMA.md)"
+    canonicalizer: "none yet - decisions are consumed directly by N29/N31, not re-serialized to a canonical text form"
+    validator: "none yet - N31 (CMIR Node Builder) will validate decisions before building CMIR nodes; not built"
+    producer: "N28 (StructuredSRSM), or deterministic mappers N20-N24B for verified-positive examples"
+    consumer: "N29 (evaluation), N30 (confidence gating), N31 (CMIR node builder, not yet built)"
+    evidence_status: OBSERVED
+
+  - family_name: CMIR-Structural
+    layer_start: L05
+    layer_end: L07
+    representation: "CMIR v0.1's var_decl/paragraph_def/group_decl nodes, plus N24B's group/OCCURS/REDEFINES extension"
+    schema_version: "CMIR v0.1 + CMIR_DAG_EXTENSION_DELTA (D005) + N24B addendum"
+    canonicalizer: "existing CMIR canonicalizer (13_cmir/, unmodified) - idempotent per N24B-STRUCTURAL-PASS"
+    validator: "existing CMIR type/numeric validator (N33, not yet re-run against N24B's extension; V1/V2 checks reported 0 violations at N24B's own gate)"
+    producer: "N20 (Data/PIC Mapper), N24B (Composite Type Mapper)"
+    consumer: "N32 (CMIR Program Assembler, not yet built)"
+    evidence_status: VERIFIED
+    evidence_scope: "N24B-STRUCTURAL-PASS gate only - schema representability, not full statement-parser integration (disclosed gap: array_of_group_ref)"
+
+  - family_name: CMIR-Logic
+    layer_start: L08
+    layer_end: L11
+    representation: "CMIR v0.1's if_stmt/evaluate/when/and_cond/or_cond/not_cond/perform_*/move/add/sub/mul/div/compute nodes"
+    schema_version: "CMIR v0.1 + CMIR_DAG_EXTENSION_DELTA D008 (compound conditions) + D009 (perform_until)"
+    canonicalizer: "existing CMIR canonicalizer, unmodified"
+    validator: "existing CMIR control-flow validator (N34, not yet re-run at scale against N21/N22/N23's post-fix output)"
+    producer: "N21 (MOVE/Arithmetic), N22 (IF/EVALUATE), N23 (PERFORM/CALL/IO)"
+    consumer: "N32 (CMIR Program Assembler, not yet built)"
+    evidence_status: VERIFIED
+    evidence_scope: "N21 99.03% (D011), N22 100.0%, N23 100% of attempted constructs - all against the CURRENT corpus only, not a general-COBOL claim"
+
+  - family_name: CMIR-Storage
+    layer_start: L12
+    layer_end: L14
+    representation: "CMIR v0.1's REDEFINES suffix (N19) + N24B's group/OCCURS extension + file-IO OPEN markers"
+    schema_version: "CMIR v0.1 + CMIR_DAG_EXTENSION_DELTA + N24B addendum"
+    canonicalizer: "existing CMIR canonicalizer, unmodified"
+    validator: "none dedicated - REDEFINES runtime-alias semantics and file IO remain OPEN, not validated because not yet modeled"
+    producer: "N24 (88/OCCURS/REDEFINES audit), N24B, N23 (file IO OPEN markers)"
+    consumer: "N32 (not yet built)"
+    evidence_status: CONTRADICTED
+    evidence_scope: "OCCURS 0/2 real usages succeeded (CLM-CMIR-N24-001); FILE_IO 0/64 modeled (all OPEN); REDEFINES structural-only (4/4)"
+
+  - family_name: CMIR-Lowering
+    layer_start: L15
+    layer_end: L18
+    representation: "NOT YET MATERIALIZED - no abstract-VM-opcode/SSA/basic-block/register-agnostic-assembly format exists in this trial"
+    schema_version: "N/A"
+    canonicalizer: "N/A"
+    validator: "N/A"
+    producer: "N/A"
+    consumer: "would feed L19 (LLVM, BLOCKED_EXTERNAL_TOOLCHAIN) and/or a future direct bytecode emitter (L20, experimental, not built)"
+    evidence_status: OPEN
+    evidence_scope: "no work has approached this band yet; registered here as a placeholder per Section 7's own partition, not fabricated content"
+
+# Explicit statement per Section 7: no existing CMIR file has been
+# renamed or destructively modified to build this registry. This file
+# is purely an additive classification layer.
+existing_artifacts_modified: false
+existing_artifacts_renamed: false

@@ -33,6 +33,13 @@ its result here.
 | CLM-RDOE-HIR2 | CMIR-mediated lowering beats direct lowering on traceability/auditability | HYPOTHESIS | tested by RESEARCH-DOE-04 |
 | CLM-RDOE-HIR3 | Direct lowering may win on performance; CMIR wins on semantic preservation | HYPOTHESIS | tested by RESEARCH-DOE-04 |
 | CLM-RDOE-HIR4 | SoftmaxFree SRSM's value is target-language-independent (pre-CMIR semantic layer) | HYPOTHESIS | tested by RESEARCH-DOE-04; most consequential if verified |
+| CLM-IR22-001 | The 22-layer model is a reference taxonomy, not a requirement to physically traverse all 22 formats | DEFINITION | - |
+| CLM-IR22-002 | The primary verification unit is the inter-layer boundary, not the layer | DEFINITION | - |
+| CLM-IR22-003 | CMIR-mediated lowering reduces semantic divergence vs direct LLVM/JVM lowering | HYPOTHESIS | tested by RESEARCH-DOE-04; blocked on LLVM toolchain + direct bytecode emitter |
+| CLM-IR22-004 | A downward deterministically sufficient layer exists in the CMIR family | OPEN | tested by IR22-08; do not assume L04 is sufficient |
+| CLM-IR22-005 | SoftmaxFree's value is at high-level semantic boundaries, not low-level serialization | HYPOTHESIS | same claim as CLM-RDOE-HIR4 under IR22 naming |
+| CLM-IR22-006 | Semantic leakage concentrates in a small subset of boundaries | HYPOTHESIS | tested by IR22-06, needs boundary metrics at scale |
+| CLM-IR22-B32-001 | B3.2 proves every individual CMIR layer/boundary is defective | **CONTRADICTED** | B3.2 evaluated the COUPLED long-serialization route only, never isolated an individual boundary - evidence against coupled long-serialization, not against every CMIR layer |
 
 ## Update discipline
 

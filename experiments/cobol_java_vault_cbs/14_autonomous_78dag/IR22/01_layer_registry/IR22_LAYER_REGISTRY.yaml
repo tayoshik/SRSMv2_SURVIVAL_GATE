@@ -1,0 +1,172 @@
+# IR22 Layer Registry - canonical 22-layer reference taxonomy.
+#
+# This is a VERIFICATION COORDINATE SYSTEM, not a requirement that every
+# artifact physically traverse all 22 formats (Section 6 of the governing
+# instruction). Actual pipelines may skip layers; skipped transitions
+# must be represented as an explicit composite boundary (T_i_j), never
+# hidden.
+#
+# Source: user instruction "22-Layer IR Boundary-Centric DOE and
+# Multi-Backend COBOL Migration Research", 2026-09-27. See
+# DECISION_LOG.md D018.
+
+schema_version: "1.0"
+gate: IR22-REGISTRY-PASS
+gate_requirement: "22/22 layers registered, 21/21 adjacent boundaries registered, 0 duplicate IDs"
+
+layers:
+  - layer_id: L01
+    name: "Business Intent IR"
+    purpose: "business purpose, business requirement, program intent"
+    examples: ["monthly interest calculation", "account freeze processing", "customer eligibility evaluation"]
+    open_marker: OPEN_BUSINESS_INTENT
+    inference_policy: "Do not infer intent automatically unless evidence supports it."
+    materialized_in_this_trial: false
+    note: "No automated intent-extraction exists in this trial yet; would require program-level documentation/naming heuristics, not attempted."
+
+  - layer_id: L02
+    name: "Business Rule & Decision Table IR"
+    purpose: "conditions, actions, rule matrices, decision-table semantics"
+    derived_from: ["IF", "EVALUATE", "88-level conditions"]
+    materialized_in_this_trial: false
+    note: "N22 (IF/EVALUATE mapper) produces CMIR condition nodes (L08-adjacent) but does not yet lift them into a decision-table/rule-matrix representation."
+
+  - layer_id: L03
+    name: "Semantic Fact Graph IR"
+    purpose: "entities, symbols, facts, relationships, control references, data dependencies, COPY relations, CALL relations, external dependencies"
+    materialized_in_this_trial: true
+    trial_nodes: [N09, N10, N11, N12, N13, N14, N15, N16, N17, N18]
+    note: "This IS the existing Semantic Fact Graph (Phase C, N13-N18) - the principal input region for structured SRSM, per the instruction's own text."
+
+  - layer_id: L04
+    name: "Canonical Semantic Decision IR"
+    purpose: "decision (ACCEPT/CORRECT/OPEN/REJECT), operation, source_operand, target_operand, condition_operator, control_target, error_type, open_reason"
+    materialized_in_this_trial: true
+    trial_nodes: [N25, N26, N27, N28, N29]
+    note: "This IS N25's structured decision interface - the present main AI/SRSM research layer, per the instruction's own text."
+
+  - layer_id: L05
+    name: "COBOL Paragraph & Scope IR"
+    purpose: "PROGRAM, SECTION, PARAGRAPH, CALL, scope, qualified paragraph references, PERFORM targets, GO TO targets"
+    materialized_in_this_trial: true
+    trial_nodes: [N10, N15]
+    note: "N10 (Control Flow Graph) and N15 (Cross-File Fact Resolution) already carry this information; not a separate physical format in this trial, carried as facts within N10/N15's output."
+
+  - layer_id: L06
+    name: "High-Level Data Record IR"
+    purpose: "01-level records, groups, nested fields, parent/child relationships, field order"
+    materialized_in_this_trial: true
+    trial_nodes: [N24B]
+    note: "N24B's group_decl tree (119/119 group headers structurally representable) IS this layer's materialization."
+
+  - layer_id: L07
+    name: "Extended Data Attribute & Qualification IR"
+    purpose: "PIC, scale, sign, usage, qualification OF/IN, numeric category, alphanumeric category, storage-relevant attributes"
+    materialized_in_this_trial: true
+    trial_nodes: [N09, N20]
+    note: "N20's Data/PIC Deterministic Mapper (88.3%->98.91%+ after N21 fixes) is this layer. Packed/zoned/binary USAGE distinctions are NOT collapsed prematurely - CMIR v0.1's PIC-kind fields already preserve DECIMAL/STRING category distinctly (see N20 mapping output)."
+
+  - layer_id: L08
+    name: "Compound Condition & Boolean IR"
+    purpose: "AND, OR, NOT, 88-level expansion, relational expressions, compound EVALUATE conditions"
+    materialized_in_this_trial: true
+    trial_nodes: [N22, N24]
+    note: "N22's and_cond/or_cond/not_cond CMIR extension (D008) and N24's 88-level audit (4/4 real usages) are this layer."
+
+  - layer_id: L09
+    name: "High-Precision Arithmetic & Rounding IR"
+    purpose: "ADD, SUBTRACT, MULTIPLY, DIVIDE, COMPUTE, ROUNDED, ON SIZE ERROR, fixed-decimal semantics, intrinsic functions"
+    materialized_in_this_trial: true
+    trial_nodes: [N21]
+    note: "N21 (MOVE/Arithmetic Mapper, 99.03% post-D011) is this layer, including the FUNCTION-call fix. ROUNDED/ON SIZE ERROR clauses NOT yet audited against real corpus usage - OPEN, not claimed supported."
+
+  - layer_id: L10
+    name: "Control Flow Graph IR"
+    purpose: "basic control nodes, edges, IF branches, EVALUATE branches, PERFORM, PERFORM UNTIL, PERFORM VARYING, GO TO, paragraph transitions"
+    materialized_in_this_trial: true
+    trial_nodes: [N10, N23]
+    note: "N10 (CFG) and N23 (PERFORM/CALL/IO, including the perform_until extension D009) are this layer."
+
+  - layer_id: L11
+    name: "Data Dependency & Flow IR"
+    purpose: "Def-Use chains, reaching definitions, data dependencies, state dependencies, cross-paragraph flows"
+    materialized_in_this_trial: true
+    trial_nodes: [N12, N14]
+    note: "N12 (Data-Flow Graph) and N14 (Local Fact Extraction, 100% identifier resolution post-D004) are this layer."
+
+  - layer_id: L12
+    name: "Abstract Storage & Memory Layout IR"
+    purpose: "storage regions, field offsets, aliases, REDEFINES, RENAMES if present, shared storage interpretation"
+    materialized_in_this_trial: partial
+    trial_nodes: [N24, N24B]
+    open_marker: OPEN_UNSUPPORTED_RENAMES
+    note: "REDEFINES: 4 real instances, structurally representable at the schema level (N24B-STRUCTURAL-PASS) but runtime-alias semantics remain OPEN_REDEFINES_RUNTIME_SEMANTICS (D006/N24B). RENAMES: not observed in the current corpus - marked OPEN_UNSUPPORTED_RENAMES rather than implemented speculatively, per the governing instruction's explicit rule not to implement absent constructs merely to claim support."
+
+  - layer_id: L13
+    name: "OCCURS & Subscripting IR"
+    purpose: "fixed OCCURS, subscripts, indexes, bounds, OCCURS DEPENDING ON"
+    materialized_in_this_trial: partial
+    trial_nodes: [N24, N24B]
+    open_marker: OPEN_ODO_NOT_REQUIRED
+    note: "Fixed OCCURS: 0/2 real usages succeeded at the STATEMENT level even after N24B's schema-level support (N24B fixed the DECLARATION side; array_of_group_ref statement-parser integration is a disclosed, NOT-done follow-up - do not claim OCCURS support as verified, per D010's explicit instruction). ODO: 0 corpus evidence found, recorded OPEN/NOT_REQUIRED, not fabricated."
+
+  - layer_id: L14
+    name: "Abstract IO & File Record IR"
+    purpose: "SELECT, FD, OPEN, CLOSE, READ, WRITE, REWRITE, START, FILE STATUS, INVALID KEY, record operations"
+    materialized_in_this_trial: true
+    trial_nodes: [N23]
+    open_marker: FILE_IO_NOT_MODELED
+    note: "N23 maps OPEN/CLOSE/READ/WRITE/REWRITE/START/DELETE as OPEN entries with reason_code=FILE_IO_NOT_MODELED (64 real occurrences) - the CONSTRUCT is recognized/attempted, but full FILE-STATUS/INVALID-KEY semantics are NOT modeled, disclosed via the OPEN marker, not silently claimed as supported."
+
+  - layer_id: L15
+    name: "Abstract VM Opcode IR"
+    purpose: "target-neutral execution operations: LOAD_VAR, STORE_VAR, PUSH, POP, CALL, BRANCH, COMPARE, DECIMAL_ADD, FILE_READ, FILE_WRITE"
+    materialized_in_this_trial: false
+    note: "Not materialized as a distinct physical format in this trial. CMIR's own node types (move/add/if_stmt/perform_*) already serve an equivalent abstract-opcode role one layer up; a SEPARATE physical L15 format has not been built and is not currently planned before L19/L20 prototyping (IR22-11/IR22-12), consistent with Section 6's 'skip layers explicitly, do not fabricate' rule."
+
+  - layer_id: L16
+    name: "SSA-Oriented IR"
+    purpose: "assignment normalization suitable for dependency analysis - treated primarily as a PROPERTY, not a required separate physical file (per the instruction's own text)"
+    materialized_in_this_trial: false
+    note: "Not materialized. N12's Data-Flow Graph (L11) already computes def-use information; an explicit SSA renaming pass has not been built."
+
+  - layer_id: L17
+    name: "Low-Level Basic Block IR"
+    purpose: "target-neutral basic blocks, terminators, branch structure, phi-like merge semantics where appropriate"
+    materialized_in_this_trial: false
+    note: "Not materialized. N10's CFG (L10) is paragraph/statement-granularity, not basic-block-granularity; no lowering to basic blocks has been attempted."
+
+  - layer_id: L18
+    name: "Register-Agnostic Assembly IR"
+    purpose: "low-level target-independent operations near machine execution, without binding to x86/ARM/JVM-local-slot registers"
+    materialized_in_this_trial: false
+    note: "Not materialized. No work has approached this layer yet."
+
+  - layer_id: L19
+    name: "LLVM IR"
+    purpose: "concrete LLVM-compatible compiler IR"
+    materialized_in_this_trial: false
+    support_status: BLOCKED_EXTERNAL_TOOLCHAIN
+    note: "Toolchain check performed 2026-09-27 (D016/D018): clang, llc, opt, llvm-as all absent from PATH in this environment; llvmlite Python package not installed. Recorded BLOCKED_EXTERNAL_TOOLCHAIN, not fabricated, not silently skipped. See IR22/09_llvm/LLVM_TOOLCHAIN_CHECK.json."
+
+  - layer_id: L20
+    name: "JVM Bytecode IR"
+    purpose: "concrete JVM bytecode / .class representation"
+    materialized_in_this_trial: true
+    support_status: "INDIRECT route (CMIR->Straight Java->javac->bytecode) available today via javac/javap, already present in the environment and already used for compile_pass checks throughout B0-B3.2. DIRECT deterministic bytecode emitter is experimental, NOT built, NOT required before the javac route is measured (per the governing instruction's own priority rule)."
+    trial_nodes: []
+    note: "See IR22/10_jvm_bytecode/JVM_BYTECODE_BASELINE.json for a concrete javap-inspected example from existing B0-B3.2 compiled artifacts."
+
+  - layer_id: L21
+    name: "Native Machine Code"
+    purpose: "x86_64, ARM64, ELF, PE"
+    materialized_in_this_trial: false
+    support_status: BLOCKED_EXTERNAL_TOOLCHAIN
+    note: "Depends on L19 (LLVM) or a separate native compiler toolchain, neither present. Only materialize when the local toolchain permits, per Section 25 - it does not."
+
+  - layer_id: L22
+    name: "Runtime & Deployment Composition"
+    purpose: "executable/class artifact + COBOL compatibility runtime + decimal support + file adapters + external-call adapters + runtime configuration"
+    materialized_in_this_trial: partial
+    trial_nodes: [N37, N38, N39, N41]
+    note: "N37-N41 (Java Compatibility Runtime Architecture, Decimal/PIC Runtime, Record/OCCURS/REDEFINES Runtime, CALL/File/External Adapter Layer) are the PLANNED (not yet built - all PENDING) materialization of this layer for the JVM deployment form specifically."

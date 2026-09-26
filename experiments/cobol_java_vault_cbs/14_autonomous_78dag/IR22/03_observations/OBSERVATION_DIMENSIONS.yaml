@@ -1,0 +1,57 @@
+# Observation Dimensions (Section 10). Each boundary/route need only
+# preserve the dimensions meaningful at that abstraction level - record
+# NOT_APPLICABLE rather than fabricating an observation.
+
+schema_version: "1.0"
+
+dimensions:
+  - id: O1
+    name: "return code"
+    strict_equality_required: true
+    note: "Already used throughout B0-B3.2's compile/execute/behavior checks (execute_pass)."
+  - id: O2
+    name: "stdout/stderr"
+    strict_equality_required: true
+    note: "Already used - oracle_stdout comparison in bootstrap_step_b*_train.py's evaluate_pairs_free_gen."
+  - id: O3
+    name: "record output"
+    strict_equality_required: true
+    note: "Applicable once file-writing programs are evaluated (L14 concern, currently OPEN)."
+  - id: O4
+    name: "file state"
+    strict_equality_required: true
+    note: "Applicable once L14 (file IO) is actually modeled - currently NOT_APPLICABLE for all 64 FILE_IO_NOT_MODELED cases."
+  - id: O5
+    name: "numeric result"
+    strict_equality_required: true
+    note: "Exact equality mandatory per Section 11 - financial numeric values must never use an approximate metric."
+  - id: O6
+    name: "control-flow trace"
+    strict_equality_required: false
+    note: "Approximate/structural comparison acceptable (e.g. node_f1/control_structure_f1, already used in B0-B3.2's evaluation pipeline)."
+  - id: O7
+    name: "state-variable trace"
+    strict_equality_required: true
+    note: "Working-storage field values at defined checkpoints; exact equality where meaningful."
+  - id: O8
+    name: "external CALL behavior"
+    strict_equality_required: true
+    note: "Applicable once CALL-target programs are included in a differential run; N15/N41 concern."
+  - id: O9
+    name: "database-equivalent side effects"
+    strict_equality_required: true
+    note: "NOT_APPLICABLE for this corpus - no database access observed in the 24 source programs (VSAM/file IO only)."
+  - id: O10
+    name: "business invariant"
+    strict_equality_required: true
+    note: "Maps onto N46 (Business Invariant/Metamorphic Registry, PENDING)."
+  - id: O11
+    name: "exception/error behavior"
+    strict_equality_required: true
+    note: "COBOL FILE STATUS / ON SIZE ERROR / INVALID KEY equivalents - currently OPEN (L09/L14 gaps)."
+  - id: O12
+    name: "audit-log behavior"
+    strict_equality_required: false
+    note: "Maps onto AUDTLOG0.cob specifically (21 examples in N26's corpus) - approximate comparison likely acceptable for log TEXT, but exact for logged financial values."
+
+default_policy: "Record NOT_APPLICABLE rather than fabricating an observation. Never substitute an approximate metric for a strict-equality dimension merely to simplify scoring (Section 11's explicit rule, esp. for O1/O2/O5/O7/O8/O9/O10/O11)."

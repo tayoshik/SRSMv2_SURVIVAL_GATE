@@ -1,0 +1,15 @@
+{
+  "node": "IR22-10",
+  "task": "LLVM_TOOLCHAIN_FEASIBILITY_CHECK",
+  "checked_utc": "2026-09-27",
+  "checked_binaries": ["clang", "llc", "opt", "llvm-as", "llvm-dis", "lli"],
+  "found": [],
+  "not_found": ["clang", "llc", "opt", "llvm-as", "llvm-dis", "lli"],
+  "llvmlite_python_package": "NOT INSTALLED (ModuleNotFoundError)",
+  "notable_finding": "libllvm20 (1:20.1.2-0ubuntu1~24.04.3, amd64) IS installed via dpkg, but this is only the LLVM RUNTIME SHARED LIBRARY, pulled in as an indirect dependency of some other installed package - it does NOT provide clang/llc/opt or any usable compiler-toolchain binary. Disclosed precisely to avoid overclaiming 'LLVM is present' from a misleading dpkg grep.",
+  "javac_javap_available": true,
+  "javac_version": "javac 21.0.12.1 (OpenJDK)",
+  "conclusion": "BLOCKED_EXTERNAL_TOOLCHAIN for L19 (LLVM IR) and, transitively, L21 (native machine code) - no LLVM compiler toolchain usable in this environment.",
+  "action_taken": "none - installing a new toolchain (e.g. `apt install clang llvm`) was NOT attempted. This is a real, if fairly reversible, environment change; deferred rather than done unprompted, since RESEARCH-DOE-04/IR22-11 (the first LLVM-dependent work) is not yet reached in the recommended execution sequence and the governing instruction (Section 25) says: 'Do not modify the machine globally merely to satisfy the experiment unless the existing project policy explicitly permits it.'",
+  "revisit_when": "RESEARCH-DOE-04 / IR22-10 route R2/R4 (CMIR->LLVM or facts->LLVM direct) is actually reached in the recommended sequence (01->03->02->04->05)."
+}

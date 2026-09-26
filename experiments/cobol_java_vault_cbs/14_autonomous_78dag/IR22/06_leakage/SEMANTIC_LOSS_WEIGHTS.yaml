@@ -1,0 +1,33 @@
+# Semantic Loss Weights (Section 12). Documented BEFORE any DOE
+# execution, per the instruction's explicit rule: "do not optimize or
+# tune weights against final test results." These are INITIAL weights
+# only - if changed later, the change must be logged in DECISION_LOG.md
+# with a reason, never silently adjusted after seeing results.
+
+schema_version: "1.0"
+locked_before_doe_execution: true
+locked_date: "2026-09-27"
+
+# Per-observation-dimension weights (O1-O12, see OBSERVATION_DIMENSIONS.yaml).
+# Strict-equality dimensions get weight 1.0 (any divergence = full loss
+# on that dimension) by default; approximate dimensions get a lower
+# default weight since partial credit is meaningful there. These are
+# NOT tuned - they reflect the Section 11 policy (never trade financial
+# correctness for a softer metric) directly, not a fitted choice.
+observation_weights:
+  O1_return_code: 1.0
+  O2_stdout_stderr: 1.0
+  O3_record_output: 1.0
+  O4_file_state: 1.0
+  O5_numeric_result: 1.0        # financial values - never discount this
+  O6_control_flow_trace: 0.5    # approximate metric explicitly allowed here
+  O7_state_variable_trace: 1.0
+  O8_external_call_behavior: 1.0
+  O9_database_side_effects: 1.0  # currently NOT_APPLICABLE for this corpus
+  O10_business_invariant: 1.0
+  O11_exception_error_behavior: 1.0
+  O12_audit_log_behavior: 0.5    # approximate acceptable for log text; still 1.0 would apply to logged financial values specifically, tracked separately if needed
+
+representation_vs_semantic_loss:
+  policy: "Representation loss (e.g. lost comments, lost variable naming style) is tracked SEPARATELY from semantic loss (e.g. lost accounting behavior) and is NOT included in the semantic_loss aggregate below by default."
+  representation_loss_weight: 0.0  # explicitly excluded from the semantic aggregate unless a future decision changes this
