@@ -1,0 +1,17 @@
+{
+  "node": "N02",
+  "recorded_utc": "2026-09-26",
+  "python_system": "Python 3.12.3",
+  "python_venv_bootstrap": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/11_tools/venv_bootstrap/bin/python (3.12.3)",
+  "pytorch": {"version": "2.14.0+cpu", "cuda_available": false},
+  "java": {"runtime": "OpenJDK 21.0.12.1", "javac": "21.0.12.1"},
+  "gnucobol": "cobc (GnuCOBOL) 3.1.2.0",
+  "git": "2.43.0",
+  "ram": {"total_gib": 7.6, "available_gib_at_discovery_time": 4.1, "swap_gib": 2.0,
+          "note": "available RAM measured while B3.2 SRSM training was concurrently running (~2.2GB RSS) - true idle-available is higher; re-check before any new heavy job per resource_protection policy"},
+  "disk": {"drive": "C:", "total_gb": 952, "used_gb": 555, "available_gb": 398},
+  "cpu": {"logical_cores": 24, "model": "13th Gen Intel(R) Core(TM) i7-13700F"},
+  "gpu": "none (PyTorch CUDA unavailable, CPU-only build) - matches every prior Step A-B3.2 observation of slow wall-clock training/generation",
+  "no_installation_required": true,
+  "acceptance": "CLOSED - all required tools discovered present and functional, no user-space installation needed"
+}

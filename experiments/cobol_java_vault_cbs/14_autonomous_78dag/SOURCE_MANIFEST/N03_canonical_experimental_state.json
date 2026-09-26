@@ -1,0 +1,42 @@
+{
+  "node": "N03",
+  "method": "derived from actual git log --all --oneline, git branch -a, and 10_reports/ / 12_checkpoints/ file listing - not guessed or recalled from memory",
+  "recorded_utc": "2026-09-26",
+  "committed_history_chronological": [
+    {"commit": "5e79ff9", "summary": "Initial baseline: full copy of SRSMv2 (no git history in original)"},
+    {"commit": "09a241f", "summary": "Phase 0-13: trial repo guards, experiment dir structure, VAULT-CBS extraction, COBOL inventory"},
+    {"commit": "e0175a1", "summary": "Phase 14-32: GnuCOBOL oracle (612/612 pass), SRSM capability audit, source manifest (0 silent omission), FINAL_REPORT (BLOCKED at SRSM training)"},
+    {"commit": "244442c", "step": "A", "summary": "hello.cob single-pair memorization - A-ROBUST-PASS (3/3 SRSM seeds + Transformer control, all gates passed, 0 Claude repairs)"},
+    {"commit": "c99c361", "summary": "housekeeping: ignore __pycache__"},
+    {"commit": "7c01e33", "step": "B0", "summary": "causality audit and repair - A-CAUSAL-ROBUST-PASS (2 non-causal bugs found+fixed: regularity_monitor.py global FFT, leray_hopf.py unconditional redistribution)"},
+    {"commit": "5ea4e09", "step": "B", "summary": "compositional hold-out generalization trial - BLOCKED (B-MINIMAL-PASS not met)"},
+    {"commit": "0980dae", "step": "B-SF", "summary": "Softmax vs Softmax-free controlled A/B trial - Case B (both 0/12)"},
+    {"commit": "b9ddd31", "step": "B2", "summary": "100-pair compositional generalization trial (direct Java target) - BLOCKED (Case 2)"},
+    {"commit": "86ed636", "step": "B3", "summary": "Canonical Migration IR (CMIR v0.1) generalization trial - B3-SCREEN BLOCKED (Case C, confounded by unequalized step budget)"},
+    {"commit": "119b7bf", "step": "B3.1", "summary": "Target-Token-Normalized CMIR Re-Screen - insufficient-exposure hypothesis NOT supported (Case C: teacher-forced 85-90% acc but free-gen fails on 9-10/10 even TRAIN pairs)"}
+  ],
+  "branches_present": [
+    "master",
+    "experiment/cobol-java-vault-cbs",
+    "experiment/cobol-java-vault-cbs-causal-fix",
+    "experiment/cobol-java-vault-cbs-causal-softmaxfree",
+    "experiment/cobol-java-vault-cbs-step-b2",
+    "experiment/cobol-java-vault-cbs-step-b3-ir",
+    "experiment/cobol-java-vault-cbs-step-b3-token-normalized",
+    "experiment/cobol-java-vault-cbs-step-b3-2-scheduled-sampling",
+    "experiment/cobol-java-78dag-autonomous"
+  ],
+  "step_b3_2_scheduled_sampling": {
+    "status_at_discovery_time": "RUNNING, NOT YET COMMITTED",
+    "reason": "SRSM-softmax seed1 training job started 2026-09-26 11:50, still executing at N03 discovery time (26+ min elapsed); no checkpoint written yet (checkpoint save happens only after the training loop completes); no result JSON exists yet; not on this branch's HEAD (still 119b7bf, same as B3.1)",
+    "hypothesis_under_test": "single-step noisy-teacher-forcing (approximate scheduled sampling) as a mitigation for the teacher-forced/free-running generation-stability gap found in B3.1 (Case C)",
+    "left_running_deliberately": "per resource_protection policy (one major training job at a time) and D002 in DECISION_LOG.md - will be inventoried once complete, not interrupted",
+    "will_be_re_inventoried": "at the next N03-equivalent check once the background job's task-completion notification arrives"
+  },
+  "latest_committed_canonical_state": {
+    "commit": "119b7bf",
+    "branch_at_that_commit": "experiment/cobol-java-vault-cbs-step-b3-token-normalized",
+    "this_dag_branch_created_from": "119b7bf (HEAD at time of `git checkout -b experiment/cobol-java-78dag-autonomous`)"
+  },
+  "acceptance": "CLOSED - real committed history and branch state enumerated from git, not guessed; B3.2's in-progress status explicitly and honestly recorded as incomplete rather than assumed finished"
+}

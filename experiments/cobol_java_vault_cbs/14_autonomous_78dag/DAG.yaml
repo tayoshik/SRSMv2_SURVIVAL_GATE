@@ -1,0 +1,149 @@
+program: Autonomous 78-Node COBOL-to-Straight-Java Migration Factory
+mission: >
+  Ingest a COBOL repository and use up to a 3-month quality-convergence
+  budget to produce Java that preserves the original structure, semantics,
+  state, and control flow as directly as possible, together with full
+  quality-assurance provenance. Speed is subordinate to semantic
+  preservation, zero silent omission, traceability, behavioral
+  equivalence, reproducibility, and explicit OPEN items.
+constitution:
+  never_silently_omit: true
+  never_silently_invent: true
+  rule: "Translate, verify, or explicitly mark OPEN."
+  softmax_free_srsm_role: >
+    Never a full-text Java generator. Used only for: long-range semantic
+    integration, ambiguous semantic resolution, cross-file dependency
+    reasoning, migration-risk estimation, test-interaction discovery,
+    missing-coverage analysis. Always a CANDIDATE decision, never truth;
+    always passes deterministic validation before acceptance.
+  regdchk0_scope_decision: >
+    2026-09-26: user explicitly lifted the standing "REGDCHK0.cob remains
+    prohibited" rule that held throughout Steps B0-B3.2, specifically for
+    N67's candidate evaluation in this 78-node program. Recorded in
+    DECISION_LOG.md. Does not retroactively apply to any already-closed
+    Step B* branch.
+allowed_states: [PENDING, RUNNING, CLOSED, PARTIAL, OPEN, BLOCKED_EXTERNAL, FAILED]
+
+nodes:
+  # PHASE A — Governance and autonomous infrastructure
+  - {id: N01, title: "Protect Original Repository", deps: [], phase: A}
+  - {id: N02, title: "Discover Runtime Environment", deps: [N01], phase: A}
+  - {id: N03, title: "Reconstruct Canonical Experimental State", deps: [N01], phase: A}
+  - {id: N04, title: "Provenance and Artifact Manifest", deps: [N02, N03], phase: A}
+  - {id: N05, title: "Resume/Checkpoint Framework", deps: [N02], phase: A}
+  - {id: N06, title: "Autonomous DAG Scheduler", deps: [N03, N04, N05], phase: A}
+
+  # PHASE B — Deterministic COBOL front-end
+  - {id: N07, title: "Complete COBOL Source Inventory", deps: [N06], phase: B}
+  - {id: N08, title: "Lexer / Parser Coverage", deps: [N07], phase: B}
+  - {id: N09, title: "Symbol and Copybook Resolution", deps: [N08], phase: B}
+  - {id: N10, title: "Control Flow Graph", deps: [N08], phase: B}
+  - {id: N11, title: "CALL / JCL / File / External Graph", deps: [N07, N08], phase: B}
+  - {id: N12, title: "Data-Flow Graph", deps: [N09, N10], phase: B}
+
+  # PHASE C — Semantic Fact Graph
+  - {id: N13, title: "Semantic Fact Schema", deps: [N09, N10, N11, N12], phase: C}
+  - {id: N14, title: "Local Fact Extraction", deps: [N13], phase: C}
+  - {id: N15, title: "Cross-File Fact Resolution", deps: [N14, N11], phase: C}
+  - {id: N16, title: "Ambiguity Detector", deps: [N14, N15], phase: C}
+  - {id: N17, title: "Semantic Consistency Validator", deps: [N16], phase: C}
+  - {id: N18, title: "Semantic Fact Graph Baseline", deps: [N17], phase: C, critical_gate: true}
+
+  # PHASE D — Deterministic CMIR straight conversion
+  - {id: N19, title: "CMIR Straight-Conversion Schema", deps: [N18], phase: D}
+  - {id: N20, title: "Data/PIC Deterministic Mapper", deps: [N19, N09], phase: D}
+  - {id: N21, title: "MOVE / Arithmetic Mapper", deps: [N19, N14], phase: D}
+  - {id: N22, title: "IF / EVALUATE Mapper", deps: [N19, N10, N14], phase: D}
+  - {id: N23, title: "PERFORM / CALL / Basic IO Mapper", deps: [N19, N10, N11], phase: D}
+  - {id: N24, title: "88 / OCCURS / REDEFINES Semantic Mapper", deps: [N19, N09, N12], phase: D}
+
+  # PHASE E — Softmax-Free SRSM semantic resolver
+  - {id: N25, title: "SRSM Semantic Decision Interface", deps: [N18, N19], phase: E}
+  - {id: N26, title: "Semantic Decision Training Corpus", deps: [N20, N21, N22, N23, N24, N25], phase: E}
+  - {id: N27, title: "Short-Output Training Objective", deps: [N26], phase: E}
+  - {id: N28, title: "Softmax-Free SRSM Training", deps: [N27], phase: E}
+  - {id: N29, title: "Ambiguous Semantic Evaluation", deps: [N28, N16], phase: E}
+  - {id: N30, title: "Confidence-Gated SRSM Integration", deps: [N29], phase: E}
+
+  # PHASE F — CMIR assembly and audit
+  - {id: N31, title: "CMIR Node Builder", deps: [N20, N21, N22, N23, N24, N30], phase: F}
+  - {id: N32, title: "CMIR Program Assembler", deps: [N31, N10], phase: F}
+  - {id: N33, title: "CMIR Type and Numeric Validator", deps: [N32, N09], phase: F}
+  - {id: N34, title: "CMIR Control-Flow Validator", deps: [N32, N10], phase: F}
+  - {id: N35, title: "No-Omission CMIR Audit", deps: [N32, N07], phase: F}
+  - {id: N36, title: "CMIR Release Gate", deps: [N33, N34, N35], phase: F, critical_gate: true}
+
+  # PHASE G — COBOL-compatible Straight Java
+  - {id: N37, title: "Java Compatibility Runtime Architecture", deps: [N36], phase: G}
+  - {id: N38, title: "Decimal / PIC Runtime", deps: [N37], phase: G}
+  - {id: N39, title: "Record / OCCURS / REDEFINES Runtime", deps: [N37], phase: G}
+  - {id: N40, title: "Straight Control-Flow Java Emitter", deps: [N36, N37], phase: G}
+  - {id: N41, title: "CALL / File / External Adapter Layer", deps: [N37, N11], phase: G}
+  - {id: N42, title: "Deterministic CMIR -> Java Emitter", deps: [N38, N39, N40, N41], phase: G, critical_gate: true}
+
+  # PHASE H — Test model extraction
+  - {id: N43, title: "Test Factor Extraction", deps: [N18, N36], phase: H}
+  - {id: N44, title: "Boundary and Equivalence Partition Generator", deps: [N43], phase: H}
+  - {id: N45, title: "CFG/State Transition Scenarios", deps: [N10, N43], phase: H}
+  - {id: N46, title: "Business Invariant / Metamorphic Registry", deps: [N18, N43], phase: H}
+  - {id: N47, title: "Golden Master / Replay Harness", deps: [N07, N43], phase: H}
+  - {id: N48, title: "Unified Test Model Registry", deps: [N44, N45, N46, N47], phase: H}
+
+  # PHASE I — Softmax-Free SRSM + adaptive DOE
+  - {id: N49, title: "Test Interaction Graph", deps: [N48, N18], phase: I}
+  - {id: N50, title: "Softmax-Free SRSM Interaction Ranker", deps: [N49, N28], phase: I}
+  - {id: N51, title: "Base 2-Way Covering Array", deps: [N48], phase: I}
+  - {id: N52, title: "Adaptive 3-6 Way DOE", deps: [N50, N51], phase: I}
+  - {id: N53, title: "Constraint-Aware DOE Filtering", deps: [N52, N18], phase: I}
+  - {id: N54, title: "Optimized Test Portfolio", deps: [N44, N45, N46, N47, N53], phase: I}
+
+  # PHASE J — Differential execution
+  - {id: N55, title: "COBOL Oracle Runner", deps: [N47, N54], phase: J}
+  - {id: N56, title: "Generated Java Runner", deps: [N42, N54], phase: J}
+  - {id: N57, title: "Observable State Normalizer", deps: [N55, N56], phase: J}
+  - {id: N58, title: "Differential Comparator", deps: [N57], phase: J}
+  - {id: N59, title: "Failure Triage Classifier", deps: [N58], phase: J}
+  - {id: N60, title: "First Behavioral Verification Ledger", deps: [N58, N59], phase: J, critical_gate: true}
+
+  # PHASE K — Mutation-driven QA closure loop
+  - {id: N61, title: "Java Mutation Operator Library", deps: [N42], phase: K}
+  - {id: N62, title: "Mutation Campaign", deps: [N60, N61], phase: K}
+  - {id: N63, title: "Surviving Mutation -> Semantic Mapping", deps: [N62, N18, N36], phase: K}
+  - {id: N64, title: "Softmax-Free SRSM Missing-Interaction Analysis", deps: [N63, N50], phase: K}
+  - {id: N65, title: "Adaptive Test Regeneration", deps: [N64, N52], phase: K}
+  - {id: N66, title: "QA Convergence Loop", deps: [N65, N58], phase: K, critical_gate: true}
+
+  # PHASE L — Real module scale-out
+  - {id: N67, title: "Select First Real Business Module", deps: [N60, N66], phase: L}
+  - {id: N68, title: "First Real Module Straight Migration", deps: [N67, N42], phase: L}
+  - {id: N69, title: "First Real Module Full Differential QA", deps: [N68, N54, N66], phase: L}
+  - {id: N70, title: "Five-Module Batch", deps: [N69], phase: L}
+  - {id: N71, title: "Ten-Module Batch", deps: [N70], phase: L}
+  - {id: N72, title: "Full VAULT Business-Module Migration", deps: [N71], phase: L}
+
+  # PHASE M — Finalization and release assurance
+  - {id: N73, title: "Causal Streaming Performance Optimization", deps: [N69], phase: M}
+  - {id: N74, title: "Final No-Omission Audit", deps: [N72], phase: M}
+  - {id: N75, title: "Reproducibility Re-Run", deps: [N72, N74], phase: M}
+  - {id: N76, title: "Final OPEN / Risk Ledger", deps: [N74, N75], phase: M}
+  - {id: N77, title: "Java Release Candidate Package", deps: [N74, N75, N76], phase: M}
+  - {id: N78, title: "Final Technical / Research / Executive Report", deps: [N77], phase: M}
+
+resource_protection:
+  one_major_training_job_at_a_time: true
+  checkpoint_before_evaluation: true
+  pair_level_resumable_execution: true
+  retain_full_attention_matrices: false
+  store_aggregate_metrics_only: true
+  release_tensors_aggressively: true
+  currently_running_external_job: "experiment/cobol-java-vault-cbs-step-b3-2-scheduled-sampling: bootstrap_step_b3_2_train.py --model srsm --seed 1 --normalization softmax (training, started 2026-09-26 11:50, not yet committed) - left running untouched, will be inventoried by N03 once complete."
+
+retry_policy:
+  transient_failure_max_resumes: 3
+  transient_failure_types: [SIGTERM, WSL_E_UNEXPECTED, TEMPORARY_FS_ERROR, PROCESS_INTERRUPTION]
+  after_max_resumes: BLOCKED_EXTERNAL
+
+stopping_conditions:
+  - "N78 CLOSED"
+  - "All 78 nodes settled (CLOSED/PARTIAL/OPEN/BLOCKED_EXTERNAL/FAILED) with no runnable node remaining"
+  - "GLOBAL_BLOCKED (fatal infrastructure condition: repo corruption, contamination, disk exhaustion with no safe cleanup, fundamental environment loss, ledger corruption)"

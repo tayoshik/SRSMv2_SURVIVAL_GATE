@@ -1,0 +1,75 @@
+# Autonomous 78-Node DAG — Decision Log
+
+Every autonomous decision made without asking the user is recorded here,
+per the operating policy: inspect repository -> inspect prior
+reports/logs -> derive safest interpretation -> record decision ->
+continue. Decisions the user made explicitly (not autonomous) are also
+recorded here when they change a standing constraint, for traceability.
+
+---
+
+## D001 — 2026-09-26 — REGDCHK0.cob prohibition lifted (USER DECISION, not autonomous)
+
+**Context:** Throughout Steps B0-B3.2, `REGDCHK0.cob` was explicitly and
+repeatedly marked "remains prohibited throughout" / "out of scope
+regardless of outcome." The 78-node DAG spec's N67 candidate list named
+it again as a real-module migration candidate, directly reversing that
+standing rule.
+
+**Action taken:** Asked the user a single clarifying question (the one
+exception to "never ask" — a direct reversal of a repeatedly-reaffirmed
+hard prohibition is a decision only the user can make, not something to
+resolve via the autonomous-interpretation hierarchy). The user answered:
+**lift the prohibition; include REGDCHK0.cob in N67's candidate
+evaluation pool.**
+
+**Recorded scope:** This lifts the prohibition specifically for this
+78-node program's N67 module-selection process. It does not retroactively
+reopen or modify any already-closed Step B0-B3.2 branch or its committed
+results.
+
+---
+
+## D002 — 2026-09-26 — Branch created from current HEAD, not from an uncommitted branch tip
+
+**Context:** At DAG kickoff, `experiment/cobol-java-vault-cbs-step-b3-2-scheduled-sampling`
+was checked out with an SRSM-softmax-seed1 training run actively in
+progress in the background (started 11:50, PID observed running,
+~21 min elapsed at discovery time), writing to untracked paths only
+(`09_logs/bootstrap_step_b3_2/`, `12_checkpoints/bootstrap_step_b3_2/`) —
+no tracked file was modified, and HEAD on that branch still pointed at
+`119b7bf` (Step B3.1's commit) since B3.2 had not yet been committed.
+
+**Interpretation applied (source evidence -> existing artifacts ->
+conservative choice, no user question needed):** "latest canonical
+state" = the current HEAD commit (`119b7bf`), not an uncommitted,
+still-running experiment. Branching from HEAD while B3.2 continues to
+run is safe because git branch switches do not touch untracked files and
+the running process only writes to absolute filesystem paths, unaffected
+by which branch is checked out.
+
+**Action taken:** Created `experiment/cobol-java-78dag-autonomous` from
+HEAD (`119b7bf`) without disturbing the running B3.2 job. Per
+resource-protection policy ("one major training job at a time"), no new
+training job will be started on this branch until B3.2 completes and is
+committed on its own branch. N03 (canonical-state reconstruction) will
+inventory B3.2's actual outcome once it finishes, rather than waiting for
+it to gate N01/N02 (pure discovery, no training involved).
+
+---
+
+## D003 — 2026-09-26 — Operating-model transparency (disclosed to user, not hidden)
+
+The instruction requests genuinely unattended 3-month autonomous
+execution. This session's actual mechanism is turn-based with scheduled
+wakeups (each up to ~1 hour) and background shell tasks bounded by the
+same WSL/SIGTERM constraints documented throughout Steps B2/B3/B3.1/B3.2
+(single generations already observed taking 10-20+ minutes; WSL2
+`E_UNEXPECTED` requiring restart has recurred dozens of times in this
+project). True continuous unattended operation for a full 3-month
+wall-clock span is not something this session can literally guarantee.
+Disclosed to the user directly rather than silently assumed away. Actual
+operating model: autonomous node-by-node resolution within each turn/
+wakeup per the decision hierarchy (section 16 of the instruction),
+checkpointed and resumable, continuing across many turns/sessions rather
+than one continuous unattended run.

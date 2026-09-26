@@ -1,0 +1,1495 @@
+{
+  "nodes": {
+    "N01": {
+      "id": "N01",
+      "title": "Protect Original Repository",
+      "deps": [],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:16:58.802168+00:00",
+      "end_time": "2026-09-26T03:16:59.019898+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/original_vault_cbs_fingerprint_N01.json",
+        "14_autonomous_78dag/SOURCE_MANIFEST/original_srsmv2_repo_fingerprint_N01.json"
+      ]
+    },
+    "N02": {
+      "id": "N02",
+      "title": "Discover Runtime Environment",
+      "deps": [
+        "N01"
+      ],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:16:59.244726+00:00",
+      "end_time": "2026-09-26T03:16:59.470933+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N02_runtime_environment.json"
+      ]
+    },
+    "N03": {
+      "id": "N03",
+      "title": "Reconstruct Canonical Experimental State",
+      "deps": [
+        "N01"
+      ],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:17:22.591697+00:00",
+      "end_time": "2026-09-26T03:18:16.024182+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N03_canonical_experimental_state.json"
+      ]
+    },
+    "N04": {
+      "id": "N04",
+      "title": "Provenance and Artifact Manifest",
+      "deps": [
+        "N02",
+        "N03"
+      ],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:19:08.325277+00:00",
+      "end_time": "2026-09-26T03:21:44.155681+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N04_provenance_manifest.json"
+      ]
+    },
+    "N05": {
+      "id": "N05",
+      "title": "Resume/Checkpoint Framework",
+      "deps": [
+        "N02"
+      ],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:18:16.193463+00:00",
+      "end_time": "2026-09-26T03:18:54.851078+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "14_autonomous_78dag/SOURCE_MANIFEST/N05_resume_checkpoint_framework.md"
+      ]
+    },
+    "N06": {
+      "id": "N06",
+      "title": "Autonomous DAG Scheduler",
+      "deps": [
+        "N03",
+        "N04",
+        "N05"
+      ],
+      "phase": "A",
+      "critical_gate": false,
+      "status": "CLOSED",
+      "attempt_count": 1,
+      "start_time": "2026-09-26T03:22:20.969307+00:00",
+      "end_time": "2026-09-26T03:22:32.044262+00:00",
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": [
+        "11_tools/dag78_ledger.py",
+        "11_tools/n06_scheduler_test.py"
+      ]
+    },
+    "N07": {
+      "id": "N07",
+      "title": "Complete COBOL Source Inventory",
+      "deps": [
+        "N06"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N08": {
+      "id": "N08",
+      "title": "Lexer / Parser Coverage",
+      "deps": [
+        "N07"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N09": {
+      "id": "N09",
+      "title": "Symbol and Copybook Resolution",
+      "deps": [
+        "N08"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N10": {
+      "id": "N10",
+      "title": "Control Flow Graph",
+      "deps": [
+        "N08"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N11": {
+      "id": "N11",
+      "title": "CALL / JCL / File / External Graph",
+      "deps": [
+        "N07",
+        "N08"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N12": {
+      "id": "N12",
+      "title": "Data-Flow Graph",
+      "deps": [
+        "N09",
+        "N10"
+      ],
+      "phase": "B",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N13": {
+      "id": "N13",
+      "title": "Semantic Fact Schema",
+      "deps": [
+        "N09",
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "phase": "C",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N14": {
+      "id": "N14",
+      "title": "Local Fact Extraction",
+      "deps": [
+        "N13"
+      ],
+      "phase": "C",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N15": {
+      "id": "N15",
+      "title": "Cross-File Fact Resolution",
+      "deps": [
+        "N14",
+        "N11"
+      ],
+      "phase": "C",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N16": {
+      "id": "N16",
+      "title": "Ambiguity Detector",
+      "deps": [
+        "N14",
+        "N15"
+      ],
+      "phase": "C",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N17": {
+      "id": "N17",
+      "title": "Semantic Consistency Validator",
+      "deps": [
+        "N16"
+      ],
+      "phase": "C",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N18": {
+      "id": "N18",
+      "title": "Semantic Fact Graph Baseline",
+      "deps": [
+        "N17"
+      ],
+      "phase": "C",
+      "critical_gate": true,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N19": {
+      "id": "N19",
+      "title": "CMIR Straight-Conversion Schema",
+      "deps": [
+        "N18"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N20": {
+      "id": "N20",
+      "title": "Data/PIC Deterministic Mapper",
+      "deps": [
+        "N19",
+        "N09"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N21": {
+      "id": "N21",
+      "title": "MOVE / Arithmetic Mapper",
+      "deps": [
+        "N19",
+        "N14"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N22": {
+      "id": "N22",
+      "title": "IF / EVALUATE Mapper",
+      "deps": [
+        "N19",
+        "N10",
+        "N14"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N23": {
+      "id": "N23",
+      "title": "PERFORM / CALL / Basic IO Mapper",
+      "deps": [
+        "N19",
+        "N10",
+        "N11"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N24": {
+      "id": "N24",
+      "title": "88 / OCCURS / REDEFINES Semantic Mapper",
+      "deps": [
+        "N19",
+        "N09",
+        "N12"
+      ],
+      "phase": "D",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N25": {
+      "id": "N25",
+      "title": "SRSM Semantic Decision Interface",
+      "deps": [
+        "N18",
+        "N19"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N26": {
+      "id": "N26",
+      "title": "Semantic Decision Training Corpus",
+      "deps": [
+        "N20",
+        "N21",
+        "N22",
+        "N23",
+        "N24",
+        "N25"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N27": {
+      "id": "N27",
+      "title": "Short-Output Training Objective",
+      "deps": [
+        "N26"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N28": {
+      "id": "N28",
+      "title": "Softmax-Free SRSM Training",
+      "deps": [
+        "N27"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N29": {
+      "id": "N29",
+      "title": "Ambiguous Semantic Evaluation",
+      "deps": [
+        "N28",
+        "N16"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N30": {
+      "id": "N30",
+      "title": "Confidence-Gated SRSM Integration",
+      "deps": [
+        "N29"
+      ],
+      "phase": "E",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N31": {
+      "id": "N31",
+      "title": "CMIR Node Builder",
+      "deps": [
+        "N20",
+        "N21",
+        "N22",
+        "N23",
+        "N24",
+        "N30"
+      ],
+      "phase": "F",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N32": {
+      "id": "N32",
+      "title": "CMIR Program Assembler",
+      "deps": [
+        "N31",
+        "N10"
+      ],
+      "phase": "F",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N33": {
+      "id": "N33",
+      "title": "CMIR Type and Numeric Validator",
+      "deps": [
+        "N32",
+        "N09"
+      ],
+      "phase": "F",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N34": {
+      "id": "N34",
+      "title": "CMIR Control-Flow Validator",
+      "deps": [
+        "N32",
+        "N10"
+      ],
+      "phase": "F",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N35": {
+      "id": "N35",
+      "title": "No-Omission CMIR Audit",
+      "deps": [
+        "N32",
+        "N07"
+      ],
+      "phase": "F",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N36": {
+      "id": "N36",
+      "title": "CMIR Release Gate",
+      "deps": [
+        "N33",
+        "N34",
+        "N35"
+      ],
+      "phase": "F",
+      "critical_gate": true,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N37": {
+      "id": "N37",
+      "title": "Java Compatibility Runtime Architecture",
+      "deps": [
+        "N36"
+      ],
+      "phase": "G",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N38": {
+      "id": "N38",
+      "title": "Decimal / PIC Runtime",
+      "deps": [
+        "N37"
+      ],
+      "phase": "G",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N39": {
+      "id": "N39",
+      "title": "Record / OCCURS / REDEFINES Runtime",
+      "deps": [
+        "N37"
+      ],
+      "phase": "G",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N40": {
+      "id": "N40",
+      "title": "Straight Control-Flow Java Emitter",
+      "deps": [
+        "N36",
+        "N37"
+      ],
+      "phase": "G",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N41": {
+      "id": "N41",
+      "title": "CALL / File / External Adapter Layer",
+      "deps": [
+        "N37",
+        "N11"
+      ],
+      "phase": "G",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N42": {
+      "id": "N42",
+      "title": "Deterministic CMIR -> Java Emitter",
+      "deps": [
+        "N38",
+        "N39",
+        "N40",
+        "N41"
+      ],
+      "phase": "G",
+      "critical_gate": true,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N43": {
+      "id": "N43",
+      "title": "Test Factor Extraction",
+      "deps": [
+        "N18",
+        "N36"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N44": {
+      "id": "N44",
+      "title": "Boundary and Equivalence Partition Generator",
+      "deps": [
+        "N43"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N45": {
+      "id": "N45",
+      "title": "CFG/State Transition Scenarios",
+      "deps": [
+        "N10",
+        "N43"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N46": {
+      "id": "N46",
+      "title": "Business Invariant / Metamorphic Registry",
+      "deps": [
+        "N18",
+        "N43"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N47": {
+      "id": "N47",
+      "title": "Golden Master / Replay Harness",
+      "deps": [
+        "N07",
+        "N43"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N48": {
+      "id": "N48",
+      "title": "Unified Test Model Registry",
+      "deps": [
+        "N44",
+        "N45",
+        "N46",
+        "N47"
+      ],
+      "phase": "H",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N49": {
+      "id": "N49",
+      "title": "Test Interaction Graph",
+      "deps": [
+        "N48",
+        "N18"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N50": {
+      "id": "N50",
+      "title": "Softmax-Free SRSM Interaction Ranker",
+      "deps": [
+        "N49",
+        "N28"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N51": {
+      "id": "N51",
+      "title": "Base 2-Way Covering Array",
+      "deps": [
+        "N48"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N52": {
+      "id": "N52",
+      "title": "Adaptive 3-6 Way DOE",
+      "deps": [
+        "N50",
+        "N51"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N53": {
+      "id": "N53",
+      "title": "Constraint-Aware DOE Filtering",
+      "deps": [
+        "N52",
+        "N18"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N54": {
+      "id": "N54",
+      "title": "Optimized Test Portfolio",
+      "deps": [
+        "N44",
+        "N45",
+        "N46",
+        "N47",
+        "N53"
+      ],
+      "phase": "I",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N55": {
+      "id": "N55",
+      "title": "COBOL Oracle Runner",
+      "deps": [
+        "N47",
+        "N54"
+      ],
+      "phase": "J",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N56": {
+      "id": "N56",
+      "title": "Generated Java Runner",
+      "deps": [
+        "N42",
+        "N54"
+      ],
+      "phase": "J",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N57": {
+      "id": "N57",
+      "title": "Observable State Normalizer",
+      "deps": [
+        "N55",
+        "N56"
+      ],
+      "phase": "J",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N58": {
+      "id": "N58",
+      "title": "Differential Comparator",
+      "deps": [
+        "N57"
+      ],
+      "phase": "J",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N59": {
+      "id": "N59",
+      "title": "Failure Triage Classifier",
+      "deps": [
+        "N58"
+      ],
+      "phase": "J",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N60": {
+      "id": "N60",
+      "title": "First Behavioral Verification Ledger",
+      "deps": [
+        "N58",
+        "N59"
+      ],
+      "phase": "J",
+      "critical_gate": true,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N61": {
+      "id": "N61",
+      "title": "Java Mutation Operator Library",
+      "deps": [
+        "N42"
+      ],
+      "phase": "K",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N62": {
+      "id": "N62",
+      "title": "Mutation Campaign",
+      "deps": [
+        "N60",
+        "N61"
+      ],
+      "phase": "K",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N63": {
+      "id": "N63",
+      "title": "Surviving Mutation -> Semantic Mapping",
+      "deps": [
+        "N62",
+        "N18",
+        "N36"
+      ],
+      "phase": "K",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N64": {
+      "id": "N64",
+      "title": "Softmax-Free SRSM Missing-Interaction Analysis",
+      "deps": [
+        "N63",
+        "N50"
+      ],
+      "phase": "K",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N65": {
+      "id": "N65",
+      "title": "Adaptive Test Regeneration",
+      "deps": [
+        "N64",
+        "N52"
+      ],
+      "phase": "K",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N66": {
+      "id": "N66",
+      "title": "QA Convergence Loop",
+      "deps": [
+        "N65",
+        "N58"
+      ],
+      "phase": "K",
+      "critical_gate": true,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N67": {
+      "id": "N67",
+      "title": "Select First Real Business Module",
+      "deps": [
+        "N60",
+        "N66"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N68": {
+      "id": "N68",
+      "title": "First Real Module Straight Migration",
+      "deps": [
+        "N67",
+        "N42"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N69": {
+      "id": "N69",
+      "title": "First Real Module Full Differential QA",
+      "deps": [
+        "N68",
+        "N54",
+        "N66"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N70": {
+      "id": "N70",
+      "title": "Five-Module Batch",
+      "deps": [
+        "N69"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N71": {
+      "id": "N71",
+      "title": "Ten-Module Batch",
+      "deps": [
+        "N70"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N72": {
+      "id": "N72",
+      "title": "Full VAULT Business-Module Migration",
+      "deps": [
+        "N71"
+      ],
+      "phase": "L",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N73": {
+      "id": "N73",
+      "title": "Causal Streaming Performance Optimization",
+      "deps": [
+        "N69"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N74": {
+      "id": "N74",
+      "title": "Final No-Omission Audit",
+      "deps": [
+        "N72"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N75": {
+      "id": "N75",
+      "title": "Reproducibility Re-Run",
+      "deps": [
+        "N72",
+        "N74"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N76": {
+      "id": "N76",
+      "title": "Final OPEN / Risk Ledger",
+      "deps": [
+        "N74",
+        "N75"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N77": {
+      "id": "N77",
+      "title": "Java Release Candidate Package",
+      "deps": [
+        "N74",
+        "N75",
+        "N76"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    },
+    "N78": {
+      "id": "N78",
+      "title": "Final Technical / Research / Executive Report",
+      "deps": [
+        "N77"
+      ],
+      "phase": "M",
+      "critical_gate": false,
+      "status": "PENDING",
+      "attempt_count": 0,
+      "start_time": null,
+      "end_time": null,
+      "input_hashes": {},
+      "output_hashes": {},
+      "acceptance_result": null,
+      "open_reasons": [],
+      "artifact_paths": []
+    }
+  },
+  "last_updated": "2026-09-26T03:22:32.044262+00:00"
+}

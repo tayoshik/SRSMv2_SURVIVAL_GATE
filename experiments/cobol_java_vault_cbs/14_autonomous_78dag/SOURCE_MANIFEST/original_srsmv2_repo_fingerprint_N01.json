@@ -1,0 +1,1502 @@
+﻿[
+    {
+        "path":  "v2\\03ae09a01857b8f5_stats_robust_needle.json",
+        "size":  261770,
+        "mtime":  "2026-04-19T05:31:09.5163008Z",
+        "sha256":  "FDA4594D02663616F41312EDE87EED3B4AC582476894F2BBD36D6B5E06268F9E"
+    },
+    {
+        "path":  "v2\\0bc2f64b0ccfd394_stats_robust_needle.json",
+        "size":  173829,
+        "mtime":  "2026-04-19T05:31:09.5311710Z",
+        "sha256":  "CEAEE8A6C26CAAB127142D2B6A1936A7407191BE26591B798CA7B21D2DEF381B"
+    },
+    {
+        "path":  "v2\\0ec0d70773862188_stats_robust_needle.json",
+        "size":  261902,
+        "mtime":  "2026-04-19T05:31:09.5315009Z",
+        "sha256":  "F47ADD4F594EEF6597C5A3BA08CDC44321E5242A63229460E885F0A1B981E46B"
+    },
+    {
+        "path":  "v2\\0ed8e35997fa9149_stats_robust_needle.json",
+        "size":  260985,
+        "mtime":  "2026-04-19T05:31:09.5315009Z",
+        "sha256":  "984A761B414F38F5825A75FF337BB38A2BB3EFB536C73544943030D523CCFF52"
+    },
+    {
+        "path":  "v2\\110da0e3c091440b_stats_robust_needle.json",
+        "size":  176401,
+        "mtime":  "2026-04-19T05:31:09.5315009Z",
+        "sha256":  "86A197B84E6565F9B509458A5FD338DD764C1B7C9B6EFF932AF48B7203412DFA"
+    },
+    {
+        "path":  "v2\\15b6afe3bce0a1a6_stats_robust_needle.json",
+        "size":  173788,
+        "mtime":  "2026-04-19T05:31:09.5315009Z",
+        "sha256":  "2F11F61F4B87DFD1558B05C7F210D354BCD0ADB73596A113B16A9872CA53E3CA"
+    },
+    {
+        "path":  "v2\\167c5aacd25d3846_stats_robust_needle.json",
+        "size":  269391,
+        "mtime":  "2026-04-19T05:31:09.5315009Z",
+        "sha256":  "14D22265658A5D178D614B26014CFEC321843F87E4C441AC696572A4B05A7802"
+    },
+    {
+        "path":  "v2\\1d1574b1b5786ae3_stats_robust_needle.json",
+        "size":  270466,
+        "mtime":  "2026-04-19T05:31:09.5478086Z",
+        "sha256":  "6561CF7A8897D21E5064C37867DF662CE822D84605855AB6E0DF45FD3600CB29"
+    },
+    {
+        "path":  "v2\\1de625fbaf541654_stats_robust_needle.json",
+        "size":  177369,
+        "mtime":  "2026-04-19T05:31:09.5487244Z",
+        "sha256":  "38065E2E9D682350FDF2100E7F4B3BCAC1F018BA0AFEE65E3CD8E2F4183C5AFB"
+    },
+    {
+        "path":  "v2\\1f92d212b3b1aaef_stats_needle.json",
+        "size":  208812,
+        "mtime":  "2026-04-19T05:31:09.5487244Z",
+        "sha256":  "3080AAC380B565014E3295EABB6987E76C9846CEAAF955A0C8E2E6950436BE83"
+    },
+    {
+        "path":  "v2\\20cfa967a7ecec96_stats_robust_needle.json",
+        "size":  177327,
+        "mtime":  "2026-04-19T05:31:09.5487244Z",
+        "sha256":  "5876AC2A826374F173749CC1FECBD2C749C6A10470BE482DF2594D00ABB03825"
+    },
+    {
+        "path":  "v2\\2165deafc7f898af_stats_robust_needle.json",
+        "size":  260935,
+        "mtime":  "2026-04-19T05:31:09.5487244Z",
+        "sha256":  "CE19124E35EF955986C69EDC1A7BB3F5A0CFB46C5889FE81526375F6E253D86C"
+    },
+    {
+        "path":  "v2\\24e7ae86751318b3_stats_robust_needle.json",
+        "size":  265594,
+        "mtime":  "2026-04-19T05:31:09.5487244Z",
+        "sha256":  "F08F88FDFA6F5B65C40205FB8CB5857417663B9CC63D49890CBAC57953A5F32F"
+    },
+    {
+        "path":  "v2\\278d17b68bb0ff3c_stats_robust_needle.json",
+        "size":  175654,
+        "mtime":  "2026-04-19T05:31:09.5637274Z",
+        "sha256":  "639C085E0542821F674E1214F7234FBFFAA4883A1C535EDF9809407782CAF52B"
+    },
+    {
+        "path":  "v2\\2da6c300bb2e69fd_stats_robust_needle.json",
+        "size":  263233,
+        "mtime":  "2026-04-19T05:31:09.5647550Z",
+        "sha256":  "562C5E5F57247249268B67288588CF109400344C2C33D82F8D883D2807267931"
+    },
+    {
+        "path":  "v2\\2eefd374ee35eb85_stats_pattern.json",
+        "size":  5845,
+        "mtime":  "2026-04-19T05:31:09.5671658Z",
+        "sha256":  "20E69A58A59410963F012CF6533C78D7D5507A6012458A82EFD905BD62489DE1"
+    },
+    {
+        "path":  "v2\\32c54db8ea314bb5_stats_robust_needle.json",
+        "size":  177006,
+        "mtime":  "2026-04-19T05:31:09.5671658Z",
+        "sha256":  "83A6A0B1B01F54E182261421A9B10C76625D23F2918665E5C899067117DFF941"
+    },
+    {
+        "path":  "v2\\3730f8b086613784_stats_robust_needle.json",
+        "size":  177442,
+        "mtime":  "2026-04-19T05:31:09.5671658Z",
+        "sha256":  "F196470695CCED7504800BA0D8C8AB69F24E0CDDD24365F8ADB9366E0AD8277D"
+    },
+    {
+        "path":  "v2\\37fc507f301b9844_stats_robust_needle.json",
+        "size":  260929,
+        "mtime":  "2026-04-19T05:31:09.5671658Z",
+        "sha256":  "DF5CE43006F64DFD404198BE7BDFC87C563280F6BFF4BB12C8A283A46C3C37C3"
+    },
+    {
+        "path":  "v2\\3910def0dab7adb4_stats_robust_needle.json",
+        "size":  260977,
+        "mtime":  "2026-04-19T05:31:09.5671658Z",
+        "sha256":  "0C1F577E3B8C406F6C606DFFAE1B4283E1CAE60020B6C3A31E608E96FD38EA01"
+    },
+    {
+        "path":  "v2\\3ba78305bb74c235_stats_robust_needle.json",
+        "size":  173801,
+        "mtime":  "2026-04-19T05:31:09.5813586Z",
+        "sha256":  "56C12B945F5E84604AA4AE47C2A922DBF50CA01BB1D087A19ED0A79FC9504842"
+    },
+    {
+        "path":  "v2\\44e4ca0c1dd96463_stats_robust_needle.json",
+        "size":  173787,
+        "mtime":  "2026-04-19T05:31:09.5813586Z",
+        "sha256":  "65BE5007F689960F32D63F5CC9CD5ECDBD7A047EACD2DCC7481DCD6F11877576"
+    },
+    {
+        "path":  "v2\\48fd0d4168c7ac5c_stats_robust_needle.json",
+        "size":  267990,
+        "mtime":  "2026-04-19T05:31:09.5860310Z",
+        "sha256":  "DB1EE224556DC37C680AA5B318C2372A5636FB2431E4C6B714E9410173CCCBEB"
+    },
+    {
+        "path":  "v2\\4bca106116a530a4_stats_robust_needle.json",
+        "size":  9206,
+        "mtime":  "2026-04-19T05:31:09.5860310Z",
+        "sha256":  "D79DB9238C49C03A343C15D223F4E0F223902857FB596FBF189932A12CC03F9A"
+    },
+    {
+        "path":  "v2\\506f6aede70875f1_stats_robust_needle.json",
+        "size":  177680,
+        "mtime":  "2026-04-19T05:31:09.5860310Z",
+        "sha256":  "FD2685C69B90F9003DF7A520624FED161ACDACCE15976C758540C7F7A9623303"
+    },
+    {
+        "path":  "v2\\562efd59b3988edf_stats_robust_needle.json",
+        "size":  9202,
+        "mtime":  "2026-04-19T05:31:09.5860310Z",
+        "sha256":  "2DE43C3147614CBCC7E99E8E92530C3B9452E1C45CB1DA64205C90DA7FE8D1E2"
+    },
+    {
+        "path":  "v2\\5ba6cd2c3e21b17a_stats_needle.json",
+        "size":  11284,
+        "mtime":  "2026-04-19T05:31:09.5860310Z",
+        "sha256":  "BEECBBF80361EDCA6F07332A3F4BFD4192130429A91B3880CFD914F9A627814E"
+    },
+    {
+        "path":  "v2\\5cb67880679914ed_stats_robust_needle.json",
+        "size":  264103,
+        "mtime":  "2026-04-19T05:31:09.5970342Z",
+        "sha256":  "751A4D7C5B813D8F0A8EA8E87A00EC088166614D95C64884091DF978C8C027D9"
+    },
+    {
+        "path":  "v2\\61dabd035b7e47be_stats_robust_needle.json",
+        "size":  175333,
+        "mtime":  "2026-04-19T05:31:09.5980542Z",
+        "sha256":  "5273EF8D4FFB36D22DDE79DAF8724E416BEA32F9F753096AB6303A0A8063648C"
+    },
+    {
+        "path":  "v2\\64e8750df3475512_stats_robust_needle.json",
+        "size":  174134,
+        "mtime":  "2026-04-19T05:31:09.5980542Z",
+        "sha256":  "3342244B02F8EDF4B8F822DB9AB88C5BF0AF6F4DA91FA52A87BD58C25AA6E74A"
+    },
+    {
+        "path":  "v2\\65c6dd933b9847eb_stats_robust_needle.json",
+        "size":  268574,
+        "mtime":  "2026-04-19T05:31:09.5980542Z",
+        "sha256":  "56BD4CD539FE012A862DA5E14B7CDF7B0B51C1814D7CF25D23A92C5E67C0B132"
+    },
+    {
+        "path":  "v2\\66a3b3a93b594e9c_stats_robust_needle.json",
+        "size":  175873,
+        "mtime":  "2026-04-19T05:31:09.5980542Z",
+        "sha256":  "4B848A0D816EEAC581328E93EDAEDF067A255DACF26B3E7085B04C06CE9ACA30"
+    },
+    {
+        "path":  "v2\\69a5c87d8cc0f83c_stats_robust_needle.json",
+        "size":  177542,
+        "mtime":  "2026-04-19T05:31:09.5980542Z",
+        "sha256":  "EFAA5B5D4E5D39D7FD6C7FB13892F92CCDE9619A9FBB79855A55D4EFDC55F7C3"
+    },
+    {
+        "path":  "v2\\6cd34c57b472cfaf_stats_robust_needle.json",
+        "size":  44070,
+        "mtime":  "2026-04-19T05:31:09.6107603Z",
+        "sha256":  "3EEA82AF6419647421885CDE4B8216C1482FDFFE5F7926B0F198FAEAC084486D"
+    },
+    {
+        "path":  "v2\\6d69f09dadcfee63_stats_robust_needle.json",
+        "size":  177414,
+        "mtime":  "2026-04-19T05:31:09.6137639Z",
+        "sha256":  "9CEF0D5E6A17084C9238E35CE18337F2D3C2C99B2F0AE92225324B498A1FF7AC"
+    },
+    {
+        "path":  "v2\\7675a0c3cf869daa_stats_robust_needle.json",
+        "size":  270511,
+        "mtime":  "2026-04-19T05:31:09.6170435Z",
+        "sha256":  "0EEF4EE913C6462E25A1A909CF29057C3F1102F9DC2986720B021C6439DF1CD6"
+    },
+    {
+        "path":  "v2\\771bceca2ee35d71_stats_robust_needle.json",
+        "size":  175212,
+        "mtime":  "2026-04-19T05:31:09.6197920Z",
+        "sha256":  "26FCBAB6F848CA28CDDED13F5D57E5C9C5028212EB9868102C19E03E90AD1D21"
+    },
+    {
+        "path":  "v2\\78a70cc433f70d0e_stats_robust_needle.json",
+        "size":  270416,
+        "mtime":  "2026-04-19T05:31:09.6206598Z",
+        "sha256":  "B9826C40EADB4A42D9DEE59A90CE9E72D58FE22CA939AFF72B9F6BDB80C98100"
+    },
+    {
+        "path":  "v2\\7a2a9ef8cb57f8ea_stats_robust_needle.json",
+        "size":  267768,
+        "mtime":  "2026-04-19T05:31:09.6235582Z",
+        "sha256":  "E6B916AA69177A9210E6C5A5A5DA177CC9A941F22D556122C63671CE43089264"
+    },
+    {
+        "path":  "v2\\7e28521b3276e745_stats_robust_needle.json",
+        "size":  260933,
+        "mtime":  "2026-04-19T05:31:09.6235582Z",
+        "sha256":  "94D73A5C6AA3BD8FFD42C0CCFEB726CC3E1AC16F11868FBD8DA0A4AF456BE84F"
+    },
+    {
+        "path":  "v2\\86dfa3420f184466_stats_robust_needle.json",
+        "size":  174370,
+        "mtime":  "2026-04-19T05:31:09.6235582Z",
+        "sha256":  "96B8C1249ED20EE515105A35F50024E82AAA0B42FAA165FAA326D68120FEEEEC"
+    },
+    {
+        "path":  "v2\\8dd96b5c1ba8d7c3_stats_robust_needle.json",
+        "size":  260946,
+        "mtime":  "2026-04-19T05:31:09.6339583Z",
+        "sha256":  "28B3D5F51611F829E50071B6E32094A0801FD58C034D472A338E9D7A1E174599"
+    },
+    {
+        "path":  "v2\\926749acecbbe624_stats_robust_needle.json",
+        "size":  176864,
+        "mtime":  "2026-04-19T05:31:09.6339583Z",
+        "sha256":  "E5F2B38C4DD60C37F3C376AF735782B9C4305516CCC9F9400449A6C2ADEFC0EC"
+    },
+    {
+        "path":  "v2\\93a195444a20afe6_stats_robust_needle.json",
+        "size":  175866,
+        "mtime":  "2026-04-19T05:31:09.6339583Z",
+        "sha256":  "CBD740F82973ED7EBAA93232BC0EBC28E1D582B73F04D6BE9E43F019F80FCCFF"
+    },
+    {
+        "path":  "v2\\955ac6a9e689c6db_stats_robust_needle.json",
+        "size":  270666,
+        "mtime":  "2026-04-19T05:31:09.6405994Z",
+        "sha256":  "161584E39A8A1ECA15A0C1FB080E378E4235FE72797B0EEC474547C435A12627"
+    },
+    {
+        "path":  "v2\\989ef5102459ff3a_stats_robust_needle.json",
+        "size":  173839,
+        "mtime":  "2026-04-19T05:31:09.6439685Z",
+        "sha256":  "F89721B033D7B6694CA4AEBE9D5FF1740B265F23060BC02396889C819124315C"
+    },
+    {
+        "path":  "v2\\9bf1ac0f958039bf_stats_robust_needle.json",
+        "size":  266956,
+        "mtime":  "2026-04-19T05:31:09.6469721Z",
+        "sha256":  "F2F6AEE6CFB3EB073889BC8F2B15B912A4137CDC6FA009E9C87C6CE712C3EA57"
+    },
+    {
+        "path":  "v2\\9cc0299fd072afa4_stats_robust_needle.json",
+        "size":  175264,
+        "mtime":  "2026-04-19T05:31:09.6484099Z",
+        "sha256":  "70933EC22B0EDA7BAB97A506066D51E4F44C96A2C491307C6DE4F3C286F6D1E6"
+    },
+    {
+        "path":  "v2\\9e2f6e5f0ca4c5f9_stats_robust_needle.json",
+        "size":  173827,
+        "mtime":  "2026-04-19T05:31:09.6484099Z",
+        "sha256":  "AC555A6CFE82F530D4CDA66AD71632F59A4CA0E1D848A4CC3AA48F5A414FCB5A"
+    },
+    {
+        "path":  "v2\\9f1250456b99142b_stats_robust_needle.json",
+        "size":  43551,
+        "mtime":  "2026-04-19T05:31:09.6484099Z",
+        "sha256":  "9C116419A91AF915D3B39A83893E8C35E885D9DD74C3B438706A8B8826B11996"
+    },
+    {
+        "path":  "v2\\9f1a11a5b6713b46_stats_robust_needle.json",
+        "size":  264713,
+        "mtime":  "2026-04-19T05:31:09.6484099Z",
+        "sha256":  "651C1B5A61058DA510CC86267F1AA72787B63D609CEA10D9DFC449CE29404AF8"
+    },
+    {
+        "path":  "v2\\a03237b24e67b747_stats_needle.json",
+        "size":  209250,
+        "mtime":  "2026-04-19T05:31:09.6588126Z",
+        "sha256":  "2F2C007D03302FF35798693630B88656A5699227905C0C88C190562310D01402"
+    },
+    {
+        "path":  "v2\\a0dc1e0253fc693a_stats_robust_needle.json",
+        "size":  267644,
+        "mtime":  "2026-04-19T05:31:09.6624555Z",
+        "sha256":  "39318EBBD10607361B6FD7631ABC60F30921DDB8333F8C4EEDA1DBFE27F67146"
+    },
+    {
+        "path":  "v2\\a1d8a0707b744234_stats_robust_needle.json",
+        "size":  176998,
+        "mtime":  "2026-04-19T05:31:09.6648575Z",
+        "sha256":  "64F8D444F1AA7494F3DAAE9A1AB4CD74240617E5F482FEAE05B941137E1D0C6E"
+    },
+    {
+        "path":  "v2\\a4b67837db51f73a_stats_robust_needle.json",
+        "size":  173827,
+        "mtime":  "2026-04-19T05:31:09.6648575Z",
+        "sha256":  "70600FAFA77151204BACFC3315A8A3232F383599C54DE7A3FC6E4F5F560E982F"
+    },
+    {
+        "path":  "v2\\a546bd45c404977c_stats_robust_needle.json",
+        "size":  178051,
+        "mtime":  "2026-04-19T05:31:09.6648575Z",
+        "sha256":  "F02214997C39CB11F14689B3EF4EFD2A4F38B21B27B133B45C5C5E4B94D0377B"
+    },
+    {
+        "path":  "v2\\a7e90f63032006db_stats_robust_needle.json",
+        "size":  43548,
+        "mtime":  "2026-04-19T05:31:09.6648575Z",
+        "sha256":  "176F9F8C0CB2FF8C1360AD92B06B65825F267DCA7D5363A5E9B082223BE0FF22"
+    },
+    {
+        "path":  "v2\\acd50145af1c036d_stats_robust_needle.json",
+        "size":  175844,
+        "mtime":  "2026-04-19T05:31:09.6743501Z",
+        "sha256":  "FF13D6EB952F0CB485A3AEE15EA01ECA05C100E10FE907ECAC8A4BBE46A52F77"
+    },
+    {
+        "path":  "v2\\attention.py",
+        "size":  10109,
+        "mtime":  "2026-04-19T05:31:09.6743501Z",
+        "sha256":  "CC7545F6A17CCFC17704AD0B1197064A95FA945B09D543CEB67324C4909B9E6E"
+    },
+    {
+        "path":  "v2\\b070e0225efdb7e9_stats_robust_needle.json",
+        "size":  176842,
+        "mtime":  "2026-04-19T05:31:09.6815492Z",
+        "sha256":  "F9032F9A1CA848304458943C93A618C0341CD09B4AD2009D525A1BBE5E8844B4"
+    },
+    {
+        "path":  "v2\\b568a5bfa0c6fcfe_stats_robust_needle.json",
+        "size":  262712,
+        "mtime":  "2026-04-19T05:31:09.6815492Z",
+        "sha256":  "E1DE980532E695FB6CA24F06CAA199F5CF3CD7E604EF23E5BA9F59C10558E339"
+    },
+    {
+        "path":  "v2\\b685a651053532a6_stats_robust_needle.json",
+        "size":  176524,
+        "mtime":  "2026-04-19T05:31:09.6849710Z",
+        "sha256":  "3A663201B48E0BE61315B0131A49B7125D9010039392AAD69E85AA93B9FCB80C"
+    },
+    {
+        "path":  "v2\\b7b44e2de5120e07_stats_robust_needle.json",
+        "size":  175207,
+        "mtime":  "2026-04-19T05:31:09.6881050Z",
+        "sha256":  "FD8660B8166C9E3B62D09C522D215AD1CD78859B281FFB5A63E6E9E7A113DBD8"
+    },
+    {
+        "path":  "v2\\bench_srsm_v2_suite.py",
+        "size":  20949,
+        "mtime":  "2026-04-19T05:31:09.6903781Z",
+        "sha256":  "91FE1C9DB119B197627CFAAE6A634619DF1837BA5687E112A7AEA6A6F9009531"
+    },
+    {
+        "path":  "v2\\block.py",
+        "size":  3081,
+        "mtime":  "2026-04-19T05:31:09.6925089Z",
+        "sha256":  "1C702D47E73307990A4BC59CFC35B507653C471B9BFD0260817293D2946A6061"
+    },
+    {
+        "path":  "v2\\c21c0ab49c82a9f9_stats_robust_needle.json",
+        "size":  260945,
+        "mtime":  "2026-04-19T05:31:09.6925089Z",
+        "sha256":  "311255A09E8B3393605495E5A24497145ABA8DA3F510ABA46E7D41090D0AF11A"
+    },
+    {
+        "path":  "v2\\c27b1c5cd84813ab_stats_robust_needle.json",
+        "size":  176952,
+        "mtime":  "2026-04-19T05:31:09.6970128Z",
+        "sha256":  "F7E3F612D774E178CD0AA2AE1A2DC056C18836ED07571D7EC35D82DB9393EBB8"
+    },
+    {
+        "path":  "v2\\c736e5d2fff1294b_stats_robust_needle.json",
+        "size":  268725,
+        "mtime":  "2026-04-19T05:31:09.6986089Z",
+        "sha256":  "CBE43E015A4BAEC1C92B01249CC7DBAB8F066A3D51711DC8FBFE455FEF23E3D6"
+    },
+    {
+        "path":  "v2\\cbd3b12fdf29549a_stats_robust_needle.json",
+        "size":  173751,
+        "mtime":  "2026-04-19T05:31:09.7035248Z",
+        "sha256":  "7DEFF4B0E42AD25EBFC73037664FC769D1B1DA1D1FDCAEA1BEBAB0BAEC73C74A"
+    },
+    {
+        "path":  "v2\\ChatGPT_SRSM_Evaluation_Report.md",
+        "size":  14517,
+        "mtime":  "2026-04-19T05:31:09.7035248Z",
+        "sha256":  "0165BCB96F450BB9B2B0ADEFA467BA0EC81D088709C8E50BF3DA9569236D07FC"
+    },
+    {
+        "path":  "v2\\checkpointing.py",
+        "size":  1145,
+        "mtime":  "2026-04-19T05:31:09.7035248Z",
+        "sha256":  "8EE2FB4A59050E266DB0402CC37CB4BA4A3179C12946FB74D65CD390EAB0A519"
+    },
+    {
+        "path":  "v2\\cli.py",
+        "size":  1575,
+        "mtime":  "2026-04-19T05:31:09.7092277Z",
+        "sha256":  "F6F3DB7D4171F8BBC8EC63D3B3B6F0D1D4E84266EDC86B20B72735C6119FD230"
+    },
+    {
+        "path":  "v2\\compare_srsm_vs_gpt2.py",
+        "size":  10865,
+        "mtime":  "2026-04-19T05:31:09.7116718Z",
+        "sha256":  "6C72B472EC0F901EC03720FDDB7EF12E8C8F5735FA6E87751F87C3C1E17D95D9"
+    },
+    {
+        "path":  "v2\\COMPARISON_REPORT.md",
+        "size":  2584,
+        "mtime":  "2026-04-19T05:31:09.7116718Z",
+        "sha256":  "51CD8A2B3D1631D48295C4F1E6BA57C0F58EF9CE3BB7F54DFCBD0011A5ABD69D"
+    },
+    {
+        "path":  "v2\\COMPARISON_REPORT_SUCCESS.md",
+        "size":  2589,
+        "mtime":  "2026-04-19T05:31:09.7149009Z",
+        "sha256":  "9D15451E16D24E416F1DC60035C19FA7727F313B6C7A85C0B663EAE6AE814B36"
+    },
+    {
+        "path":  "v2\\COMPARISON_REPORT_TRAINED.md",
+        "size":  2554,
+        "mtime":  "2026-04-19T05:31:09.7149009Z",
+        "sha256":  "7C82912C8B0AD431706F93312E00B8A418F6590C50F4DF4C8AAC69F20F7A2B65"
+    },
+    {
+        "path":  "v2\\config.py",
+        "size":  5150,
+        "mtime":  "2026-04-19T05:31:09.7213002Z",
+        "sha256":  "E095B8971D0E7193152177AF36B3B7D832A93D3893044F3FA7ADF1563134019D"
+    },
+    {
+        "path":  "v2\\config_presets.py",
+        "size":  8267,
+        "mtime":  "2026-04-19T05:31:09.7213002Z",
+        "sha256":  "B45ACCF434959C3BE9D1A75948AAF29FB7F5941C73E9EABC3A7EC9C5C2E46D1E"
+    },
+    {
+        "path":  "v2\\config_presets.py.backup",
+        "size":  5842,
+        "mtime":  "2026-04-19T05:31:09.7213002Z",
+        "sha256":  "D750F663E955986452F820CF1B5C513F1E9A455317642FA2BE84C08F61967AD3"
+    },
+    {
+        "path":  "v2\\config_presets_v1_eps_star.py",
+        "size":  7318,
+        "mtime":  "2026-04-19T05:31:09.7259512Z",
+        "sha256":  "36032BED8F9D3B272BFB212B097383E74CEEFC362D3AF7F040C2F4302DBA94FB"
+    },
+    {
+        "path":  "v2\\config_presets_v2_scaled_weights.py",
+        "size":  7671,
+        "mtime":  "2026-04-19T05:31:09.7259512Z",
+        "sha256":  "EA5626B39DA169D476B0D4247BFBFCC560AC2FC40E23AF1F14A50EC05F8B8347"
+    },
+    {
+        "path":  "v2\\config_presets_v4_FINAL.py",
+        "size":  8267,
+        "mtime":  "2026-04-19T05:31:09.7315743Z",
+        "sha256":  "B45ACCF434959C3BE9D1A75948AAF29FB7F5941C73E9EABC3A7EC9C5C2E46D1E"
+    },
+    {
+        "path":  "v2\\constants.py",
+        "size":  624,
+        "mtime":  "2026-04-19T05:31:09.7333981Z",
+        "sha256":  "D083518513C5859BA5FC8DD37CA51BE08F7E9AAE03BCC18E087770314C29BE80"
+    },
+    {
+        "path":  "v2\\d34ba7cd78d207e1_stats_robust_needle.json",
+        "size":  261124,
+        "mtime":  "2026-04-19T05:31:09.7341513Z",
+        "sha256":  "546A3B2744872C375A3648F9319AD3F655C28FAA8068D21DE69D958910B49EB1"
+    },
+    {
+        "path":  "v2\\d48ec5079439947e_stats_robust_needle.json",
+        "size":  173762,
+        "mtime":  "2026-04-19T05:31:09.7341513Z",
+        "sha256":  "8CE4CF70A89308E90950FDFF49217848346E46D6285F043F2F51F057E1C5407A"
+    },
+    {
+        "path":  "v2\\da416eb6ccb146d9_stats_robust_needle.json",
+        "size":  173865,
+        "mtime":  "2026-04-19T05:31:09.7398373Z",
+        "sha256":  "EC77C901D6D3B9FDE5820830C7E76AEFC1EA3B152735E5727A268B854C08AFEA"
+    },
+    {
+        "path":  "v2\\da4602bec948b48f_stats_robust_needle.json",
+        "size":  177190,
+        "mtime":  "2026-04-19T05:31:09.7433642Z",
+        "sha256":  "7EBA0CD0FD6DC613A56649FDFEF449509E3C645579D60B25C32B63E2B2EA3270"
+    },
+    {
+        "path":  "v2\\data_loader.py",
+        "size":  1396,
+        "mtime":  "2026-04-19T05:31:09.7433642Z",
+        "sha256":  "C4D0587C525EC1997BEAF4E5E1AC70B6050BBA4E0D46DBB25C9AFCF783870D30"
+    },
+    {
+        "path":  "v2\\de790c1ea2cc93fa_stats_robust_needle.json",
+        "size":  177537,
+        "mtime":  "2026-04-19T05:31:09.7484397Z",
+        "sha256":  "166D7061F4A70EEF857739032986A4B502F13D8AD2A99C6441343A63FE949CAF"
+    },
+    {
+        "path":  "v2\\debug_srsm_params.py",
+        "size":  2551,
+        "mtime":  "2026-04-19T05:31:09.7494201Z",
+        "sha256":  "36EE8BB43B64596CC37150F3511CE598060F16AFDA33ECD7C95873F6B9AD9F64"
+    },
+    {
+        "path":  "v2\\e2f0e9fff2bc2e59_stats_robust_needle.json",
+        "size":  176609,
+        "mtime":  "2026-04-19T05:31:09.7516929Z",
+        "sha256":  "7B0C674B69B5D2208A4EDB997A130CC7F4F5B624F350EF3636FF330414B11A58"
+    },
+    {
+        "path":  "v2\\e379f595dd1fbbfb_stats_robust_needle.json",
+        "size":  266576,
+        "mtime":  "2026-04-19T05:31:09.7539269Z",
+        "sha256":  "E9BCAA1F0DB127C10A7A718CF58BB8315AAED09A074C9F4D2536B7BB21A2A0F1"
+    },
+    {
+        "path":  "v2\\e6bc7c291b8fad8b_stats_robust_needle.json",
+        "size":  173741,
+        "mtime":  "2026-04-19T05:31:09.7585223Z",
+        "sha256":  "8ECA9410DDEBA94A2730874BB6F09D8F940A23ED4415A2EB58758A9DD995C1BC"
+    },
+    {
+        "path":  "v2\\eaaea6557322237c_stats_robust_needle.json",
+        "size":  173832,
+        "mtime":  "2026-04-19T05:31:09.7600038Z",
+        "sha256":  "5921736B449C5DF3D95BD904106DC3516178396B2305CE39DECED9B590DDBB3A"
+    },
+    {
+        "path":  "v2\\ed9d340c4d5ee46d_stats_robust_needle.json",
+        "size":  264476,
+        "mtime":  "2026-04-19T05:31:09.7639953Z",
+        "sha256":  "3AB6BF9A435F5C59D44B0377CFAA73A861FC491EC7CCC8380E03596AD72D9EA7"
+    },
+    {
+        "path":  "v2\\export.py",
+        "size":  691,
+        "mtime":  "2026-04-19T05:31:09.7648190Z",
+        "sha256":  "4B9755C32237E83D83AA77FB8532B2A161256E6D5048C09ED7E62F63FE458459"
+    },
+    {
+        "path":  "v2\\f2dbcb1d53135334_stats_robust_needle.json",
+        "size":  176064,
+        "mtime":  "2026-04-19T05:31:09.7670730Z",
+        "sha256":  "00C393B86926F52B585A25EF8AD157CA581FAF9C1654C8618AA30D20B0311E8C"
+    },
+    {
+        "path":  "v2\\f3059dc1b4b5cec3_stats_robust_needle.json",
+        "size":  260866,
+        "mtime":  "2026-04-19T05:31:09.7706067Z",
+        "sha256":  "45B9F6D65C911FB5FE70964E8AF2DDBCE93BF295FA42647F7449F2183C74B574"
+    },
+    {
+        "path":  "v2\\f447ccc8d5f270be_model_trained_needle_stats.json",
+        "size":  365,
+        "mtime":  "2026-04-19T05:31:09.7717254Z",
+        "sha256":  "A1C4F3A2EC840201E1ED9A896A1C9357876C61DAD9F9B70247AC49D1FC6DD16E"
+    },
+    {
+        "path":  "v2\\f82a5da1f7aa5eb8_stats_robust_needle.json",
+        "size":  177207,
+        "mtime":  "2026-04-19T05:31:09.7753201Z",
+        "sha256":  "3410D77D10009953B8F93B60992924AE4238377A071D7750A3952EDBCB88671B"
+    },
+    {
+        "path":  "v2\\fb2891585eaee02d_stats_robust_needle.json",
+        "size":  173773,
+        "mtime":  "2026-04-19T05:31:09.7753201Z",
+        "sha256":  "44A40AA63B1B482E08D080837FC1D1DC48747F8CD5B9AD2202DE57EF2DACDF3A"
+    },
+    {
+        "path":  "v2\\fb90c850d31a2812_stats_robust_needle.json",
+        "size":  177088,
+        "mtime":  "2026-04-19T05:31:09.7803245Z",
+        "sha256":  "460C877F0AB019F3592DB8D6050BD450158925F4515C9FA7B6CB306816A21582"
+    },
+    {
+        "path":  "v2\\feedforward.py",
+        "size":  1458,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "F784E218EEBF6106812E8ECAEC0DB6F78338B111C6CB6F48ED6A5E7586792BBC"
+    },
+    {
+        "path":  "v2\\ffaf224984d6924c_stats_robust_needle.json",
+        "size":  176221,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "328B45B304A7A97F85A8F9492C1909037128BE581B90910F6267F03000512022"
+    },
+    {
+        "path":  "v2\\generation.py",
+        "size":  2135,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "B2E00A9ABA46C1FCD9ACF6C367075BFB1CDD9D32EA8B3F8351F4AF98D0222591"
+    },
+    {
+        "path":  "v2\\inference.py",
+        "size":  1694,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "653734E277EAE17839D1044DAFFB9A9A08CAD530947AE33B0A1AE1E8DA84B84C"
+    },
+    {
+        "path":  "v2\\k41_scaling.py",
+        "size":  7127,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "18499AFE7F7529F7933AFD6F8BA3307F21655EFCCDC644D3078E5103687031A5"
+    },
+    {
+        "path":  "v2\\leray_hopf.py",
+        "size":  8136,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "BD8A0014E560D3916EA1AA808427AF55B6CECF4141E3CE5E5A7AAE616FE8E97B"
+    },
+    {
+        "path":  "v2\\logging_utils.py",
+        "size":  1167,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "47EF011BACEC892A3EDFAD7C3C5D8EF4921B4D18CAECCB9E1D325196D3B6490C"
+    },
+    {
+        "path":  "v2\\metrics.py",
+        "size":  648,
+        "mtime":  "2026-04-19T05:31:09.7815218Z",
+        "sha256":  "3ECFCB6E89388864B8D3E2BE0701E20B2D82A3A7A9D5749FF2F16A67079B8F6E"
+    },
+    {
+        "path":  "v2\\model.py",
+        "size":  7798,
+        "mtime":  "2026-04-19T05:31:09.7971476Z",
+        "sha256":  "FFB61B71D6853A6F725BA36908333B13D5B81B477266B7B5E8F8DCEFF56E25E6"
+    },
+    {
+        "path":  "v2\\model_trained_pattern_stats.json",
+        "size":  366,
+        "mtime":  "2026-04-19T05:31:09.7994543Z",
+        "sha256":  "89D4A42C0ED1D15E6E1044B5257686BB3629B60AEBDA972B6B0F9B57EF44D01B"
+    },
+    {
+        "path":  "v2\\model_trained_random_stats.json",
+        "size":  13196,
+        "mtime":  "2026-04-19T05:31:09.8005260Z",
+        "sha256":  "BBCD0C6CC5603B5EC5C64CF6A142D0B546864766D17ECCF67FADAF3183A14CD9"
+    },
+    {
+        "path":  "v2\\model_trained_stats.json",
+        "size":  1430,
+        "mtime":  "2026-04-19T05:31:09.8005260Z",
+        "sha256":  "F36F1A0373668B7C2DECC3591CA2F602C9E90750F0C9C4CD2E1EF162B6BBAC58"
+    },
+    {
+        "path":  "v2\\model_trained_textlike_stats.json",
+        "size":  312,
+        "mtime":  "2026-04-19T05:31:09.8047905Z",
+        "sha256":  "B8030DB5F5D86B167B36E304994A05C896C6C7E84CAD4418428CEE480D68B5A9"
+    },
+    {
+        "path":  "v2\\optimizer.py",
+        "size":  1176,
+        "mtime":  "2026-04-19T05:31:09.8047905Z",
+        "sha256":  "503496FB4EF83943B640661DFBDAC63EE1B456BA615BC6FEAD16FBF802C5CC41"
+    },
+    {
+        "path":  "v2\\postprocessing.py",
+        "size":  851,
+        "mtime":  "2026-04-19T05:31:09.8075960Z",
+        "sha256":  "372499C8B45463FCAC9072B44A382B50AF0CEF594898CEE24E9D21259BE9AC42"
+    },
+    {
+        "path":  "v2\\preprocessing.py",
+        "size":  1226,
+        "mtime":  "2026-04-19T05:31:09.8075960Z",
+        "sha256":  "A2D14D9AF0628F514031074468F9D420D9B485B65E945F21B979F22C21F4A1E8"
+    },
+    {
+        "path":  "v2\\quick_test.py",
+        "size":  696,
+        "mtime":  "2026-04-19T05:31:09.8111637Z",
+        "sha256":  "8A7AE0B3EE6F25393B8DB6DCD003884668C384165F37D5C5AB36E89955FBC9AE"
+    },
+    {
+        "path":  "v2\\quick_train.py",
+        "size":  45064,
+        "mtime":  "2026-04-19T05:31:09.8119009Z",
+        "sha256":  "95AC97852C1BC774B3EF3E836B0C51EF2CDB7C15891CE5C8A7D268C6C38E468F"
+    },
+    {
+        "path":  "v2\\QUICK_TRAINING_GUIDE.md",
+        "size":  6493,
+        "mtime":  "2026-04-19T05:31:09.8155463Z",
+        "sha256":  "49A7640128784E969F9281FC39CBB7FF610F4BA4473323A29863B22D7F61DAFE"
+    },
+    {
+        "path":  "v2\\quick_train_COMPLETED.py",
+        "size":  19584,
+        "mtime":  "2026-04-19T05:31:09.8170132Z",
+        "sha256":  "4F38458DF7D43B2B36ED19E55D0556F7BC0AE923C076AD0CA47641FA61FA0639"
+    },
+    {
+        "path":  "v2\\README.md",
+        "size":  3346,
+        "mtime":  "2026-04-19T05:31:09.8190432Z",
+        "sha256":  "69587004D9A77E0B2F70DCD0A948AABF78D22967B90179E27FB84908DC1AFC0E"
+    },
+    {
+        "path":  "v2\\regularity_monitor.py",
+        "size":  9002,
+        "mtime":  "2026-04-19T05:31:09.8190432Z",
+        "sha256":  "DFD525B986129A5545DA6A7B4286DE448A7E228895B8D01D986E2A5BBC47D341"
+    },
+    {
+        "path":  "v2\\renewal_kernel.py",
+        "size":  9393,
+        "mtime":  "2026-04-19T05:31:09.8190432Z",
+        "sha256":  "281C4A959549EB49670E84805BE94B75EA419827D405D2ACEFEEE21CC6B0C7FA"
+    },
+    {
+        "path":  "v2\\requirements.txt",
+        "size":  45,
+        "mtime":  "2026-04-19T05:31:09.8190432Z",
+        "sha256":  "73CFACB05B315F552098D4977A980D442800AE1BE86EA336F656016A4B2BF65E"
+    },
+    {
+        "path":  "v2\\run_all_experiments.py",
+        "size":  4549,
+        "mtime":  "2026-04-19T05:31:09.8270456Z",
+        "sha256":  "AC42526CFE5A6A87A5440362C5EF4559288E2E8ADDA38EDBAE5D3DD1C59F89B7"
+    },
+    {
+        "path":  "v2\\scheduler.py",
+        "size":  1405,
+        "mtime":  "2026-04-19T05:31:09.8299978Z",
+        "sha256":  "07DD0F6ECC1309800805C9D28ED84B0BD68E29B0E519DEF87626BF83E363F622"
+    },
+    {
+        "path":  "v2\\seed_sweep_srsm_needle_L32_steps2000.json",
+        "size":  2766,
+        "mtime":  "2026-04-19T05:31:09.8316873Z",
+        "sha256":  "B70815CF770A92B0280390947AA3956F78FE629DFCC2369EE7F68B6465C2D1C4"
+    },
+    {
+        "path":  "v2\\seed_sweep_srsm_needle_L32_steps3000.json",
+        "size":  2752,
+        "mtime":  "2026-04-19T05:31:09.8316873Z",
+        "sha256":  "1925F4439E5A3BB46607E4DEB811D241984B7360309B399C69C69F775FFC2062"
+    },
+    {
+        "path":  "v2\\seed_sweep_transformer_needle_L32_steps3000.json",
+        "size":  2703,
+        "mtime":  "2026-04-19T05:31:09.8316873Z",
+        "sha256":  "0554B35B05BD1164887A06E19971B9C55FD71D4E7D93A0C74F1FBDE8AFADA877"
+    },
+    {
+        "path":  "v2\\setup.py",
+        "size":  395,
+        "mtime":  "2026-04-19T05:31:09.8316873Z",
+        "sha256":  "65E8D09498EE57C09D1E99C6C5AFA904F828F503385D014A0FD1A525675BCC53"
+    },
+    {
+        "path":  "v2\\sweep_v5.1_phase3b_final.json",
+        "size":  1197,
+        "mtime":  "2026-04-19T05:31:09.8316873Z",
+        "sha256":  "23CBFBEE93B5AE87A1159CEA38CE8006AE3765DBE2D5E1971A3B300BF586BEB7"
+    },
+    {
+        "path":  "v2\\sweep_v5.1_srsm.json",
+        "size":  1155,
+        "mtime":  "2026-04-19T05:31:09.8403705Z",
+        "sha256":  "03012BC6E52D9C4CE7C538E08C95E04DC3E378631F06EA1D4713CA6EE50E6404"
+    },
+    {
+        "path":  "v2\\sweep_v5.1_transformer.json",
+        "size":  1120,
+        "mtime":  "2026-04-19T05:31:09.8403705Z",
+        "sha256":  "C554B4A7E46C845134AD5664D07984E1489EDFA5CD899F3A33F8BEE96F69DD02"
+    },
+    {
+        "path":  "v2\\test_utils.py",
+        "size":  1031,
+        "mtime":  "2026-04-19T05:31:09.8434825Z",
+        "sha256":  "76B94DB2287A320A91F7B476487007F9A2206FDE17D51DD7EFAEB5E4D2D24263"
+    },
+    {
+        "path":  "v2\\tokenizer_utils.py",
+        "size":  971,
+        "mtime":  "2026-04-19T05:31:09.8457567Z",
+        "sha256":  "28B28EB7C6342E00BAC02AFC2B5F7713E577C1E861267C823AB391297C7B7461"
+    },
+    {
+        "path":  "v2\\trainer.py",
+        "size":  4164,
+        "mtime":  "2026-04-19T05:31:09.8482817Z",
+        "sha256":  "1CF169BF8699A5F03CDB481717FED91FF0B16D7E71982250B73E21EED7901DC9"
+    },
+    {
+        "path":  "v2\\training_config.py",
+        "size":  1156,
+        "mtime":  "2026-04-19T05:31:09.8482817Z",
+        "sha256":  "A27CC48B6D443FC83CC4A9DD9A141663959580A9A376B36F2B2CA82A9564DE65"
+    },
+    {
+        "path":  "v2\\utils.py",
+        "size":  847,
+        "mtime":  "2026-04-19T05:31:09.8482817Z",
+        "sha256":  "69FAC3BFD124D887CB6F3F7617356BD7FE3F10A02C18DFDCAF7C920FAD34F693"
+    },
+    {
+        "path":  "v2\\VERSION_COMPARISON_GUIDE.md",
+        "size":  6208,
+        "mtime":  "2026-04-19T05:31:09.8482817Z",
+        "sha256":  "204379F2AC53FC013F72DA296ACEB70E3AAE6BC837BD35AF909C889FB10D9884"
+    },
+    {
+        "path":  "v2\\visualization.py",
+        "size":  1741,
+        "mtime":  "2026-04-19T05:31:09.8482817Z",
+        "sha256":  "F29B45F776805D7181D829C293C9184ACFCA17D588B0B09B19FE56BB47FADDEF"
+    },
+    {
+        "path":  "v2\\__init__.py",
+        "size":  2745,
+        "mtime":  "2026-04-19T05:31:09.8552139Z",
+        "sha256":  "C5999FBA27B1E20A3680E373258C699A24CC2FD0F3EC7F233448F54A7EFC4CDE"
+    },
+    {
+        "path":  "v2\\checkpoints\\03ae09a01857b8f5_robust_transformer_tiny_needle_step1500.pt",
+        "size":  56860625,
+        "mtime":  "2026-04-19T05:31:10.1816866Z",
+        "sha256":  "118B0FBA14A698CD912F94E050CE05B5564E1EBB55930BCB64ABEE30ABAEC180"
+    },
+    {
+        "path":  "v2\\checkpoints\\03ae09a01857b8f5_robust_transformer_tiny_needle_step2250.pt",
+        "size":  56936401,
+        "mtime":  "2026-04-19T05:31:10.5335593Z",
+        "sha256":  "DEAF66C21208DDA544959A696C595500E3F8525C3A4B658C871542AF2DB3DC2D"
+    },
+    {
+        "path":  "v2\\checkpoints\\03ae09a01857b8f5_robust_transformer_tiny_needle_step3000.pt",
+        "size":  57012369,
+        "mtime":  "2026-04-19T05:31:10.8649493Z",
+        "sha256":  "029E9F1AA4A04FF918BC18AD3C9D57FA2A1A2293ED9B7A1000D95F68B5F48613"
+    },
+    {
+        "path":  "v2\\checkpoints\\03ae09a01857b8f5_robust_transformer_tiny_needle_step750.pt",
+        "size":  56784695,
+        "mtime":  "2026-04-19T05:31:11.1983630Z",
+        "sha256":  "3C552311CC661B301AEBC956BC4DF5A3A99B7A8E764C842A8A6D74A88D599247"
+    },
+    {
+        "path":  "v2\\checkpoints\\09764debbf93e331_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47452987,
+        "mtime":  "2026-04-19T05:31:11.4814635Z",
+        "sha256":  "1A7A19F049DC1FA724D774C623E340D763A5F5BE59B964B00213953862A34B04"
+    },
+    {
+        "path":  "v2\\checkpoints\\09764debbf93e331_robust_srsm_tiny_needle_step750.pt",
+        "size":  47376981,
+        "mtime":  "2026-04-19T05:31:11.7649957Z",
+        "sha256":  "E6A12DFCACF819B191C7367119208D9346EF40E8BBF3AC5EC2E460A03E7EB0B6"
+    },
+    {
+        "path":  "v2\\checkpoints\\0bc2f64b0ccfd394_robust_srsm_tiny_needle_step1000.pt",
+        "size":  47402555,
+        "mtime":  "2026-04-19T05:31:12.0649901Z",
+        "sha256":  "1BCFDFF2CBCEC71D64A9AF966ADC3A4746438CC90310B904D91D9639BF9F0A39"
+    },
+    {
+        "path":  "v2\\checkpoints\\0bc2f64b0ccfd394_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47453051,
+        "mtime":  "2026-04-19T05:31:12.3481484Z",
+        "sha256":  "E59917AD687279CE18D39915B191BD2CA49F629C266ABBCB1EAC05FDD8DD1A47"
+    },
+    {
+        "path":  "v2\\checkpoints\\0bc2f64b0ccfd394_robust_srsm_tiny_needle_step2000.pt",
+        "size":  47503803,
+        "mtime":  "2026-04-19T05:31:12.6315262Z",
+        "sha256":  "36883C43CF9E1111EC72EA09CD194B491C5C9656E86F4ADED8AD9583087295EE"
+    },
+    {
+        "path":  "v2\\checkpoints\\0bc2f64b0ccfd394_robust_srsm_tiny_needle_step500.pt",
+        "size":  47351829,
+        "mtime":  "2026-04-19T05:31:12.9148398Z",
+        "sha256":  "EE7F213C175694648B4FADA3BC59B1648EB64D1DBFD2E0C0A5562681683293C7"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ec0d70773862188_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47452987,
+        "mtime":  "2026-04-19T05:31:13.2146132Z",
+        "sha256":  "19706B089CF9B80DAD17087BF11F4F9A89932188550435425193C14330A6D78C"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ec0d70773862188_robust_srsm_tiny_needle_step2250.pt",
+        "size":  47528699,
+        "mtime":  "2026-04-19T05:31:13.4983648Z",
+        "sha256":  "053D333B04DFCD29A03225A85D0E1310AAAD39524C67150C45C225B8460743D2"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ec0d70773862188_robust_srsm_tiny_needle_step3000.pt",
+        "size":  47604731,
+        "mtime":  "2026-04-19T05:31:13.7817560Z",
+        "sha256":  "DD58E4FAF3F46FB11F9C2F3D99778A1CDF6EEC1A4D1BF2B55342B5E38B30459F"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ec0d70773862188_robust_srsm_tiny_needle_step750.pt",
+        "size":  47376981,
+        "mtime":  "2026-04-19T05:31:14.0656554Z",
+        "sha256":  "1E0F3850375BCD42CE0902D09660D57B00F987ABE1C3A7BAD0B2067751B710FC"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ed8e35997fa9149_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47452987,
+        "mtime":  "2026-04-19T05:31:14.3486114Z",
+        "sha256":  "6569C68F468F058DCD85D0CABBC2DEFC3A3B3AFDB3A2F2D19C97DD12967DCF49"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ed8e35997fa9149_robust_srsm_tiny_needle_step2250.pt",
+        "size":  47528699,
+        "mtime":  "2026-04-19T05:31:14.6480183Z",
+        "sha256":  "D66DB9E57BE67E59C77CAD9BD5D4413692BF8A6150CACCF067535D8C9A130C26"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ed8e35997fa9149_robust_srsm_tiny_needle_step3000.pt",
+        "size":  47604731,
+        "mtime":  "2026-04-19T05:31:14.9320873Z",
+        "sha256":  "1EE7938640452B2E98E1F9F8F0CC9081F88836650E46E17A41CB2A5E309F80A3"
+    },
+    {
+        "path":  "v2\\checkpoints\\0ed8e35997fa9149_robust_srsm_tiny_needle_step750.pt",
+        "size":  47376981,
+        "mtime":  "2026-04-19T05:31:15.2148214Z",
+        "sha256":  "9A45B3D3A4CA9A2A4BD8F95C62ADAF629EBF9FFF32007B37DBF22136D2CB51F5"
+    },
+    {
+        "path":  "v2\\checkpoints\\110da0e3c091440b_robust_srsm_tiny_needle_step1000.pt",
+        "size":  47402555,
+        "mtime":  "2026-04-19T05:31:15.4982732Z",
+        "sha256":  "EFFC3C897240CC39CE54A1708D6E4C294C409DF0E185397CA64F674D50997E60"
+    },
+    {
+        "path":  "v2\\checkpoints\\110da0e3c091440b_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47453051,
+        "mtime":  "2026-04-19T05:31:15.7983653Z",
+        "sha256":  "A93011A096B925102BF1F5AB33A590FC56344C1907719D22AB4CBA76149A8BB5"
+    },
+    {
+        "path":  "v2\\checkpoints\\110da0e3c091440b_robust_srsm_tiny_needle_step2000.pt",
+        "size":  47503803,
+        "mtime":  "2026-04-19T05:31:16.0844170Z",
+        "sha256":  "6C82649852EAE3E049C25D3D10CC4A99F2B1D3F428F5EAB55FA7120316B93D2B"
+    },
+    {
+        "path":  "v2\\checkpoints\\110da0e3c091440b_robust_srsm_tiny_needle_step500.pt",
+        "size":  47351829,
+        "mtime":  "2026-04-19T05:31:16.3801126Z",
+        "sha256":  "72EBA7415912BABD2CC783BFE048A14C7618EEDB26A1405D5E4E90C30E9B82F6"
+    },
+    {
+        "path":  "v2\\checkpoints\\15b6afe3bce0a1a6_robust_srsm_tiny_needle_step1000.pt",
+        "size":  47402555,
+        "mtime":  "2026-04-19T05:31:16.6649902Z",
+        "sha256":  "7D91D930F640CD8CAA7BE949354CE5F3B1013E5E73B498B85BB6FB14A189FDAE"
+    },
+    {
+        "path":  "v2\\checkpoints\\15b6afe3bce0a1a6_robust_srsm_tiny_needle_step1500.pt",
+        "size":  47453051,
+        "mtime":  "2026-04-19T05:31:16.9483571Z",
+        "sha256":  "FD5BE2E8586F03772DD23D013087BCC50C96C83F381F853D0E603D10BB7B40DF"
+    },
+    {
+        "path":  "v2\\checkpoints\\15b6afe3bce0a1a6_robust_srsm_tiny_needle_step2000.pt",
+        "size":  47503803,
+        "mtime":  "2026-04-19T05:31:17.2315247Z",
+        "sha256":  "0B87CECC8E2846FB472BEFD15203A17944BB8E8507F2D8F2692A7F24CA043DBD"
+    },
+    {
+        "path":  "v2\\checkpoints\\15b6afe3bce0a1a6_robust_srsm_tiny_needle_step500.pt",
+        "size":  47351829,
+        "mtime":  "2026-04-19T05:31:17.5314443Z",
+        "sha256":  "CCC224549B87A8F16DB7E280C34557BA8A57D3C418539443C5F442B68B94CE7C"
+    },
+    {
+        "path":  "v2\\checkpoints\\167c5aacd25d3846_robust_transformer_tiny_needle_step1500.pt",
+        "size":  56860625,
+        "mtime":  "2026-04-19T05:31:17.8484370Z",
+        "sha256":  "7FFE818B852067ADEA5BFEC3EBFD26EB4DE4039D99C466C567947F054D0CFB4B"
+    },
+    {
+        "path":  "v2\\checkpoints\\167c5aacd25d3846_robust_transformer_tiny_needle_step2250.pt",
+        "size":  56936401,
+        "mtime":  "2026-04-19T05:31:18.1981570Z",
+        "sha256":  "20CF13B4BDEF77898C1479B683ED37E956E4E2DEFEEE76E1D1BD432F4A01A992"
+    },
+    {
+        "path":  "v2\\checkpoints\\167c5aacd25d3846_robust_transformer_tiny_needle_step3000.pt",
+        "size":  57012369,
+        "mtime":  "2026-04-19T05:31:18.5316255Z",
+        "sha256":  "1A6ECF5CC45FE5E1969AC388A471D99312820FCFC7BA591BF90F2369460019C7"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260126_234348\\srsm_L32_steps3000.log",
+        "size":  56908,
+        "mtime":  "2026-04-19T05:31:18.5316255Z",
+        "sha256":  "582D3FB8AC2EB3403C4A94133505769561B34BE2509A215D61A50A6540102E14"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260126_234348\\srsm_L40_steps3000.log",
+        "size":  49529,
+        "mtime":  "2026-04-19T05:31:18.5316255Z",
+        "sha256":  "4B5174D9E602BD2C97A897EAEE0FE902AEA3B9819D62E0C8A5180EF442C4A70C"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260126_234348\\transformer_L32_steps3000.log",
+        "size":  58374,
+        "mtime":  "2026-04-19T05:31:18.5316255Z",
+        "sha256":  "CB53B7F2FE23E3D08ED0048A444974CDD9C229FD44DE40B64A4FADA1A97B46BB"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_090243\\srsm_L32_steps3000.log",
+        "size":  2021,
+        "mtime":  "2026-04-19T05:31:18.5473408Z",
+        "sha256":  "6A735E6E66F483C5C5CEE762A90BAA28FFE76A8BD327453828E020883454D24C"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_090243\\srsm_L40_steps3000.log",
+        "size":  0,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_090243\\transformer_L32_steps3000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "7992D51F91E8BBCADFA69D29E8A0F8015D8FA4A0D2092E2D42ED5AA339348B58"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_091305\\srsm_L32_steps3000.log",
+        "size":  32182,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "D652DD0D763D0B28622071259BA049FF27D4492FA6BC480F6D77ECE34AB56BAB"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_091305\\srsm_L40_steps3000.log",
+        "size":  16937,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "39481B1372A26C475563990D9765282080B03D1E4BD28DDDB1D3DBDB5962E345"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_091305\\transformer_L32_steps3000.log",
+        "size":  37565,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "52828F6519D5ADCD87A3756348A0BB36E1F9A494C036DD889A98E4E51486387D"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\srsm_L128_steps20000.log",
+        "size":  1517,
+        "mtime":  "2026-04-19T05:31:18.5485494Z",
+        "sha256":  "E2D986BEA28FB5D3D2A00D020378341C235FE65856F88BF8B37F4D89BF994E04"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\srsm_L32_steps3000.log",
+        "size":  1517,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "E2D986BEA28FB5D3D2A00D020378341C235FE65856F88BF8B37F4D89BF994E04"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\srsm_L40_steps3000.log",
+        "size":  1517,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "E2D986BEA28FB5D3D2A00D020378341C235FE65856F88BF8B37F4D89BF994E04"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\srsm_L48_steps4000.log",
+        "size":  1517,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "E2D986BEA28FB5D3D2A00D020378341C235FE65856F88BF8B37F4D89BF994E04"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\srsm_L64_steps10000.log",
+        "size":  1517,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "E2D986BEA28FB5D3D2A00D020378341C235FE65856F88BF8B37F4D89BF994E04"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\SUMMARY.txt",
+        "size":  1198,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "97385AA838546E390999BAE37915DF50FB600DA1FFA19D5EE3FBFE08DFF3D01B"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\transformer_L128_steps20000.log",
+        "size":  1524,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "56773D22CC27CBB7CB1F05AC12A5C36DA9522BDCEACCDE718E2AC428CE20E7D8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\transformer_L32_steps3000.log",
+        "size":  1524,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "56773D22CC27CBB7CB1F05AC12A5C36DA9522BDCEACCDE718E2AC428CE20E7D8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\transformer_L40_steps3000.log",
+        "size":  1524,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "56773D22CC27CBB7CB1F05AC12A5C36DA9522BDCEACCDE718E2AC428CE20E7D8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\transformer_L48_steps4000.log",
+        "size":  1524,
+        "mtime":  "2026-04-19T05:31:18.5647883Z",
+        "sha256":  "56773D22CC27CBB7CB1F05AC12A5C36DA9522BDCEACCDE718E2AC428CE20E7D8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_185812\\transformer_L64_steps10000.log",
+        "size":  1524,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "56773D22CC27CBB7CB1F05AC12A5C36DA9522BDCEACCDE718E2AC428CE20E7D8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\srsm_L128_steps20000.log",
+        "size":  2023,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "35BE9511754F625EA435CC52E3475399257146AA9E4D8FAA2CDAE8A4C5C5ABB2"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\srsm_L32_steps3000.log",
+        "size":  2023,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "35BE9511754F625EA435CC52E3475399257146AA9E4D8FAA2CDAE8A4C5C5ABB2"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\srsm_L40_steps3000.log",
+        "size":  2023,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "35BE9511754F625EA435CC52E3475399257146AA9E4D8FAA2CDAE8A4C5C5ABB2"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\srsm_L48_steps4000.log",
+        "size":  2023,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "35BE9511754F625EA435CC52E3475399257146AA9E4D8FAA2CDAE8A4C5C5ABB2"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\srsm_L64_steps10000.log",
+        "size":  2023,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "35BE9511754F625EA435CC52E3475399257146AA9E4D8FAA2CDAE8A4C5C5ABB2"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\SUMMARY.txt",
+        "size":  1198,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "F4AA091C11F36D27FA21D7A8201E5E5C0D82348FCFAB31CD55C57A9577BB43C5"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\transformer_L128_steps20000.log",
+        "size":  2037,
+        "mtime":  "2026-04-19T05:31:18.5814540Z",
+        "sha256":  "44CA1ED8D2C6E76EE875D725BFC94D4D01E3D8C2FA8E5FC2BCD9AB179E1C9625"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\transformer_L32_steps3000.log",
+        "size":  2037,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "44CA1ED8D2C6E76EE875D725BFC94D4D01E3D8C2FA8E5FC2BCD9AB179E1C9625"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\transformer_L40_steps3000.log",
+        "size":  2037,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "44CA1ED8D2C6E76EE875D725BFC94D4D01E3D8C2FA8E5FC2BCD9AB179E1C9625"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\transformer_L48_steps4000.log",
+        "size":  2037,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "44CA1ED8D2C6E76EE875D725BFC94D4D01E3D8C2FA8E5FC2BCD9AB179E1C9625"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_195922\\transformer_L64_steps10000.log",
+        "size":  2037,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "44CA1ED8D2C6E76EE875D725BFC94D4D01E3D8C2FA8E5FC2BCD9AB179E1C9625"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\srsm_L128_steps20000.log",
+        "size":  2687,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "E6124DCBAE70AF5431404D494EB3C28824E447B59D216BE515A1A80ED8D7B58B"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\srsm_L32_steps3000.log",
+        "size":  2686,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "167E82E7CAF6AE2D8BE81EC2536CB1CB2A60EE2177027497FC9FCD283FC40B68"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\srsm_L40_steps3000.log",
+        "size":  2686,
+        "mtime":  "2026-04-19T05:31:18.5981617Z",
+        "sha256":  "184C2F62823E3427365D5B01E6F9EBB6770EE81625913982B5302DEDDAAD272D"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\srsm_L48_steps4000.log",
+        "size":  2686,
+        "mtime":  "2026-04-19T05:31:18.6138828Z",
+        "sha256":  "5A82092FDE8DED4BD933BDE5D24B48ADA062B04323410E538746670804F93634"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\srsm_L64_steps10000.log",
+        "size":  2686,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "11A7B749496F66F2D2DB961535A05DD944D19EF2E57B5E408017679DEE76E2CD"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\SUMMARY.txt",
+        "size":  1198,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "C68E48E87A6D82A63AF22C8F0E852C62C403FE9EF20E5C6CDC963F3BD6F7AFE8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\transformer_L128_steps20000.log",
+        "size":  3158,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "64298ED5CA15869CB4A993B4A6AB0C6DD8EC1FFCE2EA1C15F1110B50A7031ADC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\transformer_L32_steps3000.log",
+        "size":  3157,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "D94C0D467983651593243943E173CAA3ECDF9F41AE4A324F3BB767E8B1986469"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\transformer_L40_steps3000.log",
+        "size":  3157,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "DFF4DB6FD2828A3F9A2ACB892B55FEA744DD570AC95D6DF7F24833C8A54514CD"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\transformer_L48_steps4000.log",
+        "size":  3157,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "7D71389CD5FE39D42089C8237A6948402F5684EFAC25F8F8D96C313E567AB8E4"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_201250\\transformer_L64_steps10000.log",
+        "size":  3157,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "232FC8E4984E85DBE8A2AC68E3A69E3FDDC5C03BD3C759EF9AD492E31AF925A9"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_203329\\srsm_L32_steps3000.log",
+        "size":  8715,
+        "mtime":  "2026-04-19T05:31:18.6146649Z",
+        "sha256":  "7D01CC0FE3959C88C3F9FA4BEB2A22EB6F0D4330D0BB8DC2D03F04D3E97B692A"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\srsm_L128_steps20000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "E72E6AC00F94E93D71632D4F3C310E4F764B5A01594435B3BF86455479D0FAC8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\srsm_L32_steps3000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "E72E6AC00F94E93D71632D4F3C310E4F764B5A01594435B3BF86455479D0FAC8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\srsm_L40_steps3000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "E72E6AC00F94E93D71632D4F3C310E4F764B5A01594435B3BF86455479D0FAC8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\srsm_L48_steps4000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "E72E6AC00F94E93D71632D4F3C310E4F764B5A01594435B3BF86455479D0FAC8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\srsm_L64_steps10000.log",
+        "size":  2035,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "E72E6AC00F94E93D71632D4F3C310E4F764B5A01594435B3BF86455479D0FAC8"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\SUMMARY.txt",
+        "size":  1198,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "09DE7BA2CE11D883DEC60B6F2B3A0A8E2AB2131355CF777C46A7F6CCF6ED5472"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\transformer_L128_steps20000.log",
+        "size":  2049,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "EA727BF27EC63AB19D1D02CD98791DB754539E1B2459FFB8597EC23570E3BDBC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\transformer_L32_steps3000.log",
+        "size":  2049,
+        "mtime":  "2026-04-19T05:31:18.6313314Z",
+        "sha256":  "EA727BF27EC63AB19D1D02CD98791DB754539E1B2459FFB8597EC23570E3BDBC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\transformer_L40_steps3000.log",
+        "size":  2049,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "EA727BF27EC63AB19D1D02CD98791DB754539E1B2459FFB8597EC23570E3BDBC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\transformer_L48_steps4000.log",
+        "size":  2049,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "EA727BF27EC63AB19D1D02CD98791DB754539E1B2459FFB8597EC23570E3BDBC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_214812\\transformer_L64_steps10000.log",
+        "size":  2049,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "EA727BF27EC63AB19D1D02CD98791DB754539E1B2459FFB8597EC23570E3BDBC"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_215738\\srsm_L32_steps3000.log",
+        "size":  38304,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "EE500C5F2155F0A9A53551390AEFF89BB0D4E8B65ADDE116217FF9475603B2B1"
+    },
+    {
+        "path":  "v2\\experiment_logs_20260127_215738\\transformer_L32_steps3000.log",
+        "size":  17416,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "498835101C0CF32760D42D3FE7E20CB1B07A22E5F863BF2A07476E5A39102DCA"
+    },
+    {
+        "path":  "v2\\logs\\0cd64e20f428b873_bench_srsm_v2_tiny_full.json",
+        "size":  5298,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "AD9FF700ABDB35C54BFCD2F39D77D872B07B48B599B365B92EAA8E689DA5EF2C"
+    },
+    {
+        "path":  "v2\\logs\\5eba2a3d062473d6_bench_srsm_v2_tiny_full.json",
+        "size":  5285,
+        "mtime":  "2026-04-19T05:31:18.6479823Z",
+        "sha256":  "0FE0665E8B62A7BE1578AFDA779D3C1896AC8ED8933A7A3AB303B217EDC67FCD"
+    },
+    {
+        "path":  "v2\\logs\\9f1bb410c1ddd21b_bench_srsm_v2_tiny_full.json",
+        "size":  5281,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "F49CAB182BCEA4B8C457900072C3647D63DFFCA07CA37F408C5FFF0B7B481BDD"
+    },
+    {
+        "path":  "v2\\logs\\bench_random949.json",
+        "size":  5293,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "61540E418D4B3F1B77EEFB6DD3C3C54736AA581D45C6CC24CB24A57E33895C1F"
+    },
+    {
+        "path":  "v2\\logs\\bench_random_WauXF5TW.json",
+        "size":  5293,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "61540E418D4B3F1B77EEFB6DD3C3C54736AA581D45C6CC24CB24A57E33895C1F"
+    },
+    {
+        "path":  "v2\\logs\\bench_srsm_v2_tiny_full.json",
+        "size":  5293,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "61540E418D4B3F1B77EEFB6DD3C3C54736AA581D45C6CC24CB24A57E33895C1F"
+    },
+    {
+        "path":  "v2\\logs\\bench_textlike949.json",
+        "size":  5224,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "EA617690206E731BD0460163069590DFEAE53591E6584D85F80F9878B4F5E4AC"
+    },
+    {
+        "path":  "v2\\logs\\bench_textlike_WauXF5TW.json",
+        "size":  5293,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "61540E418D4B3F1B77EEFB6DD3C3C54736AA581D45C6CC24CB24A57E33895C1F"
+    },
+    {
+        "path":  "v2\\logs\\cf234d59e570f1bf_bench_srsm_v2_tiny_full.json",
+        "size":  5231,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "9EF3CFB1665DD228098F71BEB15AF730DE47C17D299B47140FFE3465C21FA751"
+    },
+    {
+        "path":  "v2\\__pycache__\\attention.cpython-310.pyc",
+        "size":  8185,
+        "mtime":  "2026-04-19T05:31:18.6649019Z",
+        "sha256":  "8738AF2A49A6520A9B281E74C113D6E896AB011178937D2BD4CB8BE1F4F7654B"
+    },
+    {
+        "path":  "v2\\__pycache__\\bench_srsm_v2_suite.cpython-310.pyc",
+        "size":  10532,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "C919E98A281659E7623A1DC45D1A261CD9BA21E16128CE91068457ED505B451B"
+    },
+    {
+        "path":  "v2\\__pycache__\\block.cpython-310.pyc",
+        "size":  2753,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "44C06A2457E7E4D2EDC995975271A3CF60B6A22E3C47CF6F29EDF009C92DE8AD"
+    },
+    {
+        "path":  "v2\\__pycache__\\config.cpython-310.pyc",
+        "size":  5211,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "2497D94FAD4F3D679B067840C55B4CA0B111A5C6452104F41E4AF17BC2B97C3B"
+    },
+    {
+        "path":  "v2\\__pycache__\\config_presets.cpython-310.pyc",
+        "size":  6219,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "4E9DAB56437B3D10A9DC3C08388ECA744B1D6D56AC5E81050043FEB1EC59ED92"
+    },
+    {
+        "path":  "v2\\__pycache__\\feedforward.cpython-310.pyc",
+        "size":  1866,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "8B3CFB3ABB5E7A5B7BB566CFB8628564391AAA82CBDC4D2714CA011E79F78F2C"
+    },
+    {
+        "path":  "v2\\__pycache__\\generation.cpython-310.pyc",
+        "size":  1844,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "2297EAE011A4DE99A7F8BCB93B25743F5DFAE9038EE9039C0AF3C111D49A2F6C"
+    },
+    {
+        "path":  "v2\\__pycache__\\k41_scaling.cpython-310.pyc",
+        "size":  6350,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "0C240166F12D9C2743F478BC769FFC50152600A9039A7F6B9B4061523C9BEC06"
+    },
+    {
+        "path":  "v2\\__pycache__\\leray_hopf.cpython-310.pyc",
+        "size":  6973,
+        "mtime":  "2026-04-19T05:31:18.6814973Z",
+        "sha256":  "59C1CA06395E460821FEEFDF5F3BEF69658C8AE9C9F06250D89660FA7F2DD083"
+    },
+    {
+        "path":  "v2\\__pycache__\\model.cpython-310.pyc",
+        "size":  6542,
+        "mtime":  "2026-04-19T05:31:18.6982199Z",
+        "sha256":  "95B4CDE2D5A0B1E62741661913BE3DF1D63118D04FA5E2D13D70E71BF9657211"
+    },
+    {
+        "path":  "v2\\__pycache__\\quick_train.cpython-310.pyc",
+        "size":  13863,
+        "mtime":  "2026-04-19T05:31:18.6982199Z",
+        "sha256":  "966064C5906FA0C0C3671BFAB908F549EE4A5023BAD62B06EAC83BEEE756C918"
+    },
+    {
+        "path":  "v2\\__pycache__\\regularity_monitor.cpython-310.pyc",
+        "size":  7976,
+        "mtime":  "2026-04-19T05:31:18.6982199Z",
+        "sha256":  "6BE09E8BA0D0CEF9E950929E4B94DCB8047F1015F93C729BCE958DFAE6DC2D7C"
+    },
+    {
+        "path":  "v2\\__pycache__\\renewal_kernel.cpython-310.pyc",
+        "size":  7816,
+        "mtime":  "2026-04-19T05:31:18.6982199Z",
+        "sha256":  "512B49B3622875C7547DCCCBA2EE2F72273FCC9CEA1699CCB826DA81EC7DB0D6"
+    }
+]

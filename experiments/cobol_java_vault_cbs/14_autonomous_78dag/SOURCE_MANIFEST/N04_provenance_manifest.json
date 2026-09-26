@@ -1,0 +1,4482 @@
+{
+  "checkpoints": [
+    {
+      "path": "12_checkpoints/bootstrap_step_a/srsm_seed1/checkpoint.pt",
+      "size": 14805365,
+      "sha256": "c0f7e0497473d05af44f3a332dec7f8d7eeb1a0bb79a46624573284e9ec859f4"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_a/srsm_seed2/checkpoint.pt",
+      "size": 14805365,
+      "sha256": "9876ad3f62f939eb36dbc58ebf1e2c970e443bfa7794a82a1ddb5d8fd4b8ec06"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_a/srsm_seed3/checkpoint.pt",
+      "size": 14805365,
+      "sha256": "c6235383176de1dd0356f3ac17a40729820e943ae52dbeabd2ff47b72d0d29bb"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_a/transformer_seed1/checkpoint.pt",
+      "size": 14874229,
+      "sha256": "1df937763485ceaa6c283dfabada76af14fbe82dda124eac68397233e3f346af"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b/srsm_seed1/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "642afaf094fe40f283ad87704370793348a44cce3fa45c42f4ca94e7ad211a9b"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b/srsm_seed2/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "34c34dbc095ae4096a1e7e7f9384285e6de6a36795852bccca07b19f7ffe046f"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b/srsm_seed3/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "fc983808dbfd80b0fec14a47dcca7759e8e6a4bbb73d821f5957fdde876dacaa"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b/transformer_seed1/checkpoint.pt",
+      "size": 14954485,
+      "sha256": "d48519e47a5a5fc5febbea6966acab7eea593eb4f374d6df10e574739400aed1"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/srsm_seed1/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "ec1ab117f855361b8e216c3f79773027822527bf9412c0123f18201a2a659e52"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/srsm_seed2/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "d3ea5d1b0ed54d7ae2228344b32ce2fbd7a4a0e6001575950445fee089274f61"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/srsm_seed3/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "c0af77e1a7a13a67dc846deb92bbf8f74760e211ee642c1d7562d43d52aaac07"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/transformer_seed1/checkpoint.pt",
+      "size": 14954485,
+      "sha256": "0e0bfd1ef915137b02d316bcee0f2c06c9b2bbe92575ef06e800d284166180bf"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/transformer_seed2/checkpoint.pt",
+      "size": 14954485,
+      "sha256": "3257aa385f4d86bca6a5c0c01497a65a0c785bd73cba3cb37d3098260d7db882"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2/transformer_seed3/checkpoint.pt",
+      "size": 14954485,
+      "sha256": "e1ea6f5dbf8668425082f7844962a68ac36faf7fb3682ada3c5a878bc183331f"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2_softmaxfree/srsm_seed1/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "59fd52a814dba992349dbe72e8839b201f4d4b7f6c013e9b897f86e55cf334e2"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2_softmaxfree/srsm_seed2/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "9a0bb80814638deb270a387903209cfb8b7ed4db6db34cb92de2dc525d5c3332"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b2_softmaxfree/srsm_seed3/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "fd7ea3e773e3c11aa37adda63359ef631ddb060a59b55ccfbea59763454d33b8"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3/srsm_seed1/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "4fe15d75738b9f0fd4ad5a6b0f966155d6ce0525a5b1a56ce1b1167b07aa2cbd"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3/transformer_seed1/checkpoint.pt",
+      "size": 14954485,
+      "sha256": "be0369c3adb64bbb45dbfaf6a294a29b1424cfcc5ba5fa86d51d727a79aefe0c"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt",
+      "size": 14846517,
+      "sha256": "4e2114a54d2e0125fe9a411ab96f55b170c763b309e77879fb76d210d8a7c52f"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3_1/transformer_seed1/checkpoint.pt",
+      "size": 14955253,
+      "sha256": "378805cda168830159b729cb40ea571d02347e3b404eef127cebca2b305c293d"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3_1_softmaxfree/srsm_seed1/checkpoint.pt",
+      "size": 14846517,
+      "sha256": "6a74f34da676a514ebb1a3e7b9c506489562004ade06b885bf335925ddae28f7"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b3_softmaxfree/srsm_seed1/checkpoint.pt",
+      "size": 14845749,
+      "sha256": "2e00a17823984f58595daa4cf09503894958913d2222bacf3634e98dcf1520c6"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b_softmaxfree/srsm_seed1/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "ed37707cb5b7d5434d4a65a0b6a04caf9095b814f3aebd3122f5b226a493274f"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b_softmaxfree/srsm_seed2/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "728b93e73b1e38c65f500d014d3927cfc2846fd7ef0a843df25312368415e9dc"
+    },
+    {
+      "path": "12_checkpoints/bootstrap_step_b_softmaxfree/srsm_seed3/checkpoint.pt",
+      "size": 14845685,
+      "sha256": "2c659e02692521d1c0d18d2ddcf0ef9ac573a2845909d1d7ea6e3abd0a7b0387"
+    }
+  ],
+  "dataset_b2": [
+    {
+      "path": "dataset_b2/manifest.jsonl",
+      "size": 44026,
+      "sha256": "76318173e7afc5ac2cec701707b08c8f2012bfce69f479bc4b2814532f20176d"
+    },
+    {
+      "path": "dataset_b2/test/c034/Input.cob",
+      "size": 595,
+      "sha256": "1eb43fa29913a53de6ad9b0bead7200c4540a95ab61dc72d8ef48718655c75b2"
+    },
+    {
+      "path": "dataset_b2/test/c034/Valcombo4.java",
+      "size": 471,
+      "sha256": "0f3b1733116e512f5080807b58ecfdd955b19fd37023d9e7bc73e40bca134179"
+    },
+    {
+      "path": "dataset_b2/test/c034/meta.json",
+      "size": 459,
+      "sha256": "a4821767a8adfbaec81db944a7202c908e8912a27505830b9f4aeeccedeb1f27"
+    },
+    {
+      "path": "dataset_b2/test/c034/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "4ba4f1b02c353fd3221d28feb3abd48a3f95d14b8bb65ae803da9f2f536157c2"
+    },
+    {
+      "path": "dataset_b2/test/c035/Input.cob",
+      "size": 446,
+      "sha256": "5f8a332400c6b6fd824aef04e78d1815cfab9eaa7378527709b4752687b9fc1d"
+    },
+    {
+      "path": "dataset_b2/test/c035/Mvifadd1.java",
+      "size": 299,
+      "sha256": "1afac6894b11ec391a16c37f9cf5ed55a6aedd97d8667a218092fbe6fd741515"
+    },
+    {
+      "path": "dataset_b2/test/c035/meta.json",
+      "size": 452,
+      "sha256": "d6dd33143900e05a03282c110540f72a5eb877208a0f96a56e9f9e1e92a3d938"
+    },
+    {
+      "path": "dataset_b2/test/c035/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ca8fb8f74ac4b85293486a874915a0c4f5f1fd893d1dcd1875b05e626d4379fb"
+    },
+    {
+      "path": "dataset_b2/test/c036/Input.cob",
+      "size": 445,
+      "sha256": "ea4678e8d4461c1b5a481938c83c47d2d37004bad1496bd291c0d211fab3f015"
+    },
+    {
+      "path": "dataset_b2/test/c036/Mvifadd2.java",
+      "size": 298,
+      "sha256": "ee5e8543d0001177842205c4d083a0a2919273b160826f62cc0056aada5f2aa9"
+    },
+    {
+      "path": "dataset_b2/test/c036/meta.json",
+      "size": 452,
+      "sha256": "8ba1cf49a0166e40658c43bd651a1dc716f6f24b0daf2c2989a1aeaceda58e3e"
+    },
+    {
+      "path": "dataset_b2/test/c036/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "09a9a4be555b0db66f0fe6bf3433c321c862c208f9935e2e839d5ca73b2c6dd0"
+    },
+    {
+      "path": "dataset_b2/test/c037/Input.cob",
+      "size": 446,
+      "sha256": "839a5c2540f67ecbcb12656daff7d90a2a2d8a64c344833323e3005e7dfbc498"
+    },
+    {
+      "path": "dataset_b2/test/c037/Mvifadd3.java",
+      "size": 299,
+      "sha256": "4dba018645795af47e7868cf8aba74444aabc0c36cb8852c9af2ee49514ba54b"
+    },
+    {
+      "path": "dataset_b2/test/c037/meta.json",
+      "size": 452,
+      "sha256": "06b2aa749dda59af30d018d8ba757826530c58eb5932afd2540a12b7928fa705"
+    },
+    {
+      "path": "dataset_b2/test/c037/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ca8fb8f74ac4b85293486a874915a0c4f5f1fd893d1dcd1875b05e626d4379fb"
+    },
+    {
+      "path": "dataset_b2/test/c038/Input.cob",
+      "size": 444,
+      "sha256": "524721389f4c1e10de91f537b910811a0ee0fa8743024fd28f5decb9668165fb"
+    },
+    {
+      "path": "dataset_b2/test/c038/Mvifadd4.java",
+      "size": 297,
+      "sha256": "6df83592392bc641f331e118c23bb39428f8185eeb9581472f903f28e3227c4a"
+    },
+    {
+      "path": "dataset_b2/test/c038/meta.json",
+      "size": 452,
+      "sha256": "b8c0b2e50bb8af1d3f7f74752f1e5b2f171c1ca9a9d0e96d80dae6ffe361e7a5"
+    },
+    {
+      "path": "dataset_b2/test/c038/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "e621b00e04e35902627e74db08413fec5e307d459866a67a3a0b1a6fcaed05fd"
+    },
+    {
+      "path": "dataset_b2/test/c039/Input.cob",
+      "size": 446,
+      "sha256": "eb73b1f3a035dba8ced679c891af74b89d945c22bfebeffbc13c0dedb12a454f"
+    },
+    {
+      "path": "dataset_b2/test/c039/Mvifadd5.java",
+      "size": 299,
+      "sha256": "13bb9a165dc96814883d14857b13b85676db3c36cf005d38d97ac69de6a20b8b"
+    },
+    {
+      "path": "dataset_b2/test/c039/meta.json",
+      "size": 452,
+      "sha256": "d8eda3290ced9213e6d1999922dff89fdbce3dc0820351004a4ae1039d27077a"
+    },
+    {
+      "path": "dataset_b2/test/c039/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "e2d5f681ecd372075c04cc82d947c534fdc42a61547afb40a0aa639189e4a08d"
+    },
+    {
+      "path": "dataset_b2/test/c081/Input.cob",
+      "size": 456,
+      "sha256": "91e4e745f6274d679c18d5021eb22ad9190264e85a104028c4b8479c0d977139"
+    },
+    {
+      "path": "dataset_b2/test/c081/Longdep1.java",
+      "size": 218,
+      "sha256": "3a6003d97d5439568f4857f40240a378b424291bdf78b505bcaed788383a19d1"
+    },
+    {
+      "path": "dataset_b2/test/c081/meta.json",
+      "size": 470,
+      "sha256": "2f388c149a4c5f5aa5bf8400d0e04295cfc4db2a6aead6d4e7c8ebcdbd51943f"
+    },
+    {
+      "path": "dataset_b2/test/c081/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/test/c086/Input.cob",
+      "size": 456,
+      "sha256": "35b70bcecd372cdaa332971fbdbb2b9a91c1ca3218bcb009f382ffbd0d258662"
+    },
+    {
+      "path": "dataset_b2/test/c086/Longdep6.java",
+      "size": 218,
+      "sha256": "fd00ce21d683ebeb2d9f3b9347ba9dcd67d8ff2daa10ee84424096bc2bb74f75"
+    },
+    {
+      "path": "dataset_b2/test/c086/meta.json",
+      "size": 470,
+      "sha256": "e10949c29d487494babb0649eead2593308c54079897e8ba6aa6bec3ac9a0ca4"
+    },
+    {
+      "path": "dataset_b2/test/c086/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/test/c091/Input.cob",
+      "size": 598,
+      "sha256": "44e1cddf5ecc468cf872fb7c53312a2b29f045e7126b99ad5edf99a4202683b6"
+    },
+    {
+      "path": "dataset_b2/test/c091/Longdep11.java",
+      "size": 219,
+      "sha256": "9ec86e06e3107ad28de624ebe27ffa76e6df627502a5927273e93502fb04f0b8"
+    },
+    {
+      "path": "dataset_b2/test/c091/meta.json",
+      "size": 473,
+      "sha256": "1cc8ec4f29dcfc1bcbe2ded146d21bb4668797b15bc791f28878ef7aa2274d5a"
+    },
+    {
+      "path": "dataset_b2/test/c091/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/test/c096/Input.cob",
+      "size": 871,
+      "sha256": "828e444281aa684c8833e45ff16bff39c8932199df5d7b1e69411f6f9232c72c"
+    },
+    {
+      "path": "dataset_b2/test/c096/Longdep16.java",
+      "size": 219,
+      "sha256": "fe9ac67d84628195ef092edd3715cc8ca6acc7104ba83c7ccde8b9c6dcae86e5"
+    },
+    {
+      "path": "dataset_b2/test/c096/meta.json",
+      "size": 473,
+      "sha256": "d52a6cfac4b304f3359f565face095b1a48b22eff7ecdc73a692e0d595c833df"
+    },
+    {
+      "path": "dataset_b2/test/c096/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/train/c001/Input.cob",
+      "size": 247,
+      "sha256": "be8afbff372f229aea4b4efdda76cd35a5ede10869be48f271c48aa6feb59c62"
+    },
+    {
+      "path": "dataset_b2/train/c001/Movenum1.java",
+      "size": 159,
+      "sha256": "341005e5b56c048cfa3b84e066937e91b3b2d3d3d3e758910ade3d7c7ed226cb"
+    },
+    {
+      "path": "dataset_b2/train/c001/meta.json",
+      "size": 446,
+      "sha256": "0b938d9830b5dc51fa9fccdb7520f96a0399b9c5768f42938e8b6a21391fbc72"
+    },
+    {
+      "path": "dataset_b2/train/c001/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a"
+    },
+    {
+      "path": "dataset_b2/train/c002/Input.cob",
+      "size": 255,
+      "sha256": "b9b13f22a00d5e26fa0e7fb1699458d0267779db9a08afbfa47f6bcac66d8cc9"
+    },
+    {
+      "path": "dataset_b2/train/c002/Movestr1.java",
+      "size": 169,
+      "sha256": "9fd2c4500cc28034829b911f0b7e37033e267219439cac44a80d06b15991f61a"
+    },
+    {
+      "path": "dataset_b2/train/c002/meta.json",
+      "size": 446,
+      "sha256": "89eb8d70fb43412fa73ec69239bce442cad14db93154cf93ed04b7a8d22dedfd"
+    },
+    {
+      "path": "dataset_b2/train/c002/oracle_stdout.bin",
+      "size": 11,
+      "sha256": "88009858ee87db9afd10ca26630d53c230fa2b2a072bb62efe29690ad17fbed6"
+    },
+    {
+      "path": "dataset_b2/train/c003/Input.cob",
+      "size": 321,
+      "sha256": "3303151ec6af67b3b30f0d3b214966e09dfc9536d3dc31846686f7a5f7d81302"
+    },
+    {
+      "path": "dataset_b2/train/c003/Movemult1.java",
+      "size": 234,
+      "sha256": "af0c98c176b0b86381805ae4576e529f4ac84e11388f99f465a8a65bd288d8d7"
+    },
+    {
+      "path": "dataset_b2/train/c003/meta.json",
+      "size": 447,
+      "sha256": "a4d9f1c5def3e0cbab46f2ccff5ce3d37bc177eb0405cb6c87d9d2489d267c73"
+    },
+    {
+      "path": "dataset_b2/train/c003/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "edef05f1bf394caa63fc60d0d83bf9f6d1a265fc68aee6e59d13eb2e40ffc49f"
+    },
+    {
+      "path": "dataset_b2/train/c004/Addnum1.java",
+      "size": 202,
+      "sha256": "198c09ed843950f5dd9be774e52c3940173f98f33603f0bc01a50997202965df"
+    },
+    {
+      "path": "dataset_b2/train/c004/Input.cob",
+      "size": 285,
+      "sha256": "9be397a4c5ad7a7f27553e59a9b79882158b672b55c9268a887a721380795dce"
+    },
+    {
+      "path": "dataset_b2/train/c004/meta.json",
+      "size": 444,
+      "sha256": "24b3d249013167c55e2acf9f0ef75dda7c8adbe833f8046a05c0fc2e3855dea3"
+    },
+    {
+      "path": "dataset_b2/train/c004/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "b81e412fac3a2db8fb2aed1107abbf3e856d270fb705703be7a2820a7b2f9da1"
+    },
+    {
+      "path": "dataset_b2/train/c005/Addnum2.java",
+      "size": 205,
+      "sha256": "9beb42d1a25c61aea13970f6f9ed298b8913aac7fce1646d6c4a8896c5859c5f"
+    },
+    {
+      "path": "dataset_b2/train/c005/Input.cob",
+      "size": 318,
+      "sha256": "f6cef5125fd057aba6c6c69e632c17494b8debb62e9590d845114bc436974ea5"
+    },
+    {
+      "path": "dataset_b2/train/c005/meta.json",
+      "size": 444,
+      "sha256": "1669353cd77a35c732ad3826985c7273046fb2493ebe3882f7e52a8d1e5b2e34"
+    },
+    {
+      "path": "dataset_b2/train/c005/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "5d30aa384482dc488a01694bb35ebd0633dc870c193d1a2e7911ac2c303cc34f"
+    },
+    {
+      "path": "dataset_b2/train/c006/Addnum3.java",
+      "size": 232,
+      "sha256": "0548d1fd476fd4b71149b55f672af708fecaec7a6050e3003d4daadd762e14c3"
+    },
+    {
+      "path": "dataset_b2/train/c006/Input.cob",
+      "size": 356,
+      "sha256": "f357d73eb3be3ff65d612ac3982411e746f6de5a328b4419bd9818c62f0f6a48"
+    },
+    {
+      "path": "dataset_b2/train/c006/meta.json",
+      "size": 444,
+      "sha256": "18cebcb38d232da2c61f4c9d194a00002b3e8c5c37d78781349195048a9bd07f"
+    },
+    {
+      "path": "dataset_b2/train/c006/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62"
+    },
+    {
+      "path": "dataset_b2/train/c007/Input.cob",
+      "size": 292,
+      "sha256": "27548d57e367e087ed4f922295f38cd54a40f37b8002d64ac4570619df94f220"
+    },
+    {
+      "path": "dataset_b2/train/c007/Subnum1.java",
+      "size": 202,
+      "sha256": "af59b88eca8409813d3ac9e324732829e4817e9d8667007f714c0631608be88b"
+    },
+    {
+      "path": "dataset_b2/train/c007/meta.json",
+      "size": 449,
+      "sha256": "0d4db106314d4763c65b8598721b99334982bca19ce9c7f0fef7a3833c938171"
+    },
+    {
+      "path": "dataset_b2/train/c007/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "3a6cf28925f3f575af4bde43b10a2a1899ebd20a76d28eb477cd67c23b58883e"
+    },
+    {
+      "path": "dataset_b2/train/c008/Input.cob",
+      "size": 328,
+      "sha256": "c11b9d8e35257989a1f055e2dfe59c3e5ceaf438e86c109be17ca73d104b2af6"
+    },
+    {
+      "path": "dataset_b2/train/c008/Subnum2.java",
+      "size": 205,
+      "sha256": "741c658412e5dd3ce4235a574af40cbf581f930f78f338b86e4c323e001b2bac"
+    },
+    {
+      "path": "dataset_b2/train/c008/meta.json",
+      "size": 449,
+      "sha256": "e32b0dae93c99579f2c17d65d6928a08904e2c04a15977dfc029884c30794edc"
+    },
+    {
+      "path": "dataset_b2/train/c008/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "d97db31de5cd1cfcc6452f934a6e43011fda60085dc726c13ad700c984e63fe9"
+    },
+    {
+      "path": "dataset_b2/train/c009/Input.cob",
+      "size": 331,
+      "sha256": "df2794cc15c08f4a62354ff1bbb3c103f4721d116a5c78d40a1e2076023731c9"
+    },
+    {
+      "path": "dataset_b2/train/c009/Subnum3.java",
+      "size": 265,
+      "sha256": "8ff3475bc7b1ef7939d88ae234066b91c80a6edc427a5201d22e25a0590937ea"
+    },
+    {
+      "path": "dataset_b2/train/c009/meta.json",
+      "size": 449,
+      "sha256": "4a866193cc0611efc7e88fcb9d798953d5f00b329538cb68abba74911cb38238"
+    },
+    {
+      "path": "dataset_b2/train/c009/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "3f68b950ff26632c1c5671673bbfa9983011683dc74bed6240f5c932a855432c"
+    },
+    {
+      "path": "dataset_b2/train/c010/Input.cob",
+      "size": 287,
+      "sha256": "d98feddb648f6f4a6f9b915273d9ec876ddf21fb7b54c72dbffc91abcc374999"
+    },
+    {
+      "path": "dataset_b2/train/c010/Mulnum1.java",
+      "size": 199,
+      "sha256": "77fdf42aae1666f4458210383c873ae7dfcfbd7d223db13a8e5b6fcbbecda20a"
+    },
+    {
+      "path": "dataset_b2/train/c010/meta.json",
+      "size": 449,
+      "sha256": "5ec66a969f1be59c0758218f03d7246c2ffa87db821dc6e60631bec334f30344"
+    },
+    {
+      "path": "dataset_b2/train/c010/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a"
+    },
+    {
+      "path": "dataset_b2/train/c011/Input.cob",
+      "size": 324,
+      "sha256": "6dac9de21cfb8c3d7793cf4d4691c960a7eb2ac789d8db5e371e915db4dace27"
+    },
+    {
+      "path": "dataset_b2/train/c011/Mulnum2.java",
+      "size": 203,
+      "sha256": "3c3729b89e5107856102915c7e691b59ece475507ec491b94cbbccf03348c857"
+    },
+    {
+      "path": "dataset_b2/train/c011/meta.json",
+      "size": 449,
+      "sha256": "94274633d9ddc5ab9cbb79d63dbb545d3fecf0011727b97fa56bce208e8c516d"
+    },
+    {
+      "path": "dataset_b2/train/c011/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "58d8da165d246ac3ef5a9cafc4f13a5d58d17189b5d3f9fda6c3b8d97fc82b15"
+    },
+    {
+      "path": "dataset_b2/train/c012/Input.cob",
+      "size": 347,
+      "sha256": "e2ffa77ab4e9f6ad9fadf7814bee4831509202f5005baa7c4658d53500e18157"
+    },
+    {
+      "path": "dataset_b2/train/c012/Mulnum3.java",
+      "size": 222,
+      "sha256": "9aa79c196f99e2bac265bd699f374f1b68eee7b431c04e611180ba543c574d55"
+    },
+    {
+      "path": "dataset_b2/train/c012/meta.json",
+      "size": 449,
+      "sha256": "9173cfedf62b5577cc90609046aa509bc522e1a16d9576be578254c2c9e6bdbe"
+    },
+    {
+      "path": "dataset_b2/train/c012/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "f5cc025d32c6808a63e9099388ea45e55723d271c9bb01dc73d3c78cb19de7bc"
+    },
+    {
+      "path": "dataset_b2/train/c013/Divnum1.java",
+      "size": 201,
+      "sha256": "6e683bb18ec87993493da148eb4b950cf2dd5ec33d85ec88115c28e391807c6c"
+    },
+    {
+      "path": "dataset_b2/train/c013/Input.cob",
+      "size": 289,
+      "sha256": "100229441026a223d0017603b97ae9bfa6f9a979f7b8c3cacefaa1383b2aa78a"
+    },
+    {
+      "path": "dataset_b2/train/c013/meta.json",
+      "size": 447,
+      "sha256": "10a6bcb36c303155c28b54e86d6da35f7c9e04ccbfcf7a6a250239ca757da813"
+    },
+    {
+      "path": "dataset_b2/train/c013/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "f62c45f96693d062e4587e18a9d9600176641affc741005a5f300284a2c3c7fa"
+    },
+    {
+      "path": "dataset_b2/train/c014/Divnum2.java",
+      "size": 204,
+      "sha256": "24a8b9d1012a95cdd9768c37a9adf369f5dd62c1fd4e073c362106f18891cdca"
+    },
+    {
+      "path": "dataset_b2/train/c014/Input.cob",
+      "size": 323,
+      "sha256": "74b9e49bb31624ceb851e0e4a3f64102f32e2be1e4bc8b6fa65f9d905a40bb16"
+    },
+    {
+      "path": "dataset_b2/train/c014/meta.json",
+      "size": 447,
+      "sha256": "dade08198154a57b822e33d0b39425de6268fa66cb4d46f0dffc26f6553305a9"
+    },
+    {
+      "path": "dataset_b2/train/c014/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "eb590993ead017129ddc183560412bd0d6c9e44972b86921c37620998b32b841"
+    },
+    {
+      "path": "dataset_b2/train/c015/Divnum3.java",
+      "size": 289,
+      "sha256": "9d5b51892303ace4d4fccef5e223aaa8292827f73f8fe7c693817610b44c10c2"
+    },
+    {
+      "path": "dataset_b2/train/c015/Input.cob",
+      "size": 388,
+      "sha256": "16e29d8e41d417772df090deac8c37d723487fca524d2717fbab5abd786cd8b4"
+    },
+    {
+      "path": "dataset_b2/train/c015/meta.json",
+      "size": 447,
+      "sha256": "9ff88c87235626168d302c17664b93c7efb1b27e44d380526b62f2fa8aeac534"
+    },
+    {
+      "path": "dataset_b2/train/c015/oracle_stdout.bin",
+      "size": 10,
+      "sha256": "f5455e0555dd92d3f8210b5946eb52caebcfaafa3abb6fffe545160c1bd9543a"
+    },
+    {
+      "path": "dataset_b2/train/c016/Compute1.java",
+      "size": 245,
+      "sha256": "b03d06bda1294cb7e97020baeb59d7a266b66e4b3de7016bd82883086eece745"
+    },
+    {
+      "path": "dataset_b2/train/c016/Input.cob",
+      "size": 377,
+      "sha256": "e23a9f246c93c5df6c2af4f811e3933bd0cb243a017aa66c1623527f4534852e"
+    },
+    {
+      "path": "dataset_b2/train/c016/meta.json",
+      "size": 449,
+      "sha256": "2cb441dcc71f7fb2127f79a04558c85489cd93038896f6a25a113b3ee771645e"
+    },
+    {
+      "path": "dataset_b2/train/c016/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22"
+    },
+    {
+      "path": "dataset_b2/train/c017/Compute2.java",
+      "size": 242,
+      "sha256": "796a03a811c952617d533a69bc073c24fc46405f43815ae1cd2c860b565e8031"
+    },
+    {
+      "path": "dataset_b2/train/c017/Input.cob",
+      "size": 374,
+      "sha256": "d22e30145a421b0ec4e6f1040222a259b836d9859a00c2b5df4e58a0f224d290"
+    },
+    {
+      "path": "dataset_b2/train/c017/meta.json",
+      "size": 449,
+      "sha256": "bdfaf13737405291886cfe704d02b80d5cf3c6e7be16f0ecd22e0ddf8ca0a0c1"
+    },
+    {
+      "path": "dataset_b2/train/c017/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "fa45286b5f4ae658f4711ad365c0c8bf72c4dfb48b1d9a519e664708587ee519"
+    },
+    {
+      "path": "dataset_b2/train/c018/Compute3.java",
+      "size": 249,
+      "sha256": "c61fb4ceb385670abe296f719afe694e939666b34cd4fe4f87d6bb89bb2cf089"
+    },
+    {
+      "path": "dataset_b2/train/c018/Input.cob",
+      "size": 370,
+      "sha256": "71686b1351bc2fa689b084d99d0b672db0e168f08e65c79cd8b7525f3de0bddc"
+    },
+    {
+      "path": "dataset_b2/train/c018/meta.json",
+      "size": 449,
+      "sha256": "a93856afa5f451ddd60d304d385853f2c2d3284c8e7ccba0ceaf3e9b599f8600"
+    },
+    {
+      "path": "dataset_b2/train/c018/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "0f4f18deb918a2c85425124509f4979608ac07c68fd4c443d0610891116c8320"
+    },
+    {
+      "path": "dataset_b2/train/c019/Iftest1.java",
+      "size": 236,
+      "sha256": "dbe85491fda66fd4a08421c6973e0f48dd1b54b3393d41ed41aa595cc748a172"
+    },
+    {
+      "path": "dataset_b2/train/c019/Input.cob",
+      "size": 322,
+      "sha256": "8e57747d9bf01aeaa38579d5590879b25dcf6643b51c948213531eeb6c8353dc"
+    },
+    {
+      "path": "dataset_b2/train/c019/meta.json",
+      "size": 443,
+      "sha256": "e638d1da7ca1552cc0b04634024851e7d4a9db498076faf24a2f9400a8248d1a"
+    },
+    {
+      "path": "dataset_b2/train/c019/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "a512f9f032ef5064ff69b3cb46c47e574e2a92b2b9b1b39dde1ad61ea748019c"
+    },
+    {
+      "path": "dataset_b2/train/c020/Iftest2.java",
+      "size": 236,
+      "sha256": "417e78b040520b55a90690e4d70967804756c099800cdf20d21b899ea78286e6"
+    },
+    {
+      "path": "dataset_b2/train/c020/Input.cob",
+      "size": 323,
+      "sha256": "01935c28b5eaf18d43e25133994dc1a331eea2aebdca36c07eaebc7fe1ea6761"
+    },
+    {
+      "path": "dataset_b2/train/c020/meta.json",
+      "size": 443,
+      "sha256": "a18fcae2767dddaeeb0346366c70dfdfeac0dd8752aa1f19dee47803077b5367"
+    },
+    {
+      "path": "dataset_b2/train/c020/oracle_stdout.bin",
+      "size": 10,
+      "sha256": "6c697a2b0bdfcdf361727d415e818153e5f6d786ab0072771c98be42d4a2c6a5"
+    },
+    {
+      "path": "dataset_b2/train/c021/Iftest3.java",
+      "size": 182,
+      "sha256": "ed2cdac795594e02e69df9bcbf90f6d45c470acac7a4fb1772eb4ab902cad50e"
+    },
+    {
+      "path": "dataset_b2/train/c021/Input.cob",
+      "size": 278,
+      "sha256": "e10ea749b781e5f8105a8ad8ba70ff53a1fdfb1a7e2e4bb3db7a9d545d7d4ba3"
+    },
+    {
+      "path": "dataset_b2/train/c021/meta.json",
+      "size": 443,
+      "sha256": "6bc0cc7f0de0e39246a95e8ed8b1fcb6f75dae337804a52033465083eac5df66"
+    },
+    {
+      "path": "dataset_b2/train/c021/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "c1f3824f6a6829a715fa2e8ff67ef25329e5f1a7e40f09f9e84e81dad76ab835"
+    },
+    {
+      "path": "dataset_b2/train/c022/Input.cob",
+      "size": 507,
+      "sha256": "5f77c271cad59eb8087a6c3bb1d1e1c13747f2d79a5fedf7bd57a5cb8ca8815c"
+    },
+    {
+      "path": "dataset_b2/train/c022/Nestif1.java",
+      "size": 419,
+      "sha256": "1d653408832a9836ad9326c7a30b1f3919d97b2b38797fde12fe6208051c0429"
+    },
+    {
+      "path": "dataset_b2/train/c022/meta.json",
+      "size": 450,
+      "sha256": "86e637f0195223bd6736af49a3c360a61aad8092267609cab52bdd535c11ebcc"
+    },
+    {
+      "path": "dataset_b2/train/c022/oracle_stdout.bin",
+      "size": 18,
+      "sha256": "eb05a1bc8f810698fa11cfb8fd41e5b90d7cd440606baae5b7c99bac6c423cfb"
+    },
+    {
+      "path": "dataset_b2/train/c023/Input.cob",
+      "size": 503,
+      "sha256": "65c79745ba74a6e0a5c70a0b8bb5ac9b76a54e8a6a94cf869d0be00cd7e2a197"
+    },
+    {
+      "path": "dataset_b2/train/c023/Nestif2.java",
+      "size": 416,
+      "sha256": "48071b4e00ab0edccfb3a8cbbd86ec6c815833a532fdf15d55673b7f4abab8e7"
+    },
+    {
+      "path": "dataset_b2/train/c023/meta.json",
+      "size": 450,
+      "sha256": "053f337f624eb2cbb141eeb895565ab9570811be5559a3595b36eed8290c39b6"
+    },
+    {
+      "path": "dataset_b2/train/c023/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "db52c4f0d52d7ecd01fba3eb796ed031f14c3f02454d2b4998df1d1bddc1a2ba"
+    },
+    {
+      "path": "dataset_b2/train/c024/Evaltest1.java",
+      "size": 390,
+      "sha256": "0472828a72595f887e721e41863266e5b07bf3924bccb0232fdb93c7f3c3a404"
+    },
+    {
+      "path": "dataset_b2/train/c024/Input.cob",
+      "size": 435,
+      "sha256": "04b2586eadbb12685d40550c1184bbf5067181aa9e74729981f2f77034b462c4"
+    },
+    {
+      "path": "dataset_b2/train/c024/meta.json",
+      "size": 451,
+      "sha256": "a8331be82fe6e21c5a452f264d778cc72ee3cd70a25e91c09678b9eea5a13504"
+    },
+    {
+      "path": "dataset_b2/train/c024/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "a0d89cbe67e84a23d7de399463e2e9a6fb702a6c8acaab0dcdf36b32c2656d82"
+    },
+    {
+      "path": "dataset_b2/train/c025/Evaltest2.java",
+      "size": 307,
+      "sha256": "e00ba9a6633e8a30e6cb36264c89c63ad031a0c45fab03ff6896b9b1ff409edb"
+    },
+    {
+      "path": "dataset_b2/train/c025/Input.cob",
+      "size": 441,
+      "sha256": "63c25dd6d7fd38217a75107a946ce0fc86d5bec0e41dcc4467d7967df8a63690"
+    },
+    {
+      "path": "dataset_b2/train/c025/meta.json",
+      "size": 451,
+      "sha256": "3ac2efa857aeadd3a1956d60835ee5fef49eea81f68b49a18aa4b337c5bc2d7b"
+    },
+    {
+      "path": "dataset_b2/train/c025/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "c0cde77fa8fef97d476c10aad3d2d54fcc2f336140d073651c2dcccf1e379fd6"
+    },
+    {
+      "path": "dataset_b2/train/c026/Input.cob",
+      "size": 341,
+      "sha256": "89aed1ab5837258cda3912e970b51c422b943b2997b68685f570e839441045ad"
+    },
+    {
+      "path": "dataset_b2/train/c026/Perftime1.java",
+      "size": 238,
+      "sha256": "f4b8603e82aac994274481c6138a94cef7417c87bbb1a0da778f39129938789e"
+    },
+    {
+      "path": "dataset_b2/train/c026/meta.json",
+      "size": 456,
+      "sha256": "906c67e98c7036b641fe61bfa9609f405b753a2af3b67d944450b6b445b0befa"
+    },
+    {
+      "path": "dataset_b2/train/c026/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "11dfe39a2553406754c2995b514053d5bd483433673d2d15f2a7646719673de5"
+    },
+    {
+      "path": "dataset_b2/train/c027/Input.cob",
+      "size": 315,
+      "sha256": "d1bcf493ac31ecb01d5cba12bc9ff4c4b7d5de32ff96a105f0c20bc44d301809"
+    },
+    {
+      "path": "dataset_b2/train/c027/Perftime2.java",
+      "size": 247,
+      "sha256": "8dd63b62e323c1342d4854fb7d9fd3059e132c2a643fe4cab6a75104b3006a59"
+    },
+    {
+      "path": "dataset_b2/train/c027/meta.json",
+      "size": 456,
+      "sha256": "82a9307de926fc4f99319111a25bce05d73f672cfe9b59d4548dc62b4565c2f4"
+    },
+    {
+      "path": "dataset_b2/train/c027/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62"
+    },
+    {
+      "path": "dataset_b2/train/c028/Input.cob",
+      "size": 375,
+      "sha256": "b1a3f0093372c354130d085073fd196a3418c5de9cefcc69e947f430000ac623"
+    },
+    {
+      "path": "dataset_b2/train/c028/Perfvar1.java",
+      "size": 254,
+      "sha256": "da6a2899dafc85a31d7621c65697113161ea86686599dc28b31922991da578d8"
+    },
+    {
+      "path": "dataset_b2/train/c028/meta.json",
+      "size": 457,
+      "sha256": "a3f5304dfc2bfa89a78e7dba7264fd25f442f7d32746c6da28ce26135773c15f"
+    },
+    {
+      "path": "dataset_b2/train/c028/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "f231420639927d93bde2c5a7ae888df76f6a186001ae1d9f3baa95f9205eadf2"
+    },
+    {
+      "path": "dataset_b2/train/c029/Input.cob",
+      "size": 383,
+      "sha256": "4731def46f4b8b1838850f02b116f0dbc2f2d439975d820ce6854ddf37e01aa4"
+    },
+    {
+      "path": "dataset_b2/train/c029/Perfvar2.java",
+      "size": 258,
+      "sha256": "b42f73d7eed27c65b529a09cc473dd0c0f79067f54cb6e1275eb341bbc43cc3c"
+    },
+    {
+      "path": "dataset_b2/train/c029/meta.json",
+      "size": 457,
+      "sha256": "26326fad63fd34f9d19f21617d82a5cd32427d4249c7df52ce826565d2e12bad"
+    },
+    {
+      "path": "dataset_b2/train/c029/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "53297f5efc977db65802d6df5562066a257f09ca9e45c84c6861e5c4eba6d531"
+    },
+    {
+      "path": "dataset_b2/train/c030/Input.cob",
+      "size": 445,
+      "sha256": "9d10e16d155f4d2059ea457552f893efb31e556713ef6a69c30a9ae66baf39fc"
+    },
+    {
+      "path": "dataset_b2/train/c030/Level881.java",
+      "size": 380,
+      "sha256": "a2d76ad4c0ac897b97e0764ab370b506619a7757ee4a6ba115db1a8c5199ee6d"
+    },
+    {
+      "path": "dataset_b2/train/c030/meta.json",
+      "size": 449,
+      "sha256": "8449b211920231fe2aa7db3685352ada0b3e3f63f314e070df5684d8771e4e91"
+    },
+    {
+      "path": "dataset_b2/train/c030/oracle_stdout.bin",
+      "size": 18,
+      "sha256": "51a50108d5fdfffba66bbc9fec74dc14ee08700a62e4a992d7579b1221e01da5"
+    },
+    {
+      "path": "dataset_b2/train/c031/Input.cob",
+      "size": 326,
+      "sha256": "262c69cc689d06782736c93d935519ca2f8cacc38d8e6564200893acc0d0701a"
+    },
+    {
+      "path": "dataset_b2/train/c031/Valcombo1.java",
+      "size": 224,
+      "sha256": "07415330e910cf375edbd067f24e117579f620e7110c5cf9963acb7a4818b668"
+    },
+    {
+      "path": "dataset_b2/train/c031/meta.json",
+      "size": 451,
+      "sha256": "0c6dfc8b44392eebad5e4042feee84b7e606561a90510ff7a96850d986521b83"
+    },
+    {
+      "path": "dataset_b2/train/c031/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "d27f565a308523b4cbd42ee72c46a8fda4f2862dae12e2dcb0f9cc75cd42bea4"
+    },
+    {
+      "path": "dataset_b2/train/c032/Input.cob",
+      "size": 465,
+      "sha256": "0727e01160d1a26a755974458b39d40d664bd84365d5a80cef61a12fc4f65617"
+    },
+    {
+      "path": "dataset_b2/train/c032/Valcombo2.java",
+      "size": 344,
+      "sha256": "de82489774cb52e43e06b2728cb1ff398a52a8b23499c6ecc8f1e00469b43c5d"
+    },
+    {
+      "path": "dataset_b2/train/c032/meta.json",
+      "size": 453,
+      "sha256": "fdc7e499520e06338bebbdcb0a504b5c7b27fef7d48a2f3680dd7d935859e88c"
+    },
+    {
+      "path": "dataset_b2/train/c032/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "300f68e0576b79eee162e6f9b9359a928445342423342226f6f0e26edfd6779d"
+    },
+    {
+      "path": "dataset_b2/train/c033/Input.cob",
+      "size": 362,
+      "sha256": "7ed04726abfe85a139ad67b26f867042840b6cd2581885841f9b38ed1b089a6f"
+    },
+    {
+      "path": "dataset_b2/train/c033/Valcombo3.java",
+      "size": 283,
+      "sha256": "5002ecf031f4edf7fe35b89621871f89f513b2d33634ac03d8a0b022b62e029e"
+    },
+    {
+      "path": "dataset_b2/train/c033/meta.json",
+      "size": 460,
+      "sha256": "3e3ec80ea3852958ae930ccf804b328429f8a315654ac95c7cda17205793df23"
+    },
+    {
+      "path": "dataset_b2/train/c033/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "8344b71c25a21d78b4f8c03f0ef9e33ce7888fa580c05285c3d381f4dfe7ad2f"
+    },
+    {
+      "path": "dataset_b2/train/c040/Evperf1.java",
+      "size": 460,
+      "sha256": "895d43f2114c8dd271bc08df14aae5d3c7cd1f1537e93f7bdfa08226c4748e48"
+    },
+    {
+      "path": "dataset_b2/train/c040/Input.cob",
+      "size": 641,
+      "sha256": "0ac7e472dbdcf468550a71d567544687f08c91da64e0de5281d955d06c78e01c"
+    },
+    {
+      "path": "dataset_b2/train/c040/meta.json",
+      "size": 467,
+      "sha256": "db2eafe4bee1c19b675341e6406441af3c8de6d3991b6dcbece767c0c10c31f1"
+    },
+    {
+      "path": "dataset_b2/train/c040/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "fc76ea0995c2fe9a2c4511e2760905a049b87a73bbfdbb0afa151b83c641b960"
+    },
+    {
+      "path": "dataset_b2/train/c041/Evperf2.java",
+      "size": 458,
+      "sha256": "3ba80219c502dcb4b60a1a55104a2a8d81072af10b6c1b25370e2f9dc0c5b407"
+    },
+    {
+      "path": "dataset_b2/train/c041/Input.cob",
+      "size": 639,
+      "sha256": "834c7694aeaaf6fbb0f92a29c967c8b46e4bf11930fa407cce1550e676b6e06d"
+    },
+    {
+      "path": "dataset_b2/train/c041/meta.json",
+      "size": 467,
+      "sha256": "44532c0ca71c49c8037dfa52ec34cdf140aec2b0af90f6a488c36ac6e9c642e5"
+    },
+    {
+      "path": "dataset_b2/train/c041/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/train/c042/Evperf3.java",
+      "size": 458,
+      "sha256": "a76d7db0ee1d82da7e83399ac5a1a9037a959d39d445ba3a2c22a0626e8a752a"
+    },
+    {
+      "path": "dataset_b2/train/c042/Input.cob",
+      "size": 639,
+      "sha256": "8dd249742a3cdf12e1bd55dada1413a17c242623efed7a99a608cd05c1bae60b"
+    },
+    {
+      "path": "dataset_b2/train/c042/meta.json",
+      "size": 467,
+      "sha256": "9ed201980661c2d6976622b127a99cca2c103e470d04d3d0acde074fb1e48ef3"
+    },
+    {
+      "path": "dataset_b2/train/c042/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ca94fcffd70babd62708a250478f58d5191beb4f407db6a83520eb1bd3277bb0"
+    },
+    {
+      "path": "dataset_b2/train/c043/Evperf4.java",
+      "size": 458,
+      "sha256": "21dd9652a2bdb749203b57fde63b5047320b7dbfa08049dbd69d7d2f08ba5539"
+    },
+    {
+      "path": "dataset_b2/train/c043/Input.cob",
+      "size": 639,
+      "sha256": "de80dc55623648db089d0923b8a0632c8d4b2bc8acff657635b5997e775c4a0c"
+    },
+    {
+      "path": "dataset_b2/train/c043/meta.json",
+      "size": 467,
+      "sha256": "b2bd590b7e577acbe94c37d3ed43d247555a0360ed1fc223c3ebcc292ee0582e"
+    },
+    {
+      "path": "dataset_b2/train/c043/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b2/train/c044/Input.cob",
+      "size": 616,
+      "sha256": "5dd6cdf29d139b98841d5244b1ee74120463145df7f7dfb71a9c6a78b5aa7683"
+    },
+    {
+      "path": "dataset_b2/train/c044/L88Ifm1.java",
+      "size": 482,
+      "sha256": "57a721784e3b834884af4935bb8547e7798f6f05bcf6d64df9b36e9dbfb21724"
+    },
+    {
+      "path": "dataset_b2/train/c044/meta.json",
+      "size": 463,
+      "sha256": "30148b98471348efc040e1c5ebed4fe5bbc4a3bdd49b4879e1ad1858aab7b635"
+    },
+    {
+      "path": "dataset_b2/train/c044/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "6241ecfc58dbe83fb438ef71c7143a548324e291fe374ed4e7ee8083b65693ef"
+    },
+    {
+      "path": "dataset_b2/train/c045/Input.cob",
+      "size": 615,
+      "sha256": "df8f4da84f8e250071bc22c8898f55c72570aa1f787e4a5a81476928eb00b76c"
+    },
+    {
+      "path": "dataset_b2/train/c045/L88Ifm2.java",
+      "size": 481,
+      "sha256": "71447acbc4a3a9ecff389680ab5844523aa41f82870814bae119b2683e8ea208"
+    },
+    {
+      "path": "dataset_b2/train/c045/meta.json",
+      "size": 463,
+      "sha256": "ffd79f2d34f4ab3f463b336c21eff77286e5ca5b54ae4a629a00dfea4ed8b11e"
+    },
+    {
+      "path": "dataset_b2/train/c045/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "60fcd601c004a796b3b2e9f8a49b011754db3c22f23375e42d67e99ee6bc2525"
+    },
+    {
+      "path": "dataset_b2/train/c046/Input.cob",
+      "size": 615,
+      "sha256": "14f71a275ca4e0cb33adeb4892f54440d4ffb603be623673c5ce1f03594dc5a1"
+    },
+    {
+      "path": "dataset_b2/train/c046/L88Ifm3.java",
+      "size": 481,
+      "sha256": "9b9cbc430a9a391b851fc1b31eda41f61d588831545e2cde91af7b83a62c90e1"
+    },
+    {
+      "path": "dataset_b2/train/c046/meta.json",
+      "size": 463,
+      "sha256": "8ba1cd95e9b4a702e1793b57f644a775f3dad02a11ac419a5f8fab491c7a137a"
+    },
+    {
+      "path": "dataset_b2/train/c046/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "a4919f90a660afa07810761d4f600e9cfb6db01daad95c2db0dc90e565c7b460"
+    },
+    {
+      "path": "dataset_b2/train/c047/Input.cob",
+      "size": 616,
+      "sha256": "32d8c50d91aad0a22f1a801a497a4227afb472c2f01dd312b704155608d92a89"
+    },
+    {
+      "path": "dataset_b2/train/c047/L88Ifm4.java",
+      "size": 482,
+      "sha256": "d4e6597cb8d029b15a18d35779a2bc84e00724fdb5929f96523135281d1d0620"
+    },
+    {
+      "path": "dataset_b2/train/c047/meta.json",
+      "size": 463,
+      "sha256": "5fa91e18b7b71c2d0d74e81fadd7a3180b85dae2d6da799ee0ecc9d5a22481a6"
+    },
+    {
+      "path": "dataset_b2/train/c047/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "6241ecfc58dbe83fb438ef71c7143a548324e291fe374ed4e7ee8083b65693ef"
+    },
+    {
+      "path": "dataset_b2/train/c048/Input.cob",
+      "size": 615,
+      "sha256": "f56ab5caf1c00ce621fdd8dd19c3dbff9228d37a7c33f8ad176789be7102d007"
+    },
+    {
+      "path": "dataset_b2/train/c048/L88Ifm5.java",
+      "size": 481,
+      "sha256": "28b705ce6e26c2e1e303cb757f8a703ae24191a8d322f4018e44adda1996565e"
+    },
+    {
+      "path": "dataset_b2/train/c048/meta.json",
+      "size": 463,
+      "sha256": "1c5d0bba80b928cb581c1b4f0e772a73dc014740ae73e113888f2eb33a1ccfac"
+    },
+    {
+      "path": "dataset_b2/train/c048/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "60fcd601c004a796b3b2e9f8a49b011754db3c22f23375e42d67e99ee6bc2525"
+    },
+    {
+      "path": "dataset_b2/train/c049/Input.cob",
+      "size": 435,
+      "sha256": "f9460fba843111ec067d1193b61e6e6c058918c643510ae492bcb1954305afde"
+    },
+    {
+      "path": "dataset_b2/train/c049/Pvifadd1.java",
+      "size": 308,
+      "sha256": "db828b59a37b14861307e49dca3bbf77abeb1225c4e65285890056abce288bd4"
+    },
+    {
+      "path": "dataset_b2/train/c049/meta.json",
+      "size": 464,
+      "sha256": "4ea64e25677a43628478a18a6a09ea2c635b7e7266ce0747ad205db2aeed05fe"
+    },
+    {
+      "path": "dataset_b2/train/c049/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "9d861d73658ee8ab94276533d64544e8351aeef403c9d696d15b5f4ba5513dad"
+    },
+    {
+      "path": "dataset_b2/train/c050/Input.cob",
+      "size": 436,
+      "sha256": "8a64fb657ff4b9b2054bca25baacceb0d8890459799d8d861b89a105f59a43dd"
+    },
+    {
+      "path": "dataset_b2/train/c050/Pvifadd2.java",
+      "size": 309,
+      "sha256": "eae2e869d9bbc978545fe346ee7ee529142b034b4eddc8929b48ace071fe6a4e"
+    },
+    {
+      "path": "dataset_b2/train/c050/meta.json",
+      "size": 464,
+      "sha256": "1ea750add12f000731520a1d7887abe590849913048d1eda18043f89b3dde34d"
+    },
+    {
+      "path": "dataset_b2/train/c050/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22"
+    },
+    {
+      "path": "dataset_b2/train/c051/Input.cob",
+      "size": 434,
+      "sha256": "12cef49da0b4fdf13287f1309f39b705f12795843d8ffe7d13451741ba80fec9"
+    },
+    {
+      "path": "dataset_b2/train/c051/Pvifadd3.java",
+      "size": 307,
+      "sha256": "af09ffb52712efe767e082e4b6af5fdbc60e73623d6b53224f26a9944a80bab2"
+    },
+    {
+      "path": "dataset_b2/train/c051/meta.json",
+      "size": 464,
+      "sha256": "1f2dd32c34b0e9410886e018a59d2e142e7803723eb6f25a802373a3810fc585"
+    },
+    {
+      "path": "dataset_b2/train/c051/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ae9d35448e677ed7adbc50282dadf9599108bb16508bb3798119151375fde42a"
+    },
+    {
+      "path": "dataset_b2/train/c052/Input.cob",
+      "size": 435,
+      "sha256": "effc83b60bd7f518316fd7bab6dbf48862b41ea2d39013573a57069c85509e1f"
+    },
+    {
+      "path": "dataset_b2/train/c052/Pvifadd4.java",
+      "size": 308,
+      "sha256": "eb1ebb9f7869b186ab151392aecc30b2dbfab0ef89b2ee5656f054b3fdd2245f"
+    },
+    {
+      "path": "dataset_b2/train/c052/meta.json",
+      "size": 464,
+      "sha256": "8380de1e594b7d35ebf6f236b4c11b1bb54c55aa42aa93e73795fec82fce455d"
+    },
+    {
+      "path": "dataset_b2/train/c052/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "23674dfa584ca47b7510dd5109a3a62dd76f418b86b1ca04959d981b625f03c6"
+    },
+    {
+      "path": "dataset_b2/train/c053/Input.cob",
+      "size": 547,
+      "sha256": "4455aa4c023b546b49d4c853f548ab052c7fde51a5617b26a21637521b1d1cb6"
+    },
+    {
+      "path": "dataset_b2/train/c053/Occperf1.java",
+      "size": 347,
+      "sha256": "a32ac545549004132772ee3fd2a4d3777d5e0ec709042af33a6d13cc084d089a"
+    },
+    {
+      "path": "dataset_b2/train/c053/meta.json",
+      "size": 468,
+      "sha256": "8692d6f247affb1eee0c6d96b6966f34ac293ad34827bc2bf8acb9c5891f717c"
+    },
+    {
+      "path": "dataset_b2/train/c053/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "33c4d44b9f1d9b53f9d40525059527c6921001c7b17d6f7759858966ce3eaca5"
+    },
+    {
+      "path": "dataset_b2/train/c054/Input.cob",
+      "size": 579,
+      "sha256": "d022a171785756f30b9a90bf76467c61dd71e1df67e91657df4fd3fa3b210221"
+    },
+    {
+      "path": "dataset_b2/train/c054/Occperf2.java",
+      "size": 369,
+      "sha256": "13fb4413b8b87c07c51bab74d8352ce31fd85e3c0c6268d0595819629e725298"
+    },
+    {
+      "path": "dataset_b2/train/c054/meta.json",
+      "size": 468,
+      "sha256": "8866e9926854bdaeb451bf6dfc1e323b16c7c334f44ca1cd4c61b1f741ec5cf1"
+    },
+    {
+      "path": "dataset_b2/train/c054/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "f5a91a38b548935f50d52210cb85c6b275082b5dffb14940fc5fceabf89f65ef"
+    },
+    {
+      "path": "dataset_b2/train/c055/Input.cob",
+      "size": 516,
+      "sha256": "76554b2e6db387a6aea44f102a8448204038dc0d3ee7094dba53870c1a65f749"
+    },
+    {
+      "path": "dataset_b2/train/c055/Occperf3.java",
+      "size": 326,
+      "sha256": "a50364766bda5f5d6c4cdd727104c4f4245046b86a364448a4068c6115def110"
+    },
+    {
+      "path": "dataset_b2/train/c055/meta.json",
+      "size": 468,
+      "sha256": "77d151205a712be92e599e9aeb868f90cbefeb6dcf6a9b888fba30d2181f55e9"
+    },
+    {
+      "path": "dataset_b2/train/c055/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b2/train/c056/Input.cob",
+      "size": 608,
+      "sha256": "94fe2f079b19547997ba8c5e7aba5e6844d35b46a9fc425b01d25a9f84128a3f"
+    },
+    {
+      "path": "dataset_b2/train/c056/Occperf4.java",
+      "size": 388,
+      "sha256": "fc6fc61a86a3c349f978f5bd4219e4e477af8881a50a58a41867ab052b3f970d"
+    },
+    {
+      "path": "dataset_b2/train/c056/meta.json",
+      "size": 468,
+      "sha256": "e0fbdfd7a6f996710c60ff7835f201997117b6c857ab260ddd378d3869518d3d"
+    },
+    {
+      "path": "dataset_b2/train/c056/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b2/train/c057/Input.cob",
+      "size": 497,
+      "sha256": "9c1de9fbb775e27d5a74229a0318acbb056405d7e0ef6d85f870062cbdd30548"
+    },
+    {
+      "path": "dataset_b2/train/c057/Nifcomp1.java",
+      "size": 361,
+      "sha256": "dc743b973c852c7f815ee69d6488c30a077c22b39f92b5621dd54ed4d2c256b9"
+    },
+    {
+      "path": "dataset_b2/train/c057/meta.json",
+      "size": 459,
+      "sha256": "e44d3f249e3cc308e332388c3386cc0459120aa032e59ecb20b2f71c9a0a94ba"
+    },
+    {
+      "path": "dataset_b2/train/c057/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b2/train/c058/Input.cob",
+      "size": 497,
+      "sha256": "375834348eb31c400abb67714cb9c6a6100bdc366d149e6bd000423178d09348"
+    },
+    {
+      "path": "dataset_b2/train/c058/Nifcomp2.java",
+      "size": 361,
+      "sha256": "a4feb3a5821a334633c9c9f5e25fcb361fc87e5d564e4f9510bc7e52e4e7a7b0"
+    },
+    {
+      "path": "dataset_b2/train/c058/meta.json",
+      "size": 459,
+      "sha256": "b728ec0f1221c1f9a50a45f664b2941c1412cbabb4e18e624525be2d47516c3e"
+    },
+    {
+      "path": "dataset_b2/train/c058/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "82c3ffbef7e7640522e9d1eda88b246188ba1aaf57b40c5b0cda33f2aba7d2d3"
+    },
+    {
+      "path": "dataset_b2/train/c059/Input.cob",
+      "size": 499,
+      "sha256": "165d42d8647bd7bae47ca6df1e333c6907deea9fcaaf2bc66607831e080fe607"
+    },
+    {
+      "path": "dataset_b2/train/c059/Nifcomp3.java",
+      "size": 363,
+      "sha256": "fe3a9a405b67877d973a4fc05240773fb3b0b99f3c465220343f804f9b49b7b9"
+    },
+    {
+      "path": "dataset_b2/train/c059/meta.json",
+      "size": 459,
+      "sha256": "c9ee40f5fd8dc960b7729f09f64bdb3a8b2307f35dac74df40636841935b8857"
+    },
+    {
+      "path": "dataset_b2/train/c059/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "05fc55b9a16462c31403b8de03db13f094619a1f77bcf559ccaf49ed492211af"
+    },
+    {
+      "path": "dataset_b2/train/c060/Input.cob",
+      "size": 497,
+      "sha256": "f238318162dc693bbf2e3998fe454d559abb793b5548aecbd3986b4f21384102"
+    },
+    {
+      "path": "dataset_b2/train/c060/Nifcomp4.java",
+      "size": 361,
+      "sha256": "d592bb6fc4fa61b4ce84e00cbb2968883b09e98a0a859fd818d5667ff238420e"
+    },
+    {
+      "path": "dataset_b2/train/c060/meta.json",
+      "size": 459,
+      "sha256": "8833fa5b4902cac0baaba973ac9bace784719f6dc2007dda31b24dff6f203dee"
+    },
+    {
+      "path": "dataset_b2/train/c060/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "fc76ea0995c2fe9a2c4511e2760905a049b87a73bbfdbb0afa151b83c641b960"
+    },
+    {
+      "path": "dataset_b2/train/c061/Evsubdiv1.java",
+      "size": 493,
+      "sha256": "847c3b4c07740934f43856af04f3a199c29c6085332adc4b5800ff8f2807d4ee"
+    },
+    {
+      "path": "dataset_b2/train/c061/Input.cob",
+      "size": 674,
+      "sha256": "ca1a9f9b39f5131b2580258c8161834ab1706947be613f6ddb901e0bec86efd8"
+    },
+    {
+      "path": "dataset_b2/train/c061/meta.json",
+      "size": 467,
+      "sha256": "068ce7e0282488f12fadb7d259c51e4f9df3931060d39ff636a69aa3dbdcbf8d"
+    },
+    {
+      "path": "dataset_b2/train/c061/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b2/train/c062/Evsubdiv2.java",
+      "size": 496,
+      "sha256": "29ab70e8a7f00bc5ab2e6ea1b419ff4908ceea5b065d8f2e01d5fec99b775944"
+    },
+    {
+      "path": "dataset_b2/train/c062/Input.cob",
+      "size": 677,
+      "sha256": "da22a43851deb3bd4053c1590425c55469ada3c789afa397715a41cfd75b1dd9"
+    },
+    {
+      "path": "dataset_b2/train/c062/meta.json",
+      "size": 467,
+      "sha256": "32648274e15a77c7f202073b7920d26fa86c90a031ca4da8b8a1e0297b53aba3"
+    },
+    {
+      "path": "dataset_b2/train/c062/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b2/train/c063/Evsubdiv3.java",
+      "size": 493,
+      "sha256": "49d3ddd388a09d7360bbe111f8794ebd25817cff5231a30e1f562aa897d2a7c0"
+    },
+    {
+      "path": "dataset_b2/train/c063/Input.cob",
+      "size": 674,
+      "sha256": "d0c19c590c26829843ee0dd2706f4cd718d71bc34ad963542be450621461fd69"
+    },
+    {
+      "path": "dataset_b2/train/c063/meta.json",
+      "size": 467,
+      "sha256": "ee16c80dd7a429dcc92869c904f5e6bc9efaa8c20347c3d738580c89863bdee4"
+    },
+    {
+      "path": "dataset_b2/train/c063/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2f1ab4cf0adb400efabfa05a6c1ca3791de7c1d2edadfba882dc9c8dba1992bb"
+    },
+    {
+      "path": "dataset_b2/train/c064/Evsubdiv4.java",
+      "size": 493,
+      "sha256": "9b42198db11260aac867c3568cb406bc6acbadb5b5a8d30f65650d3939cd1bb4"
+    },
+    {
+      "path": "dataset_b2/train/c064/Input.cob",
+      "size": 674,
+      "sha256": "981344761aa7735f51190ec5dcd606ec34a98d3bc0146bc150a7b7d5f449953c"
+    },
+    {
+      "path": "dataset_b2/train/c064/meta.json",
+      "size": 467,
+      "sha256": "96accd1ddfe9680c4c36b6202f2b71299d790cd9a85132eb8506a33545a0cabe"
+    },
+    {
+      "path": "dataset_b2/train/c064/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b2/train/c065/Input.cob",
+      "size": 769,
+      "sha256": "b419e0f5e73e9e08faacfc33bead99664e05d8dad3b5da50810d4d3da21bd749"
+    },
+    {
+      "path": "dataset_b2/train/c065/Mvevcomp1.java",
+      "size": 608,
+      "sha256": "8d7cd6fafba1f5a31a19edd80209b7eed9c8de678a9104addf1690d7655bd1d5"
+    },
+    {
+      "path": "dataset_b2/train/c065/meta.json",
+      "size": 474,
+      "sha256": "59fb4d2516afb8f1d13925cc8173a7af538c09af6aab0a1b9f05ea721cee8759"
+    },
+    {
+      "path": "dataset_b2/train/c065/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2c7ec1b12794dc92dbbb71106bc0de753c917d09f811f53cf781a1cf99e9b367"
+    },
+    {
+      "path": "dataset_b2/train/c066/Input.cob",
+      "size": 767,
+      "sha256": "1a5b39141f405a2bc85300bfb39a3bfb1d0ada00301b1aad2be1299ecd2d1510"
+    },
+    {
+      "path": "dataset_b2/train/c066/Mvevcomp2.java",
+      "size": 606,
+      "sha256": "439722fe046fd66b52d30bbec73fa87880143d13cf007fbbcc085d642dca0b92"
+    },
+    {
+      "path": "dataset_b2/train/c066/meta.json",
+      "size": 474,
+      "sha256": "60191de1c51f944d7ecb7117886d68202b08ff76bd6934859da2667d79506124"
+    },
+    {
+      "path": "dataset_b2/train/c066/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "6b3e4947e5621383faa7a12b182087553f0c90c0940b1cfa0ed96915ff39264e"
+    },
+    {
+      "path": "dataset_b2/train/c067/Input.cob",
+      "size": 769,
+      "sha256": "08951c368891c503f4bfbdca9ad8b0155746d58cff2467ace557843078adb175"
+    },
+    {
+      "path": "dataset_b2/train/c067/Mvevcomp3.java",
+      "size": 608,
+      "sha256": "57bcaaa95bec11f4c40c2b341e47856ae310f4442fc9f637b662483e12c1379c"
+    },
+    {
+      "path": "dataset_b2/train/c067/meta.json",
+      "size": 474,
+      "sha256": "3fc109ada293f6f6f7e05be9a8cd039df0627874976d04cb938429977edd57e3"
+    },
+    {
+      "path": "dataset_b2/train/c067/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "98cd9d42c6ec51be1f9f719efa48c084c45fbaa8177df0e3202663df07e54b31"
+    },
+    {
+      "path": "dataset_b2/train/c068/Input.cob",
+      "size": 769,
+      "sha256": "e52565b685e70b30baeb93106f19da45fd8b04f628c2d1b5d9fe6a215d68d591"
+    },
+    {
+      "path": "dataset_b2/train/c068/Mvevcomp4.java",
+      "size": 608,
+      "sha256": "eec9b7f8391c17bab7314b04c48dfa54d00e582804862c6e79831af831c09810"
+    },
+    {
+      "path": "dataset_b2/train/c068/meta.json",
+      "size": 474,
+      "sha256": "d9acb1518ac03ef5261d678f7aa300f1015d6a6e03accd9254a0185d952c6ef8"
+    },
+    {
+      "path": "dataset_b2/train/c068/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2c7ec1b12794dc92dbbb71106bc0de753c917d09f811f53cf781a1cf99e9b367"
+    },
+    {
+      "path": "dataset_b2/train/c069/Ifperfmul1.java",
+      "size": 434,
+      "sha256": "527b9c7a31fd2775397514a72c6ef69e9990369a449bf5f3068a3b36467d5b64"
+    },
+    {
+      "path": "dataset_b2/train/c069/Input.cob",
+      "size": 576,
+      "sha256": "482e0e641542c78481ef9d3e31d561788e385a9c4c4b3be4f866ce37889615a8"
+    },
+    {
+      "path": "dataset_b2/train/c069/meta.json",
+      "size": 468,
+      "sha256": "d9b8add0bba0abd9409d5ed21bbabeea2ec314ce8146ae46d479a6a3722c24d7"
+    },
+    {
+      "path": "dataset_b2/train/c069/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "190575c63ef46df8ac81afe8a532e15b4520460bb3256b7b823cd3aabeb1c595"
+    },
+    {
+      "path": "dataset_b2/train/c070/Ifperfmul2.java",
+      "size": 432,
+      "sha256": "3e85dee951bd84fb427ab03886323f8171eba675da35abd44e342e73c16df3ab"
+    },
+    {
+      "path": "dataset_b2/train/c070/Input.cob",
+      "size": 574,
+      "sha256": "e20bf202fc4c68513c2be266859453bd8be0ec3d190e728dd89eb713b9179a14"
+    },
+    {
+      "path": "dataset_b2/train/c070/meta.json",
+      "size": 468,
+      "sha256": "e543223e11cc1a0b7ee6d9f393b240b64a59abf32111c1e244ef31d28bddd9a5"
+    },
+    {
+      "path": "dataset_b2/train/c070/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "2df773aaa4dfcd2ca654e5105ecff025f379dd4fad1c61f7e86135a6fb6b8d12"
+    },
+    {
+      "path": "dataset_b2/train/c071/Ifperfmul3.java",
+      "size": 433,
+      "sha256": "e46410e8a553ccf9f6971eba27ef4bfc08d226e965d0a4c148d04e321ca33076"
+    },
+    {
+      "path": "dataset_b2/train/c071/Input.cob",
+      "size": 575,
+      "sha256": "69eecf7e96a93bd0a627dcf6abee92da3f974baf5b2e0602e76ca2d8cabff96a"
+    },
+    {
+      "path": "dataset_b2/train/c071/meta.json",
+      "size": 468,
+      "sha256": "b4bf974282e5517a25e741a9e6c8102f64274efb30679da40f37b981f5a881c1"
+    },
+    {
+      "path": "dataset_b2/train/c071/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "5aca90b0d4d980bdc1c4bcaf5e8c17391d65225a778e81ec88bb2db54d9fd582"
+    },
+    {
+      "path": "dataset_b2/train/c072/Ifperfmul4.java",
+      "size": 433,
+      "sha256": "9fb5dd2a5da9125084265f32267e8d32984363314bd1b3ed8c6da8e1da6cebe3"
+    },
+    {
+      "path": "dataset_b2/train/c072/Input.cob",
+      "size": 575,
+      "sha256": "90e261d479f03ea99d685697bc902a4893969f8a5db41fb322b80457d6737d9a"
+    },
+    {
+      "path": "dataset_b2/train/c072/meta.json",
+      "size": 468,
+      "sha256": "c33c0a90af10b5403c4aa00d4711b3b7089800fb6050988c034f0074ba60c7a5"
+    },
+    {
+      "path": "dataset_b2/train/c072/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "847b901ca1aa332cd41c3a18a05e7d3ed0889101e72c929b38455ec795110bb4"
+    },
+    {
+      "path": "dataset_b2/train/c075/Input.cob",
+      "size": 655,
+      "sha256": "11314452038faaebe37e469a4b9ca84f1466c7f825537735b8869597739546d3"
+    },
+    {
+      "path": "dataset_b2/train/c075/Occifsch3.java",
+      "size": 407,
+      "sha256": "c86fe039e69ee6a75543a779e8c8796168c0075ee1a25e4f826ce67ca25795c1"
+    },
+    {
+      "path": "dataset_b2/train/c075/meta.json",
+      "size": 468,
+      "sha256": "e97ead484175be70a3675af92794f47bd114dc2fef24e1fb53c077ac34e2ebe0"
+    },
+    {
+      "path": "dataset_b2/train/c075/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "d08c5f95ebb8581ee4e5c0a2ee534d5a10d3c8e7f3a18d961adf902602bbd8a3"
+    },
+    {
+      "path": "dataset_b2/train/c076/Input.cob",
+      "size": 655,
+      "sha256": "74f6c825d8631b063a1074fe61d1f3dd4edea251135054f6615b8d5b4638f530"
+    },
+    {
+      "path": "dataset_b2/train/c076/Occifsch4.java",
+      "size": 407,
+      "sha256": "0d85f398778399a180340664a35b238674ba6ce622f9c59b640fc06ea4fb0f1b"
+    },
+    {
+      "path": "dataset_b2/train/c076/meta.json",
+      "size": 468,
+      "sha256": "02a4a1d9abde42113ef2b26bfd09f9d823427a7a1289bceb8b44f38ad4bd8fca"
+    },
+    {
+      "path": "dataset_b2/train/c076/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe"
+    },
+    {
+      "path": "dataset_b2/train/c083/Input.cob",
+      "size": 454,
+      "sha256": "a2c242d03ced54b8923ba3a617c9760855da236f62f79734ce170af4ccc3bfb5"
+    },
+    {
+      "path": "dataset_b2/train/c083/Longdep3.java",
+      "size": 216,
+      "sha256": "11820955b1de09e89a72e4d0d2e6746982aa48f65f9445fd692d91d315a94787"
+    },
+    {
+      "path": "dataset_b2/train/c083/meta.json",
+      "size": 471,
+      "sha256": "3137b629ad5e3ed3fc814ec56b5a5ba1e1bdb7a870c9b5a5768c3b3ffabad126"
+    },
+    {
+      "path": "dataset_b2/train/c083/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b2/train/c084/Input.cob",
+      "size": 460,
+      "sha256": "99f31ae8d27f36d6c55b76e3e7eeef036d272e298d29f31a5f13b4cc210c311d"
+    },
+    {
+      "path": "dataset_b2/train/c084/Longdep4.java",
+      "size": 222,
+      "sha256": "59654603982dd7cdc0298cb86fc95277d25222dce8217e512cc570a96973d735"
+    },
+    {
+      "path": "dataset_b2/train/c084/meta.json",
+      "size": 471,
+      "sha256": "925ed6591061441e1498222b6c55d2761a98f52fe543fe9efd7926d9973d9125"
+    },
+    {
+      "path": "dataset_b2/train/c084/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b2/train/c085/Input.cob",
+      "size": 452,
+      "sha256": "d9ff692883a4dfe39cb18141978add47ebd8766c82a9015869daf53640353809"
+    },
+    {
+      "path": "dataset_b2/train/c085/Longdep5.java",
+      "size": 214,
+      "sha256": "f3a7e963d2329622cb0ab03da0bb7a59ecc17c17c85b2ddd34e71c1343f137c1"
+    },
+    {
+      "path": "dataset_b2/train/c085/meta.json",
+      "size": 471,
+      "sha256": "dcdcbb08c4d62c9ae4e9f8590c5969f329cc84a036432d195c298a0fbdd3ce15"
+    },
+    {
+      "path": "dataset_b2/train/c085/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b2/train/c088/Input.cob",
+      "size": 454,
+      "sha256": "57c92ca567f42525600c8878bf59ff4d101712ebeb57bc8a72110dbdbbce3f07"
+    },
+    {
+      "path": "dataset_b2/train/c088/Longdep8.java",
+      "size": 216,
+      "sha256": "66078f941a1e25035766c930956d57f3417e3a0c7de53f331e34250d579773ab"
+    },
+    {
+      "path": "dataset_b2/train/c088/meta.json",
+      "size": 471,
+      "sha256": "5c2e0afac68054cf5a09e5f7cd3db99af48f17a113df836b51e98a7ffe0d7a40"
+    },
+    {
+      "path": "dataset_b2/train/c088/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b2/train/c089/Input.cob",
+      "size": 460,
+      "sha256": "e8e641337563e5f1b1584363b837e79b069a20fc8a26cd527a261314620d53d4"
+    },
+    {
+      "path": "dataset_b2/train/c089/Longdep9.java",
+      "size": 222,
+      "sha256": "5350a476d9be1334281103b791f986738efcd93c11e928908cdaa17e7c64cf28"
+    },
+    {
+      "path": "dataset_b2/train/c089/meta.json",
+      "size": 471,
+      "sha256": "8ed3a7bdb8c920197467812260a21d1d530125d18456192f24ba0005f7d7debb"
+    },
+    {
+      "path": "dataset_b2/train/c089/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b2/train/c090/Input.cob",
+      "size": 455,
+      "sha256": "b755464d4685d1112f8b95e4633914a46d71d13dc758db7b4aa7ef521bd6eb7b"
+    },
+    {
+      "path": "dataset_b2/train/c090/Longdep10.java",
+      "size": 215,
+      "sha256": "2620cc1fd8e994b940a984372076c1f82f8b3ac40fcf825649a6286c3e792ff1"
+    },
+    {
+      "path": "dataset_b2/train/c090/meta.json",
+      "size": 472,
+      "sha256": "ef1ee2a14ed5e01145a16bb6fea73a89f23cf1eebe3d8d5f973676dddc5c3da8"
+    },
+    {
+      "path": "dataset_b2/train/c090/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b2/train/c093/Input.cob",
+      "size": 596,
+      "sha256": "2db3943479db936db3dd20cdb20579d81c30252846976378f3d5d77ac948ca94"
+    },
+    {
+      "path": "dataset_b2/train/c093/Longdep13.java",
+      "size": 217,
+      "sha256": "209d6b7fbe034d511928f5963a010b2556cadd7cf39b39721a8fc0a7e984fcd4"
+    },
+    {
+      "path": "dataset_b2/train/c093/meta.json",
+      "size": 474,
+      "sha256": "25d21afac0f8115ebf98324ce6b72b8e64881a0b65d4fe01a8509f839db33a07"
+    },
+    {
+      "path": "dataset_b2/train/c093/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b2/train/c094/Input.cob",
+      "size": 602,
+      "sha256": "004047f90c508f59b401d5a41696370e56357d23a3e108689e4a202b24b40722"
+    },
+    {
+      "path": "dataset_b2/train/c094/Longdep14.java",
+      "size": 223,
+      "sha256": "3463547473b14410b144ecae3232892c136f4f800a977c0d154ecb267686b559"
+    },
+    {
+      "path": "dataset_b2/train/c094/meta.json",
+      "size": 474,
+      "sha256": "cec858fbf55d47ae7cab63aed5a604e77733d8e215b32190ea9310be89b36f4c"
+    },
+    {
+      "path": "dataset_b2/train/c094/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b2/train/c095/Input.cob",
+      "size": 594,
+      "sha256": "f4bef95483021070b6477c9152a48a5d5ef61045d31dba59b47b797c41097ce4"
+    },
+    {
+      "path": "dataset_b2/train/c095/Longdep15.java",
+      "size": 215,
+      "sha256": "d023a958856a32735b8821e6a26474750ebc27df61c51b6bbe8095918a8b0998"
+    },
+    {
+      "path": "dataset_b2/train/c095/meta.json",
+      "size": 474,
+      "sha256": "4bad19947475ece0503e34ef8a6f7283a47330159f196f46b56710e28b7fac90"
+    },
+    {
+      "path": "dataset_b2/train/c095/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b2/train/c098/Input.cob",
+      "size": 869,
+      "sha256": "0926a61998acc33f8827c927849d7380c4f073a65629843179c9c9880c2b53af"
+    },
+    {
+      "path": "dataset_b2/train/c098/Longdep18.java",
+      "size": 217,
+      "sha256": "d2272d906a10823df1e5ab7bfc3d9a14851f48c85f0db27c9de9a90e2a2e25dc"
+    },
+    {
+      "path": "dataset_b2/train/c098/meta.json",
+      "size": 474,
+      "sha256": "d636d893be10fb98436a6c7f2beadf34112b79b728892df1df7b76e16ec40c10"
+    },
+    {
+      "path": "dataset_b2/train/c098/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b2/train/c099/Input.cob",
+      "size": 875,
+      "sha256": "85d57d0a2a76ace3e557afc8819622d13acce1352a245fdc4250902923bcbdf7"
+    },
+    {
+      "path": "dataset_b2/train/c099/Longdep19.java",
+      "size": 223,
+      "sha256": "04396e3480ae8a66f93264e06706beec40c9df6446e1af1c00393cc86004b4ee"
+    },
+    {
+      "path": "dataset_b2/train/c099/meta.json",
+      "size": 474,
+      "sha256": "fce2a8f7b8d5d4a15933745353674030499095bdd75e218113bea5a00b349c8a"
+    },
+    {
+      "path": "dataset_b2/train/c099/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b2/train/c100/Input.cob",
+      "size": 867,
+      "sha256": "ff0e5172a132e05d4d925f4d6b273b87331ee6a52ada4c5c608df30913834a40"
+    },
+    {
+      "path": "dataset_b2/train/c100/Longdep20.java",
+      "size": 215,
+      "sha256": "17e37c817a89be0b08b14f30b2c94aa9abe457f08bc25ca325f4b092212a1836"
+    },
+    {
+      "path": "dataset_b2/train/c100/meta.json",
+      "size": 474,
+      "sha256": "a883295b684f90361e9c9609d6d6232c267379926d52bcc2d3d31d0aa24747e4"
+    },
+    {
+      "path": "dataset_b2/train/c100/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b2/validation/c073/Input.cob",
+      "size": 656,
+      "sha256": "1781360e4df6aa67f2b1f9850215d9aa68c31d79ba67d82cf9e7ac6a85c170a3"
+    },
+    {
+      "path": "dataset_b2/validation/c073/Occifsch1.java",
+      "size": 408,
+      "sha256": "5d6214d3a5ecf92af8a1c47c681d92aa1154fb7538ab347bac79a0acad617611"
+    },
+    {
+      "path": "dataset_b2/validation/c073/meta.json",
+      "size": 473,
+      "sha256": "6e19115971f96fb1bb484e4e2187189b0a4179111c26155edf4a4daedb56fb4a"
+    },
+    {
+      "path": "dataset_b2/validation/c073/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "d08c5f95ebb8581ee4e5c0a2ee534d5a10d3c8e7f3a18d961adf902602bbd8a3"
+    },
+    {
+      "path": "dataset_b2/validation/c074/Input.cob",
+      "size": 652,
+      "sha256": "b0c64ce4ed9ff0d48d22a2ecf99a77688db74fb590c8204b453954e75f854edf"
+    },
+    {
+      "path": "dataset_b2/validation/c074/Occifsch2.java",
+      "size": 404,
+      "sha256": "ec03f04c5924dd535cfb7646f6f04c51e0ee392a5fb9952b0f0268f8ced5799a"
+    },
+    {
+      "path": "dataset_b2/validation/c074/meta.json",
+      "size": 473,
+      "sha256": "8f196884d04c95229c2b638f1fff72df71a6326deaf5643f2e80cbf71d616761"
+    },
+    {
+      "path": "dataset_b2/validation/c074/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe"
+    },
+    {
+      "path": "dataset_b2/validation/c077/Input.cob",
+      "size": 651,
+      "sha256": "0d95561d8599badcd5576d9e9d78e235d1d7b1af6cd806afac0dbf69cd978e63"
+    },
+    {
+      "path": "dataset_b2/validation/c077/L88Eval1.java",
+      "size": 569,
+      "sha256": "2d530f81cfc77e234bff4a279631309dde747680aebffe2f38eb3e45665d7b84"
+    },
+    {
+      "path": "dataset_b2/validation/c077/meta.json",
+      "size": 463,
+      "sha256": "f639b6e24e5512cc379a2d43f3514f1491af3656069e000556cfcc5b2aff07e0"
+    },
+    {
+      "path": "dataset_b2/validation/c077/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "3afe96c2029e3cde179fd0de64fca61b21aca64eea36103d7798d2e17bea33c3"
+    },
+    {
+      "path": "dataset_b2/validation/c078/Input.cob",
+      "size": 651,
+      "sha256": "3ec9700722f6cbc117cc366b589cdf90b178fcae8a4ff588ef657699f3c32c3d"
+    },
+    {
+      "path": "dataset_b2/validation/c078/L88Eval2.java",
+      "size": 569,
+      "sha256": "46b383f673e1efa38e08dd754fe488a7377ab16fab9a0b07289af4b452c3ae8f"
+    },
+    {
+      "path": "dataset_b2/validation/c078/meta.json",
+      "size": 463,
+      "sha256": "73b75d28a21197579c35aa8f02b61194f57f0a3b24611c68a5634b1aa8497320"
+    },
+    {
+      "path": "dataset_b2/validation/c078/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "c66d92318cf771b8168a5014f2e8f125d23fe4b9df82bfa1e634ef98db19008e"
+    },
+    {
+      "path": "dataset_b2/validation/c079/Input.cob",
+      "size": 651,
+      "sha256": "e45974b2d87f62dc4bd38afeb1662af3a793378813c3c9a5ecd56025b75944c3"
+    },
+    {
+      "path": "dataset_b2/validation/c079/L88Eval3.java",
+      "size": 569,
+      "sha256": "3f11178e7de7eecb87d0c4c24001e76714429b4bffbc3640e6592b1fa2f7641b"
+    },
+    {
+      "path": "dataset_b2/validation/c079/meta.json",
+      "size": 463,
+      "sha256": "d8c25e32c79429ceb41de1005db15b70b08f2ca3f1b7d4c6b797c6cf4daa6b29"
+    },
+    {
+      "path": "dataset_b2/validation/c079/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "1aa91fb6857de0ba877063283e1f511e1a1ffd52d594daec20df71467ced154b"
+    },
+    {
+      "path": "dataset_b2/validation/c080/Input.cob",
+      "size": 651,
+      "sha256": "4b80e1ad048d9268b47f7c88c28d4ea634b5549dc725457e984b8b060f10cf04"
+    },
+    {
+      "path": "dataset_b2/validation/c080/L88Eval4.java",
+      "size": 569,
+      "sha256": "ca9c0b7f9278ce02a9236db64f072cbb21e018d482de59049da268cded51a19d"
+    },
+    {
+      "path": "dataset_b2/validation/c080/meta.json",
+      "size": 463,
+      "sha256": "6be842c1e93d3b86037c3ff1a6607ce73546e4948d95e1e45fb72bc5d361ae6c"
+    },
+    {
+      "path": "dataset_b2/validation/c080/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "b547dd0e1f8bb6eb2983b6396199c39b3b563c424e89ecaf75673b9a94d7b336"
+    },
+    {
+      "path": "dataset_b2/validation/c082/Input.cob",
+      "size": 454,
+      "sha256": "6e445c82a97ae67ad20ee71827268024b945d1b8c5c90649c331f9f32d1d7475"
+    },
+    {
+      "path": "dataset_b2/validation/c082/Longdep2.java",
+      "size": 216,
+      "sha256": "cc94c9b2a3fd93d49349dc86d85ed41b685184eff4712ee97d69f8246c17a440"
+    },
+    {
+      "path": "dataset_b2/validation/c082/meta.json",
+      "size": 476,
+      "sha256": "4e6d33d1e9a668a29a22db2d20257910d2996ca71a151f162b93a00b0e3f49df"
+    },
+    {
+      "path": "dataset_b2/validation/c082/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b2/validation/c087/Input.cob",
+      "size": 454,
+      "sha256": "d019c1e9a6151929fb6a17d999240ccc02fd072e6643c7b0ee69ffbb37a5c032"
+    },
+    {
+      "path": "dataset_b2/validation/c087/Longdep7.java",
+      "size": 216,
+      "sha256": "727664b649f13adffe6401ccb6809a9fd820b051100702133e289dd3b7cdb789"
+    },
+    {
+      "path": "dataset_b2/validation/c087/meta.json",
+      "size": 476,
+      "sha256": "b500c50f991b89551bcee213d594f8bf0c2d21316acb04ebf562d26d934efe6f"
+    },
+    {
+      "path": "dataset_b2/validation/c087/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b2/validation/c092/Input.cob",
+      "size": 596,
+      "sha256": "de0b8ed814090b35daf01adad6ec27e2411eaab2008b95133455ec145a7f68a6"
+    },
+    {
+      "path": "dataset_b2/validation/c092/Longdep12.java",
+      "size": 217,
+      "sha256": "ab72b12dbf693b99dce09e44a894ae01237f1e99ab4d70ccb2c17a7aa72918d9"
+    },
+    {
+      "path": "dataset_b2/validation/c092/meta.json",
+      "size": 479,
+      "sha256": "77f92f8c4b3a2a2cf7459524c0bc9042c567f7fa247b9df79b8bdb4473dcf5f9"
+    },
+    {
+      "path": "dataset_b2/validation/c092/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b2/validation/c097/Input.cob",
+      "size": 869,
+      "sha256": "7ba96c1bc238b22af86f8dab02c3085f78d4b8aa4d6654e1a89df4c7373164ae"
+    },
+    {
+      "path": "dataset_b2/validation/c097/Longdep17.java",
+      "size": 217,
+      "sha256": "21ed62b3f780015324e162e979dda13e777664afefa9c944eb41dabc1d80b9a2"
+    },
+    {
+      "path": "dataset_b2/validation/c097/meta.json",
+      "size": 479,
+      "sha256": "d05440cb43933f8afafae7ca359dbac0faf4ce0c1edced66a02b13d2d7a05025"
+    },
+    {
+      "path": "dataset_b2/validation/c097/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    }
+  ],
+  "dataset_b3_ir": [
+    {
+      "path": "dataset_b3_ir/test/c034/metadata.json",
+      "size": 573,
+      "sha256": "e7103359420fff367501044c34a92b89505ef547dd0a4e5c1b708a595bd57a3b"
+    },
+    {
+      "path": "dataset_b3_ir/test/c034/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "4ba4f1b02c353fd3221d28feb3abd48a3f95d14b8bb65ae803da9f2f536157c2"
+    },
+    {
+      "path": "dataset_b3_ir/test/c034/reference.cmir",
+      "size": 428,
+      "sha256": "db7b3e74ac05c92a6ca4f0db12b58ce4b9fed1c153b6dfa63c8b7c32d458381d"
+    },
+    {
+      "path": "dataset_b3_ir/test/c034/source.cob",
+      "size": 595,
+      "sha256": "1eb43fa29913a53de6ad9b0bead7200c4540a95ab61dc72d8ef48718655c75b2"
+    },
+    {
+      "path": "dataset_b3_ir/test/c035/metadata.json",
+      "size": 566,
+      "sha256": "25b8ea2c7e0107ab72eea50075e28760314b6e6fd8a43848aa549ade2ba59797"
+    },
+    {
+      "path": "dataset_b3_ir/test/c035/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ca8fb8f74ac4b85293486a874915a0c4f5f1fd893d1dcd1875b05e626d4379fb"
+    },
+    {
+      "path": "dataset_b3_ir/test/c035/reference.cmir",
+      "size": 318,
+      "sha256": "c428eebc636ec62f483768515c5282b69759c339fe02a113d973536e84072c1a"
+    },
+    {
+      "path": "dataset_b3_ir/test/c035/source.cob",
+      "size": 446,
+      "sha256": "5f8a332400c6b6fd824aef04e78d1815cfab9eaa7378527709b4752687b9fc1d"
+    },
+    {
+      "path": "dataset_b3_ir/test/c036/metadata.json",
+      "size": 566,
+      "sha256": "e787a2433ede98edb80192671ad323fcc8f5afc09ec91d2726f26b4c5b8e4f8c"
+    },
+    {
+      "path": "dataset_b3_ir/test/c036/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "09a9a4be555b0db66f0fe6bf3433c321c862c208f9935e2e839d5ca73b2c6dd0"
+    },
+    {
+      "path": "dataset_b3_ir/test/c036/reference.cmir",
+      "size": 317,
+      "sha256": "58cfafd8fb264420508e38a46f65ea1b01effea4276df4b3fb19f9a77545c89e"
+    },
+    {
+      "path": "dataset_b3_ir/test/c036/source.cob",
+      "size": 445,
+      "sha256": "ea4678e8d4461c1b5a481938c83c47d2d37004bad1496bd291c0d211fab3f015"
+    },
+    {
+      "path": "dataset_b3_ir/test/c037/metadata.json",
+      "size": 566,
+      "sha256": "3413b8378983e3fed8aef3b4522963c727cffca33e7ded292abf007d24e80c7e"
+    },
+    {
+      "path": "dataset_b3_ir/test/c037/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ca8fb8f74ac4b85293486a874915a0c4f5f1fd893d1dcd1875b05e626d4379fb"
+    },
+    {
+      "path": "dataset_b3_ir/test/c037/reference.cmir",
+      "size": 318,
+      "sha256": "eda3066e4fdbcdafed82a09b3803b3887936c7ca9d41ebf551de196388f7010e"
+    },
+    {
+      "path": "dataset_b3_ir/test/c037/source.cob",
+      "size": 446,
+      "sha256": "839a5c2540f67ecbcb12656daff7d90a2a2d8a64c344833323e3005e7dfbc498"
+    },
+    {
+      "path": "dataset_b3_ir/test/c038/metadata.json",
+      "size": 566,
+      "sha256": "68436f7adc3f1493233948a789e27afdc9055e15bafdd05d6de08399d7ca7d68"
+    },
+    {
+      "path": "dataset_b3_ir/test/c038/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "e621b00e04e35902627e74db08413fec5e307d459866a67a3a0b1a6fcaed05fd"
+    },
+    {
+      "path": "dataset_b3_ir/test/c038/reference.cmir",
+      "size": 316,
+      "sha256": "64e075d8ad57a41adf163550411925af1dc9142a3145d6ca048f6932940cde03"
+    },
+    {
+      "path": "dataset_b3_ir/test/c038/source.cob",
+      "size": 444,
+      "sha256": "524721389f4c1e10de91f537b910811a0ee0fa8743024fd28f5decb9668165fb"
+    },
+    {
+      "path": "dataset_b3_ir/test/c039/metadata.json",
+      "size": 566,
+      "sha256": "b70f221d01c2be82662d2b40c7ac6eb76079e7ba5b780221f5271d1f92b8f296"
+    },
+    {
+      "path": "dataset_b3_ir/test/c039/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "e2d5f681ecd372075c04cc82d947c534fdc42a61547afb40a0aa639189e4a08d"
+    },
+    {
+      "path": "dataset_b3_ir/test/c039/reference.cmir",
+      "size": 318,
+      "sha256": "4c00a0e24971cca234aec5afcfbc76c61b1f61e154a606a1dda78226f6f68891"
+    },
+    {
+      "path": "dataset_b3_ir/test/c039/source.cob",
+      "size": 446,
+      "sha256": "eb73b1f3a035dba8ced679c891af74b89d945c22bfebeffbc13c0dedb12a454f"
+    },
+    {
+      "path": "dataset_b3_ir/test/c081/metadata.json",
+      "size": 584,
+      "sha256": "c42dcf88ebb196be4abaf2074993a7efee8038eeb79619b5dfd2dfd0d58225ca"
+    },
+    {
+      "path": "dataset_b3_ir/test/c081/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/test/c081/reference.cmir",
+      "size": 355,
+      "sha256": "aefa8c0f93d706bca52b5cc6ce357e747ded59bc6b9f52d070954f9bbd9fe86c"
+    },
+    {
+      "path": "dataset_b3_ir/test/c081/source.cob",
+      "size": 456,
+      "sha256": "91e4e745f6274d679c18d5021eb22ad9190264e85a104028c4b8479c0d977139"
+    },
+    {
+      "path": "dataset_b3_ir/test/c086/metadata.json",
+      "size": 584,
+      "sha256": "db4e6fb1288265cc7a90ff359b7208e01b84089b76793107cf728022133afdff"
+    },
+    {
+      "path": "dataset_b3_ir/test/c086/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/test/c086/reference.cmir",
+      "size": 355,
+      "sha256": "f4d7b567f19cb8495da1c65dc5a33230bfe6f089d633504e3448cfd47fe6fcb4"
+    },
+    {
+      "path": "dataset_b3_ir/test/c086/source.cob",
+      "size": 456,
+      "sha256": "35b70bcecd372cdaa332971fbdbb2b9a91c1ca3218bcb009f382ffbd0d258662"
+    },
+    {
+      "path": "dataset_b3_ir/test/c091/metadata.json",
+      "size": 587,
+      "sha256": "44275a1e9ea3816893c36bd51ebcbc818edadf802b2a95e7aaae5b320ebf0f6e"
+    },
+    {
+      "path": "dataset_b3_ir/test/c091/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/test/c091/reference.cmir",
+      "size": 491,
+      "sha256": "7ab89cdb38e08d5241d6c62d099736c9200c31797df97aed11282fe9a831663a"
+    },
+    {
+      "path": "dataset_b3_ir/test/c091/source.cob",
+      "size": 598,
+      "sha256": "44e1cddf5ecc468cf872fb7c53312a2b29f045e7126b99ad5edf99a4202683b6"
+    },
+    {
+      "path": "dataset_b3_ir/test/c096/metadata.json",
+      "size": 587,
+      "sha256": "d543ea2c0afb6f1164694e0e04224ca1e92061f06160027598686b5d20541e52"
+    },
+    {
+      "path": "dataset_b3_ir/test/c096/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/test/c096/reference.cmir",
+      "size": 749,
+      "sha256": "7b20b033ac08eb36586c7ee5d66bf9f6ec5dfdbfecfb18e3367b280174da0bf9"
+    },
+    {
+      "path": "dataset_b3_ir/test/c096/source.cob",
+      "size": 871,
+      "sha256": "828e444281aa684c8833e45ff16bff39c8932199df5d7b1e69411f6f9232c72c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c001/metadata.json",
+      "size": 560,
+      "sha256": "e914b647fa287e190ee62269fdbaa2f96b84fcd4c619580620d4fd0373a884a5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c001/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c001/reference.cmir",
+      "size": 131,
+      "sha256": "bb379c0b326a9fecdddabc398a62f0750bc9d134080ccf343199a2a15df45b18"
+    },
+    {
+      "path": "dataset_b3_ir/train/c001/source.cob",
+      "size": 247,
+      "sha256": "be8afbff372f229aea4b4efdda76cd35a5ede10869be48f271c48aa6feb59c62"
+    },
+    {
+      "path": "dataset_b3_ir/train/c002/metadata.json",
+      "size": 560,
+      "sha256": "aa036e6d7fe1e4349c952040002909c5e51d8cfc5b560ae8effcaa38c784d37e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c002/oracle_stdout.bin",
+      "size": 11,
+      "sha256": "88009858ee87db9afd10ca26630d53c230fa2b2a072bb62efe29690ad17fbed6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c002/reference.cmir",
+      "size": 130,
+      "sha256": "5bee351762c1a44d9ea64ad0aacc88a6436e8927ef9f3aa2eec1309c03a35473"
+    },
+    {
+      "path": "dataset_b3_ir/train/c002/source.cob",
+      "size": 255,
+      "sha256": "b9b13f22a00d5e26fa0e7fb1699458d0267779db9a08afbfa47f6bcac66d8cc9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c003/metadata.json",
+      "size": 561,
+      "sha256": "421c6cd96dc1ed33a2ea80f0f8e990c967b41a0d057fbd433a9743af6dcc88b7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c003/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "edef05f1bf394caa63fc60d0d83bf9f6d1a265fc68aee6e59d13eb2e40ffc49f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c003/reference.cmir",
+      "size": 198,
+      "sha256": "47948fe2a0391e63dc33101252f35fc81b10e06725649af29caabef25ffd3dc9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c003/source.cob",
+      "size": 321,
+      "sha256": "3303151ec6af67b3b30f0d3b214966e09dfc9536d3dc31846686f7a5f7d81302"
+    },
+    {
+      "path": "dataset_b3_ir/train/c004/metadata.json",
+      "size": 558,
+      "sha256": "f5f0280dc9734223cf3728285439beed1b07bef3028d740a54d1631a417a933f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c004/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "b81e412fac3a2db8fb2aed1107abbf3e856d270fb705703be7a2820a7b2f9da1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c004/reference.cmir",
+      "size": 180,
+      "sha256": "888ae939949f7e3a90fdb9a6d14f505895f275a37a12a5eee6a090e9d26118d8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c004/source.cob",
+      "size": 285,
+      "sha256": "9be397a4c5ad7a7f27553e59a9b79882158b672b55c9268a887a721380795dce"
+    },
+    {
+      "path": "dataset_b3_ir/train/c005/metadata.json",
+      "size": 558,
+      "sha256": "57e95b583bfa26ce91a9e422cb97754261ae83cd21200641cc2a391ee2559274"
+    },
+    {
+      "path": "dataset_b3_ir/train/c005/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "5d30aa384482dc488a01694bb35ebd0633dc870c193d1a2e7911ac2c303cc34f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c005/reference.cmir",
+      "size": 232,
+      "sha256": "ab6e8fb8c6288c9bd916c0415a9cf8695ad6eddaab1da195090b0ac0ad1525cb"
+    },
+    {
+      "path": "dataset_b3_ir/train/c005/source.cob",
+      "size": 318,
+      "sha256": "f6cef5125fd057aba6c6c69e632c17494b8debb62e9590d845114bc436974ea5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c006/metadata.json",
+      "size": 558,
+      "sha256": "1c4a14c042868a6fdfcd360bcc929eff9fc8546f20c84a752b2eaf2fd38e4c9f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c006/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62"
+    },
+    {
+      "path": "dataset_b3_ir/train/c006/reference.cmir",
+      "size": 290,
+      "sha256": "32e79d24ad61fe10f68985d1936b90e3ed6ab4a70491cedd51726257d6d415ba"
+    },
+    {
+      "path": "dataset_b3_ir/train/c006/source.cob",
+      "size": 356,
+      "sha256": "f357d73eb3be3ff65d612ac3982411e746f6de5a328b4419bd9818c62f0f6a48"
+    },
+    {
+      "path": "dataset_b3_ir/train/c007/metadata.json",
+      "size": 563,
+      "sha256": "d5330a4f08f658dc55c41189a1c40c50b46150160287df62f136f9a0d341db8e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c007/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "3a6cf28925f3f575af4bde43b10a2a1899ebd20a76d28eb477cd67c23b58883e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c007/reference.cmir",
+      "size": 187,
+      "sha256": "f88d07d72b62b72162fdee78158cf3649b47a94adf815a35e225717ebe45c80e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c007/source.cob",
+      "size": 292,
+      "sha256": "27548d57e367e087ed4f922295f38cd54a40f37b8002d64ac4570619df94f220"
+    },
+    {
+      "path": "dataset_b3_ir/train/c008/metadata.json",
+      "size": 563,
+      "sha256": "cc2c6f50157c410c8b5a4d40a7f788a716eff52edd54eb62779f5f0d49112d97"
+    },
+    {
+      "path": "dataset_b3_ir/train/c008/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "d97db31de5cd1cfcc6452f934a6e43011fda60085dc726c13ad700c984e63fe9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c008/reference.cmir",
+      "size": 232,
+      "sha256": "e07e2943a38fb5cca630454a01d96028fd50df1b15099e897794037df0a404f3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c008/source.cob",
+      "size": 328,
+      "sha256": "c11b9d8e35257989a1f055e2dfe59c3e5ceaf438e86c109be17ca73d104b2af6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c009/metadata.json",
+      "size": 563,
+      "sha256": "d035d5f43a71f9b1e5dc83a28c927138565064231865dd7bb16b620fcb3da965"
+    },
+    {
+      "path": "dataset_b3_ir/train/c009/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "3f68b950ff26632c1c5671673bbfa9983011683dc74bed6240f5c932a855432c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c009/reference.cmir",
+      "size": 226,
+      "sha256": "500ae9ff2e51a8d68d687bcbc72587729cc08fdbde1b579f25e6fc473b037921"
+    },
+    {
+      "path": "dataset_b3_ir/train/c009/source.cob",
+      "size": 331,
+      "sha256": "df2794cc15c08f4a62354ff1bbb3c103f4721d116a5c78d40a1e2076023731c9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c010/metadata.json",
+      "size": 563,
+      "sha256": "8f8f3e92bfc9ed5345999e4b7b36c467a4da485aef6c87285c798ce366b40c9d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c010/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "896c8fbbb2c1b0cca504656e5288bc8250dbf424bdec16ebd35aeb3f95c3c39a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c010/reference.cmir",
+      "size": 182,
+      "sha256": "05efbef0bcef1c5e7ddc9c341cbd7bf41b873e7dd007339bbeff20b38a409377"
+    },
+    {
+      "path": "dataset_b3_ir/train/c010/source.cob",
+      "size": 287,
+      "sha256": "d98feddb648f6f4a6f9b915273d9ec876ddf21fb7b54c72dbffc91abcc374999"
+    },
+    {
+      "path": "dataset_b3_ir/train/c011/metadata.json",
+      "size": 563,
+      "sha256": "b1e5b133a8ea9fec2e5bcf0f8a425154247bd7959f3d4130848c7300ff8ab99d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c011/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "58d8da165d246ac3ef5a9cafc4f13a5d58d17189b5d3f9fda6c3b8d97fc82b15"
+    },
+    {
+      "path": "dataset_b3_ir/train/c011/reference.cmir",
+      "size": 230,
+      "sha256": "f5759e9a137d5b41481869b1fbf3a8d7e6613b55bc3a76875e316bc4734538fe"
+    },
+    {
+      "path": "dataset_b3_ir/train/c011/source.cob",
+      "size": 324,
+      "sha256": "6dac9de21cfb8c3d7793cf4d4691c960a7eb2ac789d8db5e371e915db4dace27"
+    },
+    {
+      "path": "dataset_b3_ir/train/c012/metadata.json",
+      "size": 563,
+      "sha256": "4ec48a83c2d0bb117a1f74067dbc4d8a101f77c456d99c980e517f585a19a464"
+    },
+    {
+      "path": "dataset_b3_ir/train/c012/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "f5cc025d32c6808a63e9099388ea45e55723d271c9bb01dc73d3c78cb19de7bc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c012/reference.cmir",
+      "size": 253,
+      "sha256": "4b5b484c51a83b041554c8433e9ac760b5c638f9332feb1c4ba154c5b54948bb"
+    },
+    {
+      "path": "dataset_b3_ir/train/c012/source.cob",
+      "size": 347,
+      "sha256": "e2ffa77ab4e9f6ad9fadf7814bee4831509202f5005baa7c4658d53500e18157"
+    },
+    {
+      "path": "dataset_b3_ir/train/c013/metadata.json",
+      "size": 561,
+      "sha256": "c2ad38f0b6f4f1f2114df00de5192d6c7b8c2e008c1abefe4d3fba37798108c0"
+    },
+    {
+      "path": "dataset_b3_ir/train/c013/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "f62c45f96693d062e4587e18a9d9600176641affc741005a5f300284a2c3c7fa"
+    },
+    {
+      "path": "dataset_b3_ir/train/c013/reference.cmir",
+      "size": 182,
+      "sha256": "f9277757a5887e32d169c6dfc7f82b8ec96a638645e4ed09ba987e8c22097ab6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c013/source.cob",
+      "size": 289,
+      "sha256": "100229441026a223d0017603b97ae9bfa6f9a979f7b8c3cacefaa1383b2aa78a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c014/metadata.json",
+      "size": 561,
+      "sha256": "829769c54ad3574f7c479a53891489f9b6087894385c64ce64e929b452466c8f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c014/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "eb590993ead017129ddc183560412bd0d6c9e44972b86921c37620998b32b841"
+    },
+    {
+      "path": "dataset_b3_ir/train/c014/reference.cmir",
+      "size": 227,
+      "sha256": "820ab3c1294ab3820171ad586ba541b45a5cbb4f384808eb360c8c962f059c32"
+    },
+    {
+      "path": "dataset_b3_ir/train/c014/source.cob",
+      "size": 323,
+      "sha256": "74b9e49bb31624ceb851e0e4a3f64102f32e2be1e4bc8b6fa65f9d905a40bb16"
+    },
+    {
+      "path": "dataset_b3_ir/train/c015/metadata.json",
+      "size": 561,
+      "sha256": "395649cdcd6124b598c7b8f7ae00f310536daed1941a131148c3628568ffc3d6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c015/oracle_stdout.bin",
+      "size": 10,
+      "sha256": "f5455e0555dd92d3f8210b5946eb52caebcfaafa3abb6fffe545160c1bd9543a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c015/reference.cmir",
+      "size": 293,
+      "sha256": "f2650b8fea90e1870ecdc124f39a99d83c5d64ac33e8440f96e1687317630a8d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c015/source.cob",
+      "size": 388,
+      "sha256": "16e29d8e41d417772df090deac8c37d723487fca524d2717fbab5abd786cd8b4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c016/metadata.json",
+      "size": 563,
+      "sha256": "e5c7c550fff565d661fbe89edf2b31b587e334126cddbd98aee844b904af4cc7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c016/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22"
+    },
+    {
+      "path": "dataset_b3_ir/train/c016/reference.cmir",
+      "size": 306,
+      "sha256": "140f86bf34564482f5db28eafb97f07fac34d5be387c90c711a05ef61fdec14f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c016/source.cob",
+      "size": 377,
+      "sha256": "e23a9f246c93c5df6c2af4f811e3933bd0cb243a017aa66c1623527f4534852e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c017/metadata.json",
+      "size": 563,
+      "sha256": "38199be35e90ce6c92a42209fd1e777431b45db4f958053e88908ea338f15682"
+    },
+    {
+      "path": "dataset_b3_ir/train/c017/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "fa45286b5f4ae658f4711ad365c0c8bf72c4dfb48b1d9a519e664708587ee519"
+    },
+    {
+      "path": "dataset_b3_ir/train/c017/reference.cmir",
+      "size": 305,
+      "sha256": "66315c3ad10c563324a10fd87f906690db5451a8d8218374cb58f69d67af6eee"
+    },
+    {
+      "path": "dataset_b3_ir/train/c017/source.cob",
+      "size": 374,
+      "sha256": "d22e30145a421b0ec4e6f1040222a259b836d9859a00c2b5df4e58a0f224d290"
+    },
+    {
+      "path": "dataset_b3_ir/train/c018/metadata.json",
+      "size": 563,
+      "sha256": "6b05e207c8511a2799d22fbf33405197018907f024dadf7795be2e418fe5a2b7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c018/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "0f4f18deb918a2c85425124509f4979608ac07c68fd4c443d0610891116c8320"
+    },
+    {
+      "path": "dataset_b3_ir/train/c018/reference.cmir",
+      "size": 293,
+      "sha256": "7cdc601f4873445cadc06ccce49be281f36d32a8224abc508a17b1b8bceb93ef"
+    },
+    {
+      "path": "dataset_b3_ir/train/c018/source.cob",
+      "size": 370,
+      "sha256": "71686b1351bc2fa689b084d99d0b672db0e168f08e65c79cd8b7525f3de0bddc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c019/metadata.json",
+      "size": 557,
+      "sha256": "7f51182e26e18358ed7ceee7f4a7e118a41eeeafa45a1e1b51d3a45e1df26df8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c019/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "a512f9f032ef5064ff69b3cb46c47e574e2a92b2b9b1b39dde1ad61ea748019c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c019/reference.cmir",
+      "size": 179,
+      "sha256": "88eeb9fdc21180a79cf9bb1fe4d9deb79cc03eda84dc73f575416a182cb0230b"
+    },
+    {
+      "path": "dataset_b3_ir/train/c019/source.cob",
+      "size": 322,
+      "sha256": "8e57747d9bf01aeaa38579d5590879b25dcf6643b51c948213531eeb6c8353dc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c020/metadata.json",
+      "size": 557,
+      "sha256": "cc8e6003872f736d312c3dda1a740c9804fdbd4e023a2f28d81f2415847a2a3f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c020/oracle_stdout.bin",
+      "size": 10,
+      "sha256": "6c697a2b0bdfcdf361727d415e818153e5f6d786ab0072771c98be42d4a2c6a5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c020/reference.cmir",
+      "size": 178,
+      "sha256": "c49cb59fe65e01f56591a1c78de62136ee0fc58df3d2983b273f680631dec086"
+    },
+    {
+      "path": "dataset_b3_ir/train/c020/source.cob",
+      "size": 323,
+      "sha256": "01935c28b5eaf18d43e25133994dc1a331eea2aebdca36c07eaebc7fe1ea6761"
+    },
+    {
+      "path": "dataset_b3_ir/train/c021/metadata.json",
+      "size": 557,
+      "sha256": "1a98e18ccef0035c1d4f2de81e5fa195ec4833022c93a29ae944d6e8a8e1fe03"
+    },
+    {
+      "path": "dataset_b3_ir/train/c021/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "c1f3824f6a6829a715fa2e8ff67ef25329e5f1a7e40f09f9e84e81dad76ab835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c021/reference.cmir",
+      "size": 155,
+      "sha256": "5ea59f1d7a411d0b399bae64ab8743e561893ded688bf19a7df19f1da4f7739c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c021/source.cob",
+      "size": 278,
+      "sha256": "e10ea749b781e5f8105a8ad8ba70ff53a1fdfb1a7e2e4bb3db7a9d545d7d4ba3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c022/metadata.json",
+      "size": 564,
+      "sha256": "f4323f5ab866477aa905faf5f0c0d94051b84ab228e4740497632b0ad42eab91"
+    },
+    {
+      "path": "dataset_b3_ir/train/c022/oracle_stdout.bin",
+      "size": 18,
+      "sha256": "eb05a1bc8f810698fa11cfb8fd41e5b90d7cd440606baae5b7c99bac6c423cfb"
+    },
+    {
+      "path": "dataset_b3_ir/train/c022/reference.cmir",
+      "size": 314,
+      "sha256": "f05becc169c1fd974680667300198da99fcf988ae150457eaef3a07a4b74287a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c022/source.cob",
+      "size": 507,
+      "sha256": "5f77c271cad59eb8087a6c3bb1d1e1c13747f2d79a5fedf7bd57a5cb8ca8815c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c023/metadata.json",
+      "size": 564,
+      "sha256": "ea812d6628a50bff185f96d72cbc997dce3f90c1dc1655388abf84d4bada1f78"
+    },
+    {
+      "path": "dataset_b3_ir/train/c023/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "db52c4f0d52d7ecd01fba3eb796ed031f14c3f02454d2b4998df1d1bddc1a2ba"
+    },
+    {
+      "path": "dataset_b3_ir/train/c023/reference.cmir",
+      "size": 308,
+      "sha256": "749fe93052724d5846a7a752ab57b54785b3673228e6c6189fe0dcb05efa1ba1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c023/source.cob",
+      "size": 503,
+      "sha256": "65c79745ba74a6e0a5c70a0b8bb5ac9b76a54e8a6a94cf869d0be00cd7e2a197"
+    },
+    {
+      "path": "dataset_b3_ir/train/c024/metadata.json",
+      "size": 565,
+      "sha256": "093d0078f87c4a907d85b380770c5cba4dda5993c4ac256e7a7ffee50bd97e88"
+    },
+    {
+      "path": "dataset_b3_ir/train/c024/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "a0d89cbe67e84a23d7de399463e2e9a6fb702a6c8acaab0dcdf36b32c2656d82"
+    },
+    {
+      "path": "dataset_b3_ir/train/c024/reference.cmir",
+      "size": 239,
+      "sha256": "69c4c02fb71b548539c0676151415f9e3daf1c65c45aa1e84016e20e2d011376"
+    },
+    {
+      "path": "dataset_b3_ir/train/c024/source.cob",
+      "size": 435,
+      "sha256": "04b2586eadbb12685d40550c1184bbf5067181aa9e74729981f2f77034b462c4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c025/metadata.json",
+      "size": 565,
+      "sha256": "e616d5ca3ddb15aa4aee9bd179268d868024428729ce1bbe7bd354c82289f433"
+    },
+    {
+      "path": "dataset_b3_ir/train/c025/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "c0cde77fa8fef97d476c10aad3d2d54fcc2f336140d073651c2dcccf1e379fd6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c025/reference.cmir",
+      "size": 252,
+      "sha256": "aed122dd281f632aa831f250ee2c6d08714c20f701ab08141b933ff2c4301381"
+    },
+    {
+      "path": "dataset_b3_ir/train/c025/source.cob",
+      "size": 441,
+      "sha256": "63c25dd6d7fd38217a75107a946ce0fc86d5bec0e41dcc4467d7967df8a63690"
+    },
+    {
+      "path": "dataset_b3_ir/train/c026/metadata.json",
+      "size": 570,
+      "sha256": "d2ef23cbfc1ca0aefada02d1aa1de19a6c3f77bc06b8c3321e6503eb5e7ffdac"
+    },
+    {
+      "path": "dataset_b3_ir/train/c026/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "11dfe39a2553406754c2995b514053d5bd483433673d2d15f2a7646719673de5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c026/reference.cmir",
+      "size": 214,
+      "sha256": "056435804dcc54799a1362ea36da7e2a68145a5549bbcda01ef291285ac0c12d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c026/source.cob",
+      "size": 341,
+      "sha256": "89aed1ab5837258cda3912e970b51c422b943b2997b68685f570e839441045ad"
+    },
+    {
+      "path": "dataset_b3_ir/train/c027/metadata.json",
+      "size": 570,
+      "sha256": "88c8c96d99888b63163776ffc4a177c27e0590f76919c1aaa496ec0310312ae0"
+    },
+    {
+      "path": "dataset_b3_ir/train/c027/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "835cda303e9e10f84843a379819d278ecacb69613a0cbbd6f96847978dfa1d62"
+    },
+    {
+      "path": "dataset_b3_ir/train/c027/reference.cmir",
+      "size": 180,
+      "sha256": "ee7a0f3b04085c85cac02c8e3b4f78119f5f67172813ee82a25ac76c34826cb8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c027/source.cob",
+      "size": 315,
+      "sha256": "d1bcf493ac31ecb01d5cba12bc9ff4c4b7d5de32ff96a105f0c20bc44d301809"
+    },
+    {
+      "path": "dataset_b3_ir/train/c028/metadata.json",
+      "size": 571,
+      "sha256": "adf30cc52f8c0c9f7249ff0c1a660c02b8bf037221bcfac5e8a2ce32096eccf1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c028/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "f231420639927d93bde2c5a7ae888df76f6a186001ae1d9f3baa95f9205eadf2"
+    },
+    {
+      "path": "dataset_b3_ir/train/c028/reference.cmir",
+      "size": 265,
+      "sha256": "439436c8c307655f21fb949a8ebc049f237c301604ed58e915ab84f661fbf812"
+    },
+    {
+      "path": "dataset_b3_ir/train/c028/source.cob",
+      "size": 375,
+      "sha256": "b1a3f0093372c354130d085073fd196a3418c5de9cefcc69e947f430000ac623"
+    },
+    {
+      "path": "dataset_b3_ir/train/c029/metadata.json",
+      "size": 571,
+      "sha256": "f1f2a3a2882122ff3ac5f733c314e51d2028f5b89d64c6cabda7cb5e4b08b201"
+    },
+    {
+      "path": "dataset_b3_ir/train/c029/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "53297f5efc977db65802d6df5562066a257f09ca9e45c84c6861e5c4eba6d531"
+    },
+    {
+      "path": "dataset_b3_ir/train/c029/reference.cmir",
+      "size": 273,
+      "sha256": "a20835dbdd31fd45969d786527148d68c9d40891e59045ec736308a009de1f67"
+    },
+    {
+      "path": "dataset_b3_ir/train/c029/source.cob",
+      "size": 383,
+      "sha256": "4731def46f4b8b1838850f02b116f0dbc2f2d439975d820ce6854ddf37e01aa4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c030/metadata.json",
+      "size": 563,
+      "sha256": "17367e39a47581cb6823657bec4beab9b8245c4c9a02d2341ee05eeadc391794"
+    },
+    {
+      "path": "dataset_b3_ir/train/c030/oracle_stdout.bin",
+      "size": 18,
+      "sha256": "51a50108d5fdfffba66bbc9fec74dc14ee08700a62e4a992d7579b1221e01da5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c030/reference.cmir",
+      "size": 317,
+      "sha256": "34dae2c8857a6cff21e12d7bf53b68a8021c3c5bb3402bc80345a7435cd11ed8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c030/source.cob",
+      "size": 445,
+      "sha256": "9d10e16d155f4d2059ea457552f893efb31e556713ef6a69c30a9ae66baf39fc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c031/metadata.json",
+      "size": 565,
+      "sha256": "ed499e70eee4c6dab1828100d38fe7f1ef413d5b7c19126049f287de84d8b84e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c031/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "d27f565a308523b4cbd42ee72c46a8fda4f2862dae12e2dcb0f9cc75cd42bea4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c031/reference.cmir",
+      "size": 214,
+      "sha256": "21d729113847bc84eb8b6dd403ad836934ebed0e5eb73a5f931c095d6fc2f1e8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c031/source.cob",
+      "size": 326,
+      "sha256": "262c69cc689d06782736c93d935519ca2f8cacc38d8e6564200893acc0d0701a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c032/metadata.json",
+      "size": 567,
+      "sha256": "140c2b514511ae7d6e630cc5a4b44c850e9b52639e115a945b326986a4e36281"
+    },
+    {
+      "path": "dataset_b3_ir/train/c032/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "300f68e0576b79eee162e6f9b9359a928445342423342226f6f0e26edfd6779d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c032/reference.cmir",
+      "size": 366,
+      "sha256": "02df5a70bdd12a969cd624d1bce84edc1d0ae9997dcf462de60a34cae3ef3394"
+    },
+    {
+      "path": "dataset_b3_ir/train/c032/source.cob",
+      "size": 465,
+      "sha256": "0727e01160d1a26a755974458b39d40d664bd84365d5a80cef61a12fc4f65617"
+    },
+    {
+      "path": "dataset_b3_ir/train/c033/metadata.json",
+      "size": 574,
+      "sha256": "0e2943ea4630baeac40c096a81f2240b2abb5cb1fd1e8ae48ae1297c5481caf6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c033/oracle_stdout.bin",
+      "size": 5,
+      "sha256": "8344b71c25a21d78b4f8c03f0ef9e33ce7888fa580c05285c3d381f4dfe7ad2f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c033/reference.cmir",
+      "size": 235,
+      "sha256": "f74106737fb4d0601496ef68ae09b56086d1c3c81aeddac8106c6f982a1efb49"
+    },
+    {
+      "path": "dataset_b3_ir/train/c033/source.cob",
+      "size": 362,
+      "sha256": "7ed04726abfe85a139ad67b26f867042840b6cd2581885841f9b38ed1b089a6f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c040/metadata.json",
+      "size": 581,
+      "sha256": "5c7547c2095b928ccda297c4f3f342bf779c9c9d23a0481d493b51410eca6ae9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c040/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "fc76ea0995c2fe9a2c4511e2760905a049b87a73bbfdbb0afa151b83c641b960"
+    },
+    {
+      "path": "dataset_b3_ir/train/c040/reference.cmir",
+      "size": 430,
+      "sha256": "e5143d06ff485d5a97070b2a1ff1b7602b795668fd7724bd7cceee3241f337f7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c040/source.cob",
+      "size": 641,
+      "sha256": "0ac7e472dbdcf468550a71d567544687f08c91da64e0de5281d955d06c78e01c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c041/metadata.json",
+      "size": 581,
+      "sha256": "3b157bda8747a4606fb8d934487609b82f4d8026b8544dfde867676c8f00f016"
+    },
+    {
+      "path": "dataset_b3_ir/train/c041/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/train/c041/reference.cmir",
+      "size": 428,
+      "sha256": "bd3522169ac09968132877043c9663940fabfd121e44b0b80e82df198f82dc9f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c041/source.cob",
+      "size": 639,
+      "sha256": "834c7694aeaaf6fbb0f92a29c967c8b46e4bf11930fa407cce1550e676b6e06d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c042/metadata.json",
+      "size": 581,
+      "sha256": "505502ca27c1d9d28ff904d8d17d2f2301dfaed71359dafbfdb568cd784c6ca3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c042/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ca94fcffd70babd62708a250478f58d5191beb4f407db6a83520eb1bd3277bb0"
+    },
+    {
+      "path": "dataset_b3_ir/train/c042/reference.cmir",
+      "size": 428,
+      "sha256": "8fa9bdaf72e85ed71cf5f85e08e94206d504e409d2434c895a820fb21d6fc393"
+    },
+    {
+      "path": "dataset_b3_ir/train/c042/source.cob",
+      "size": 639,
+      "sha256": "8dd249742a3cdf12e1bd55dada1413a17c242623efed7a99a608cd05c1bae60b"
+    },
+    {
+      "path": "dataset_b3_ir/train/c043/metadata.json",
+      "size": 581,
+      "sha256": "141829cf0018e29ff25b6e46a0fd4ea659854c81cc9f6fa38bb75d2096e8bc15"
+    },
+    {
+      "path": "dataset_b3_ir/train/c043/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c043/reference.cmir",
+      "size": 428,
+      "sha256": "c7fb80278a1cfbc758e4e2398ca020cfcff3673e41265ade37cfeb051eb5fe3d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c043/source.cob",
+      "size": 639,
+      "sha256": "de80dc55623648db089d0923b8a0632c8d4b2bc8acff657635b5997e775c4a0c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c044/metadata.json",
+      "size": 577,
+      "sha256": "faf85323ebf5f0baf3698d174ecbdd2d32d064ddb51ba741b7fc3b40d74881cd"
+    },
+    {
+      "path": "dataset_b3_ir/train/c044/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "6241ecfc58dbe83fb438ef71c7143a548324e291fe374ed4e7ee8083b65693ef"
+    },
+    {
+      "path": "dataset_b3_ir/train/c044/reference.cmir",
+      "size": 428,
+      "sha256": "c56f730e472840f0d0d2bd15ff3517ed5385ccf83be0b087f796432ea3f0ba76"
+    },
+    {
+      "path": "dataset_b3_ir/train/c044/source.cob",
+      "size": 616,
+      "sha256": "5dd6cdf29d139b98841d5244b1ee74120463145df7f7dfb71a9c6a78b5aa7683"
+    },
+    {
+      "path": "dataset_b3_ir/train/c045/metadata.json",
+      "size": 577,
+      "sha256": "95c5a76906442b0ff6f48567f50d07de1484572eeb4f174828f3dfd67bacee2f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c045/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "60fcd601c004a796b3b2e9f8a49b011754db3c22f23375e42d67e99ee6bc2525"
+    },
+    {
+      "path": "dataset_b3_ir/train/c045/reference.cmir",
+      "size": 427,
+      "sha256": "73d8a3ea834905f1ed6f29894ee3ac5c904867e9e4a370b23bec0cd16d9c681b"
+    },
+    {
+      "path": "dataset_b3_ir/train/c045/source.cob",
+      "size": 615,
+      "sha256": "df8f4da84f8e250071bc22c8898f55c72570aa1f787e4a5a81476928eb00b76c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c046/metadata.json",
+      "size": 577,
+      "sha256": "da6a405eb7a1607e99832088323261a23dc1badb1908f4c4b74708288240394d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c046/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "a4919f90a660afa07810761d4f600e9cfb6db01daad95c2db0dc90e565c7b460"
+    },
+    {
+      "path": "dataset_b3_ir/train/c046/reference.cmir",
+      "size": 427,
+      "sha256": "b81512ed98e90fbe93a934f093899d8e755829e02fc5daaf4d5d98845879a856"
+    },
+    {
+      "path": "dataset_b3_ir/train/c046/source.cob",
+      "size": 615,
+      "sha256": "14f71a275ca4e0cb33adeb4892f54440d4ffb603be623673c5ce1f03594dc5a1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c047/metadata.json",
+      "size": 577,
+      "sha256": "c70a022a65ca20299cae6f4a12f429f53cc381e81f909a982c8826dc6bfdea5f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c047/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "6241ecfc58dbe83fb438ef71c7143a548324e291fe374ed4e7ee8083b65693ef"
+    },
+    {
+      "path": "dataset_b3_ir/train/c047/reference.cmir",
+      "size": 428,
+      "sha256": "c3a592ccd10cc46da329698bfdb4639896a6696ed5ff38183c12a61e1d2b5f6a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c047/source.cob",
+      "size": 616,
+      "sha256": "32d8c50d91aad0a22f1a801a497a4227afb472c2f01dd312b704155608d92a89"
+    },
+    {
+      "path": "dataset_b3_ir/train/c048/metadata.json",
+      "size": 577,
+      "sha256": "680475eb99530e47950aec72fe8fe9a36af89d9ff4e2e10f9b57e120a5d46952"
+    },
+    {
+      "path": "dataset_b3_ir/train/c048/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "60fcd601c004a796b3b2e9f8a49b011754db3c22f23375e42d67e99ee6bc2525"
+    },
+    {
+      "path": "dataset_b3_ir/train/c048/reference.cmir",
+      "size": 427,
+      "sha256": "85a1bb39fdfd0cf52963f11e88feb8f47d6c35f01ce64f9ce99db4bc66f8db7e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c048/source.cob",
+      "size": 615,
+      "sha256": "f56ab5caf1c00ce621fdd8dd19c3dbff9228d37a7c33f8ad176789be7102d007"
+    },
+    {
+      "path": "dataset_b3_ir/train/c049/metadata.json",
+      "size": 578,
+      "sha256": "56e5db576dbacb758a9d538742c6c5a18e6d1accbc991e7e6045f3d4681032e4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c049/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "9d861d73658ee8ab94276533d64544e8351aeef403c9d696d15b5f4ba5513dad"
+    },
+    {
+      "path": "dataset_b3_ir/train/c049/reference.cmir",
+      "size": 300,
+      "sha256": "414c924b32ffdced46cb73bcdcaf109cf01c4feae36d09e69bd9fb806f8497eb"
+    },
+    {
+      "path": "dataset_b3_ir/train/c049/source.cob",
+      "size": 435,
+      "sha256": "f9460fba843111ec067d1193b61e6e6c058918c643510ae492bcb1954305afde"
+    },
+    {
+      "path": "dataset_b3_ir/train/c050/metadata.json",
+      "size": 578,
+      "sha256": "fe1a85cd67a6c1889267a25e0bb1a439c90b60c89302a8ff89866e4c2f889533"
+    },
+    {
+      "path": "dataset_b3_ir/train/c050/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "94a00f1811da0e3483a1903fd6a79dee6da36f50fd3d027ca731f6c9ff045d22"
+    },
+    {
+      "path": "dataset_b3_ir/train/c050/reference.cmir",
+      "size": 301,
+      "sha256": "59ea726a84dbc62346f2bda36590c69ab6430c8cc3428c324da0afda90346ead"
+    },
+    {
+      "path": "dataset_b3_ir/train/c050/source.cob",
+      "size": 436,
+      "sha256": "8a64fb657ff4b9b2054bca25baacceb0d8890459799d8d861b89a105f59a43dd"
+    },
+    {
+      "path": "dataset_b3_ir/train/c051/metadata.json",
+      "size": 578,
+      "sha256": "f2d48094c88918a8868b5501f621e675d69a9e37a7b40e602463dd5d4751fd98"
+    },
+    {
+      "path": "dataset_b3_ir/train/c051/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "ae9d35448e677ed7adbc50282dadf9599108bb16508bb3798119151375fde42a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c051/reference.cmir",
+      "size": 299,
+      "sha256": "8f7bb5fc35c8e99c3786e4867ae5366508e698c70c92fbe4f5063c0866f47fc5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c051/source.cob",
+      "size": 434,
+      "sha256": "12cef49da0b4fdf13287f1309f39b705f12795843d8ffe7d13451741ba80fec9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c052/metadata.json",
+      "size": 578,
+      "sha256": "1f1e6a0d8c367cac86550cc7f4de2821f2e266859d2e7e4ffbc078a65bc502f7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c052/oracle_stdout.bin",
+      "size": 6,
+      "sha256": "23674dfa584ca47b7510dd5109a3a62dd76f418b86b1ca04959d981b625f03c6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c052/reference.cmir",
+      "size": 300,
+      "sha256": "40bd923c3fe4c073c05af1fecc6874b2c47daa5c54bd2e73bb3b8d9430f42c11"
+    },
+    {
+      "path": "dataset_b3_ir/train/c052/source.cob",
+      "size": 435,
+      "sha256": "effc83b60bd7f518316fd7bab6dbf48862b41ea2d39013573a57069c85509e1f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c053/metadata.json",
+      "size": 582,
+      "sha256": "c504e3d1c330782b9eb716940e12283bcd0271177437efa63020470e84909ccf"
+    },
+    {
+      "path": "dataset_b3_ir/train/c053/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "33c4d44b9f1d9b53f9d40525059527c6921001c7b17d6f7759858966ce3eaca5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c053/reference.cmir",
+      "size": 458,
+      "sha256": "a05a08c8bf55c5fadf012400c744e18e7c32df40284ccf418b6165ffdbaea2e1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c053/source.cob",
+      "size": 547,
+      "sha256": "4455aa4c023b546b49d4c853f548ab052c7fde51a5617b26a21637521b1d1cb6"
+    },
+    {
+      "path": "dataset_b3_ir/train/c054/metadata.json",
+      "size": 582,
+      "sha256": "5f17ac34a987e9fac1667cf0dd3d7d57ca7e2f574f9fce70f1536f73fecfd524"
+    },
+    {
+      "path": "dataset_b3_ir/train/c054/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "f5a91a38b548935f50d52210cb85c6b275082b5dffb14940fc5fceabf89f65ef"
+    },
+    {
+      "path": "dataset_b3_ir/train/c054/reference.cmir",
+      "size": 502,
+      "sha256": "bb38d4ac5986a96e0d43a80c3265032f44bdb62757e0f54af0abd34eeb909e42"
+    },
+    {
+      "path": "dataset_b3_ir/train/c054/source.cob",
+      "size": 579,
+      "sha256": "d022a171785756f30b9a90bf76467c61dd71e1df67e91657df4fd3fa3b210221"
+    },
+    {
+      "path": "dataset_b3_ir/train/c055/metadata.json",
+      "size": 582,
+      "sha256": "b04e156b3d193f899f2b36e24865aadea365bbe5f6156b1502a65dcf772992e9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c055/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "99d349f613ddc6c0d74ae4c96c433a8d2c25d2d73f654d77992ca7175854f839"
+    },
+    {
+      "path": "dataset_b3_ir/train/c055/reference.cmir",
+      "size": 415,
+      "sha256": "3b4b2e9e38486e071c5fb3626acc5f8ed4c996e9b88c8c328e1737dee70d340d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c055/source.cob",
+      "size": 516,
+      "sha256": "76554b2e6db387a6aea44f102a8448204038dc0d3ee7094dba53870c1a65f749"
+    },
+    {
+      "path": "dataset_b3_ir/train/c056/metadata.json",
+      "size": 582,
+      "sha256": "3e50c5d28d015632b885e27a0c682c578ef5de881cd8c07fabeb398aa8a5ed48"
+    },
+    {
+      "path": "dataset_b3_ir/train/c056/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c056/reference.cmir",
+      "size": 543,
+      "sha256": "6321c8a4a916ff22ad83b32ebf428d5790318632dc92b5530190e61c6a80c50a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c056/source.cob",
+      "size": 608,
+      "sha256": "94fe2f079b19547997ba8c5e7aba5e6844d35b46a9fc425b01d25a9f84128a3f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c057/metadata.json",
+      "size": 573,
+      "sha256": "89b1cc63709c745a75c21c91c2e0dfa269f66f99cb9d068ba5306cbdc05017d1"
+    },
+    {
+      "path": "dataset_b3_ir/train/c057/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c057/reference.cmir",
+      "size": 412,
+      "sha256": "c5a270bee97589991e718d1031f0a38998395077e26eb0502ea79f820ae03e04"
+    },
+    {
+      "path": "dataset_b3_ir/train/c057/source.cob",
+      "size": 497,
+      "sha256": "9c1de9fbb775e27d5a74229a0318acbb056405d7e0ef6d85f870062cbdd30548"
+    },
+    {
+      "path": "dataset_b3_ir/train/c058/metadata.json",
+      "size": 573,
+      "sha256": "ac88786cd32f35318ff00b12f243dd569bb784f723b316ae582acead53ddfa57"
+    },
+    {
+      "path": "dataset_b3_ir/train/c058/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "82c3ffbef7e7640522e9d1eda88b246188ba1aaf57b40c5b0cda33f2aba7d2d3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c058/reference.cmir",
+      "size": 412,
+      "sha256": "16960f8a0b379ab1cbb9bc6c1270501ec4e632fa6e065efa39542db99fca2d2f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c058/source.cob",
+      "size": 497,
+      "sha256": "375834348eb31c400abb67714cb9c6a6100bdc366d149e6bd000423178d09348"
+    },
+    {
+      "path": "dataset_b3_ir/train/c059/metadata.json",
+      "size": 573,
+      "sha256": "7918120b8cf57453d4446d439a89bc861979423e5d18f4ce808efe8c0726774f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c059/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "05fc55b9a16462c31403b8de03db13f094619a1f77bcf559ccaf49ed492211af"
+    },
+    {
+      "path": "dataset_b3_ir/train/c059/reference.cmir",
+      "size": 414,
+      "sha256": "6f722727aceee72e94bc0ac7c98a7df048876a3f1963baa8b2520fb39cfc2bcd"
+    },
+    {
+      "path": "dataset_b3_ir/train/c059/source.cob",
+      "size": 499,
+      "sha256": "165d42d8647bd7bae47ca6df1e333c6907deea9fcaaf2bc66607831e080fe607"
+    },
+    {
+      "path": "dataset_b3_ir/train/c060/metadata.json",
+      "size": 573,
+      "sha256": "529b2069f18aa8e54087770f0100d35897f753a8440d353fe8cb98190eb1934d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c060/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "fc76ea0995c2fe9a2c4511e2760905a049b87a73bbfdbb0afa151b83c641b960"
+    },
+    {
+      "path": "dataset_b3_ir/train/c060/reference.cmir",
+      "size": 412,
+      "sha256": "c9c200c1618b8c22e1b6448500d9235887bb1e073f124e22b35ba901eb224922"
+    },
+    {
+      "path": "dataset_b3_ir/train/c060/source.cob",
+      "size": 497,
+      "sha256": "f238318162dc693bbf2e3998fe454d559abb793b5548aecbd3986b4f21384102"
+    },
+    {
+      "path": "dataset_b3_ir/train/c061/metadata.json",
+      "size": 581,
+      "sha256": "03fade8eb7295fe66c5a7a1753e1183212e6a1afc96b5e18865d029c15e00c81"
+    },
+    {
+      "path": "dataset_b3_ir/train/c061/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c061/reference.cmir",
+      "size": 523,
+      "sha256": "a1e9f110cfb71cb0c22ce32a58665834f5ff10b4800755b0d7f8a6d7c263287a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c061/source.cob",
+      "size": 674,
+      "sha256": "ca1a9f9b39f5131b2580258c8161834ab1706947be613f6ddb901e0bec86efd8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c062/metadata.json",
+      "size": 581,
+      "sha256": "815b0c651ff85d8df234b8e5e908d752c26288478da900c1a90509b82efa4aa4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c062/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c062/reference.cmir",
+      "size": 526,
+      "sha256": "25d40fbe1e8730fa630b97f31667a50f8e535f15ce7dff0a377ced75f08356af"
+    },
+    {
+      "path": "dataset_b3_ir/train/c062/source.cob",
+      "size": 677,
+      "sha256": "da22a43851deb3bd4053c1590425c55469ada3c789afa397715a41cfd75b1dd9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c063/metadata.json",
+      "size": 581,
+      "sha256": "ecd370382ba826593d2de9292449058765fd99cba2b97a6e62a441c9972455fd"
+    },
+    {
+      "path": "dataset_b3_ir/train/c063/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2f1ab4cf0adb400efabfa05a6c1ca3791de7c1d2edadfba882dc9c8dba1992bb"
+    },
+    {
+      "path": "dataset_b3_ir/train/c063/reference.cmir",
+      "size": 523,
+      "sha256": "3fd48d407f362e2e503c52ab2ec32dc468bfe83a5726a4f81fc1d6f4f6d6eb6c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c063/source.cob",
+      "size": 674,
+      "sha256": "d0c19c590c26829843ee0dd2706f4cd718d71bc34ad963542be450621461fd69"
+    },
+    {
+      "path": "dataset_b3_ir/train/c064/metadata.json",
+      "size": 581,
+      "sha256": "e6fa70bfaf58a11bdd32be96ba8a2394077894ea844e84e2420ba615470581f7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c064/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "ef85124fe97807a58c03567176b34614ed26c34fb296c110fac9b7b7b7c78835"
+    },
+    {
+      "path": "dataset_b3_ir/train/c064/reference.cmir",
+      "size": 523,
+      "sha256": "767de0eba9d366f7c8bf73acd847ae323eb92dd6d2e57511543666497edb1cee"
+    },
+    {
+      "path": "dataset_b3_ir/train/c064/source.cob",
+      "size": 674,
+      "sha256": "981344761aa7735f51190ec5dcd606ec34a98d3bc0146bc150a7b7d5f449953c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c065/metadata.json",
+      "size": 588,
+      "sha256": "b212bc5f883c61df50464491613e8199d10c3e57d65aa7e18f137b1316c25e0f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c065/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2c7ec1b12794dc92dbbb71106bc0de753c917d09f811f53cf781a1cf99e9b367"
+    },
+    {
+      "path": "dataset_b3_ir/train/c065/reference.cmir",
+      "size": 570,
+      "sha256": "8b22cc5db3e3a92333b85bb2e53c5203a0c13643dc3d110610fe6c7a7a80174e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c065/source.cob",
+      "size": 769,
+      "sha256": "b419e0f5e73e9e08faacfc33bead99664e05d8dad3b5da50810d4d3da21bd749"
+    },
+    {
+      "path": "dataset_b3_ir/train/c066/metadata.json",
+      "size": 588,
+      "sha256": "ffe049cebc5d98d09c3507c1beb38b483803ef5437b2484719a3946212e9da8a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c066/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "6b3e4947e5621383faa7a12b182087553f0c90c0940b1cfa0ed96915ff39264e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c066/reference.cmir",
+      "size": 568,
+      "sha256": "0d78b6d53d432125e69d26ace546368e0660cdf7c604141254f565854dec9d6e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c066/source.cob",
+      "size": 767,
+      "sha256": "1a5b39141f405a2bc85300bfb39a3bfb1d0ada00301b1aad2be1299ecd2d1510"
+    },
+    {
+      "path": "dataset_b3_ir/train/c067/metadata.json",
+      "size": 588,
+      "sha256": "2a38c9473265e9f9a2c50234e4e4d5a6dad0577c53f12fb6c3ed42d1fa4dcc0d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c067/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "98cd9d42c6ec51be1f9f719efa48c084c45fbaa8177df0e3202663df07e54b31"
+    },
+    {
+      "path": "dataset_b3_ir/train/c067/reference.cmir",
+      "size": 570,
+      "sha256": "dfe8bb1942b9e3a6706448ac22678af6cd1504c8085a9a0602406efb0eecca62"
+    },
+    {
+      "path": "dataset_b3_ir/train/c067/source.cob",
+      "size": 769,
+      "sha256": "08951c368891c503f4bfbdca9ad8b0155746d58cff2467ace557843078adb175"
+    },
+    {
+      "path": "dataset_b3_ir/train/c068/metadata.json",
+      "size": 588,
+      "sha256": "5b60558e6cbfeb9f08d8f0482c82bcde05b5dd2ed90c7ebe8373692fff6137da"
+    },
+    {
+      "path": "dataset_b3_ir/train/c068/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "2c7ec1b12794dc92dbbb71106bc0de753c917d09f811f53cf781a1cf99e9b367"
+    },
+    {
+      "path": "dataset_b3_ir/train/c068/reference.cmir",
+      "size": 570,
+      "sha256": "415f659a16812076339a431f4a794a30f97bd752df1cad248c1203576c020b44"
+    },
+    {
+      "path": "dataset_b3_ir/train/c068/source.cob",
+      "size": 769,
+      "sha256": "e52565b685e70b30baeb93106f19da45fd8b04f628c2d1b5d9fe6a215d68d591"
+    },
+    {
+      "path": "dataset_b3_ir/train/c069/metadata.json",
+      "size": 582,
+      "sha256": "63d41e9661eb0b8e6e2165200d1f7431090ab10f65d0b69b5878d9db2ad9ad2f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c069/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "190575c63ef46df8ac81afe8a532e15b4520460bb3256b7b823cd3aabeb1c595"
+    },
+    {
+      "path": "dataset_b3_ir/train/c069/reference.cmir",
+      "size": 444,
+      "sha256": "1dc76159a4c5ed4160d114916b4a9d9290c6157743ee55f8e6e9623e073d573b"
+    },
+    {
+      "path": "dataset_b3_ir/train/c069/source.cob",
+      "size": 576,
+      "sha256": "482e0e641542c78481ef9d3e31d561788e385a9c4c4b3be4f866ce37889615a8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c070/metadata.json",
+      "size": 582,
+      "sha256": "105958e57d48ddaa9802778c56674ac728eac286151d0cecf43358a3f2cf4bb7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c070/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "2df773aaa4dfcd2ca654e5105ecff025f379dd4fad1c61f7e86135a6fb6b8d12"
+    },
+    {
+      "path": "dataset_b3_ir/train/c070/reference.cmir",
+      "size": 442,
+      "sha256": "44fadc88073708d31179b11e02dfd246d516b2ca054041fe298f7ce7c129d0cd"
+    },
+    {
+      "path": "dataset_b3_ir/train/c070/source.cob",
+      "size": 574,
+      "sha256": "e20bf202fc4c68513c2be266859453bd8be0ec3d190e728dd89eb713b9179a14"
+    },
+    {
+      "path": "dataset_b3_ir/train/c071/metadata.json",
+      "size": 582,
+      "sha256": "5e82796eef5a0c388c613f22dab8f44594b1a06447d21f100c46618ee2b66498"
+    },
+    {
+      "path": "dataset_b3_ir/train/c071/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "5aca90b0d4d980bdc1c4bcaf5e8c17391d65225a778e81ec88bb2db54d9fd582"
+    },
+    {
+      "path": "dataset_b3_ir/train/c071/reference.cmir",
+      "size": 443,
+      "sha256": "01c5d81b88ef95cbc09cdb9dc3aae984f44fdf6bdeab3ef9f8c2f0809254b3d5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c071/source.cob",
+      "size": 575,
+      "sha256": "69eecf7e96a93bd0a627dcf6abee92da3f974baf5b2e0602e76ca2d8cabff96a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c072/metadata.json",
+      "size": 582,
+      "sha256": "eb1bf6bf441a4ab0510b739b6c0165aa2a167bc843268a82a666711bda1ca592"
+    },
+    {
+      "path": "dataset_b3_ir/train/c072/oracle_stdout.bin",
+      "size": 8,
+      "sha256": "847b901ca1aa332cd41c3a18a05e7d3ed0889101e72c929b38455ec795110bb4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c072/reference.cmir",
+      "size": 443,
+      "sha256": "271561f8f397b2867b850cd4a89bf890dc2f8a74179c8a567f68d02fb74ae14f"
+    },
+    {
+      "path": "dataset_b3_ir/train/c072/source.cob",
+      "size": 575,
+      "sha256": "90e261d479f03ea99d685697bc902a4893969f8a5db41fb322b80457d6737d9a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c075/metadata.json",
+      "size": 582,
+      "sha256": "200a92d301a3b4248c56a1bea9609b96cf28c92201cac71ac3f3aaa202c6f223"
+    },
+    {
+      "path": "dataset_b3_ir/train/c075/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "d08c5f95ebb8581ee4e5c0a2ee534d5a10d3c8e7f3a18d961adf902602bbd8a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c075/reference.cmir",
+      "size": 543,
+      "sha256": "59a20e4265774b7c129c08fd933db220ed733ae3b433b07f41f83afdd83bb4d8"
+    },
+    {
+      "path": "dataset_b3_ir/train/c075/source.cob",
+      "size": 655,
+      "sha256": "11314452038faaebe37e469a4b9ca84f1466c7f825537735b8869597739546d3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c076/metadata.json",
+      "size": 582,
+      "sha256": "f5a2b51dc4f145a85c87483eb6508085de93aebd8181aff503a9388e122eeee9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c076/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe"
+    },
+    {
+      "path": "dataset_b3_ir/train/c076/reference.cmir",
+      "size": 543,
+      "sha256": "a3b113662447b74da121d3b8b7a2ea7a0ec157533d252dd69ab2e170e321a18d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c076/source.cob",
+      "size": 655,
+      "sha256": "74f6c825d8631b063a1074fe61d1f3dd4edea251135054f6615b8d5b4638f530"
+    },
+    {
+      "path": "dataset_b3_ir/train/c083/metadata.json",
+      "size": 585,
+      "sha256": "b23049e3b73efa416a22eaa9af29569a3a3a6fd8cad1d28d6ad940ad2c3f4383"
+    },
+    {
+      "path": "dataset_b3_ir/train/c083/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b3_ir/train/c083/reference.cmir",
+      "size": 353,
+      "sha256": "4e701c0918884c729a5c397370777bebd66e9442bc6bc8485d59727ae741c301"
+    },
+    {
+      "path": "dataset_b3_ir/train/c083/source.cob",
+      "size": 454,
+      "sha256": "a2c242d03ced54b8923ba3a617c9760855da236f62f79734ce170af4ccc3bfb5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c084/metadata.json",
+      "size": 585,
+      "sha256": "2263a8df9705741e3b0c6a9c8fabb265b9c4e87abfc19cdc5925402c5187df5a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c084/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c084/reference.cmir",
+      "size": 359,
+      "sha256": "6791005d297bcc772ff9fd2aa3c29c5123495dc556296845921fea21b364493a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c084/source.cob",
+      "size": 460,
+      "sha256": "99f31ae8d27f36d6c55b76e3e7eeef036d272e298d29f31a5f13b4cc210c311d"
+    },
+    {
+      "path": "dataset_b3_ir/train/c085/metadata.json",
+      "size": 585,
+      "sha256": "50e9d4161ac619bcf5424d90dca126e25e2199b85442be6179dd23f9aa51da6a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c085/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c085/reference.cmir",
+      "size": 351,
+      "sha256": "676645ed595f57b9e43e07284bbd0831094dde5d4c937d39c2bdaac41f3a8bc9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c085/source.cob",
+      "size": 452,
+      "sha256": "d9ff692883a4dfe39cb18141978add47ebd8766c82a9015869daf53640353809"
+    },
+    {
+      "path": "dataset_b3_ir/train/c088/metadata.json",
+      "size": 585,
+      "sha256": "2b89fd4e36244fd434188f7f061fdee7bc5bbc21584b603b7ecdb56a203f14bc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c088/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b3_ir/train/c088/reference.cmir",
+      "size": 353,
+      "sha256": "3cbf697dbab13c5f3adae84bc9953d0653a29ea719ee2c91e4ccfce12d98f32e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c088/source.cob",
+      "size": 454,
+      "sha256": "57c92ca567f42525600c8878bf59ff4d101712ebeb57bc8a72110dbdbbce3f07"
+    },
+    {
+      "path": "dataset_b3_ir/train/c089/metadata.json",
+      "size": 585,
+      "sha256": "34d438a38ff4c7a8cf5faa3170ac14d10c7e7300859c05a48768891cfddd2c02"
+    },
+    {
+      "path": "dataset_b3_ir/train/c089/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c089/reference.cmir",
+      "size": 359,
+      "sha256": "66a37c91a0570ee7e3f89e4c6edbc924878e41756f158d37a6ab181eef4e064c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c089/source.cob",
+      "size": 460,
+      "sha256": "e8e641337563e5f1b1584363b837e79b069a20fc8a26cd527a261314620d53d4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c090/metadata.json",
+      "size": 586,
+      "sha256": "a3fd42162de68300047399dfe92c8a75fab7406c15f549054eccaa17e26232cf"
+    },
+    {
+      "path": "dataset_b3_ir/train/c090/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c090/reference.cmir",
+      "size": 354,
+      "sha256": "7a8e529505f884837f6630df6c3797993dbbdc8b2c567d511c56a58dee9b7521"
+    },
+    {
+      "path": "dataset_b3_ir/train/c090/source.cob",
+      "size": 455,
+      "sha256": "b755464d4685d1112f8b95e4633914a46d71d13dc758db7b4aa7ef521bd6eb7b"
+    },
+    {
+      "path": "dataset_b3_ir/train/c093/metadata.json",
+      "size": 588,
+      "sha256": "75180deefb2863bb9b2d6070d4d94408c8d6d5e4075ad2b0d86113fe5a598e1a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c093/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b3_ir/train/c093/reference.cmir",
+      "size": 489,
+      "sha256": "7f3124e548002df98e5b394c90e55432b2597e8a6d38c9bb10d8d1733a5fe047"
+    },
+    {
+      "path": "dataset_b3_ir/train/c093/source.cob",
+      "size": 596,
+      "sha256": "2db3943479db936db3dd20cdb20579d81c30252846976378f3d5d77ac948ca94"
+    },
+    {
+      "path": "dataset_b3_ir/train/c094/metadata.json",
+      "size": 588,
+      "sha256": "a762c2e975958ff7a97afcbd3b56a8fa8257caf187034aa318e60c00079402cc"
+    },
+    {
+      "path": "dataset_b3_ir/train/c094/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c094/reference.cmir",
+      "size": 495,
+      "sha256": "6a9add4f3348ef7ea67e007b963bb4ad6b951bae6211511dd679abbf91f69097"
+    },
+    {
+      "path": "dataset_b3_ir/train/c094/source.cob",
+      "size": 602,
+      "sha256": "004047f90c508f59b401d5a41696370e56357d23a3e108689e4a202b24b40722"
+    },
+    {
+      "path": "dataset_b3_ir/train/c095/metadata.json",
+      "size": 588,
+      "sha256": "8c1fc7fd662c6fdd0c7217d5d9c9fa9498a95728832de062366b1737a612372e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c095/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c095/reference.cmir",
+      "size": 487,
+      "sha256": "0367b44d75f1a693ab08a6147d089d3b594c32d1765b8ec13ddd43e33c634dc9"
+    },
+    {
+      "path": "dataset_b3_ir/train/c095/source.cob",
+      "size": 594,
+      "sha256": "f4bef95483021070b6477c9152a48a5d5ef61045d31dba59b47b797c41097ce4"
+    },
+    {
+      "path": "dataset_b3_ir/train/c098/metadata.json",
+      "size": 588,
+      "sha256": "e7a907e4c019b12378ba138269eac4be3c8debbd6cadf118091ea90fe85901f5"
+    },
+    {
+      "path": "dataset_b3_ir/train/c098/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "c901649b0588cf6b0540c5c2a69f14198a1032724a18d3faa978c0fca0eaf515"
+    },
+    {
+      "path": "dataset_b3_ir/train/c098/reference.cmir",
+      "size": 747,
+      "sha256": "172ef5ca5fb7befcad87491a104928dcd861ff5bc533ab27868b3aab8ab81766"
+    },
+    {
+      "path": "dataset_b3_ir/train/c098/source.cob",
+      "size": 869,
+      "sha256": "0926a61998acc33f8827c927849d7380c4f073a65629843179c9c9880c2b53af"
+    },
+    {
+      "path": "dataset_b3_ir/train/c099/metadata.json",
+      "size": 588,
+      "sha256": "bfbc6d6e4c49c9e3ffeea065d574021d1b828028b74193517c1d7f96e2933d5c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c099/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "706a701f699e645840be85e8f3f8b7a648a81f6f0dc94e5cad058b3433fb6f5c"
+    },
+    {
+      "path": "dataset_b3_ir/train/c099/reference.cmir",
+      "size": 753,
+      "sha256": "0129329553aa3b7cbe90e66647b92bdd895ae562de1989df87af11b0b5bad42e"
+    },
+    {
+      "path": "dataset_b3_ir/train/c099/source.cob",
+      "size": 875,
+      "sha256": "85d57d0a2a76ace3e557afc8819622d13acce1352a245fdc4250902923bcbdf7"
+    },
+    {
+      "path": "dataset_b3_ir/train/c100/metadata.json",
+      "size": 588,
+      "sha256": "7b0ed849dab3991171b4714e883318eb74d0f1aae78a811096cadad39d8b1c7a"
+    },
+    {
+      "path": "dataset_b3_ir/train/c100/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "232f51167f949f4364ae69bd0a97fdbd8bc63d8723b3929c66d9d9d304c360a3"
+    },
+    {
+      "path": "dataset_b3_ir/train/c100/reference.cmir",
+      "size": 745,
+      "sha256": "c7c84828fce7c66fd25d25ef2716a723afca52751b1b56029c8e11514f8fe505"
+    },
+    {
+      "path": "dataset_b3_ir/train/c100/source.cob",
+      "size": 867,
+      "sha256": "ff0e5172a132e05d4d925f4d6b273b87331ee6a52ada4c5c608df30913834a40"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c073/metadata.json",
+      "size": 587,
+      "sha256": "d62908526522065d803ecfef23d31e19c8f580a5624dab8461f4dc2605e1cbc3"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c073/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "d08c5f95ebb8581ee4e5c0a2ee534d5a10d3c8e7f3a18d961adf902602bbd8a3"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c073/reference.cmir",
+      "size": 544,
+      "sha256": "9b2d2918a0ee758d0c1f12632170fca33cd0e223ce90de5ef4787df2f29b9408"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c073/source.cob",
+      "size": 656,
+      "sha256": "1781360e4df6aa67f2b1f9850215d9aa68c31d79ba67d82cf9e7ac6a85c170a3"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c074/metadata.json",
+      "size": 587,
+      "sha256": "24fd6061b87db03ec4bc5b915d6de06557a1d690dbe01ecc8d721b45fcf76147"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c074/oracle_stdout.bin",
+      "size": 2,
+      "sha256": "28312e346b76a3f91e8283519baab5f103d79547dedff5fb7ccc0dc3c5119bbe"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c074/reference.cmir",
+      "size": 540,
+      "sha256": "e30da8071639bce78f4c0719354e5a753aec52e78db2e6c2842427dfcde21f5a"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c074/source.cob",
+      "size": 652,
+      "sha256": "b0c64ce4ed9ff0d48d22a2ecf99a77688db74fb590c8204b453954e75f854edf"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c077/metadata.json",
+      "size": 577,
+      "sha256": "d8a54e8346279d6b3f3fed13701d53e8183e044436b3e5f89c26ebcf495add0d"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c077/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "3afe96c2029e3cde179fd0de64fca61b21aca64eea36103d7798d2e17bea33c3"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c077/reference.cmir",
+      "size": 476,
+      "sha256": "099bc4dd6785a96e4b217ab243482a6a37c0d45ebeda9d83cf6537fd3a89e1c9"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c077/source.cob",
+      "size": 651,
+      "sha256": "0d95561d8599badcd5576d9e9d78e235d1d7b1af6cd806afac0dbf69cd978e63"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c078/metadata.json",
+      "size": 577,
+      "sha256": "81eba4aea51c721e81df27af8e13785be9e74f1fcd414baa23dc8b1b11768dcf"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c078/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "c66d92318cf771b8168a5014f2e8f125d23fe4b9df82bfa1e634ef98db19008e"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c078/reference.cmir",
+      "size": 476,
+      "sha256": "48e5ade6c0323b9612050a238cf9f8ec1f44c119f367260581b620788071fd9e"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c078/source.cob",
+      "size": 651,
+      "sha256": "3ec9700722f6cbc117cc366b589cdf90b178fcae8a4ff588ef657699f3c32c3d"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c079/metadata.json",
+      "size": 577,
+      "sha256": "dc4d414607a75980c873ccb8c101528cd7e9835897998e2d8c4f47ebcc0a3626"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c079/oracle_stdout.bin",
+      "size": 15,
+      "sha256": "1aa91fb6857de0ba877063283e1f511e1a1ffd52d594daec20df71467ced154b"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c079/reference.cmir",
+      "size": 476,
+      "sha256": "3efd28ee0f583970dc5ac9e30ae5263113a87eacb67b66eea3ba4b2a2f100479"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c079/source.cob",
+      "size": 651,
+      "sha256": "e45974b2d87f62dc4bd38afeb1662af3a793378813c3c9a5ecd56025b75944c3"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c080/metadata.json",
+      "size": 577,
+      "sha256": "9e04f179af2e8b6c2d12a95cf1b880c5e19d226585a79bd969347ee2c74ec4a9"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c080/oracle_stdout.bin",
+      "size": 16,
+      "sha256": "b547dd0e1f8bb6eb2983b6396199c39b3b563c424e89ecaf75673b9a94d7b336"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c080/reference.cmir",
+      "size": 476,
+      "sha256": "f8fc5557132592dffa0fc234898f1532cca785211b96af9c564e5fe7ec87012c"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c080/source.cob",
+      "size": 651,
+      "sha256": "4b80e1ad048d9268b47f7c88c28d4ea634b5549dc725457e984b8b060f10cf04"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c082/metadata.json",
+      "size": 590,
+      "sha256": "dbf6dba0bc8263de21e5523292d9bd6b91479a4b6eafa10a06b582a8a63b3a23"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c082/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c082/reference.cmir",
+      "size": 353,
+      "sha256": "5bc44098c47bcc04b24fe56cb52ec3971b9bf3c0db5ab6ddf326120d90539aec"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c082/source.cob",
+      "size": 454,
+      "sha256": "6e445c82a97ae67ad20ee71827268024b945d1b8c5c90649c331f9f32d1d7475"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c087/metadata.json",
+      "size": 590,
+      "sha256": "05891c3c61a24a01f802626cd515f7c981911a3108d4bdc4213209ad101fb96d"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c087/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c087/reference.cmir",
+      "size": 353,
+      "sha256": "74712e4ab41a0c469f9ba64824d32f6acd8eeb3d3c91d103e77c4a7f274c84ed"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c087/source.cob",
+      "size": 454,
+      "sha256": "d019c1e9a6151929fb6a17d999240ccc02fd072e6643c7b0ee69ffbb37a5c032"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c092/metadata.json",
+      "size": 593,
+      "sha256": "cf7458189363c00393aa4fca852ca05802861e0fd110d1c610ccb8ec2928fd19"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c092/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c092/reference.cmir",
+      "size": 489,
+      "sha256": "4090b373897524625682e9c8bc57928b6b77a1a33ced8025e140bc277c2bf880"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c092/source.cob",
+      "size": 596,
+      "sha256": "de0b8ed814090b35daf01adad6ec27e2411eaab2008b95133455ec145a7f68a6"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c097/metadata.json",
+      "size": 593,
+      "sha256": "312f7b6165ea872781f291999dd25d1913fc1166413d0e1095d46eabf426d17b"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c097/oracle_stdout.bin",
+      "size": 7,
+      "sha256": "400f91223628fb907923b9629665f70169eaa53b401439631f9fb69659eaa5f8"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c097/reference.cmir",
+      "size": 747,
+      "sha256": "afd2ef6b94e922e7f35115e932488512cede15a8145740c4b516be7f1769ee17"
+    },
+    {
+      "path": "dataset_b3_ir/validation/c097/source.cob",
+      "size": 869,
+      "sha256": "7ba96c1bc238b22af86f8dab02c3085f78d4b8aa4d6654e1a89df4c7373164ae"
+    }
+  ],
+  "tools_scripts": [
+    {
+      "path": "11_tools/aggregate_softmaxfree_ab.py",
+      "size": 3184,
+      "sha256": "ff78ed7ccb20ca1cb8937cee55bd2c82dd91de41e95cada3e4c81c4841f2bbea"
+    },
+    {
+      "path": "11_tools/aggregate_step_b2_results.py",
+      "size": 6448,
+      "sha256": "c31481fd69b375d11d214e73f78a12bade37c5d1d90df163b40a27d2e4b8493c"
+    },
+    {
+      "path": "11_tools/aggregate_step_b3_results.py",
+      "size": 2046,
+      "sha256": "bba15845de2e97dcf230af5ba48be9e5f6f017e543fffe11a1b5ebc0d4f2256d"
+    },
+    {
+      "path": "11_tools/aggregate_step_b_results.py",
+      "size": 2200,
+      "sha256": "2c76604a2630737ddda2a4e403c13fcac690991bf4629ebd682bd39503cbe48d"
+    },
+    {
+      "path": "11_tools/b3_1_aggregate.py",
+      "size": 9393,
+      "sha256": "892911f428ef5b1c44e5222db9bf4ba9b1fbf97605a82148975a47e3a5510b16"
+    },
+    {
+      "path": "11_tools/b3_1_budget_audit.py",
+      "size": 7481,
+      "sha256": "1983ee641c22949cfbd8d931b4e2c5e13d764bf40f427899e7b4a3e99c383a99"
+    },
+    {
+      "path": "11_tools/bootstrap_step_a_hello.py",
+      "size": 17985,
+      "sha256": "51f4895ee5f4d32c0f8e9679b166ffd42cd8b864501f775319955a4fd757d3c2"
+    },
+    {
+      "path": "11_tools/bootstrap_step_b2_train.py",
+      "size": 25391,
+      "sha256": "b7727ba04a23cf3455d04d24ad2876e53a58c669b344298b857e61c1cb88016c"
+    },
+    {
+      "path": "11_tools/bootstrap_step_b3_1_train.py",
+      "size": 28722,
+      "sha256": "9f1bfa88a6ddde794701c0cdae2f87c145e665b58dd797c804c9f40c82c44aa2"
+    },
+    {
+      "path": "11_tools/bootstrap_step_b3_2_train.py",
+      "size": 21683,
+      "sha256": "3694f9c4001931206b01d02183b3a2463c0cb6e337a9b89a4cd224bcca6d8ec7"
+    },
+    {
+      "path": "11_tools/bootstrap_step_b3_train.py",
+      "size": 27260,
+      "sha256": "4f5cc1293c912247a76a27592fc0f8c9b8713de18d04c7d19d8bd8b4d5b05d26"
+    },
+    {
+      "path": "11_tools/bootstrap_step_b_train.py",
+      "size": 20823,
+      "sha256": "244de8cc991c85d490d75db34238d9bef2bdf014abee416afaeef55ec8ea8e7c"
+    },
+    {
+      "path": "11_tools/build_coverage_reports.py",
+      "size": 2983,
+      "sha256": "d7d83ad5fd367bd3aa1c963f8b8b7b8b47cb45f50632be15d59c4284a5045300"
+    },
+    {
+      "path": "11_tools/build_source_manifest.py",
+      "size": 6517,
+      "sha256": "25a61bbba6e4128cb77e9295db8ab78741f1a12e78b40185a1dfdfecf142344e"
+    },
+    {
+      "path": "11_tools/build_step_b2_dataset.py",
+      "size": 10544,
+      "sha256": "dd0b7394e98b8d8d060bba3ecbb106f575e4cf7cf97a2ec4e0b8172409dfed4a"
+    },
+    {
+      "path": "11_tools/build_step_b3_ir_dataset.py",
+      "size": 6023,
+      "sha256": "8f9d3e95c3d7f6d9f96c78926efdb4969931a284391f7e2389ed7e1ad0b255c2"
+    },
+    {
+      "path": "11_tools/build_step_b_dataset.py",
+      "size": 8111,
+      "sha256": "825203f017379c8b1d6b905396cd8284b9783cd2c8a7401a7fb4376364f2eb40"
+    },
+    {
+      "path": "11_tools/capture_softmax_baseline_diagnostics.py",
+      "size": 3154,
+      "sha256": "7fb11de2a4fee18ef4ce9e641c58f1fa99d474eabea6d329cfd0f46a9cad9ba1"
+    },
+    {
+      "path": "11_tools/cmir_canonicalizer.py",
+      "size": 6261,
+      "sha256": "abfb6e9e05b7ace01d0520b7ed981985f3711163c6bfc0068e74f06d947ec3eb"
+    },
+    {
+      "path": "11_tools/cmir_parser.py",
+      "size": 15043,
+      "sha256": "cef8d1134a05ebbde8d37e8a0d743db12119ceea6b2d566387a033fa3e6bdd78"
+    },
+    {
+      "path": "11_tools/cmir_to_java.py",
+      "size": 13521,
+      "sha256": "7ee1f8ed2491273033de21d277b49b0773d7c83836d2014a433fcec931bf875c"
+    },
+    {
+      "path": "11_tools/cmir_validator.py",
+      "size": 1591,
+      "sha256": "aa276ff434272e0089ff0e9a0f11a09d7f8939202d3c6dc08f1514f634ba112e"
+    },
+    {
+      "path": "11_tools/dag78_ledger.py",
+      "size": 5277,
+      "sha256": "6f4c873b29b5fb873dfe0227f41c639b152babe643403f9266d6dd7428212b16"
+    },
+    {
+      "path": "11_tools/generate_reference_cmir.py",
+      "size": 17730,
+      "sha256": "5d32bd280845d7dd0d5c855c7b8200db10ef183c85bf1108265ab07148933a70"
+    },
+    {
+      "path": "11_tools/n04_provenance_manifest.py",
+      "size": 1859,
+      "sha256": "eeae0e67edce262644c070bfd1a26e521aa5d231ad584196787cc557d22b74f0"
+    },
+    {
+      "path": "11_tools/step_b2_dataset_generator.py",
+      "size": 22203,
+      "sha256": "ebcda28817269b6b8e8164b9cf2d0293a7b239d74806f3c7dfe624b857e82759"
+    },
+    {
+      "path": "11_tools/step_b_dataset_pairs.py",
+      "size": 30445,
+      "sha256": "17b1efec62b306c47f4d4536eb0b453f1a1cda82ced4204b96c2f52c7d452d5a"
+    },
+    {
+      "path": "11_tools/test_softmax_free_normalization.py",
+      "size": 5099,
+      "sha256": "f6601d25a9e20926893066f82ba33e70a0b1b9cff89e6980008bd46b44d97ee0"
+    },
+    {
+      "path": "11_tools/test_srsm_causality.py",
+      "size": 10288,
+      "sha256": "45c6f2be77ac6f645ebc59b939f8162c14e1827cc2ce03cefc615f7ce31c3708"
+    }
+  ],
+  "reports_key_jsons": [
+    {
+      "path": "10_reports/bootstrap_step_a_results.json",
+      "size": 7740,
+      "sha256": "f92a8f28166f6192c32ce64ba57d226d3639a59e8f096eca2089934f9340f50a"
+    },
+    {
+      "path": "10_reports/bootstrap_step_a_srsm_seed1.json",
+      "size": 1303,
+      "sha256": "1ac34a3f6a7ccf49dfad4fb1e35bfb0384d42f1186077d75354fb13fdc0fcd0a"
+    },
+    {
+      "path": "10_reports/bootstrap_step_a_srsm_seed2.json",
+      "size": 1304,
+      "sha256": "5b5f6a0aed2e0e5f46617ef8942ce5189d56afdc0aab685d03b8a662f31f6e95"
+    },
+    {
+      "path": "10_reports/bootstrap_step_a_srsm_seed3.json",
+      "size": 1306,
+      "sha256": "2cb97f25a4a874a2888b018ee508f4d0e719a00794ef277e799f01f3409422d8"
+    },
+    {
+      "path": "10_reports/bootstrap_step_a_transformer_seed1.json",
+      "size": 1328,
+      "sha256": "1dfab95ff9db26c7849c4dbfa389f9fece1e5f3a24ea42a37587d9d5b8f67614"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b0_results.json",
+      "size": 6830,
+      "sha256": "f767eb4a4ccffa7accc35f5d14b2f5de126167e3772121ffbb663e9d81f20221"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_results.json",
+      "size": 15128,
+      "sha256": "70f4c3187a51ed0bc339572bcd55a71aeb13c26a25f17925c7fad1c995fd79ed"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_softmaxfree_srsm_seed1.json",
+      "size": 9908,
+      "sha256": "ee547a63a0202174d90b38e977b6c83b0632f4b64cc71783c92773c905bd797e"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_softmaxfree_srsm_seed2.json",
+      "size": 10562,
+      "sha256": "a6f36566f58337baac9ae6676f4f21dd3eaeda4c11f0cd47beed57590ea94d61"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_softmaxfree_srsm_seed3.json",
+      "size": 9955,
+      "sha256": "753d9ba9f4c0edc12b1f05cfc8073d8ecf38f87ba313dd548cdccd8432d53cb8"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_split.json",
+      "size": 1402,
+      "sha256": "28a36ede7b3d07d0e8871c46abd61ce68a0a29ba54649e678ee42d4d364d333f"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_srsm_seed1.json",
+      "size": 10066,
+      "sha256": "0a3c0aeec7fa9b517a456e3aa4108a5210514700be8d1a9cf9367b6f79ecf33d"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_srsm_seed2.json",
+      "size": 10210,
+      "sha256": "f64f4dd6352c00c1d6ee7a7677886ddc82f0194fc06489212d68a6eaec7dbace"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_srsm_seed3.json",
+      "size": 10303,
+      "sha256": "60e85405a2e07ce8737eb6970800524a9973e9246f36ba396c3482e1ac03e3c2"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_summary.json",
+      "size": 5947,
+      "sha256": "0b2dbae9258a016d8f490c0bc3825caf38421586eced95735b51a4295a5d044e"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_transformer_seed1.json",
+      "size": 10509,
+      "sha256": "0b0c50e79ec70e2429a0317d8ee6ffa9063997273009c2be6779ffb8d400f7bf"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_transformer_seed2.json",
+      "size": 10418,
+      "sha256": "76980026115523fc117ea40e0b8c7e054c4f51a9afd9f1e71c6c4347c61e05d1"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b2_transformer_seed3.json",
+      "size": 10499,
+      "sha256": "08db8c38d1e4428b83bb10dd8391488860d9c08f1ec792569464e6bd71bf678f"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_1_results.json",
+      "size": 6947,
+      "sha256": "1b772d5ff198d91057e735a513a20fe0126e7ed1da91c224673dff4d66f7e17a"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_1_softmaxfree_srsm_seed1.json",
+      "size": 32326,
+      "sha256": "77468f859582711bbaa9e3a198502bae80c95ca9180676f192ca857d8c0bfc8d"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_1_srsm_seed1.json",
+      "size": 32675,
+      "sha256": "793920177dbca19aa8d2ba1060acbab18a42bf84fa1ea470816ebc033593c173"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_1_token_budget.json",
+      "size": 845,
+      "sha256": "a7b939924aa79929758f9c1b05f07ebc58f0758831a80d227c47f6ebd942cb3d"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_1_transformer_seed1.json",
+      "size": 28279,
+      "sha256": "88bd29b6cd429799439e2ec6a03090c7a61592bf23ef992e2b97a7856cfbbeaf"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_infrastructure_validation.json",
+      "size": 35184,
+      "sha256": "d8f6a490f830cdc4c7cd43967f80a6c76a3cab78f0556ad6161b05ac979c91ad"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_results.json",
+      "size": 9663,
+      "sha256": "41ff17d35dc2d3caf89a264660a16705a4da29e091da58a3a16eb7b0d02c7ed5"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_softmaxfree_srsm_seed1.json",
+      "size": 10706,
+      "sha256": "f7cd74cddfae3d9b21933f4752a82f0d6d23ab843bcf2d980265aa0c7c4fb371"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_split.json",
+      "size": 1402,
+      "sha256": "28a36ede7b3d07d0e8871c46abd61ce68a0a29ba54649e678ee42d4d364d333f"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_srsm_seed1.json",
+      "size": 11648,
+      "sha256": "d460c600e6b6985b931be33cc346d42d7de172a83bae91189948e2424ede336c"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b3_transformer_seed1.json",
+      "size": 12871,
+      "sha256": "8dc2c04f17215506a973df48361a2dfd09c0b44e5d7fcdf0e8ec2bc862286c98"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_results.json",
+      "size": 10743,
+      "sha256": "90bbc9a70ef30c4809157195a1a42a9e68e43acc4d9661e31dcb8cd5989e2f3c"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_softmaxfree_srsm_seed1.json",
+      "size": 5276,
+      "sha256": "2fa3832352a26fb125cb22f5c56732310c0514351f8941cffb822d6acbe526ee"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_softmaxfree_srsm_seed2.json",
+      "size": 5280,
+      "sha256": "ad0a0194be1d1893b11f4c2b8aed0cffffdae2faedb3ab6df0691ebe6f26087c"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_softmaxfree_srsm_seed3.json",
+      "size": 5279,
+      "sha256": "c7c7ad3deaf2a78dfd60096159914bf4000322e5323b724beaeb2616b663020d"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_split.json",
+      "size": 678,
+      "sha256": "9fbeadc15aa0fa3c7b56780c8575c0ca56ad38ebfd3d14f1c5928993f98b2d19"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_srsm_seed1.json",
+      "size": 5581,
+      "sha256": "214fc675d253e865266a146390ce4688d0ca2d8931a77e86ae6bf7d12ac6d789"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_srsm_seed2.json",
+      "size": 5590,
+      "sha256": "7e47ebc818f15cd558900378f37fdb0d14ff9e5ecf62676f57646bdd450cdef8"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_srsm_seed3.json",
+      "size": 5580,
+      "sha256": "88716535d7fce0b954fdc2213eef97a25622294a02f290a594361358618b491e"
+    },
+    {
+      "path": "10_reports/bootstrap_step_b_transformer_seed1.json",
+      "size": 4760,
+      "sha256": "42b688f3b0e7b9290d8ba4353db53cb151e0a19f80820f6f8de39ffd3a407a54"
+    }
+  ]
+}

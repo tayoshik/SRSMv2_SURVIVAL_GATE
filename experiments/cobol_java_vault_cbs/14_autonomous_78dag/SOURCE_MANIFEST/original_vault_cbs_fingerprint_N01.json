@@ -1,0 +1,674 @@
+﻿[
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\.gitignore",
+        "size":  11,
+        "mtime":  "2026-09-23T11:52:08.9671532Z",
+        "sha256":  "ECCAD78AB0CFEC7978C9432BFD81CF61673CAA3BFD3BC18934FB7E77651A31C9"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\cobol-core-banking-architecture.md",
+        "size":  54383,
+        "mtime":  "2026-09-23T11:52:08.9671532Z",
+        "sha256":  "8837B764607DF02E2F445EA021935EA134354E5BCF8E944DC27766EE95E4171C"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\Makefile",
+        "size":  508,
+        "mtime":  "2026-09-23T11:52:08.9671532Z",
+        "sha256":  "52B4270031902D896C8988960BCFE0D81726C2D2D3CF55C58CB2041259DD0336"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\README.md",
+        "size":  12853,
+        "mtime":  "2026-09-23T11:52:08.9671532Z",
+        "sha256":  "956A73AC248A4DF967CA9DE3A0723C822D5E5CA39DB34C2B22A480494813DCEF"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\run-tests.sh",
+        "size":  4239,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "A168802331C9CA924B380DC4339F847155EB8ECF70276F1DFB50568F79E88286"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\TODO.md",
+        "size":  3787,
+        "mtime":  "2026-09-23T11:52:08.9671532Z",
+        "sha256":  "351C32BCFEAAEC617CE5A0E894551F4EA35C709BBD9D6170B42A873AE488AF2F"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-ACCTMGMT",
+        "size":  223840,
+        "mtime":  "2026-09-23T11:59:33.2489053Z",
+        "sha256":  "2190251E3D4AE728B447351EEF0A4DEE7DFD5B8DBC507DD5371B1D404DBFFAF0"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-ACHRECV",
+        "size":  287728,
+        "mtime":  "2026-09-23T11:59:35.8825355Z",
+        "sha256":  "22F5376E7DB4D296F213BF7DBF13AF05CB9097855BB24C2E676A5F7109154A94"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-APYCALC",
+        "size":  155280,
+        "mtime":  "2026-09-23T11:59:41.4103377Z",
+        "sha256":  "708B6CB136DA869FF8277AA693939FACB59F3C20D92733D481423702CA4CD899"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-AUDTLOG",
+        "size":  112808,
+        "mtime":  "2026-09-23T11:59:38.9606261Z",
+        "sha256":  "7BBFF03322AB9E3922A2C9F32A8832892DC89626CE90442FD35589DA0B6D642B"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-BATCH-EOD",
+        "size":  325280,
+        "mtime":  "2026-09-23T11:59:39.9868915Z",
+        "sha256":  "FC02736CCDBF0EC856A45A33D0608DCA18F22453B0A1AC5F6C32C45674781B47"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-BATCH-EOM",
+        "size":  235208,
+        "mtime":  "2026-09-23T11:59:40.4006632Z",
+        "sha256":  "9292027500E2B106CBEAFB291679ECC22F59095211D230D5F0911138DD0BF52F"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-BSAAML",
+        "size":  167808,
+        "mtime":  "2026-09-23T11:59:35.0914137Z",
+        "sha256":  "56C07ACA4B7EA8758FD6873B51D4F9E3D9E5C211F61B3F8966A1AE0246441E74"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-CIFMGMT",
+        "size":  171872,
+        "mtime":  "2026-09-23T11:59:32.9009737Z",
+        "sha256":  "C5F401A955B3787783A67D5A4EA05AC5CC474812EFB75697D6F6385B4CC6B8BF"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-CTRFIL",
+        "size":  128248,
+        "mtime":  "2026-09-23T11:59:42.2436304Z",
+        "sha256":  "31E9A73481012E9D603B6B8C7A21EC338D90D57E3B2CECE51F81E44995D7A110"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-DATEUTIL",
+        "size":  175560,
+        "mtime":  "2026-09-23T11:59:32.2848425Z",
+        "sha256":  "1472A2186DA03F713867D7CC31B4323C9D243FC0A66B2C33B99B948443B57CBC"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-DISPMGT",
+        "size":  245232,
+        "mtime":  "2026-09-23T11:59:41.1737409Z",
+        "sha256":  "ADB0D0C0E08579D85ABAE9BC13D0AE9BAA9B02248F0B28AF62CD7A451231CF9F"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-DORMANT",
+        "size":  146872,
+        "mtime":  "2026-09-23T11:59:42.6908124Z",
+        "sha256":  "904652F2E0C37085A15AC0EEE6BD5315B83167B6F27FD0B9E13BC6F606E9597C"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-FEECALC",
+        "size":  190832,
+        "mtime":  "2026-09-23T11:59:34.1476557Z",
+        "sha256":  "7B43D9ED466F650FE2EEDE571448DF1D93119B1A3B23FEE27D2EE9205D8102FF"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-FILEIO",
+        "size":  165008,
+        "mtime":  "2026-09-23T11:59:39.2128603Z",
+        "sha256":  "7D047D3A80024D4162EF32728D3F869DF5CBB4B091519255C6F50DD300661A44"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-GLPOST",
+        "size":  183288,
+        "mtime":  "2026-09-23T11:59:32.5715373Z",
+        "sha256":  "B0F3E0C47AF992178C965EBB8CF9F42E5CA79F2DAA63F0A46275C5AB611AC003"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-HOLDCALC",
+        "size":  195840,
+        "mtime":  "2026-09-23T11:59:34.4913375Z",
+        "sha256":  "1E3CBA2BAC81B2402AF1CF92A7FB698E0DD1140FC39981963C92640A61A07069"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-HOLDDATE",
+        "size":  173784,
+        "mtime":  "2026-09-23T11:59:38.4409135Z",
+        "sha256":  "CCB566DCC22FCE7502D6BC8B0B1AF97323AC4D21DB53457D5A90C68B75C72EEE"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-INTCALC",
+        "size":  202008,
+        "mtime":  "2026-09-23T11:59:33.8756737Z",
+        "sha256":  "00B2A699DCB6293EDAECAFAEFE4F178554EC3CAE2509A54891EB3208D61870A4"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-INTEG-EOD",
+        "size":  316552,
+        "mtime":  "2026-09-23T11:59:36.5301227Z",
+        "sha256":  "7F3939748B1988A56D4656DD6C788B9B79B7E8F7E4B8E3DBC2F1A9920A1CF545"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-INTEG-EOM",
+        "size":  196456,
+        "mtime":  "2026-09-23T11:59:40.7924458Z",
+        "sha256":  "91F94AB231A73583FC3BA87EB828655328C6F65EE62EA85035BDFDEAC120F7B4"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-INTEG-FULL",
+        "size":  499064,
+        "mtime":  "2026-09-23T11:59:37.6208780Z",
+        "sha256":  "ACA053EEACAD66315B76F9B54FC5665820D87500020E9B97EC1BDE735E656930"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-LOANPMT",
+        "size":  206136,
+        "mtime":  "2026-09-23T11:59:42.9697666Z",
+        "sha256":  "744D837D7F91D78A1339CC800D6C18930CE6BB908745D9FE9245D9C2AE0F8BFD"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-ODMGMT",
+        "size":  195176,
+        "mtime":  "2026-09-23T11:59:34.7876231Z",
+        "sha256":  "D15540AADBEBCD3ACB072B8E20EE62AB98D602C1C87EAFCB8F6994F956D317C7"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-OFAC",
+        "size":  121632,
+        "mtime":  "2026-09-23T11:59:41.6231727Z",
+        "sha256":  "40C7AEC033A2CDC6D70609494047CF1F7F5426D591F655F32EE704E6D5600180"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-OVERFLOW",
+        "size":  233744,
+        "mtime":  "2026-09-23T11:59:38.1157368Z",
+        "sha256":  "7DFA60E558B9CF63B1114B8CFBD16A414A36CA50A829344EBE7BFA5C3F402E90"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-REGD",
+        "size":  149512,
+        "mtime":  "2026-09-23T11:59:35.3704967Z",
+        "sha256":  "9333D3EB0D26BA5A1845E392148C49016DB932D066B7EC6C3929EB21E936D803"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-SAR",
+        "size":  150376,
+        "mtime":  "2026-09-23T11:59:38.6719319Z",
+        "sha256":  "7360315F2D4F008EF7B32756BD99433F2BD9A8C2CAFC991597E187B985492657"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-SARFIL",
+        "size":  128496,
+        "mtime":  "2026-09-23T11:59:42.4666916Z",
+        "sha256":  "6E9ADB765589600170ABB77832691710C1056B1AD4E500C568D3A256313ECD03"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-TXNPOST",
+        "size":  217560,
+        "mtime":  "2026-09-23T11:59:33.5522031Z",
+        "sha256":  "CE935F6E2C97B9D07E1C600907F3D096B46EAAF9EC0DBACDD8F24FDFA61A52D2"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\bin\\TEST-WIREXFR",
+        "size":  273496,
+        "mtime":  "2026-09-23T11:59:42.0093938Z",
+        "sha256":  "55B5DED7B7A9432B791021632982E4856E7C8E05452F2A9166C205D1364A59E6"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYACCT.cpy",
+        "size":  5630,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "CFFA8607592825014187C0106B6808A10A0E6095055BB6EBD885970F68942292"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYAUDT.cpy",
+        "size":  948,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "E74FE32FCC83CE28FA944D9A12D9C98FC7255A3B271B91D0A700E99F6632BDA4"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYBATCH.cpy",
+        "size":  1026,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "E99F93FEE31B469031FCB3BBEB6001126CB6A4CF893F4310510DF49E2EE25408"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYCIF.cpy",
+        "size":  2740,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "AF4774A0960F269E9A8B92549C1A7116601CFE3359F925ECDC40D9DE6FDA2A42"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYCONST.cpy",
+        "size":  1823,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "11387C7F70E3322636B6123BF962D78A3A56C08E8F004A734C9AF85C11E4F159"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYCTR.cpy",
+        "size":  1450,
+        "mtime":  "2026-09-23T11:52:08.9691601Z",
+        "sha256":  "5EF40AA95FF2FD5D2E51F84E9CBC74E1F2C314637C7C780134B1C82A2DD76CDE"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYDSP.cpy",
+        "size":  1084,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "D116845469FF2456D200C93BF80FCACAF99B612063077034640B8B81444C7D30"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYERR.cpy",
+        "size":  5576,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "748DE9B3AE3D4A45970F0DF4416223E2FFCE295BA1100696775A073AF10016A5"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYFEE.cpy",
+        "size":  1128,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "AF3B58BE468C1C172DCF8956D588451AD139C634C0CF950B6B3ACC673B3D5536"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYFIO.cpy",
+        "size":  640,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "A60784662D99D70A176E980A74AB982B2D12A8BE15B7E45A85EAB0299CA4119F"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYGL.cpy",
+        "size":  1446,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "F6E37EB894466F0D8C55C302C71782BC7AD67D196AE71628111AB5EFD1C04E39"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYHOLD.cpy",
+        "size":  1075,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "4F67A6C6FA32C6F4B0947DF7242216344DF030A919873826F1F632439FFDB356"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYOFAC.cpy",
+        "size":  824,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "65F7C8EDEC08F3C52D9C2FBE6FB6BF96FA5059C9295FFD67A859596A6CB405F0"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYPROD.cpy",
+        "size":  1129,
+        "mtime":  "2026-09-23T11:52:08.9711669Z",
+        "sha256":  "B6D15082AD5E2077D036269BE56BAD37E69C7CC2EE467FF026123B98DDC36730"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYRATE.cpy",
+        "size":  976,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "106CD5A164DC946864535C70F65C58DE04C29D30F98DE83C56ED8B68C995C426"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYSAR.cpy",
+        "size":  932,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "6ECD3C2664ADE8FC9341B0FB2ED826A22CA63EEBF7BD73EFDC4B3935EC8592A3"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYTXN.cpy",
+        "size":  2717,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "3D0ABF81C5561A7B0F6EB382C1E67369BD6218117D01B7E2DE05EFA0DC2436E9"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\copybooks\\CPYWIRE.cpy",
+        "size":  1281,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "4B78B5B5FD5164C6405BEE166A25E547F9BBF419F126D0EE88B18009F9D5C68A"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\data\\accounts.dat",
+        "size":  8192,
+        "mtime":  "2026-09-23T11:59:39.2338541Z",
+        "sha256":  "0781C4F03815F0187208A5FD2C297A9F2E73BE45A46D3270D5BE2F3F07758AFE"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\data\\audit.dat",
+        "size":  8192,
+        "mtime":  "2026-09-23T11:59:39.2630127Z",
+        "sha256":  "2B278B622D444B048E1DB8E28A4CED2B7F0D842B33FF7C9873C3EA1FBAA965CF"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\data\\customers.dat",
+        "size":  8192,
+        "mtime":  "2026-09-23T11:59:39.2479596Z",
+        "sha256":  "EFB10A64545D879DFEB1138012561E99F305AC36A8767893E352CE78D6711186"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\ACCTMGMT.cob",
+        "size":  9803,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "3CBBB01ABC145F02DE2989A860C85C73D6BD3C2AF706743F034A963165375700"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\ACHRECV0.cob",
+        "size":  13790,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "F21B6F8DACFF63D226B95B5C5A173877A31AC0D3E94BD8DD2E328BE220CF7E1A"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\APYCALC0.cob",
+        "size":  4430,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "979F01FFCE05D3DEBCF81CF9053C16D0ED064199C7F7D90BC0B833F98716A6A1"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\AUDTLOG0.cob",
+        "size":  3232,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "D225E9488D12C7CBE2B4F759A92C6391072E3F300178802539924E3900EA68A5"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\BSACTRO.cob",
+        "size":  8584,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "820B951B8F006370E14F18ADAB576B4D8B7140E14391C1C1EC399B05E5A9245E"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\CIFMGMT.cob",
+        "size":  4912,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "33EC7571C25D096A7C3F00B3AFD48B7382BD1C6ADBB9A8D8553FDC7451264B4E"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\CTRFIL0.cob",
+        "size":  6091,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "4B4085F8E2BE13EC153F165973EB1DEBB11F9452CE7784C08489AD7A7CEB1632"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\DATEUTIL.cob",
+        "size":  13600,
+        "mtime":  "2026-09-23T11:52:08.9731730Z",
+        "sha256":  "A69AE53AAE6F3ACC33E5393F53743B1290E04230D72E6750207EB72E1B7D48F9"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\DISPMGT0.cob",
+        "size":  12076,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "EDA5CB8BEEB5033122D3DC379178DFDAFB0AEF99E4FF74C1F48A1529595C01C1"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\DORMANT0.cob",
+        "size":  5070,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "EAC92BFB45E54C4CB9CDC72D6B8C24AFFFA0E17C4FDB4DD08CBF564C347E4C85"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\EODPROC0.cob",
+        "size":  15270,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "9F0B142D6E67C8386DA6F0644702333AFC5359C215BA52EAA7116D13FE27CEDB"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\EOMPROC0.cob",
+        "size":  10036,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "2332BF75492D13DBF839F448221F0CEF62A7E4AC1C412FE1F16773576BF0589C"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\FEECALC0.cob",
+        "size":  6984,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "56D912D4EBBAF9B16F2C7D0C3CC9BCFE8D97D54585728C706FFEE52916784DB2"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\FILEIO0.cob",
+        "size":  16677,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "D5BE6659A969D9FBD5CB649BBC4EABBEB4C5803E47A975ED70517358C8D4B3DE"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\GLPOST0.cob",
+        "size":  12858,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "E60A8C2F342BE6A0491E0C2D13B211640C313316F423460D30A1116B832EBD0A"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\hello.cob",
+        "size":  168,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "AD89B5A2FF52EE25CCD9FCAF4BCAB252848054B201BF8A0A0DF52EF3378E2EA8"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\HOLDCALC0.cob",
+        "size":  8194,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "3DFF61E78A8B76730315D736B369201BB1849752B45FA744AD4FD391EFCDF4C3"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\INTCALC0.cob",
+        "size":  6818,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "0B4C43C982CC38C59DB22899DEFBE89269B447C433C6A3D13741D5D865D66D69"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\LOANPMT0.cob",
+        "size":  13962,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "C4CD33DFD77DC8F6146020D8B5CD3EE6826872E3BC8BCB5976D750E837C42AEC"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\ODMGMT0.cob",
+        "size":  6106,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "AA2436A6BC811F2BFC3D75DE550FC4EFB6E0F70ED687C65917C20E44740BA9C3"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\OFACCHK0.cob",
+        "size":  7072,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "C269064232D9D524FA0540F51F95D761C612F78A3B4D122847EBA1E6C9D5E1F5"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\REGDCHK0.cob",
+        "size":  3052,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "2328CFD2F7AA198062B4CF3E9C0D3FCA47E04369BAF96C7F9EEB4B1855CF1BC2"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\SARFIL0.cob",
+        "size":  6974,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "BF4368EDBFE26BB73A974FDB006EF9A13186A85BD79714C4DD5E5DDFD8120187"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\TXNPOST0.cob",
+        "size":  12000,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "15B5938ECFBE770C203E7E3CE8C0B2DF5CF246B18FEFA6FBF18FE115055ECAF3"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\src\\WIREXFR0.cob",
+        "size":  14208,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "C2149B4A045794F9321803EEAADFE6C69B9BAD3BBB793416C6A8F00E96B9762C"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-ACCTMGMT.cob",
+        "size":  34217,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "19FD102F44486679EC42646A6A76F71EA0A6B2FC6413C5942362A10BCE673ED7"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-ACHRECV.cob",
+        "size":  81155,
+        "mtime":  "2026-09-23T11:52:08.9773586Z",
+        "sha256":  "F068DC38B9104C8E0019E918E3C2B2CBE3D409E2EC03FFDAAE582BF850BE210B"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-APYCALC.cob",
+        "size":  16173,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "A48F2EC94C0B30ADE635D65E448C35DCAAC4F85C25D6AB59F5B3C9EE118020CA"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-AUDTLOG.cob",
+        "size":  10668,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "032B6F2DC6CB0CD92DFD49F4424390BD1A6AB978C30D8FA5D7372AC9EB2D7D49"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-BATCH-EOD.cob",
+        "size":  30970,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "6C74C2248A101BC6C079A847B2DEF5BAEA4FC65590460385FCC5678B0B352DAE"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-BATCH-EOM.cob",
+        "size":  33083,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "7D8953145DB86D8521DC747253B4926ABCCA7C0B84A7A5852EAB158F1B9BE0C4"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-BSAAML.cob",
+        "size":  26301,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "6A5EB95ED7A95106D767D203F86BE11A07AAFD7F219944D7F4E50E90DDD10B56"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-CIFMGMT.cob",
+        "size":  23272,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "434ED7ABDC5FCABA58E1D119DDEB83B830A20D894811F2A958821A0A555A4A83"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-CTRFIL.cob",
+        "size":  13317,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "E8862C552B0D9E6ABCB4BD16CDF0C5038B9983379CB7F914847BD22E62EC51E9"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-DATEUTIL.cob",
+        "size":  27045,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "AE861249B2E6052B0EBF8FBDB28E8CA66F12D9066ACFD4016B84292201722AE0"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-DISPMGT.cob",
+        "size":  42042,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "D8CBA7746723281C5AB0BF76E4D16AA70DFDCDB522D9A5FBAAEB1DE48603A20B"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-DORMANT.cob",
+        "size":  19627,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "91A8841F054B6E282B24DE6C5443C0777A3C6864B1FC3421C8650EF6761DCAEC"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-FEECALC.cob",
+        "size":  33757,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "50EF64A0802CA417E3EAE27975662538EF8C00695C44C45B64009B197D41FC61"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-FILEIO.cob",
+        "size":  23664,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "F05CEF12E46253C545AFA7AD20178BDA4D601FAAFC8CCCD9EB7B10CE72720B17"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-GLPOST.cob",
+        "size":  39567,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "7B2AC3C59CAFEEB39D8AC5371A7B051FB04F21953A9C71ED741BF2FAF78D501D"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-HOLDCALC.cob",
+        "size":  29116,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "D85BF958B182344D94F1A40A0F18AE425F86D3A45071FA076A12CA7FB4DF28E0"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-HOLDDATE.cob",
+        "size":  7331,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "5057620F9ED17B3069D328DAFCC45FB001BC05B0FBB69628A361BBC752EAF794"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-INTCALC.cob",
+        "size":  40620,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "DD20B1F9025F70B693773E55330972A4FB6D4E74CB332F9D9F5B14A8A6D2E3B6"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-INTEG-EOD.cob",
+        "size":  24541,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "6FB5558C2296AEFD9756858528BC6A733229DFC50FB5076550DDA42CFBE308F7"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-INTEG-EOM.cob",
+        "size":  7117,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "489A539C54E3A2B2A01611F4C4E0C0C428E7E9DFEEEBC60526413FDC230EC915"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-INTEG-FULL.cob",
+        "size":  53133,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "728F44F82BC1C87026E4BB09F0DDD5DC1B772F7FD763CE996B11668D46A735B2"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-LOANPMT.cob",
+        "size":  50637,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "23979200BAB53E2619858E888D49EE12D5C0F5BD59C8005EEC30356BA018575D"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-ODMGMT.cob",
+        "size":  37120,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "8958C73BEAEC8F1405945A2116DE223169255D11558DF590FB3A2E04519B0070"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-OFAC.cob",
+        "size":  15296,
+        "mtime":  "2026-09-23T11:52:08.9832518Z",
+        "sha256":  "779A6715C6A54406833B860E6E1EB21D01CD9E26FC1A071868B7220E30DB116E"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-OVERFLOW.cob",
+        "size":  16310,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "94E182D6BFC23D0486FF5FD2611E596035E23DA3ECF583A4248B2DBFF5DC566A"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-REGD.cob",
+        "size":  16257,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "80BF8C637F42AD05EFFE1C960DF69CCAFE8C5763FE134AF4A44F6E084605E714"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-SAR.cob",
+        "size":  12989,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "7A71999DD79F0E9F8D3DDB77D9C29349FFB4A3ECF20EC5C46622761614748F70"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-SARFIL.cob",
+        "size":  17434,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "FCB54259152FE72529765C2C584A837BE131677DB6CF6BE1987B4973F7AFC30D"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-TXNPOST.cob",
+        "size":  57569,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "95A4FAB440E2BC3B57DBF3E2612AA102AFBD0283BA85A0A28A17F076CEA2EA20"
+    },
+    {
+        "path":  "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\01_cobol_original\\cobol-banking-system-main\\tests\\TEST-WIREXFR.cob",
+        "size":  77960,
+        "mtime":  "2026-09-23T11:52:08.9907496Z",
+        "sha256":  "890E8DE74BDF42CF55C202A10CD0A5BB54BB355DC6213B110793891B7C9D74BD"
+    }
+]
