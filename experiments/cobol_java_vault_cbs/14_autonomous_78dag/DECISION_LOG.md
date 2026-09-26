@@ -223,6 +223,43 @@ composite-type gap.
 
 ---
 
+## D010 — 2026-09-26 — N25-N30 redefined from long-generation SRSM to Structured Semantic SRSM (USER INSTRUCTION, not autonomous)
+
+**Context:** After B3.2's SRSM-Softmax seed1 fully completed (parse=0/10
+across train/val/test, actually worse than B3.1's 1/10 train/val -
+CLM-B32-001 recorded CONTRADICTED in `EVIDENCE_REGISTRY.jsonl`), the user
+issued a comprehensive instruction reinterpreting the whole project's
+remaining direction: long autoregressive CMIR-text generation is not the
+right task for SRSM to be evaluated on going forward. The new primary
+research question is whether SRSM (especially SoftmaxFree attention)
+performs better on short, structured, auditable semantic decisions
+(operation/operand/condition/error-type classification with pointer-
+constrained operand selection) than on long-form text serialization.
+
+**Action taken (following the user's explicit Phase O instruction -
+"Do not renumber the 78-node top-level DAG"):** N25-N30's `title` and
+`note` fields in `DAG.yaml` were rewritten to describe the new
+Structured Semantic SRSM scope; their `id`s, `phase`, and `deps` are
+unchanged (N26 still depends on N20-N24B+N25, N28 still depends on N27,
+etc. - the dependency graph was already correctly shaped for this even
+before the redefinition). Original scope descriptions are preserved in
+each node's `note` field via "was: ..." rather than deleted, for
+traceability. The long-form autoregressive generator
+(`bootstrap_step_b3_1_train.py`/`bootstrap_step_b3_2_train.py` and their
+CMIR grammar) remains in the repository unchanged as a baseline - not
+deleted, per the user's explicit instruction.
+
+**Scope of what is NOT done yet:** this entry only records the DAG
+definition change. The actual new corpus (N26), training heads/objective
+(N27), training runs (N28), evaluation (N29), and integration (N30) are
+substantial new implementation work, to proceed across many future turns
+per the phase order the user specified (Phase A: finish B3.2 cleanly ->
+Phase B: N24B -> Phase C-D: structured SRSM design/implementation ->
+Phase E onward). `EVIDENCE_REGISTRY.jsonl`/`.md` created per the user's
+Phase M with the six claims the instruction specified verbatim.
+
+---
+
 ## D009 — 2026-09-26 — N23 found a second small gap: no standalone PERFORM UNTIL
 
 **Context:** Before implementing N23 (PERFORM/CALL/Basic IO Mapper),

@@ -59,13 +59,20 @@ nodes:
   - {id: N24B, title: "Composite/Group Type Design and Mapping", deps: [N09, N16, N20, N24], phase: D,
      note: "USER DECISION 2026-09-26 (see DECISION_LOG D007): added after N20 found CMIR v0.1 has no composite/record type at all (76/581 WORKING-STORAGE fields, 2.8% of DATA_DEPENDENCY facts, previously deferred to GROUP_LEVEL_COMPOSITE_NOT_MODELED). Placed at the end of Phase D, not right before Phase L, so N31/N32 (CMIR assembly) and N37-42 (Java emitter, a critical gate) are built against a resolved type system rather than needing to reopen N42 later."}
 
-  # PHASE E — Softmax-Free SRSM semantic resolver
-  - {id: N25, title: "SRSM Semantic Decision Interface", deps: [N18, N19], phase: E}
-  - {id: N26, title: "Semantic Decision Training Corpus", deps: [N20, N21, N22, N23, N24, N24B, N25], phase: E}
-  - {id: N27, title: "Short-Output Training Objective", deps: [N26], phase: E}
-  - {id: N28, title: "Softmax-Free SRSM Training", deps: [N27], phase: E}
-  - {id: N29, title: "Ambiguous Semantic Evaluation", deps: [N28, N16], phase: E}
-  - {id: N30, title: "Confidence-Gated SRSM Integration", deps: [N29], phase: E}
+  # PHASE E — Structured Semantic SRSM (REDEFINED 2026-09-26, USER INSTRUCTION - see DECISION_LOG D010)
+  # Original titles/scope struck through, not deleted, for traceability. Node IDs unchanged (no renumbering).
+  - {id: N25, title: "Structured Semantic Decision Interface", deps: [N18, N19], phase: E,
+     note: "was: SRSM Semantic Decision Interface. Redefined per user instruction 2026-09-26 (DECISION_LOG D010): input=COBOL fragment+facts+CFG/dataflow/crossref+optional candidate; output=short structured semantic decision (decision/operation/operands/condition/error_type/open_reason), NOT long autoregressive CMIR text. Long-form generator stays in the repo as baseline, not deleted."}
+  - {id: N26, title: "Compiler/Deterministic Semantic Teacher Corpus", deps: [N20, N21, N22, N23, N24, N24B, N25], phase: E,
+     note: "was: Semantic Decision Training Corpus. Redefined: positive examples only from independently-validated N20-N24B deterministic mappings (provenance-tagged: DETERMINISTIC_MAPPER/GNUCOBOL_DERIVED/MANUALLY_AUTHORED/CLAUDE_CODE_AUTHORED, never hidden), plus mechanically-generated negative/hard-negative corruptions (OPERAND_REVERSAL, WRONG_OPCODE, WRONG_TARGET, WRONG_SOURCE, WRONG_CONDITION, MISSING_OPERATION, INVALID_SYMBOL, WRONG_CONTROL_TARGET) forming a Residual Semantic Error Corpus."}
+  - {id: N27, title: "Structured SRSM Heads and Multi-Task Objective", deps: [N26], phase: E,
+     note: "was: Short-Output Training Objective. Redefined: task-specific classification/pointer heads over the SRSM backbone (operation/decision/error-type classifiers, source/target operand pointer heads constrained to the real candidate symbol set, condition classifier, control-target pointer, OPEN classifier), multi-task loss L = sum of active per-example task losses normalized by active-task count, weight 1.0 each initially, NOT tuned post-hoc. No scheduled sampling (no long autoregressive target exists here)."}
+  - {id: N28, title: "Softmax / SoftmaxFree / Transformer Structured Training", deps: [N27], phase: E,
+     note: "was: Softmax-Free SRSM Training. Redefined: all 3 backbones (not SoftmaxFree alone), same examples/split/heads-where-architecture-permits/budget/seeds. Prefix Invariance test must re-pass 100/100 (or documented equivalent) before training if the backbone changed."}
+  - {id: N29, title: "Structured Semantic Generalization Evaluation", deps: [N28, N16], phase: E,
+     note: "was: Ambiguous Semantic Evaluation. Redefined: decision/operation/source/target/condition/control-target/error-type accuracy, OPEN precision/recall, exact semantic tuple accuracy, confusion matrices for ACCEPT/CORRECT/REJECT/OPEN, and the FALSE_ACCEPT_RATE safety metric (known-incorrect candidates predicted ACCEPT / all known-incorrect candidates) reported prominently."}
+  - {id: N30, title: "Confidence-Gated Semantic Correction Integration", deps: [N29], phase: E,
+     note: "was: Confidence-Gated SRSM Integration. Redefined: gates structured decisions into ACCEPTED_CANDIDATE/LOW_CONFIDENCE/CONTRADICTED per the B3.3 acceptance gates (I01-I06), feeding N31's deterministic CMIR node builder - SRSM never serializes CMIR syntax itself."}
 
   # PHASE F — CMIR assembly and audit
   - {id: N31, title: "CMIR Node Builder", deps: [N20, N21, N22, N23, N24, N24B, N30], phase: F}
