@@ -1,0 +1,5 @@
+fraction,step,cumulative_target_tokens,overshoot_tokens,train_loss,train_target_accuracy,val_loss,val_target_accuracy,validation_free_gen_note
+0.25,225,84281,451.25,1.1884145181626082,0.6513009585440159,2.0348987221717834,0.44080165326595305,NOT run at intermediate checkpoints (user-approved reduced scope); only at 1.00x
+0.5,448,168088,428.5,0.8239606069400907,0.7497239984571934,1.8657221019268035,0.5079268544912339,NOT run at intermediate checkpoints (user-approved reduced scope); only at 1.00x
+0.75,672,251673,183.75,0.5609977016225457,0.8297364875674248,1.6172921776771545,0.5797001242637634,NOT run at intermediate checkpoints (user-approved reduced scope); only at 1.00x
+1.0,894,335669,350.0,0.4117579749785364,0.8693987034261227,1.5488011464476585,0.6072640806436539,NOT run at intermediate checkpoints (user-approved reduced scope); only at 1.00x

@@ -1,0 +1,265 @@
+{
+  "srsm_softmax": {
+    "model": "srsm",
+    "normalization": "softmax",
+    "label": "SRSM (softmax)",
+    "param_count": 3704584,
+    "vocab_size": 97,
+    "training_steps": 894,
+    "budget_1x": 335319,
+    "cumulative_target_tokens": 335669,
+    "overshoot_tokens": 350,
+    "train_teacher_forced_accuracy_mean_pct_final": 85.26,
+    "training_wall_seconds": 4274.9,
+    "peak_ram_kb": 6722864,
+    "learning_curve_checkpoints": [
+      {
+        "fraction": 0.25,
+        "step": 225,
+        "cumulative_target_tokens": 84281,
+        "overshoot_tokens": 451,
+        "train_loss": 1.1483,
+        "train_acc_pct": 65.61,
+        "val_loss": 2.1235,
+        "val_acc_pct": 41.32
+      },
+      {
+        "fraction": 0.5,
+        "step": 448,
+        "cumulative_target_tokens": 168088,
+        "overshoot_tokens": 428,
+        "train_loss": 0.8523,
+        "train_acc_pct": 74.19,
+        "val_loss": 2.0383,
+        "val_acc_pct": 46.68
+      },
+      {
+        "fraction": 0.75,
+        "step": 672,
+        "cumulative_target_tokens": 251673,
+        "overshoot_tokens": 184,
+        "train_loss": 0.6465,
+        "train_acc_pct": 80.0,
+        "val_loss": 2.026,
+        "val_acc_pct": 50.57
+      },
+      {
+        "fraction": 1.0,
+        "step": 894,
+        "cumulative_target_tokens": 335669,
+        "overshoot_tokens": 350,
+        "train_loss": 0.4928,
+        "train_acc_pct": 85.26,
+        "val_loss": 1.9807,
+        "val_acc_pct": 52.71
+      }
+    ],
+    "train_sample_summary": {
+      "n": 10,
+      "parse": 1,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.08000000000000002
+    },
+    "validation_summary": {
+      "n": 10,
+      "parse": 1,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.004878048780487804
+    },
+    "test_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "claude_repair_count_total": 0,
+    "attention_diagnostics": {
+      "attention_max_probability_mean": 0.709784671664238,
+      "attention_entropy_mean": 0.8980887457728386,
+      "fallback_rate": 0.0,
+      "allowed_count_mean": 16.27435064315796,
+      "row_sum_mean": 1.0,
+      "nan_count": 0.0,
+      "inf_count": 0.0,
+      "zero_probability_row_count": 0.0,
+      "masked_position_probability_leak": 0.0
+    }
+  },
+  "srsm_shifted_l1": {
+    "model": "srsm",
+    "normalization": "shifted_l1",
+    "label": "SRSM (softmax-free / shifted_l1)",
+    "param_count": 3704584,
+    "vocab_size": 97,
+    "training_steps": 894,
+    "budget_1x": 335319,
+    "cumulative_target_tokens": 335669,
+    "overshoot_tokens": 350,
+    "train_teacher_forced_accuracy_mean_pct_final": 86.94,
+    "training_wall_seconds": 4257.2,
+    "peak_ram_kb": 1559984,
+    "learning_curve_checkpoints": [
+      {
+        "fraction": 0.25,
+        "step": 225,
+        "cumulative_target_tokens": 84281,
+        "overshoot_tokens": 451,
+        "train_loss": 1.1884,
+        "train_acc_pct": 65.13,
+        "val_loss": 2.0349,
+        "val_acc_pct": 44.08
+      },
+      {
+        "fraction": 0.5,
+        "step": 448,
+        "cumulative_target_tokens": 168088,
+        "overshoot_tokens": 428,
+        "train_loss": 0.824,
+        "train_acc_pct": 74.97,
+        "val_loss": 1.8657,
+        "val_acc_pct": 50.79
+      },
+      {
+        "fraction": 0.75,
+        "step": 672,
+        "cumulative_target_tokens": 251673,
+        "overshoot_tokens": 184,
+        "train_loss": 0.561,
+        "train_acc_pct": 82.97,
+        "val_loss": 1.6173,
+        "val_acc_pct": 57.97
+      },
+      {
+        "fraction": 1.0,
+        "step": 894,
+        "cumulative_target_tokens": 335669,
+        "overshoot_tokens": 350,
+        "train_loss": 0.4118,
+        "train_acc_pct": 86.94,
+        "val_loss": 1.5488,
+        "val_acc_pct": 60.73
+      }
+    ],
+    "train_sample_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "validation_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "test_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "claude_repair_count_total": 0,
+    "attention_diagnostics": {
+      "attention_max_probability_mean": 0.19030489772558212,
+      "attention_entropy_mean": 2.4500237703323364,
+      "fallback_rate": 0.000811688310932368,
+      "allowed_count_mean": 16.142653942108154,
+      "row_sum_mean": 1.0,
+      "nan_count": 0.0,
+      "inf_count": 0.0,
+      "zero_probability_row_count": 0.0,
+      "masked_position_probability_leak": 0.0
+    }
+  },
+  "transformer": {
+    "model": "transformer",
+    "normalization": "softmax",
+    "label": "Transformer (control)",
+    "param_count": 3733504,
+    "vocab_size": 97,
+    "training_steps": 894,
+    "budget_1x": 335319,
+    "cumulative_target_tokens": 335669,
+    "overshoot_tokens": 350,
+    "train_teacher_forced_accuracy_mean_pct_final": 89.6,
+    "training_wall_seconds": 301.0,
+    "peak_ram_kb": 529460,
+    "learning_curve_checkpoints": [
+      {
+        "fraction": 0.25,
+        "step": 225,
+        "cumulative_target_tokens": 84281,
+        "overshoot_tokens": 451,
+        "train_loss": 1.6403,
+        "train_acc_pct": 47.07,
+        "val_loss": 2.1568,
+        "val_acc_pct": 34.84
+      },
+      {
+        "fraction": 0.5,
+        "step": 448,
+        "cumulative_target_tokens": 168088,
+        "overshoot_tokens": 428,
+        "train_loss": 1.0081,
+        "train_acc_pct": 67.64,
+        "val_loss": 2.1881,
+        "val_acc_pct": 40.42
+      },
+      {
+        "fraction": 0.75,
+        "step": 672,
+        "cumulative_target_tokens": 251673,
+        "overshoot_tokens": 184,
+        "train_loss": 0.4819,
+        "train_acc_pct": 84.53,
+        "val_loss": 2.3727,
+        "val_acc_pct": 44.26
+      },
+      {
+        "fraction": 1.0,
+        "step": 894,
+        "cumulative_target_tokens": 335669,
+        "overshoot_tokens": 350,
+        "train_loss": 0.3146,
+        "train_acc_pct": 89.6,
+        "val_loss": 2.5836,
+        "val_acc_pct": 45.89
+      }
+    ],
+    "train_sample_summary": {
+      "n": 10,
+      "parse": 1,
+      "exact": 0,
+      "behavior": 1,
+      "mean_node_f1": 0.06999999999999999
+    },
+    "validation_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "test_summary": {
+      "n": 10,
+      "parse": 0,
+      "exact": 0,
+      "behavior": 0,
+      "mean_node_f1": 0.0
+    },
+    "claude_repair_count_total": 0,
+    "attention_diagnostics": null
+  },
+  "_seed_expansion_decision": {
+    "rule": "Seed2/3 expansion only if >=1 model reaches B3.1-GENERALIZATION-MINIMAL-PASS OR test parse>=5/10 with substantial node-level recovery; otherwise stop after seed1.",
+    "triggered": false,
+    "trigger_reasons": [],
+    "decision": "STOP_AFTER_SEED1"
+  }
+}

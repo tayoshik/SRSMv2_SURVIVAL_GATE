@@ -1,0 +1,25 @@
+{
+  "b2_java_target_length_stats": {
+    "mean": 338.47,
+    "median": 307.0,
+    "min": 167,
+    "max": 616
+  },
+  "b3_cmir_target_length_stats": {
+    "mean": 390.56,
+    "median": 366.0,
+    "min": 137,
+    "max": 760
+  },
+  "ratio_cmir_to_java_stats": {
+    "mean": 1.237001,
+    "median": 1.0577,
+    "max": 3.3722
+  },
+  "b2_cumulative_supervised_target_tokens_measured": 335319,
+  "b3_1_normalized_target_token_budget": 335319,
+  "b3_1_budget_note": "BUDGET_1X = B2's measured cumulative target tokens (335319), reused unchanged as the B3.1 stopping criterion (train until cumulative_target_tokens >= BUDGET_1X, not a fixed step count).",
+  "cmir_target_tokens_per_full_epoch_over_80_train_pairs": 30021,
+  "java_target_tokens_per_full_epoch_over_80_train_pairs": 26896,
+  "b3_1_effective_target_epochs_at_budget_1x": 11.169481363045868
+}

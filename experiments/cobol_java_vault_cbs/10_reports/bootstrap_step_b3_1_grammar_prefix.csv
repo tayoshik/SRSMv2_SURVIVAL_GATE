@@ -1,0 +1,91 @@
+model_key,model_label,split,id,parse_ok,valid_prefix_tokens,total_tokens_generated,valid_prefix_ratio,char_levenshtein,token_levenshtein,longest_common_prefix_chars,lcs_ratio,partial_diagnostic_opcode_recall,partial_diagnostic_variable_recall
+srsm_softmax,SRSM (softmax),train_sample,c049,True,54,54,1.0,3,2,32,0.9899665551839465,,
+srsm_softmax,SRSM (softmax),train_sample,c017,False,15,17,0.8823529411764706,205,42,25,0.33223684210526316,0.3333333333333333,0.25
+srsm_softmax,SRSM (softmax),train_sample,c072,False,13,60,0.21666666666666667,237,60,31,0.579185520361991,0.16666666666666666,0.0
+srsm_softmax,SRSM (softmax),train_sample,c016,False,13,61,0.21311475409836064,149,36,25,0.6328767123287671,0.0,0.25
+srsm_softmax,SRSM (softmax),train_sample,c062,False,0,0,0.0,312,69,25,0.4895238095238095,0.16666666666666666,0.0
+srsm_softmax,SRSM (softmax),train_sample,c089,False,16,63,0.25396825396825395,136,36,32,0.7318435754189944,0.5,0.5
+srsm_softmax,SRSM (softmax),train_sample,c031,False,13,45,0.28888888888888886,108,23,76,0.6373626373626373,0.5,0.5
+srsm_softmax,SRSM (softmax),train_sample,c093,False,7,19,0.3684210526315789,369,66,26,0.24385245901639344,0.25,0.0
+srsm_softmax,SRSM (softmax),train_sample,c069,False,0,0,0.0,261,58,25,0.5507900677200903,0.3333333333333333,0.0
+srsm_softmax,SRSM (softmax),train_sample,c057,False,8,13,0.6153846153846154,324,71,42,0.2116788321167883,0.25,0.0
+srsm_softmax,SRSM (softmax),validation,c073,True,5,5,1.0,486,94,24,0.10497237569060773,,
+srsm_softmax,SRSM (softmax),validation,c074,False,3,3,1.0,515,95,24,0.04452690166975881,0.0,0.0
+srsm_softmax,SRSM (softmax),validation,c077,False,4,4,1.0,443,58,26,0.06736842105263158,0.0,0.0
+srsm_softmax,SRSM (softmax),validation,c078,False,4,4,1.0,443,58,26,0.06736842105263158,0.0,0.0
+srsm_softmax,SRSM (softmax),validation,c079,False,4,4,1.0,443,58,26,0.06736842105263158,0.0,0.0
+srsm_softmax,SRSM (softmax),validation,c080,False,4,4,1.0,443,58,26,0.06736842105263158,0.0,0.0
+srsm_softmax,SRSM (softmax),validation,c082,False,7,15,0.4666666666666667,250,47,32,0.2897727272727273,0.25,0.25
+srsm_softmax,SRSM (softmax),validation,c087,False,7,15,0.4666666666666667,250,47,32,0.2897727272727273,0.25,0.25
+srsm_softmax,SRSM (softmax),validation,c092,False,7,19,0.3684210526315789,369,66,26,0.24385245901639344,0.25,0.0
+srsm_softmax,SRSM (softmax),validation,c097,False,1,55,0.01818181818181818,529,98,0,0.3257372654155496,0.25,0.125
+srsm_softmax,SRSM (softmax),test,c034,False,5,5,1.0,385,72,31,0.09836065573770492,0.0,0.0
+srsm_softmax,SRSM (softmax),test,c035,False,21,62,0.3387096774193548,189,43,25,0.5888888888888889,0.0,0.3333333333333333
+srsm_softmax,SRSM (softmax),test,c036,False,7,7,1.0,262,49,24,0.17088607594936708,0.0,0.0
+srsm_softmax,SRSM (softmax),test,c037,False,21,65,0.3230769230769231,193,43,25,0.5821727019498607,0.2,0.3333333333333333
+srsm_softmax,SRSM (softmax),test,c038,False,5,16,0.3125,218,43,25,0.3111111111111111,0.2,0.0
+srsm_softmax,SRSM (softmax),test,c039,False,21,65,0.3230769230769231,193,43,25,0.5821727019498607,0.2,0.3333333333333333
+srsm_softmax,SRSM (softmax),test,c081,False,8,78,0.10256410256410256,193,49,28,0.605,0.75,0.75
+srsm_softmax,SRSM (softmax),test,c086,False,8,77,0.1038961038961039,192,48,28,0.605,0.75,0.75
+srsm_softmax,SRSM (softmax),test,c091,False,0,0,0.0,271,56,26,0.5326530612244897,0.25,0.2
+srsm_softmax,SRSM (softmax),test,c096,False,1,51,0.0196078431372549,543,97,0,0.3048128342245989,0.5,0.125
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c049,False,0,0,0.0,192,44,31,0.5487465181058496,0.0,0.5
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c017,False,0,0,0.0,219,52,25,0.4945054945054945,0.3333333333333333,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c072,False,4,4,1.0,411,76,25,0.07013574660633484,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c016,False,13,55,0.23636363636363636,144,34,25,0.6465753424657534,0.3333333333333333,0.25
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c062,False,5,61,0.08196721311475409,296,63,25,0.5142857142857142,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c089,False,55,66,0.8333333333333334,152,34,32,0.67,0.25,1.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c031,False,31,42,0.7380952380952381,135,25,68,0.5604395604395604,0.0,0.5
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c093,False,13,66,0.19696969696969696,275,57,33,0.5102459016393442,0.5,0.4
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c069,False,0,0,0.0,236,58,25,0.5891647855530474,0.3333333333333333,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c057,False,0,0,0.0,193,53,25,0.6326034063260341,0.0,0.5
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c073,False,7,71,0.09859154929577464,322,79,25,0.46593001841620624,0.5,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c074,False,0,0,0.0,406,86,25,0.2523191094619666,0.16666666666666666,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c077,False,27,68,0.39705882352941174,326,60,25,0.4126315789473684,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c078,False,27,68,0.39705882352941174,326,61,25,0.40842105263157896,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c079,False,27,73,0.3698630136986301,322,66,25,0.42105263157894735,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c080,False,27,72,0.375,323,65,25,0.4189473684210526,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c082,False,0,0,0.0,226,51,32,0.5525,0.25,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c087,False,0,0,0.0,231,48,32,0.545,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c092,False,13,32,0.40625,304,56,33,0.38524590163934425,0.25,0.2
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c097,False,1,57,0.017543859649122806,513,102,1,0.3485254691689008,0.25,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c034,False,15,68,0.22058823529411764,230,56,25,0.5761124121779859,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c035,False,0,0,0.0,208,44,25,0.5490716180371353,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c036,False,47,61,0.7704918032786885,201,45,25,0.5664893617021277,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c037,False,0,0,0.0,209,44,25,0.5464190981432361,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c038,False,7,62,0.11290322580645161,215,49,25,0.5181818181818182,0.2,0.3333333333333333
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c039,False,0,0,0.0,210,44,25,0.5411140583554377,0.0,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c081,False,23,67,0.34328358208955223,222,51,43,0.575,0.0,0.5
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c086,False,23,67,0.34328358208955223,223,52,32,0.5675,0.0,0.5
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c091,False,7,73,0.0958904109589041,284,62,25,0.5102040816326531,0.25,0.0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c096,False,1,35,0.02857142857142857,584,105,1,0.22593582887700533,0.25,0.0
+transformer,Transformer (control),train_sample,c049,False,21,62,0.3387096774193548,84,19,32,0.7771587743732591,0.6,1.0
+transformer,Transformer (control),train_sample,c017,False,0,0,0.0,213,50,4,0.5082417582417582,0.0,0.5
+transformer,Transformer (control),train_sample,c072,False,1,70,0.014285714285714285,282,72,4,0.48868778280542985,0.0,0.0
+transformer,Transformer (control),train_sample,c016,False,8,77,0.1038961038961039,213,58,25,0.5315068493150685,0.3333333333333333,0.25
+transformer,Transformer (control),train_sample,c062,False,0,0,0.0,341,73,3,0.44952380952380955,0.3333333333333333,0.0
+transformer,Transformer (control),train_sample,c089,True,58,58,1.0,3,3,32,0.9916201117318436,,
+transformer,Transformer (control),train_sample,c031,False,1,37,0.02702702702702703,183,32,8,0.47619047619047616,0.5,0.5
+transformer,Transformer (control),train_sample,c093,False,0,0,0.0,338,68,3,0.444672131147541,0.0,0.0
+transformer,Transformer (control),train_sample,c069,False,0,0,0.0,247,61,32,0.5778781038374717,0.16666666666666666,0.0
+transformer,Transformer (control),train_sample,c057,False,19,74,0.25675675675675674,181,53,32,0.6739659367396593,0.25,0.5
+transformer,Transformer (control),validation,c073,False,0,0,0.0,340,85,1,0.44567219152854515,0.0,0.0
+transformer,Transformer (control),validation,c074,False,0,0,0.0,369,89,0,0.40630797773654914,0.16666666666666666,0.0
+transformer,Transformer (control),validation,c077,False,0,0,0.0,352,62,1,0.40842105263157896,0.0,0.0
+transformer,Transformer (control),validation,c078,False,0,0,0.0,330,64,1,0.4463157894736842,0.6666666666666666,0.0
+transformer,Transformer (control),validation,c079,False,0,0,0.0,330,64,1,0.4463157894736842,0.6666666666666666,0.0
+transformer,Transformer (control),validation,c080,False,0,0,0.0,334,58,1,0.42526315789473684,0.0,0.0
+transformer,Transformer (control),validation,c082,False,11,69,0.15942028985507245,177,45,32,0.635,0.0,0.5
+transformer,Transformer (control),validation,c087,False,0,0,0.0,185,47,32,0.615,0.0,0.5
+transformer,Transformer (control),validation,c092,False,0,0,0.0,339,68,3,0.42827868852459017,0.0,0.0
+transformer,Transformer (control),validation,c097,False,0,0,0.0,533,105,12,0.3257372654155496,0.0,0.0
+transformer,Transformer (control),test,c034,False,1,70,0.014285714285714285,293,65,0,0.4847775175644028,0.0,0.0
+transformer,Transformer (control),test,c035,False,1,58,0.017241379310344827,247,52,0,0.47745358090185674,0.0,0.0
+transformer,Transformer (control),test,c036,False,1,70,0.014285714285714285,231,55,4,0.5106382978723404,0.6,0.0
+transformer,Transformer (control),test,c037,False,1,71,0.014084507042253521,215,57,0,0.5305039787798409,0.2,0.3333333333333333
+transformer,Transformer (control),test,c038,False,1,60,0.016666666666666666,229,48,4,0.512,0.4,0.0
+transformer,Transformer (control),test,c039,False,1,75,0.013333333333333334,246,63,0,0.4986737400530504,0.2,0.0
+transformer,Transformer (control),test,c081,False,1,57,0.017543859649122806,69,15,0,0.8757062146892656,1.0,0.75
+transformer,Transformer (control),test,c086,False,1,60,0.016666666666666666,58,14,0,0.8867403314917127,1.0,0.75
+transformer,Transformer (control),test,c091,False,0,0,0.0,334,68,3,0.44285714285714284,0.0,0.0
+transformer,Transformer (control),test,c096,False,0,0,0.0,547,105,3,0.3141711229946524,0.0,0.0

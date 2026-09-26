@@ -1,0 +1,25 @@
+{
+  "source_experiment": "Step B2",
+  "method": "measured",
+  "method_detail": "bootstrap_step_b2_train.py tracked cumulative target_tokens_seen during the actual training run and persisted it in the checkpoint and result JSON at the time of the original B2 run - this is a direct measurement, not a reconstruction. All 3 architectures' seed1 runs recorded the IDENTICAL value (335319), confirming the per-step example draw order is seed-determined, not architecture-determined.",
+  "optimizer_steps": 1000,
+  "supervised_target_tokens": 335319,
+  "dataset_size": 80,
+  "all_three_architectures_seed1_identical": true,
+  "per_architecture_seed1_values": {
+    "srsm_softmax": {
+      "target_tokens_seen": 335319,
+      "steps": 1000
+    },
+    "srsm_softmaxfree": {
+      "target_tokens_seen": 335319,
+      "steps": 1000
+    },
+    "transformer": {
+      "target_tokens_seen": 335319,
+      "steps": 1000
+    }
+  },
+  "target_tokens_per_full_epoch_over_80_train_pairs": 26896,
+  "effective_target_epochs_at_1000_steps": 12.467244199881023
+}

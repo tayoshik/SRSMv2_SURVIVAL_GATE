@@ -377,6 +377,56 @@ STMT_KEYWORDS = {"MOVE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "COMPUTE", "DI
                   "ARRAY_GET", "ARRAY_SET", "STOP", "OPEN"}
 
 
+def parse_with_diagnostics(text):
+    """Like parse(), but on failure returns diagnostics instead of letting
+    the exception propagate: (None, error_message, valid_token_count,
+    total_token_count, char_offset_of_valid_prefix). Used only for
+    PARTIAL_DIAGNOSTIC metrics (Bootstrap Step B3.1 section 18) - never
+    for a repaired/completed parse. Token-to-character offset mapping is
+    approximate (sum of consumed tokens' rendered lengths + 1 space each),
+    adequate for a diagnostic ratio, not for reconstruction."""
+    try:
+        tokens = tokenize(text)
+    except CMIRParseError as e:
+        # Tokenization itself failed (e.g. an odd number of '"' produces an
+        # unterminated string literal on garbled model output) - there is
+        # no token list to probe a valid prefix over, so report 0/0.
+        return None, str(e), 0, 0
+    try:
+        ast = parse(text)
+        return ast, None, len(tokens), len(tokens)
+    except CMIRParseError as e:
+        # Re-run with a fresh stream to find how far a token-level scan gets
+        # (best-effort: position of TokenStream at raise time is not
+        # directly observable from the exception, so approximate using a
+        # second pass that stops advancing tokens on first structural error)
+        valid_count = _probe_valid_prefix_tokens(tokens)
+        return None, str(e), valid_count, len(tokens)
+
+
+def _probe_valid_prefix_tokens(tokens):
+    """Binary-search the largest prefix of `tokens` that parses without
+    error when END_PROGRAM/closing tokens are appended synthetically is
+    NOT attempted (would fabricate structure) - instead this walks forward
+    token-by-token re-attempting a full parse of tokens[:k] + a synthetic
+    minimal closer, and returns the largest k for which the statement-level
+    parse (not full program parse) raises no error up to that point. Kept
+    intentionally simple: it re-parses the decl/stmt stream directly."""
+    ts = TokenStream(tokens)
+    try:
+        ts.expect_word("CMIR_VERSION")
+        ts.next_word()
+        ts.expect_word("PROGRAM")
+        ts.next_word()
+        while ts.peek_word() in ("VAR", "ARRAY", "CONST88"):
+            parse_decl(ts)
+        while ts.peek_word() not in ("END_PROGRAM", None):
+            parse_stmt(ts)
+    except CMIRParseError:
+        pass
+    return ts.pos
+
+
 def parse(text):
     """Parse CMIR text into ('PROGRAM', name, decls_tuple, stmts_tuple). Raises CMIRParseError."""
     tokens = tokenize(text)

@@ -1,0 +1,91 @@
+model_key,model_label,split,id,family,layer,terminated,exact_match,parse_ok,status,node_f1,opcode_f1,operand_f1,variable_binding_f1,control_structure_f1,compile_pass,execute_pass,behavior_equivalent,failure_category,claude_repair_count
+srsm_softmax,SRSM (softmax),train_sample,c049,PERFORM_VARYING+IF+ADD,B,True,False,True,BEHAVIOR_MISMATCH,0.8000000000000002,1.0,0.875,1.0,1.0,True,True,False,VALID_CMIR_WRONG_SEMANTICS,0
+srsm_softmax,SRSM (softmax),train_sample,c017,COMPUTE,A,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),train_sample,c072,IF+PERFORM_TIMES+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),train_sample,c016,COMPUTE,A,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),train_sample,c062,EVALUATE+SUBTRACT+DIVIDE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),train_sample,c089,LONG_DEPENDENCY_ADD_target64,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,0
+srsm_softmax,SRSM (softmax),train_sample,c031,MOVE+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),train_sample,c093,LONG_DEPENDENCY_ADD_target128,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),train_sample,c069,IF+PERFORM_TIMES+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),train_sample,c057,NESTED_IF+COMPUTE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,0
+srsm_softmax,SRSM (softmax),validation,c073,OCCURS+PERFORM_VARYING+IF,B,True,False,True,BEHAVIOR_MISMATCH,0.048780487804878044,0.0,0.0,0.0,0.0,True,True,False,VALID_CMIR_WRONG_SEMANTICS,0
+srsm_softmax,SRSM (softmax),validation,c074,OCCURS+PERFORM_VARYING+IF,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_softmax,SRSM (softmax),validation,c077,LEVEL88+EVALUATE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_softmax,SRSM (softmax),validation,c078,LEVEL88+EVALUATE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_softmax,SRSM (softmax),validation,c079,LEVEL88+EVALUATE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_softmax,SRSM (softmax),validation,c080,LEVEL88+EVALUATE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_softmax,SRSM (softmax),validation,c082,LONG_DEPENDENCY_ADD_target32,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),validation,c087,LONG_DEPENDENCY_ADD_target64,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),validation,c092,LONG_DEPENDENCY_ADD_target128,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),validation,c097,LONG_DEPENDENCY_ADD_target256,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),test,c034,EVALUATE+MULTIPLY,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c035,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c036,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c037,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c038,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c039,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_softmax,SRSM (softmax),test,c081,LONG_DEPENDENCY_ADD_target32,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),test,c086,LONG_DEPENDENCY_ADD_target64,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),test,c091,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_softmax,SRSM (softmax),test,c096,LONG_DEPENDENCY_ADD_target256,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c049,PERFORM_VARYING+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c017,COMPUTE,A,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c072,IF+PERFORM_TIMES+COMPUTE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,MISSING_END,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c016,COMPUTE,A,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c062,EVALUATE+SUBTRACT+DIVIDE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c089,LONG_DEPENDENCY_ADD_target64,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c031,MOVE+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c093,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c069,IF+PERFORM_TIMES+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),train_sample,c057,NESTED_IF+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c073,OCCURS+PERFORM_VARYING+IF,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c074,OCCURS+PERFORM_VARYING+IF,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c077,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c078,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c079,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c080,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c082,LONG_DEPENDENCY_ADD_target32,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c087,LONG_DEPENDENCY_ADD_target64,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c092,LONG_DEPENDENCY_ADD_target128,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),validation,c097,LONG_DEPENDENCY_ADD_target256,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c034,EVALUATE+MULTIPLY,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c035,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c036,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c037,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c038,MOVE+IF+ADD,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,UNKNOWN_OPCODE,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c039,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c081,LONG_DEPENDENCY_ADD_target32,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c086,LONG_DEPENDENCY_ADD_target64,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c091,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,0
+srsm_shifted_l1,SRSM (softmax-free / shifted_l1),test,c096,LONG_DEPENDENCY_ADD_target256,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,
+transformer,Transformer (control),train_sample,c049,PERFORM_VARYING+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c017,COMPUTE,A,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c072,IF+PERFORM_TIMES+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c016,COMPUTE,A,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c062,EVALUATE+SUBTRACT+DIVIDE,B,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,
+transformer,Transformer (control),train_sample,c089,LONG_DEPENDENCY_ADD_target64,C,True,False,True,SUCCESS,0.7,1.0,0.75,0.75,0.0,True,True,True,NONE,
+transformer,Transformer (control),train_sample,c031,MOVE+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c093,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c069,IF+PERFORM_TIMES+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),train_sample,c057,NESTED_IF+COMPUTE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c073,OCCURS+PERFORM_VARYING+IF,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c074,OCCURS+PERFORM_VARYING+IF,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c077,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c078,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c079,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c080,LEVEL88+EVALUATE,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c082,LONG_DEPENDENCY_ADD_target32,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c087,LONG_DEPENDENCY_ADD_target64,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c092,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),validation,c097,LONG_DEPENDENCY_ADD_target256,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c034,EVALUATE+MULTIPLY,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c035,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c036,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c037,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c038,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c039,MOVE+IF+ADD,B,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c081,LONG_DEPENDENCY_ADD_target32,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,
+transformer,Transformer (control),test,c086,LONG_DEPENDENCY_ADD_target64,C,True,False,False,CMIR_PARSE_FAIL,0.0,0.0,0.0,0.0,0.0,False,False,False,CMIR_PARSE_FAIL,
+transformer,Transformer (control),test,c091,LONG_DEPENDENCY_ADD_target128,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,
+transformer,Transformer (control),test,c096,LONG_DEPENDENCY_ADD_target256,C,False,False,False,OPEN,0.0,0.0,0.0,0.0,0.0,False,False,False,TRUNCATED,

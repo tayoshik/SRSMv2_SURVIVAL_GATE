@@ -17,6 +17,7 @@ Business logic is never added or "helpfully" completed here - a CMIR
 statement this emitter does not recognize, or an OPEN node, causes
 JAVA_EMIT to fail explicitly rather than guess (instructions section 25).
 """
+import re
 import sys
 from pathlib import Path
 
@@ -29,8 +30,22 @@ class CMIREmitError(Exception):
 
 
 def pascal_case(name):
-    parts = [p for p in name.replace("-", "_").split("_") if p]
-    return "".join(p[0].upper() + p[1:].lower() for p in parts) if parts else "Program"
+    """Sanitizes an arbitrary CMIR PROGRAM name into a valid Java
+    identifier / filename. The CMIR grammar only permits clean
+    alphanumeric-hyphen program names (see 13_cmir spec), so this
+    sanitization never changes behavior for any valid reference or
+    well-formed model CMIR; it exists purely so that GARBLED model output
+    which nonetheless still tokenizes as a 'PROGRAM <name>' line (e.g.
+    containing '/', '>' or other characters illegal in a filename/Java
+    identifier) fails at compile/behavior evaluation rather than crashing
+    the harness with an OS-level file-write error - an infrastructure
+    robustness fix, not a repair of the model's semantic content."""
+    safe = re.sub(r"[^A-Za-z0-9_-]", "", name)
+    parts = [p for p in safe.replace("-", "_").split("_") if p]
+    result = "".join(p[0].upper() + p[1:].lower() for p in parts) if parts else "Program"
+    if not result or result[0].isdigit():
+        result = "P" + result
+    return result
 
 
 def java_var_name(cobol_name):

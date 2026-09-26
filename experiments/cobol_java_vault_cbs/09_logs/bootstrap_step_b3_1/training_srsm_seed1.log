@@ -1,0 +1,420 @@
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+vocab_size=97
+UNK audit [train]: unk_count=0 chars=[]
+UNK audit [validation_cobol]: unk_count=0 chars=[]
+UNK audit [test_cobol]: unk_count=0 chars=[]
+SRSM tiny config: {"d_model": 256, "n_layers": 4, "n_heads": 4, "d_ff": 1024, "dropout": 0.1, "eps_star": 0.05, "sigma_q": 0.01, "renewal_k": 16, "k41_alpha": 1.6666666666666667, "leray_eta": 0.05, "w_geom_init": 4e-05, "w_freq_init": 0.0001, "seed": 1337, "version": "2.0.0"}, normalization=softmax
+param_count=3704584
+optimizer=AdamW lr=0.001 weight_decay=0.0 betas=(0.9,0.95) grad_clip=1.0
+step=100 cumulative_target_tokens=36681 (10.9% of BUDGET_1X) recent_loss~1.6062 recent_train_tf_acc~54.07%
+step=200 cumulative_target_tokens=74612 (22.3% of BUDGET_1X) recent_loss~1.3661 recent_train_tf_acc~60.15%
+=== CHECKPOINT 0.25x === step=225 cumulative_target_tokens=84281 overshoot=451 train_loss=1.1483 train_acc=65.61% val_loss=2.1235 val_acc=41.32%
+step=300 cumulative_target_tokens=112546 (33.6% of BUDGET_1X) recent_loss~1.2055 recent_train_tf_acc~64.53%
+step=400 cumulative_target_tokens=150105 (44.8% of BUDGET_1X) recent_loss~1.0069 recent_train_tf_acc~70.45%
+=== CHECKPOINT 0.5x === step=448 cumulative_target_tokens=168088 overshoot=428 train_loss=0.8523 train_acc=74.19% val_loss=2.0383 val_acc=46.68%
+step=500 cumulative_target_tokens=187255 (55.8% of BUDGET_1X) recent_loss~0.9800 recent_train_tf_acc~70.84%
+step=600 cumulative_target_tokens=225701 (67.3% of BUDGET_1X) recent_loss~0.8998 recent_train_tf_acc~72.63%
+=== CHECKPOINT 0.75x === step=672 cumulative_target_tokens=251673 overshoot=184 train_loss=0.6465 train_acc=80.00% val_loss=2.0260 val_acc=50.57%
+step=700 cumulative_target_tokens=262013 (78.1% of BUDGET_1X) recent_loss~0.7899 recent_train_tf_acc~76.10%
+step=800 cumulative_target_tokens=300210 (89.5% of BUDGET_1X) recent_loss~0.7727 recent_train_tf_acc~76.53%
+=== CHECKPOINT 1.0x === step=894 cumulative_target_tokens=335669 overshoot=350 train_loss=0.4928 train_acc=85.26% val_loss=1.9807 val_acc=52.71%
+training finished at step=894 cumulative_target_tokens=335669 (overshoot=350) wall_seconds=4274.9
+learning curve written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b3_1_learning_curve_srsm_softmax_seed1.csv
+FINAL train_teacher_forced_accuracy_mean = 85.260%
+checkpoint saved: /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: status=BEHAVIOR_MISMATCH node_f1=0.800 valid_prefix_ratio=1.000 behavior_equiv=False
+  [train 2/10] c017: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.882 behavior_equiv=False
+  [train 3/10] c072: status=OPEN node_f1=0.000 valid_prefix_ratio=0.217 behavior_equiv=False
+  [train 4/10] c016: status=OPEN node_f1=0.000 valid_prefix_ratio=0.213 behavior_equiv=False
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: status=OPEN node_f1=0.000 valid_prefix_ratio=0.000 behavior_equiv=False
+  [train 6/10] c089: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.254 behavior_equiv=False
+  [train 7/10] c031: status=OPEN node_f1=0.000 valid_prefix_ratio=0.289 behavior_equiv=False
+  [train 8/10] c093: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.368 behavior_equiv=False
+  [train 9/10] c069: status=OPEN node_f1=0.000 valid_prefix_ratio=0.000 behavior_equiv=False
+  [train 10/10] c057: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.615 behavior_equiv=False
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: status=BEHAVIOR_MISMATCH node_f1=0.049 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 2/10] c074: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 3/10] c077: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 4/10] c078: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 5/10] c079: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 6/10] c080: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [validation 7/10] c082: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.467 behavior_equiv=False
+  [validation 8/10] c087: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.467 behavior_equiv=False
+  [validation 9/10] c092: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.368 behavior_equiv=False
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 10/10] c097: status=OPEN node_f1=0.000 valid_prefix_ratio=0.018 behavior_equiv=False
+  [test 1/10] c034: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [test 2/10] c035: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.339 behavior_equiv=False
+  [test 3/10] c036: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=1.000 behavior_equiv=False
+  [test 4/10] c037: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.323 behavior_equiv=False
+  [test 5/10] c038: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.312 behavior_equiv=False
+  [test 6/10] c039: status=CMIR_PARSE_FAIL node_f1=0.000 valid_prefix_ratio=0.323 behavior_equiv=False
+  [test 7/10] c081: status=OPEN node_f1=0.000 valid_prefix_ratio=0.103 behavior_equiv=False
+  [test 8/10] c086: status=OPEN node_f1=0.000 valid_prefix_ratio=0.104 behavior_equiv=False
+  [test 9/10] c091: status=OPEN node_f1=0.000 valid_prefix_ratio=0.000 behavior_equiv=False
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 10/10] c097: RESUMED (status=OPEN)
+  [test 1/10] c034: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 2/10] c035: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 3/10] c036: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 4/10] c037: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 5/10] c038: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 6/10] c039: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 7/10] c081: RESUMED (status=OPEN)
+  [test 8/10] c086: RESUMED (status=OPEN)
+  [test 9/10] c091: RESUMED (status=OPEN)
+=== Bootstrap Step B3.1 | model=srsm seed=1 normalization=softmax ===
+BUDGET_1X (measured B2 value, reused unchanged) = 335319 supervised target tokens
+dataset: train=80 validation=10 test=10 (unchanged from Step B2/B3)
+--eval_only: loading checkpoint from /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/bootstrap_step_b3_1/srsm_seed1/checkpoint.pt
+loaded checkpoint: seed=1 step=894 cumulative_target_tokens=335669 vocab_size=97
+train free-gen sample (fixed seed=20260925): ['c049', 'c017', 'c072', 'c016', 'c062', 'c089', 'c031', 'c093', 'c069', 'c057']
+  [train 1/10] c049: RESUMED (status=BEHAVIOR_MISMATCH)
+  [train 2/10] c017: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 3/10] c072: RESUMED (status=OPEN)
+  [train 4/10] c016: RESUMED (status=OPEN)
+  [train 5/10] c062: RESUMED (status=OPEN)
+  [train 6/10] c089: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 7/10] c031: RESUMED (status=OPEN)
+  [train 8/10] c093: RESUMED (status=CMIR_PARSE_FAIL)
+  [train 9/10] c069: RESUMED (status=OPEN)
+  [train 10/10] c057: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 1/10] c073: RESUMED (status=BEHAVIOR_MISMATCH)
+  [validation 2/10] c074: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 3/10] c077: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 4/10] c078: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 5/10] c079: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 6/10] c080: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 7/10] c082: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 8/10] c087: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 9/10] c092: RESUMED (status=CMIR_PARSE_FAIL)
+  [validation 10/10] c097: RESUMED (status=OPEN)
+  [test 1/10] c034: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 2/10] c035: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 3/10] c036: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 4/10] c037: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 5/10] c038: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 6/10] c039: RESUMED (status=CMIR_PARSE_FAIL)
+  [test 7/10] c081: RESUMED (status=OPEN)
+  [test 8/10] c086: RESUMED (status=OPEN)
+  [test 9/10] c091: RESUMED (status=OPEN)
+  [test 10/10] c096: status=OPEN node_f1=0.000 valid_prefix_ratio=0.020 behavior_equiv=False
+TRAIN-SAMPLE FREE-GEN: n=10 parse=1/10 exact=0/10 behavior=0/10 mean_node_f1=0.0800
+VALIDATION FREE-GEN: n=10 parse=1/10 exact=0/10 behavior=0/10 mean_node_f1=0.0049
+TEST FREE-GEN (final, single evaluation): n=10 parse=0/10 exact=0/10 behavior=0/10 mean_node_f1=0.0000
+attention_diagnostics: {"attention_max_probability_mean": 0.709784671664238, "attention_entropy_mean": 0.8980887457728386, "fallback_rate": 0.0, "allowed_count_mean": 16.27435064315796, "row_sum_mean": 1.0, "nan_count": 0.0, "inf_count": 0.0, "zero_probability_row_count": 0.0, "masked_position_probability_leak": 0.0}
+result written to /mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/10_reports/bootstrap_step_b3_1_srsm_seed1.json
