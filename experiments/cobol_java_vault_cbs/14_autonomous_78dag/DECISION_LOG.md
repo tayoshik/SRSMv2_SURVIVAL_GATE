@@ -1103,3 +1103,60 @@ question), proceeding to `N29-IMB-02` next since it is the smaller,
 more targeted intervention of the two, consistent with Section 13's
 "start with the smallest controlled intervention" applied to the next
 uncertainty in sequence.
+
+---
+
+## D024 — 2026-09-27 — N29-IMB-02 launched: deterministic hard-negative expansion (Section 14), pre-registered before results
+
+**Problem:** D023 found that moderate class-weighted loss alone (8x/5x)
+did not move the model off its degenerate ACCEPT-only solution at all -
+motivating the hypothesis that the binding constraint is minority
+sample COUNT/DIVERSITY, not just its loss weight.
+
+**Action:** implemented 5 of N26's 7 remaining negative-corruption types
+(Section 14): `WRONG_OPCODE` (substitutes a different real arithmetic
+opcode), `WRONG_TARGET`/`WRONG_SOURCE` (substitutes a different REAL
+field name from the same program's N09 symbol table), `WRONG_CONDITION`
+(substitutes a different real relational operator), `INVALID_SYMBOL`
+(a synthetic, deterministically-nonexistent name). Each corruption
+retains the TRUE correct value in its primary field and stores the
+wrong proposal in a new `candidate_*` field, exactly mirroring
+`OPERAND_REVERSAL`'s existing pattern. `MISSING_OPERATION` and
+`WRONG_CONTROL_TARGET` remain NOT_YET_IMPLEMENTED (no control_target
+field exists in the corpus yet), disclosed not silently skipped.
+
+**Bug found and fixed while wiring this in (same D012 class, caught
+proactively this time before training):** `n28_render_corpus_inputs.py`'s
+`candidate_line()` only recognized `candidate_source_operand`/
+`candidate_target_operand` - the new `candidate_operation`/
+`candidate_condition_operator` fields would have rendered with NO
+`<CANDIDATE>` segment at all (same unanswerable-input bug class as
+D012), since those corruption types don't touch source/target. Fixed
+`candidate_line()` to check all 4 `candidate_*` fields generically
+before re-rendering. Re-checked conflicting-duplicate rendered-input
+groups after the fix: 19/2728 (0.7%) - same order of magnitude as
+D012's residual (12/2331, 0.5%), not a regression.
+
+**Result of the expansion:** CORRECT-class examples in the usable
+(<=1500 char) train subset grew from 12 to 117 (9.75x) - a substantial,
+real increase in minority-class diversity. OPEN unchanged (29) - Section
+14 is specifically about negative/CORRECT expansion, not OPEN, which
+remains a separate, still-open gap.
+
+**Launched `N29-IMB-02`** (`n29_imb02_train.py`) - reuses
+`n28_train_structured.py`'s UNCHANGED, UNWEIGHTED `training_step()` by
+import (isolates the corpus-expansion effect from the loss-weighting
+effect already tested and found ineffective in D023, per Section 40).
+Same seed (20260927), same architecture, same optimizer, same epochs
+(5), same GRAD_CLIP - only the corpus itself differs (686 examples now
+available <=1500 chars, vs 581 before). Separate checkpoint/result
+paths (`12_checkpoints/n29_imb02/`), historical artifacts untouched.
+
+**Expected effect (declared before results):** if minority sample count
+was indeed the binding constraint, FALSE_ACCEPT_RATE should improve
+measurably on the SAME held-out split (D020's frozen validation/test
+set - unaffected by this train-side corpus change, per D017's
+split-integrity guarantee). OPEN recall is NOT expected to improve from
+this specific experiment (OPEN class unchanged) - a separate follow-up
+would be needed for that. Actual effect to be recorded in a follow-up
+entry once training/evaluation complete.

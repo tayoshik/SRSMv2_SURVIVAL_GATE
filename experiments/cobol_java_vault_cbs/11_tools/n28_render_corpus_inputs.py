@@ -52,8 +52,15 @@ def candidate_line(ex):
     generation instability, a real missing-segment bug in THIS renderer
     relative to its own spec.
 
-    For a negative (has candidate_source_operand/candidate_target_operand,
-    E03's mechanical corruption): renders the corrupted candidate.
+    For a negative (has ANY candidate_* field - N26/N29-IMB-02's 6
+    corruption types: OPERAND_REVERSAL/WRONG_TARGET/WRONG_SOURCE set
+    candidate_source_operand/candidate_target_operand; WRONG_OPCODE sets
+    candidate_operation; WRONG_CONDITION sets candidate_condition_operator;
+    INVALID_SYMBOL sets candidate_target_operand to a synthetic name):
+    renders the CORRUPTED candidate for whichever field(s) were corrupted,
+    and the CORRECT value for every other field (a WRONG_OPCODE negative's
+    source/target operands are still the real, correct ones - only the
+    operation is wrong).
     For an ACCEPT positive with resolved operands: renders its own
     (correct) mapping as the thing being judged - decision=ACCEPT means
     this exact candidate was confirmed.
@@ -61,25 +68,31 @@ def candidate_line(ex):
     CONTROL_FLOW_LOOP): no candidate to judge - omitted, per C02 ("not
     every section is required") and the schema's own "optional" marking.
     """
-    is_negative = ex.get("candidate_source_operand") is not None or ex.get("candidate_target_operand") is not None
+    candidate_fields = ("candidate_operation", "candidate_source_operand",
+                        "candidate_target_operand", "candidate_condition_operator")
+    is_negative = any(ex.get(f) is not None for f in candidate_fields)
     if is_negative:
-        src = ex.get("candidate_source_operand")
-        tgt = ex.get("candidate_target_operand")
+        op = ex.get("candidate_operation") or ex.get("operation")
+        src = ex.get("candidate_source_operand") or ex.get("source_operand")
+        tgt = ex.get("candidate_target_operand") or ex.get("target_operand")
+        cond = ex.get("candidate_condition_operator") or ex.get("condition_operator")
     elif ex.get("decision") == "ACCEPT" and (ex.get("source_operand") or ex.get("target_operand")
                                              or ex.get("condition_operator")):
+        op = ex.get("operation")
         src = ex.get("source_operand")
         tgt = ex.get("target_operand")
+        cond = ex.get("condition_operator")
     else:
         return None
     parts = []
-    if ex.get("operation"):
-        parts.append(f"operation={ex['operation']}")
+    if op:
+        parts.append(f"operation={op}")
     if src:
         parts.append(f"source_operand={src}")
     if tgt:
         parts.append(f"target_operand={tgt}")
-    if ex.get("condition_operator"):
-        parts.append(f"condition_operator={ex['condition_operator']}")
+    if cond:
+        parts.append(f"condition_operator={cond}")
     if not parts:
         return None
     return "<CANDIDATE> " + " ".join(parts) + "\n"

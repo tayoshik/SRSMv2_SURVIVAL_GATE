@@ -171,6 +171,91 @@ def open_from_n23(program, para, stmt, src_ids, seq):
     }
 
 
+ARITHMETIC_OPCODE_FAMILY = ["DECIMAL_ADD", "DECIMAL_SUBTRACT", "DECIMAL_MULTIPLY", "DECIMAL_DIVIDE"]
+CONDITION_OPERATOR_FAMILY = ["EQ", "NE", "GT", "GE", "LT", "LE"]
+
+
+def _make_negative_base(pos, seq, error_type):
+    seq[0] += 1
+    neg = dict(pos)
+    neg["example_id"] = f"EX-{seq[0]:06d}"
+    neg["reference_origin"] = "CLAUDE_CODE_AUTHORED"
+    neg["reference_status"] = "MECHANICAL_CORRUPTION_OF_VERIFIED"
+    neg["decision"] = "CORRECT"
+    neg["candidate_validity"] = "INVALID"
+    neg["error_type"] = error_type
+    neg["corrupted_from_example_id"] = pos["example_id"]
+    return neg
+
+
+def make_wrong_opcode_negative(pos, seq, rng):
+    """N29-IMB-02 (D023/Section 14): operation is deterministically known
+    to be wrong - substitutes a DIFFERENT real opcode from the same
+    arithmetic family, never the true one."""
+    if pos.get("operation") not in ARITHMETIC_OPCODE_FAMILY:
+        return None
+    choices = [o for o in ARITHMETIC_OPCODE_FAMILY if o != pos["operation"]]
+    neg = _make_negative_base(pos, seq, "WRONG_OPCODE")
+    neg["candidate_operation"] = rng.choice(choices)
+    neg["operation"] = pos["operation"]  # correct answer retained, per Section 14
+    return neg
+
+
+def make_wrong_target_negative(pos, seq, rng, fields_by_program):
+    """Substitutes target_operand with a DIFFERENT real field from the
+    SAME program's symbol table - deterministically known to be wrong
+    because it is not the field the source statement actually assigns."""
+    if not pos.get("target_operand") or not pos.get("source_path"):
+        return None
+    pool = [f for f in fields_by_program.get(pos["source_path"], []) if f != pos["target_operand"]]
+    if not pool:
+        return None
+    neg = _make_negative_base(pos, seq, "WRONG_TARGET")
+    neg["candidate_target_operand"] = rng.choice(pool)
+    neg["target_operand"] = pos["target_operand"]
+    return neg
+
+
+def make_wrong_source_negative(pos, seq, rng, fields_by_program):
+    """Same as make_wrong_target_negative but for source_operand."""
+    if not pos.get("source_operand") or not pos.get("source_path"):
+        return None
+    pool = [f for f in fields_by_program.get(pos["source_path"], []) if f != pos["source_operand"]]
+    if not pool:
+        return None
+    neg = _make_negative_base(pos, seq, "WRONG_SOURCE")
+    neg["candidate_source_operand"] = rng.choice(pool)
+    neg["source_operand"] = pos["source_operand"]
+    return neg
+
+
+def make_wrong_condition_negative(pos, seq, rng):
+    """For CONDITION_TEST examples: substitutes a DIFFERENT relational
+    operator - deterministically known to be wrong since the true
+    operator (from N22's 100.0%-verified mapping) is retained separately."""
+    if pos.get("condition_operator") not in CONDITION_OPERATOR_FAMILY:
+        return None
+    choices = [c for c in CONDITION_OPERATOR_FAMILY if c != pos["condition_operator"]]
+    neg = _make_negative_base(pos, seq, "WRONG_CONDITION")
+    neg["candidate_condition_operator"] = rng.choice(choices)
+    neg["condition_operator"] = pos["condition_operator"]
+    return neg
+
+
+def make_invalid_symbol_negative(pos, seq, seq_suffix_counter):
+    """Substitutes target_operand with a SYNTHETIC name guaranteed not to
+    exist in any real program's symbol table (a fixed, deterministic
+    suffix appended to a real name) - the clearest possible
+    'deterministically known to be wrong' case per Section 14."""
+    if not pos.get("target_operand"):
+        return None
+    neg = _make_negative_base(pos, seq, "INVALID_SYMBOL")
+    seq_suffix_counter[0] += 1
+    neg["candidate_target_operand"] = f"{pos['target_operand']}-NOTREAL-{seq_suffix_counter[0]:04d}"
+    neg["target_operand"] = pos["target_operand"]
+    return neg
+
+
 def make_operand_reversal_negative(pos, seq):
     if pos.get("source_operand") is None or pos.get("target_operand") is None:
         return None
@@ -193,8 +278,20 @@ def make_operand_reversal_negative(pos, seq):
     return neg
 
 
+def fields_by_program_lookup():
+    """All real field names per program, from N09 - used by WRONG_TARGET/
+    WRONG_SOURCE to pick a deterministically-real-but-wrong substitute."""
+    n09 = json.load(open(FACT_GRAPH / "N09_symbol_copybook_resolution.json"))
+    lookup = {}
+    for p in n09["per_program"]:
+        names = [f["name"] for f in p["working_storage_fields"] + p.get("linkage_section_fields", [])]
+        lookup[p["program"]] = names
+    return lookup
+
+
 def main():
     src_ids = src_id_lookup()
+    fields_by_program = fields_by_program_lookup()
     seq = [0]
     n21 = json.load(open(FACT_GRAPH / "N21_move_arithmetic_mapping.json"))
     n22 = json.load(open(FACT_GRAPH / "N22_if_evaluate_mapping.json"))
@@ -234,6 +331,24 @@ def main():
     sample_n = max(1, int(len(eligible) * NEGATIVE_SAMPLE_FRACTION))
     sampled = rng.sample(eligible, min(sample_n, len(eligible)))
     negatives = [n for n in (make_operand_reversal_negative(p, seq) for p in sampled) if n]
+
+    # N29-IMB-02 (D023/Section 14): deterministic hard-negative expansion.
+    # Each corruption type sampled independently from ITS OWN eligible
+    # pool (not the same 10% sample as OPERAND_REVERSAL) at the same
+    # NEGATIVE_SAMPLE_FRACTION, fixed seed, reproducible. Correct answers
+    # always retained (candidate_* holds the corrupted proposal).
+    invalid_symbol_counter = [0]
+    for make_fn, eligibility, extra_args in [
+        (make_wrong_opcode_negative, lambda p: p.get("operation") in ARITHMETIC_OPCODE_FAMILY, (rng,)),
+        (make_wrong_target_negative, lambda p: bool(p.get("target_operand")), (rng, fields_by_program)),
+        (make_wrong_source_negative, lambda p: bool(p.get("source_operand")), (rng, fields_by_program)),
+        (make_wrong_condition_negative, lambda p: p.get("condition_operator") in CONDITION_OPERATOR_FAMILY, (rng,)),
+        (make_invalid_symbol_negative, lambda p: bool(p.get("target_operand")), (invalid_symbol_counter,)),
+    ]:
+        pool = [p for p in positives if eligibility(p)]
+        n_sample = max(1, int(len(pool) * NEGATIVE_SAMPLE_FRACTION)) if pool else 0
+        sample = rng.sample(pool, min(n_sample, len(pool))) if pool else []
+        negatives.extend(n for n in (make_fn(p, seq, *extra_args) for p in sample) if n)
 
     all_examples = positives + open_examples + negatives
 
@@ -285,18 +400,28 @@ def main():
         "open_reason_counts": open_reason_counts,
         "by_split": by_split,
         "program_split_assignment": program_split,
-        "negative_corruption_types_implemented": ["OPERAND_REVERSAL"],
+        "negative_corruption_types_implemented": [
+            "OPERAND_REVERSAL", "WRONG_OPCODE", "WRONG_TARGET", "WRONG_SOURCE",
+            "WRONG_CONDITION", "INVALID_SYMBOL"],
         "negative_corruption_types_not_yet_implemented": [
-            "WRONG_OPCODE", "WRONG_TARGET", "WRONG_SOURCE", "WRONG_CONDITION",
-            "MISSING_OPERATION", "INVALID_SYMBOL", "WRONG_CONTROL_TARGET"],
-        "acceptance": (f"CLOSED (third pass: added program-level train/val/test split) - {len(positives)} "
-                       f"verified ACCEPT/CORRECT positives from N21/N22/N23, {len(open_examples)} real "
-                       f"decision=OPEN examples, {len(negatives)} mechanical OPERAND_REVERSAL negatives. "
+            "MISSING_OPERATION", "WRONG_CONTROL_TARGET"],
+        "negative_by_error_type": {
+            et: sum(1 for n in negatives if n.get("error_type") == et)
+            for et in {n.get("error_type") for n in negatives}
+        },
+        "acceptance": (f"CLOSED (fourth pass, N29-IMB-02/D023: deterministic hard-negative expansion) - "
+                       f"{len(positives)} verified ACCEPT/CORRECT positives from N21/N22/N23, "
+                       f"{len(open_examples)} real decision=OPEN examples, {len(negatives)} mechanical "
+                       f"negatives across 6/8 corruption types (added WRONG_OPCODE/WRONG_TARGET/"
+                       f"WRONG_SOURCE/WRONG_CONDITION/INVALID_SYMBOL this pass - each sampled "
+                       f"independently from its own eligible pool at {NEGATIVE_SAMPLE_FRACTION:.0%}, fixed "
+                       f"seed, correct answer always retained separately from the corrupted candidate). "
                        f"Split by SOURCE PROGRAM (never by statement) so no COBOL program's statements "
                        f"appear in more than one split - by_split={by_split}, target was "
-                       f"{SPLIT_TARGET_FRACTION}. Negatives inherit their positive twin's split. 7/8 "
-                       f"negative corruption types still NOT_YET_IMPLEMENTED, disclosed not silently "
-                       f"skipped."),
+                       f"{SPLIT_TARGET_FRACTION}. Negatives inherit their positive twin's split. "
+                       f"MISSING_OPERATION and WRONG_CONTROL_TARGET remain NOT_YET_IMPLEMENTED (no "
+                       f"control_target field exists in the corpus yet to corrupt), disclosed not "
+                       f"silently skipped."),
     }
     json.dump(summary, open(OUT_SUMMARY, "w", encoding="utf-8"), indent=2)
     print(json.dumps(summary, indent=2))
