@@ -1307,3 +1307,54 @@ marginal value given how cleanly A+B already triangulate, per Section
 30's search-budget discipline (avoid unnecessary additional diagnostic
 cycles once evidence converges) - may be revisited if SAFE-01's result
 is ambiguous.
+
+---
+
+## D027 — 2026-09-28 — N29-SAFE-01 launched: two-stage safety-head decomposition, pre-registered before results
+
+**Problem:** D026 triangulated the bottleneck to head/objective
+conditioning under severe imbalance (93.1%/2.1%/5.0% three-way), not
+capacity or representation. `H-N29-07`/`H-N29-08` predict a
+hierarchical reformulation should help by reducing the effective
+imbalance to a binary 93/7 split for the safety-critical decision.
+
+**Design (Section 13-15):** `n29_safe01_model.py`'s `SafetyGatedSRSM`
+composes the EXISTING, UNMODIFIED `StructuredSRSM` (itself wrapping the
+unmodified `SRSMModel` backbone) with two new heads reading the same
+`decide_hidden`: `safety_head` (`SAFE_TO_ACCEPT` vs
+`NOT_SAFE_TO_ACCEPT = CORRECT` union `OPEN`) and `substage_head`
+(`CORRECT` vs `OPEN`, meaningful only when Stage 1's true label is
+`NOT_SAFE_TO_ACCEPT`). No corpus change needed - both labels are
+DERIVED from the existing `decision` field via
+`decision_to_safety_labels()`. Retains `operation`/`condition_operator`/
+`open_reason`/pointer heads as auxiliary multi-task signals, matching
+the established pattern.
+
+**Verified before training (Section 44/self-correction discipline -
+never skip verification merely because a change looks small):**
+re-ran the Prefix Invariance test (`test_srsm_causality.py`'s exact
+methodology) against `SafetyGatedSRSM` - 120/120 PASS, max_difference=
+0.0 - confirms the new heads are pure downstream linear layers and
+introduce no causality violation, per this trial's standing D01
+discipline for any model change.
+
+**Implemented `n29_safe01_train.py`**, reusing
+`n28_train_structured.py`'s unchanged helpers (`load_corpus`,
+`build_vocab`, `find_pointer_candidates`, `GRAD_CLIP`) by import. SAME
+train split, seed, corpus (post-D024 expansion, 686 examples <=1500
+chars), max_len, and epochs (5) as `N29-IMB-02` for direct
+comparability - only the task formulation differs. Verified on an
+independent 30-example/5-epoch smoke run first (per this trial's
+"verify in small steps" discipline) - loss decreased [2.02->0.78]
+cleanly, no crashes, `by_safety` split correctly 22 SAFE_TO_ACCEPT/8
+NOT_SAFE_TO_ACCEPT - mechanically sound before committing to the full
+run.
+
+**Expected effect (declared before results):** Stage 1's
+`FALSE_ACCEPT_RATE` should improve materially over the direct 3-way
+baseline (D020/D025's ~0.98-1.0), since the binary reformulation removes
+the need to simultaneously resolve the CORRECT-vs-OPEN distinction
+within the same softmax as the safety-critical ACCEPT decision. Stage 2
+(CORRECT vs OPEN) is a new, separate question not directly comparable
+to prior OPEN-recall numbers. Actual effect to be recorded in a
+follow-up entry once training/evaluation complete.
