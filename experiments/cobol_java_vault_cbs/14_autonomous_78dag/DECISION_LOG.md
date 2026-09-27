@@ -1425,3 +1425,125 @@ tradeoff; (b) further hard-negative diversity targeted specifically at
 Stage 1's remaining false-negatives (the 24/37 val and 31/45 test cases
 still mispredicted SAFE) to understand THEIR specific character before
 choosing the next fix.
+
+---
+
+## D029 — 2026-09-28 — Validation-only Risk-Coverage sweep on frozen N29-SAFE-01 checkpoint, operating points predeclared before test is touched
+
+**Context:** per the user's relayed review after D028 (independently
+mirrored by a supplemental instruction), the next highest-value step is
+NOT retraining Stage 1, but evaluating a conservative acceptance policy
+(margin threshold) on the ALREADY-TRAINED, FROZEN N29-SAFE-01 checkpoint
+- validation-only threshold search, predeclared operating points, one
+single frozen test evaluation to follow (D030) - never tuning on test.
+
+**Implementation (`n29_d029_risk_coverage.py`):** for each of 260
+evaluable validation examples, computed Stage 1's margin
+(`safety_logits[SAFE_TO_ACCEPT] - safety_logits[NOT_SAFE_TO_ACCEPT]`).
+Swept the auto-accept threshold `tau` over every observed margin value,
+computing `FALSE_ACCEPT_RATE(tau)`, `COVERAGE(tau)`, and
+`NOT_ACCEPT_RECALL(tau)` at each point - the full Risk-Coverage curve.
+**Scope disclosed, not silently expanded:** this implements ONLY the
+margin-threshold gate - Section 15's other AND-conditions (deterministic
+validator PASS, required-pointer validity, no-contradiction check) are
+NOT wired in, since no deterministic validator exists for this specific
+task yet (a separate future step, D031-equivalent).
+
+**Predeclared operating points (Section 9, chosen from the curve,
+before test is touched):**
+```
+FAR<=0.20: tau=5.543, coverage=55.8%, FAR=18.9% (7/37 false accepts)
+FAR<=0.10: tau=5.724, coverage=43.5%, FAR=8.1%  (3/37 false accepts)
+FAR<=0.05: tau=5.927, coverage=13.5%, FAR=2.7%  (1/37 false accepts)
+FAR<=0.0:  tau=5.982, coverage=7.7%,  FAR=0.0%  (0/37 false accepts)
+```
+
+**This is a substantial finding in its own right:** the raw-argmax
+Stage 1 gate (D028) has `FALSE_ACCEPT_RATE=0.649` at 100% coverage.
+Margin thresholding ALONE (no deterministic validator yet) achieves
+`FAR=0.081` at 43.5% coverage - an 8x reduction in false-accept rate
+for less than half the automatic throughput. `FAR=0.0` is achievable
+at 7.7% coverage, meaning a real, identifiable high-confidence subset
+exists where the model has NEVER been wrong on validation. This
+confirms Section 21's prediction (meaningful margin separation exists,
+not heavily overlapping distributions) without a separate diagnostic
+being needed - the curve itself IS the answer.
+
+**All four operating points frozen here, per Section 9/10 ("select one
+or more operating points... do not choose the final operating point
+after inspecting test") - to be evaluated on TEST exactly once in
+D030, with NO further validation-side adjustment after this point.**
+
+---
+
+## D030 — 2026-09-28 — Frozen one-shot TEST evaluation: margin thresholding still helps substantially, but validation FAR targets do NOT transfer precisely (real generalization gap, disclosed not hidden)
+
+**Execution:** `n29_d030_frozen_test_eval.py` read D029's four
+already-written `tau` values (validation-only, written to disk BEFORE
+this script ever ran) and applied them UNCHANGED to test - no
+threshold was searched, adjusted, or selected using test data at any
+point. Run exactly once, per Section 10/27.
+
+**Result (test, n=287 evaluable, 45 truly-unsafe):**
+```
+                  tau (frozen from validation)   test FAR   test coverage   (validation FAR for reference)
+raw argmax (tau=0)         0.0                    0.689        90.9%              0.649 (D028)
+FAR<=0.20 operating pt     5.543                   0.267        42.5%              0.189
+FAR<=0.10 operating pt     5.724                   0.222        32.4%              0.081
+FAR<=0.05 operating pt     5.927                   0.178        19.5%              0.027
+FAR<=0.0  operating pt     5.982                   0.133        12.2%              0.0
+```
+
+**Honest, disclosed finding: the validation-derived FAR targets do NOT
+transfer precisely to test.** Every operating point's test FAR is
+substantially HIGHER than its validation target - the "FAR<=0.10"
+threshold yields test FAR=0.222 (not <=0.10), and even the
+"FAR<=0.0" threshold (zero false accepts observed on validation) yields
+test FAR=0.133 (6/45), not zero. The generalization gap ranges from
++0.078 (loosest operating point) to +0.151 (absolute FAR points) and
+does NOT shrink monotonically as the threshold tightens - test FAR
+clusters around 0.13-0.27 across the three tightest operating points
+despite validation showing much cleaner separation (0.0-0.19). This is
+recorded precisely as observed, not reinterpreted to look more
+favorable - per Section 26/27's explicit rule that TEST is evidence,
+never a target to iterate against, and per this trial's standing
+"preserve negative/mixed evidence" discipline.
+
+**What this does NOT mean:** it does not mean margin thresholding is
+useless. Relative to the raw-argmax baseline (test FAR=0.689,
+consistent with D028's 0.689), EVERY frozen operating point still
+substantially reduces test FAR (down to 0.133-0.267) at a real coverage
+cost (12.2%-42.5% vs 90.9%) - thresholding demonstrably helps in the
+right direction on held-out data, just not by the exact magnitude the
+(smaller, n=37-unsafe) validation curve predicted.
+
+**Most likely explanation (Section 43's escalation order - checking
+simpler explanations first):** the validation set's unsafe-example
+count (37) is small enough that its own Risk-Coverage curve is a noisy
+estimate of the TRUE underlying margin-separation quality - individual
+high-margin validation examples that happened to be correctly classified
+do not necessarily generalize to equally-high-margin test examples from
+DIFFERENT held-out programs (D017's split is per-program, so validation
+and test literally contain different COBOL source programs, which may
+carry genuinely different candidate/negative characteristics). This is
+recorded as `H-N29-11` (NEW): "the safety-margin distribution learned
+by N29-SAFE-01 generalizes uniformly across held-out programs" -
+**CONTRADICTED** by this measured generalization gap.
+
+**Recorded `CLM-N29-D030-001`** (test FAR at frozen validation-derived
+operating points; explicitly notes the transfer gap, not just the
+absolute numbers) in `EVIDENCE_REGISTRY.jsonl`. Per Section 11, this
+result is classified precisely as a **Safety Policy evaluation
+result**, not a Representation or Model Learning claim - the
+underlying N29-SAFE-01 model itself is unchanged from D028.
+
+**Implication for next steps:** given the threshold-transfer gap, the
+next highest-value step per Section 12 (deterministic validator AND
+gate) may be MORE valuable than further margin-threshold tuning, since
+a deterministic constraint would not suffer from this
+sampling/distributional generalization gap the way a purely
+data-driven margin threshold does. Also worth considering: a larger
+validation-side negative sample (Section 18's holdout-scaling
+recommendation) before trusting any single operating point's precise
+numeric target. Neither started yet - recorded as the next decision
+point.
