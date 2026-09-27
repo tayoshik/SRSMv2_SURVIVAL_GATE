@@ -1547,3 +1547,89 @@ validation-side negative sample (Section 18's holdout-scaling
 recommendation) before trusting any single operating point's precise
 numeric target. Neither started yet - recorded as the next decision
 point.
+
+---
+
+## D031b — 2026-09-28 — Deterministic validator (V1) implemented; found and fixed a real, pre-existing bug (figurative constants misclassified as VAR) while building it
+
+**Action:** implemented `n29_d031_validator_gate.py` - `V1`
+("candidate's source/target symbol exists in the program's real symbol
+table, per N09") applied as `A_new = A_model AND V1`. Chosen because it
+is deterministically justified by HOW N26's `INVALID_SYMBOL` negatives
+were constructed in D024 (a synthetic, guaranteed-nonexistent name) -
+NOT derived from inspecting D030's test False Accept examples, per the
+explicit rule against test-derived validator rules. V2-V7 (pointer
+validity, opcode compatibility, qualified-name resolution, control-
+target reachability, PIC/type compatibility, contradiction-checking)
+NOT implemented this pass, disclosed as future ablation steps.
+
+**Verified the mathematical guarantee empirically, not just asserted
+it:** since `A_new = A_model AND V1` can only ever REMOVE accepts,
+`FAR_after <= FAR_before` and `Coverage_after <= Coverage_before` must
+hold for any correct implementation - confirmed PASS on both checks,
+both splits, both base thresholds tested.
+
+**Result (raw argmax base, before/after V1):**
+```
+                validation              test
+FAR         0.649 -> 0.541          0.689 -> 0.622
+Coverage    0.935 -> 0.888          0.909 -> 0.889
+ValidatorEfficiency   0.333               0.500
+```
+Combined with D029's `FAR<=0.10` frozen threshold, V1 added almost
+nothing (validation: 0 of 3 removed accepts were unsafe;
+ValidatorEfficiency=0.0) - the margin threshold and V1 substantially
+overlap in what they catch, so combining them gives diminishing
+returns. V1 is more valuable at the UNTHRESHOLDED (raw argmax)
+operating point.
+
+**Bug found (Section 28's "every surprising result triggers an
+infrastructure audit" - `true_accept_removed=8` on validation was
+surprising, since V1 should never fail for genuinely-correct examples
+by construction):** inspected the 8 cases directly. ALL were
+`MOVE SPACES TO ...` / `MOVE ZEROS TO ...` style statements -
+`source_operand` had been set to the literal string `"SPACES"`/
+`"ZEROS"` as if it were a real variable reference.
+**Root cause:** `generate_reference_cmir.py`'s `parse_operand_tok`
+(the shared, unmodified original, reused by N21 per established
+discipline) has no case for COBOL figurative constants (`SPACES`,
+`ZEROS`, `HIGH-VALUE(S)`, `LOW-VALUE(S)`, `QUOTE(S)`, `NULL(S)` -
+reserved words denoting literal blank/zero/etc. values, NOT variable
+names) and falls through to its generic "looks like an identifier"
+branch, misclassifying them as `{"kind": "VAR", "name": "SPACES"}`.
+
+**Scope:** 90/2728 examples (3.3%), all as a MOVE statement's SOURCE.
+
+**Fix (mirrors D011's exact precedent - intercept in a LOCAL wrapper,
+never modify the shared `generate_reference_cmir.py` original):** added
+`FIGURATIVE_CONSTANTS` set and an interception check at the top of
+`parse_operand_with_function_support()` in `n21_move_arithmetic_
+mapper.py`, returning `("FIGURATIVE", word)` instead of delegating to
+the generic VAR fallback. `operand_to_cmir()` extended with a
+`FIGURATIVE` case. `positive_from_n21()` in
+`n26_teacher_corpus_builder.py` needed NO change - its existing
+`if stmt["operand"]["kind"] == "VAR" else None` check already handles
+any non-VAR kind correctly (the same path literals already use).
+
+**Regression check (Section 22/29's mandatory rule):** re-ran N21
+(rate unchanged, 0.9903 - these statements were already being parsed
+successfully, just mis-tagged, so the success RATE doesn't change,
+only the correctness of the `kind` field) - re-ran N22 (100.0%,
+unchanged) and N23 (unchanged) to confirm no regression from the
+shared tokenizer path. Rebuilt N26 (2716 total, down from 2728 - fewer
+`WRONG_SOURCE`/`OPERAND_REVERSAL` negatives are eligible now that these
+90 examples correctly show `source_operand=None`) and re-rendered N28.
+
+**Classified per Section 23: KEEP AS INFRASTRUCTURE HARDENING** - this
+fix improves correctness/traceability regardless of any measured
+performance effect; the performance effect on N29-SAFE-01's specific
+trained checkpoint is explicitly left `OPEN` (the checkpoint itself was
+trained on the PRE-fix corpus - D027/D028/D029/D030/D031's results are
+NOT invalidated, since the bug affected only 3.3% of examples and the
+qualitative conclusions concern much larger structural effects, but a
+fully rigorous replication would use the corrected corpus for the next
+training run). Not retraining immediately - recorded as a disclosed,
+bounded-impact limitation of the current checkpoint, to be addressed
+when Stage 1 is next retrained (D032/D033 in the master instruction's
+own numbering, "Stage 1 improvement" / "balanced sampling + semantic-
+diversity negatives").
