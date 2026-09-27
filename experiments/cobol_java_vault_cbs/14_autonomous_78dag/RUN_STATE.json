@@ -622,15 +622,17 @@
       ],
       "phase": "E",
       "critical_gate": false,
-      "status": "PENDING",
+      "status": "PARTIAL",
       "attempt_count": 0,
       "start_time": null,
-      "end_time": null,
+      "end_time": "2026-09-27T01:28:07.044180+00:00",
       "input_hashes": {},
       "output_hashes": {},
       "acceptance_result": null,
       "open_reasons": [],
-      "artifact_paths": []
+      "artifact_paths": [
+        "14_autonomous_78dag/FACT_GRAPH/N29_generalization_eval.json"
+      ]
     },
     "N30": {
       "id": "N30",
@@ -1589,5 +1591,5 @@
       ]
     }
   },
-  "last_updated": "2026-09-27T01:11:05.146019+00:00"
+  "last_updated": "2026-09-27T01:28:07.044180+00:00"
 }

@@ -40,6 +40,8 @@ its result here.
 | CLM-IR22-005 | SoftmaxFree's value is at high-level semantic boundaries, not low-level serialization | HYPOTHESIS | same claim as CLM-RDOE-HIR4 under IR22 naming |
 | CLM-IR22-006 | Semantic leakage concentrates in a small subset of boundaries | HYPOTHESIS | tested by IR22-06, needs boundary metrics at scale |
 | CLM-IR22-B32-001 | B3.2 proves every individual CMIR layer/boundary is defective | **CONTRADICTED** | B3.2 evaluated the COUPLED long-serialization route only, never isolated an individual boundary - evidence against coupled long-serialization, not against every CMIR layer |
+| CLM-N29-001 | N28's decision head generalizes across ACCEPT/CORRECT/OPEN on held-out programs, not just the majority class | **CONTRADICTED** | FALSE_ACCEPT_RATE=1.0, OPEN recall=0.0 on BOTH val (n=230) and test (n=248) - model collapsed to always-predict-ACCEPT; 97% decision "accuracy" is base-rate matching, not discrimination |
+| CLM-N29-002 | The 100% false-accept rate is a precise, low-variance estimate | OPEN | only 3-7 minority-class examples per split evaluated - direction (consistent 0% across both splits) is solid, exact rate is not |
 
 ## Update discipline
 

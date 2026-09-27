@@ -804,3 +804,82 @@ business impact from actual D006-D018 evidence, not invented).
 generator, no N29 held-out results, no mutation testing exist yet
 respectively) - per the constitutional rule, populating these with
 invented examples would itself violate "never silently invent."
+
+---
+
+## D020 — 2026-09-27 — N29's FIRST held-out evaluation: N28 has NOT learned to generalize on minority classes - FALSE_ACCEPT_RATE=100%, OPEN recall=0% (critical finding, reported prominently per instruction)
+
+**Context:** D017/D019's clean, leak-free, full-scale N28 training run
+(581 train examples, 5 epochs, epoch_mean_losses [0.665->0.269],
+loss_decreased=true) completed. Ran `n29_structured_eval.py` against
+this checkpoint on the held-out validation (357 examples, 230 evaluated
+after the max_len<=1500 filter) and test (342 examples, 248 evaluated)
+splits for the first time ever - the first genuine generalization
+signal this entire Structured Semantic SRSM program has produced.
+
+**Headline numbers (as reported by the eval script, unmodified):**
+```
+                  validation    test
+decision accuracy   96.96%     97.58%
+operation accuracy  80.50%     83.91%
+exact_tuple_acc      76.96%     77.82%
+FALSE_ACCEPT_RATE    1.00       1.00     <- the #2-priority safety metric
+OPEN recall           0.0        0.0
+```
+
+**Per Section 4 of the Continuous-Improvement instruction ("do not
+optimize solely for aggregate accuracy... a change that reduces OPEN by
+converting ambiguous cases into wrong ACCEPT is a regression"), the
+headline decision-accuracy number is DIAGNOSED, not accepted at face
+value.** Pulled the confusion matrices directly:
+
+```
+validation: ACCEPT->ACCEPT 223/223, CORRECT->ACCEPT 3/3, OPEN->ACCEPT 4/4
+test:       ACCEPT->ACCEPT 242/242, CORRECT->ACCEPT 4/4, OPEN->ACCEPT 2/2
+```
+
+**The model predicts ACCEPT for every single non-ACCEPT example in both
+held-out splits, with zero exceptions.** The 97% "decision accuracy" is
+almost exactly the base rate of ACCEPT examples in each split
+(223/230=96.9%, 242/248=97.6%) - i.e. it is measuring nothing more than
+"the model learned the majority class," not genuine semantic
+discrimination. This is a textbook case of the exact failure mode
+Section 4 warns about: an aggregate metric masking a safety-critical
+collapse. `open_reason` and `error_type` heads independently show 0%
+accuracy on their own (tiny: 4-6 applicable examples per split), fully
+consistent with the same generalization failure.
+
+**Root cause (consistent with IQ-004, already recorded before this
+result existed):** severe class imbalance in N26's corpus (2214 ACCEPT
+= 95.0%, 80 OPEN = 3.4%, 37 CORRECT = 1.6%), combined with single-example
+(batch=1) SGD and no class weighting, converged to a degenerate
+majority-class-only solution for the decision head - the model never
+had enough gradient signal from the rare classes to learn them,
+especially spread thin across only 581 unique train examples after the
+max_len filter.
+
+**Formal record (not silently absorbed into an "it works" narrative):**
+recorded `CLM-N29-001` in `EVIDENCE_REGISTRY.jsonl`: "N28's structured
+decision head (as currently trained: no class weighting, single-example
+SGD, 581 train examples) generalizes on the majority ACCEPT class but
+fails completely to distinguish CORRECT/OPEN from ACCEPT on held-out
+programs." Status: **CONTRADICTED** for any implicit claim that
+structured decisions alone (without addressing class imbalance) solve
+the false-accept problem - this is exactly why RESEARCH-DOE's H1 must
+be evaluated on FALSE_ACCEPT_RATE specifically, not exact_tuple_accuracy
+alone, per the user's own Section 4 priority ordering.
+
+**Escalated IQ-004 in `IMPROVEMENT_QUEUE.jsonl` from MEDIUM to
+CRITICAL** - it is no longer a hypothesized risk, it is a confirmed,
+measured, 100%-consistent failure on every available held-out negative/
+OPEN example.
+
+**What was explicitly NOT done (per Section 25 - no post-hoc goal
+changes mid-experiment):** did not retroactively add class-weighted
+loss, oversampling, or a different threshold to "fix" this result and
+re-report a better number. This N28/N29 result is preserved AS
+MEASURED. Per Section 25's own rule, any class-imbalance correction
+(class-weighted loss, minority oversampling, or a decision threshold
+adjustment) requires a NEW, separately-declared, pre-registered
+experiment - proposed as the next concrete step, not silently folded
+into this one.
