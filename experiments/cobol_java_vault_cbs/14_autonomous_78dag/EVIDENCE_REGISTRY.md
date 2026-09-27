@@ -52,6 +52,8 @@ its result here.
 | CLM-N29-SAFE01-001 | Two-stage safety-head decomposition materially improves FALSE_ACCEPT_RATE over direct 3-way classification | **SUPPORTED** | FALSE_ACCEPT_RATE 1.0->0.649 (val), 0.977->0.689 (test) - first CONSISTENT cross-split improvement in this line; still far from safe (0.65-0.69 remains unacceptable) |
 | CLM-N29-D030-001 | Margin-threshold operating points selected on validation transfer their exact FAR target to test | **CONTRADICTED** | validation FAR 0.19/0.08/0.03/0.0 -> test FAR 0.27/0.22/0.18/0.13 at the SAME frozen tau - real +0.08 to +0.15 generalization gap; thresholding still beats raw argmax on test (0.69->0.13-0.27), mechanism works but exact targets don't transfer |
 | CLM-N29-D031-001 | Deterministic symbol-existence validator (V1) meaningfully reduces FAR beyond margin thresholding alone | CONDITIONAL | real reduction at unthresholded op point (0.649->0.541 val, 0.689->0.622 test) but near-zero incremental value once combined with the FAR<=0.10 threshold - substantial overlap; only 1/7 planned rules implemented. Found+fixed a figurative-constant bug (D031b) while building this. |
+| CLM-N29-D032-001 | V1 provides complementary safety value beyond the margin gate | **CONTRADICTED** | V\M = 0% on both splits - V1's contribution is entirely subsumed by the margin gate once thresholded |
+| CLM-N29-D032-002 | Residual false accepts are a homogeneous set of hard mechanical corruptions | **CONTRADICTED** | residual mixes deliberate corruptions (WRONG_TARGET dominant, 62.5% test) with a genuine OPEN/ambiguity case - two different problems needing different solutions |
 
 ## Update discipline
 

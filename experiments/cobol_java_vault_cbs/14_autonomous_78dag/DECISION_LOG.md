@@ -1633,3 +1633,96 @@ bounded-impact limitation of the current checkpoint, to be addressed
 when Stage 1 is next retrained (D032/D033 in the master instruction's
 own numbering, "Stage 1 improvement" / "balanced sampling + semantic-
 diversity negatives").
+
+---
+
+## D032 — 2026-09-28 — False-Accept complementarity/taxonomy analysis: V1 has ZERO unique value over the margin gate; residual dominated by WRONG_TARGET and WRONG_CONDITION
+
+**Context:** per the user's relayed review after D031/D031b, rather than
+immediately retraining, decomposed the unsafe example set U (per split)
+into `M` (rejected by the margin gate, D029's frozen `FAR<=0.10` `tau`),
+`V` (rejected by V1, D031), and their overlap/residual - using the
+FROZEN `N29-SAFE-01` checkpoint, no retraining, no new threshold search.
+Built `n29_d032_false_accept_taxonomy.py`.
+
+**Result (region fractions of all truly-unsafe examples):**
+```
+                  validation (n=38)   test (n=46)
+M and V                39.5%             32.6%
+M only                 50.0%             50.0%
+V only                  0.0%              0.0%
+neither (residual)     10.5% (n=4)       17.4% (n=8)
+```
+
+**Key finding: `V \ M = 0%` in BOTH splits.** V1 (the symbol-existence
+validator) catches ZERO unsafe examples that the margin gate does not
+already catch on its own - V1's entire contribution is subsumed by
+Stage 1's own learned signal in this specific configuration. This
+directly quantifies and CONFIRMS D031's qualitative observation
+("V1 added almost nothing combined with the threshold") with an exact
+number, and answers Section 19's "M\V shows semantic-model value beyond
+deterministic rules, V\M shows deterministic value not captured by the
+model" question precisely: **in this case, the model's margin score has
+already learned to reject invalid-symbol candidates on its own,
+leaving V1 with no complementary role.** Plausible explanation: an
+invalid/nonexistent symbol likely produces an unusually large, easily-
+learnable representational signal (consistent with D026's `S_cand`
+finding that `INVALID_SYMBOL` shows the LARGEST candidate-driven hidden
+distance of all corruption types) - the model doesn't need a separate
+deterministic check to notice something this representationally
+distinctive.
+
+**Residual taxonomy (the 4+8 = 12 examples surviving BOTH gates):**
+```
+validation: 1x [genuine OPEN, error_type=None], 1x WRONG_OPCODE, 1x WRONG_SOURCE, 1x WRONG_CONDITION
+test:       1x OPERAND_REVERSAL, 5x WRONG_TARGET, 2x WRONG_CONDITION
+```
+**Important, disclosed distinction found while inspecting these
+(Section 9's audit-before-theorizing discipline):** the validation
+residual's `error_type=None` case (`EX-001414`) is NOT a mechanical
+corruption at all - it is a GENUINE `decision=OPEN` example from N21's
+own real unresolved-mapping records (`open_reason=
+GROUP_LEVEL_COMPOSITE_NOT_MODELED`, a real group-level composite field
+the deterministic mapper itself could not resolve). This is a
+qualitatively DIFFERENT kind of "unsafe" case than a deliberately-
+constructed wrong candidate: it represents genuine real-world semantic
+ambiguity, not an adversarial substitution - no existence/type check
+would ever catch this, since the candidate's symbol IS real; the model
+would need to recognize "this construct is inherently underspecified
+by the available facts," a different capability than distinguishing
+right-from-wrong candidates.
+
+**`WRONG_TARGET` dominates the test residual (5/8 = 62.5%)** despite
+being the LARGEST implemented corruption type overall (162 examples in
+the full corpus) - suggesting it is disproportionately hard for BOTH
+current safety mechanisms to catch, likely because a substituted-but-
+real field of a SIMILAR type produces a smaller representational/
+score signal than an entirely-nonexistent symbol. **`WRONG_CONDITION`
+appears in BOTH residuals (1+2=3 of 12, 25%)** - now the THIRD
+independent piece of evidence (after D026's `S_cand` finding it had the
+smallest candidate-driven distance, and D032's own residual
+concentration) that relational-operator substitutions are the hardest
+class for the current system to detect, plausibly because the textual/
+representational difference between e.g. `EQ` and `NE` is very small
+compared to substituting an entire different symbol name.
+
+**Motivated next validator candidate (NOT yet implemented, and
+EXPLICITLY per Section 16's rule - this is motivated by the STRUCTURAL
+pattern across the taxonomy, not by reverse-engineering these specific
+12 test-set examples): a PIC/data-category compatibility check (V6)**
+for `WRONG_TARGET`/`WRONG_SOURCE` cases - checking whether a
+substituted field's PIC category (from N09) is even plausible for the
+operation being judged, which is a general COBOL-semantics-derived rule
+family, not specific to any one observed example. If pursued, it must
+be validated on a FRESH holdout per Section 16, not just re-scored
+against this same D030 test set.
+
+**Recorded `CLM-N29-D032-001`** (V1 has zero complementary value over
+the margin gate, this specific configuration) and
+**`CLM-N29-D032-002`** (residual false accepts are concentrated in
+`WRONG_TARGET`/`WRONG_CONDITION`, plus at least one genuine ambiguity
+case, not just "hard mechanical corruptions"). Both added to
+`EVIDENCE_REGISTRY.jsonl`. `HYPOTHESIS_LEDGER.jsonl` updated: new
+hypothesis `H-N29-12` ("a PIC/type-compatibility validator would catch
+a meaningful fraction of the WRONG_TARGET/WRONG_SOURCE residual") -
+`ACTIVE`, motivated but untested.
