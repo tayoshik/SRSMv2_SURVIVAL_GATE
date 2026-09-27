@@ -981,3 +981,60 @@ frozen identical train/val/test split, seed, architecture, optimizer,
 and epochs - changing ONLY the decision-loss weighting, evaluated
 against this EXACT same held-out split for a fair, controlled
 comparison against D020's historical (now-frozen) result.
+
+---
+
+## D022 — 2026-09-27 — N29-IMB-01 launched: moderate class-weighted decision loss (new, separately-identified experiment)
+
+**Problem:** D020/D021 established that N28's decision_head converges to
+a near-constant, near-prior-matching output (FALSE_ACCEPT_RATE=1.0,
+OPEN recall=0.0, on BOTH train and held-out data), best explained by
+severe unweighted class imbalance (93.1% ACCEPT/2.1% CORRECT/5.0% OPEN
+in the 581-example train set).
+
+**Evidence:** D021's audit (CLM-N29-AUDIT-001/002/003) - TRAIN collapse
+confirmed, simpler bug explanations (label encoding, task-dilution,
+split leakage) ruled out by direct inspection.
+
+**Root cause (working hypothesis, not yet fully verified):** unweighted
+cross-entropy under this degree of skew converges to predicting the
+prior distribution rather than learning input-dependent discrimination.
+
+**Alternatives considered:** (a) minority oversampling/duplication -
+Section 14 explicitly warns against merely duplicating the handful of
+minority examples; (b) a two-stage safety-head decomposition
+(SAFE_TO_ACCEPT vs NOT, Section 15) - a larger architectural change,
+appropriately sequenced AFTER the simpler loss-reweighting experiment
+per Section 13's "start with the smallest controlled intervention";
+(c) synthetic hard-negative expansion (Section 14) - also sequenced
+after, since it changes the DATA, not just the loss, and Section 40
+says one experiment should answer one question.
+
+**Chosen correction:** `N29-IMB-01` - moderate class-weighted decision
+loss (`ACCEPT=1.0, OPEN=5.0, CORRECT=8.0, REJECT=1.0`), chosen exactly
+per Section 13's suggested baseline, NOT tuned against any result (the
+weights were fixed before running). Implemented as a fully separate
+script (`n29_imb01_train.py`) reusing N28's unchanged helper functions
+by import, rather than modifying `n28_train_structured.py` - preserves
+the historical script's exact default behavior with zero risk, per
+Section 12/40/41's "new experiment, new identity, never rewrite
+history" rules. Uses its own checkpoint path
+(`12_checkpoints/n29_imb01/`) and result file
+(`N29_IMB01_training_result.json`) - the historical N28 checkpoint and
+N28/N29 result files are untouched.
+
+**Frozen exactly as D017/D019/D020's historical run:** same train split
+(581 examples, program-level, max_len<=1500), same seed (20260927), same
+architecture (`SRSMConfigPresets.tiny()`, softmax normalization), same
+optimizer (AdamW, lr=1e-3), same epochs (5), same gradient clipping
+(GRAD_CLIP=1.0, per D019). Only `DECISION_CLASS_WEIGHTS` differs.
+
+**Expected effect (declared BEFORE seeing results, per Section 41's
+no-post-hoc-goal-movement rule):** FALSE_ACCEPT_RATE and OPEN recall
+should improve on the SAME held-out validation/test split used for
+D020's historical evaluation. Ordinary decision accuracy is explicitly
+NOT the metric of interest (Section 19) and may even decrease.
+**Actual effect, regressions, and keep/revert decision to be recorded
+in a follow-up decision-log entry once training and evaluation
+complete** - this entry records the pre-registered design only, per
+Section 3/41's discipline against fitting the report to the outcome.
