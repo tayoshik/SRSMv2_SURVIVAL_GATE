@@ -1358,3 +1358,70 @@ within the same softmax as the safety-critical ACCEPT decision. Stage 2
 (CORRECT vs OPEN) is a new, separate question not directly comparable
 to prior OPEN-recall numbers. Actual effect to be recorded in a
 follow-up entry once training/evaluation complete.
+
+---
+
+## D028 — 2026-09-28 — N29-SAFE-01 result: substantial, cross-split-consistent improvement - the first genuine break in the collapse, still far from safe
+
+**Actual effect (measured via `n29_safe01_eval.py` on the SAME held-out
+programs as D020/D025):**
+
+```
+                       validation           test
+FALSE_ACCEPT_RATE    1.0 -> 0.649        0.977 -> 0.689
+NOT_ACCEPT recall    0.0 -> 0.351        0.0 -> 0.311
+balanced_accuracy    ~0.5 -> 0.667       ~0.5 -> 0.631
+accept_precision           0.901               0.881
+Stage2 substage acc        86.5% (n=37)        93.3% (n=45)
+```
+
+**This is qualitatively different from every prior intervention in this
+line:** D023 (class weighting) showed ZERO movement on either split.
+D025 (hard-negative expansion) showed a marginal, ASYMMETRIC movement
+(test only, 1/43; validation unchanged at 0%). **N29-SAFE-01 shows a
+substantial, CONSISTENT improvement on BOTH splits** - FALSE_ACCEPT_RATE
+roughly halved-to-thirded, NOT_ACCEPT recall rising from a hard 0% to
+31-35%, balanced accuracy meaningfully above the 0.5 chance level on
+both. Stage 2 (CORRECT vs OPEN, a strictly easier, much better-balanced
+sub-problem once Stage 1 has already flagged the example as unsafe)
+performs well (86.5%/93.3%).
+
+**This directly SUPPORTS `H-N29-02`, `H-N29-07`, and `H-N29-08`** (signal
+exists and was extractable once the task was reformulated to reduce
+effective imbalance; the hierarchical decomposition materially
+outperforms direct 3-way classification) and validates D026's
+diagnostic-driven approach end to end: Diagnostic A confirmed capacity,
+Diagnostic B confirmed representation sensitivity, and now the
+motivated architectural change (not more data, not just reweighting)
+produced the first real movement.
+
+**Honest limitation, not overstated:** `FALSE_ACCEPT_RATE` of 0.65-0.69
+remains FAR from any acceptable production safety threshold (Section
+19's #1 priority metric) - roughly two-thirds of genuinely wrong
+candidates are still wrongly approved. This is a major, measured step
+in the right direction, NOT a resolution. Per Section 40/41, this
+result is recorded as-is; no threshold was tuned on test (Section 15's
+conservative-acceptance-gate thresholds, if pursued next, must be
+frozen using validation only, per that section's explicit rule - not
+yet attempted).
+
+**Recorded `CLM-N29-SAFE01-001`** (SUPPORTED - "substantial, consistent,
+cross-split improvement; still far from a safe operating point").
+Updated `HYPOTHESIS_LEDGER.jsonl`: `H-N29-02`/`H-N29-07`/`H-N29-08`
+upgraded to `SUPPORTED`; `H-N29-01` (imbalance-alone) remains `WEAKENED`
+(the fix that worked was a REFORMULATION, not a reweighting - consistent
+with imbalance being A factor but not addressable by weight adjustment
+alone, exactly as D023 already showed). `IMPROVEMENT_QUEUE.jsonl`'s
+IQ-004 downgraded from CRITICAL to HIGH (real progress made, still
+unresolved).
+
+**Next candidate steps (not yet started, per Section 41's "declare
+before choosing"):** (a) Section 15's conservative acceptance gate
+(deterministic-validator PASS + margin threshold, frozen on validation
+only) layered on top of Stage 1's raw argmax - could plausibly convert
+some of the remaining 65-69% false-accept rate into explicit OPEN
+rather than wrong ACCEPT, which is the actually-desired safety
+tradeoff; (b) further hard-negative diversity targeted specifically at
+Stage 1's remaining false-negatives (the 24/37 val and 31/45 test cases
+still mispredicted SAFE) to understand THEIR specific character before
+choosing the next fix.

@@ -49,6 +49,7 @@ its result here.
 | CLM-N29-IMB02-001 | Deterministic hard-negative expansion (9.75x more CORRECT examples) resolves the collapse | CONDITIONAL | marginal/asymmetric: test FAR 1.0->0.977 (1/43 first-ever correct catch), validation FAR unchanged (33/33); still critically unsafe - motivates N29-SAFE-01 or a much larger negative corpus next |
 | CLM-N29-DIAGA-001 | Architecture lacks sufficient local capacity for ACCEPT/CORRECT/OPEN discrimination | **CONTRADICTED** | balanced 12/12/12 memorization test: 94.4% decision accuracy, FALSE_ACCEPT_RATE=0.0, OPEN recall=91.7% - PASS, rules out fundamental capacity failure |
 | CLM-N29-DIAGB-001 | decide_hidden is candidate-blind (no candidate-validity signal) | **CONTRADICTED** | S_cand=0.72(D020)->0.90(D025), not near-zero, increased after hard-negative expansion - points primary suspect to head/objective conditioning, not representation |
+| CLM-N29-SAFE01-001 | Two-stage safety-head decomposition materially improves FALSE_ACCEPT_RATE over direct 3-way classification | **SUPPORTED** | FALSE_ACCEPT_RATE 1.0->0.649 (val), 0.977->0.689 (test) - first CONSISTENT cross-split improvement in this line; still far from safe (0.65-0.69 remains unacceptable) |
 
 ## Update discipline
 
