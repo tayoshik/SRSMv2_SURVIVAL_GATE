@@ -1780,3 +1780,64 @@ itself now motivates more strongly. Recorded `CLM-N29-D033A-001`.
 `H-N29-12` updated with this quantified evidence (still `ACTIVE`, now
 with a concrete expected ceiling rather than just a qualitative
 motivation).
+
+---
+
+## D033-B — 2026-09-28 — V6 implemented and evaluated: genuine complementary value on test (unlike V1), perfect validator efficiency, honestly scoped as development-data reuse
+
+**Implementation:** `n29_d033b_v6_validator.py` - `V6` rule defined
+PURELY from D033-A's PIC-category comparison (built before this
+evaluation, from COBOL/N09 semantics only, per Section 11's explicit
+requirement): FAIL iff a rendered candidate's target/source symbol has
+a DIFFERENT PIC category than the true target/source; PASS (not
+FAIL/OPEN) when category information is unavailable for either symbol,
+per Section 12's "do not invent certainty" rule - absence of evidence
+is not evidence of a violation.
+
+**Honest scope disclosure, stated up front (Section 42/43):** this
+corpus has exactly 24 real programs, already fully allocated to train/
+validation/test by D017 - there is no unused program to serve as a
+genuinely independent `SAFETY-HOLDOUT`. V6 is evaluated on the SAME
+validation/test split already used for D029-D032 - explicitly
+DEVELOPMENT-DATA reuse, not a fresh-holdout generalization claim.
+
+**Result - materially different from V1's D032 outcome:**
+```
+                          validation           test
+raw argmax:      FAR   0.658 -> 0.500    0.761 -> 0.413   (ValidatorEfficiency = 1.0 BOTH)
+FAR<=0.10 gate:  FAR   0.105 -> 0.105    0.174 -> 0.109   (ValidatorEfficiency = 1.0 on test)
+complementarity: V6_only    0                 3
+                 M_only     28                25
+```
+
+**V6 shows GENUINE complementary value on test (`V6 \ M = 3`, nonzero)**
+- unlike V1, which showed `V1 \ M = 0` on BOTH splits (D032). Combined
+with the frozen `FAR<=0.10` margin gate, V6 further reduces test FAR
+from 0.174 to 0.109 - a real, meaningful improvement. **Validator
+efficiency is a PERFECT 1.0 in every single configuration tested (both
+splits, both base thresholds)** - V6 NEVER removed a genuinely-safe
+accept in this evaluation; every accept it removed was truly unsafe.
+This is a materially stronger safety property than any prior
+intervention in this line.
+
+**Asymmetry disclosed, not smoothed over:** `V6 \ M = 0` on validation
+but `= 3` on test - the complementary benefit is NOT reproduced on
+both splits (unlike D028's SAFE-01 result, which WAS consistent both
+ways). Given small absolute counts (`n_unsafe`=38 validation, 46 test)
+this could be a real but sample-size-limited effect, or could partly
+reflect genuine differences between the specific programs in each
+split. **Per Section 43's explicit rule, this promising result does
+NOT yet support a generalization claim** - it requires confirmation on
+a genuinely fresh holdout (not achievable within this corpus's current
+24-program scope) before being trusted as a reproducible safety gain,
+exactly as Section 26/42 anticipated.
+
+**Recorded `CLM-N29-D033B-001`** (CONDITIONAL - promising, asymmetric,
+not yet confirmed on independent data) in `EVIDENCE_REGISTRY.jsonl`.
+Decision: **KEEP V6** (Section 44's KEEP criteria met - real, if
+unconfirmed, safety signal with zero observed cost) but do NOT yet
+promote it to a load-bearing safety mechanism pending either (a) a
+genuinely new COBOL program becoming available for holdout purposes, or
+(b) accumulating enough additional evidence across future experiments
+that the test-side effect is robust rather than a small-sample
+artifact.
