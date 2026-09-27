@@ -1841,3 +1841,41 @@ genuinely new COBOL program becoming available for holdout purposes, or
 (b) accumulating enough additional evidence across future experiments
 that the test-side effect is robust rather than a small-sample
 artifact.
+
+---
+
+## D034 — 2026-09-28 — Under-Specification Ledger built: separates genuine ambiguity (Class B) from wrong-candidate detection (Class A)
+
+**Context:** D032 found that the residual false-accept set mixes two
+qualitatively different problems - deliberately-wrong candidates
+(Class A: `WRONG_TARGET`/`WRONG_CONDITION`/etc.) and genuine semantic
+under-specification (Class B: the deterministic mapper's own confirmed
+`decision=OPEN` determinations, e.g. `GROUP_LEVEL_COMPOSITE_NOT_MODELED`).
+Both currently feed the SAME `NOT_SAFE_TO_ACCEPT` label for Stage 1
+training (defensible - both should not be blindly ACCEPTed), but this
+conflation obscures that they need DIFFERENT solutions: a validity
+check (Class A) vs. recognizing insufficient evidence exists at all
+(Class B).
+
+**Action:** built `build_under_specification_ledger.py`, populating
+`IR22/12_evidence/UNDER_SPECIFICATION_LEDGER.jsonl` from N26's own real
+`decision=OPEN` examples (all genuine, verified determinations from
+N21/N23 - none invented). Each entry cross-references the already-
+established `IR22_LAYER_REGISTRY.yaml`/`IR22_BOUNDARY_REGISTRY.jsonl`
+(D018) rather than inventing new layer/boundary labels.
+
+**Result:** 80 total Class B cases (train=72, validation=5, test=3),
+by reason: `FILE_IO_NOT_MODELED`=64 (L14/T03_14 - IQ-001, HIGH severity,
+the single largest remaining deterministic-coverage gap),
+`GROUP_LEVEL_COMPOSITE_NOT_MODELED`=14 (L06/L12/L13/T03_06+T03_12+T03_13
+- IQ-002), `STATEMENT_PARSE_FAILED`=2 (parser infrastructure, not a
+semantic-layer gap). This directly connects the safety-research line
+(D020-D033) back to the already-tracked IR22/IMPROVEMENT_QUEUE
+infrastructure gaps - closing IQ-001/IQ-002 would not just improve
+deterministic CMIR coverage (their original motivation) but ALSO
+reduce Class B's contribution to Stage 1's `NOT_SAFE_TO_ACCEPT` label,
+a previously-undocumented connection between the two research tracks.
+
+**No change to Stage 1's existing training labels or corpus** - this
+ledger is a pure audit/traceability artifact per Section 20, not a
+data or model modification. Does not require regression testing.
