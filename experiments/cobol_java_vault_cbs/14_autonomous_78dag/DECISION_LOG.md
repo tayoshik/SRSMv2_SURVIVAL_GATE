@@ -1225,3 +1225,85 @@ Two paths forward, per the Master Instruction's own sequencing
    simply be below the threshold where any approach can work reliably.
 Neither started yet - recorded here as the next decision point, not
 silently chosen. `IMPROVEMENT_QUEUE.jsonl`'s IQ-004 remains CRITICAL.
+
+---
+
+## D026 — 2026-09-27 — Diagnostic phase (A+B) before further training: capacity confirmed, representation confirmed candidate-sensitive, pointing to head/objective conditioning
+
+**Context:** per a supplemental instruction (mirrored independently by
+the user's own review, relayed from ChatGPT) mandating low-cost
+diagnostics BEFORE another expensive full training run, and
+maintaining a live, explicit hypothesis ledger (10 competing hypotheses
+H-N29-01..10) rather than collapsing to one story prematurely. Created
+`IR22/12_evidence/HYPOTHESIS_LEDGER.jsonl`.
+
+**Diagnostic A - Tiny Balanced Memorization (`n29_diag_a_balanced_
+memorization.py`):** 12 ACCEPT + 12 OPEN + 12 CORRECT (real, verified
+examples, fixed seed), trained 60 epochs, pure memorization (not a
+generalization test). Result: **decision accuracy 94.4%,
+FALSE_ACCEPT_RATE=0.0 (0/12), OPEN recall=91.7% (11/12), CORRECT
+recall=100% (12/12)**. First run failed with an `IndexError` from an
+oversized `max_len=3000` exceeding `SRSMConfigPresets.tiny()`'s
+position-embedding table (2048) - a real config bug, fixed by using the
+already-proven-safe 1500 cap. **PASS**: the architecture clearly has
+sufficient LOCAL capacity to solve this task when not facing severe
+imbalance - directly contradicts `H-N29-04` (no decision signal exists
+at all) and rules out Branch D of the diagnostic framework (no
+fundamental implementation failure).
+
+**Diagnostic B - Paired Counterfactual Candidate Distance
+(`n29_diag_b_paired_candidate_distance.py`, the highest-priority
+diagnostic per the user's relayed review, requiring ZERO new
+training):** for each of 193 real (positive, negative) pairs sharing
+identical `<COBOL>`/`<LOCAL_FACTS>` context and differing ONLY in
+`<CANDIDATE>`, measured `||decide_hidden(positive) -
+decide_hidden(negative)||` and compared against a baseline of 50
+random unrelated-example pairs. Computed on BOTH the D020 (pre-hard-
+negative) and D025/N29-IMB-02 (post-expansion) checkpoints. First pass
+had a baseline-sampling bug (pre-filtering AFTER sampling instead of
+before, yielding only 2 valid baseline pairs instead of 50) - found
+and fixed before trusting the ratio, per this trial's own "verify
+before trusting a diagnostic" discipline.
+
+**Corrected result:**
+```
+                          D020 (pre-expansion)   D025/IMB-02 (post-expansion)
+mean paired candidate distance   2.40                    3.64
+mean baseline (unrelated) distance 3.31                    4.06
+S_cand (candidate sensitivity ratio) 0.72                    0.90
+```
+By error type (D025 checkpoint): `INVALID_SYMBOL` (4.98) and
+`WRONG_TARGET` (3.73) show the LARGEST candidate-driven distances;
+`WRONG_CONDITION` (0.45) the smallest - directionally sensible (a
+substituted field/symbol name is a larger textual change than an
+`EQ`->`NE` swap), evidence AGAINST a broken/random rendering path
+(`H-N29-10` weakened further).
+
+**Interpretation:** `S_cand` is 0.72-0.90, NOT near-zero - `decide_hidden`
+clearly reacts to candidate validity, at a magnitude comparable to (not
+dramatically smaller than) ordinary between-example variation. This
+CONTRADICTS the "representation contains no candidate-validity signal"
+explanation (`H-N29-04`, `H-N29-05` both weakened/contradicted) and
+SUPPORTS `H-N29-02` ("signal exists but the current head/loss cannot
+extract it"). Additionally, `S_cand` measurably INCREASED from 0.72 to
+0.90 after D024's hard-negative expansion - genuine evidence that the
+corpus expansion improved representation geometry, consistent with
+D025's observed `operation`-accuracy improvement, even though the
+`decision` head's practical output barely changed - reinforcing that
+the bottleneck is specifically in how the decision head/objective uses
+an already-improving representation, not the representation itself.
+
+**Triangulated conclusion (per Section 12's Branch A of the diagnostic
+framework): primary suspect is now head training/loss/optimization
+under severe imbalance, not capacity or representation.** Hypothesis
+ledger updated accordingly (`H-N29-02`, `H-N29-07`, `H-N29-08`: ACTIVE/
+SUPPORTED, high priority; `H-N29-01` class-imbalance-alone: WEAKENED;
+`H-N29-04`/`H-N29-05`: CONTRADICTED/weakened). Per Section 12/13/46's
+prescribed sequence and the user's own relayed recommendation, next
+step is `N29-SAFE-01` (two-stage safety-head decomposition) - not yet
+started, decided but not yet implemented as of this entry. Frozen
+linear/MLP probes (Diagnostics C) were considered but judged lower
+marginal value given how cleanly A+B already triangulate, per Section
+30's search-budget discipline (avoid unnecessary additional diagnostic
+cycles once evidence converges) - may be revisited if SAFE-01's result
+is ambiguous.
