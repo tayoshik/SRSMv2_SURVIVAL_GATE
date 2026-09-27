@@ -1879,3 +1879,109 @@ a previously-undocumented connection between the two research tracks.
 **No change to Stage 1's existing training labels or corpus** - this
 ledger is a pure audit/traceability artifact per Section 20, not a
 data or model modification. Does not require regression testing.
+
+---
+
+## D035 — 2026-09-28 — SAFE-01-FIXED-CORPUS launched: isolated retrain on D031b's corrected corpus, pre-registered before results (USER-DIRECTED PRIORITY)
+
+**Context:** the user's relayed review after D033-B/D034 explicitly
+prioritized this experiment FIRST, before any further WRONG_CONDITION
+or validator work: D031b's figurative-constant fix measurably changed
+N26's corpus (90/2728 examples affected, 3.3%) AFTER the original
+N29-SAFE-01 checkpoint (D027/D028) was already trained. Every
+downstream result since (D029-D034) has been read off that PRE-FIX
+checkpoint. Without an isolated retrain that changes ONLY the corpus
+correction, any future WRONG_CONDITION/hard-negative work would
+conflate the parser-fix effect with whatever new intervention is
+layered on top - an uninterpretable bundle, per this trial's own
+"never bundle multiple changes in one experiment" discipline (D032's
+review explicitly warned against exactly this).
+
+**Pre-registered expected effect (declared before touching results,
+per Section 25/33):** since the fix only removes mislabeled
+figurative-constant operands (train NOT_SAFE_TO_ACCEPT count:
+146->136, ACCEPT unchanged at 540), the expected direction is a SMALL,
+not dramatic, improvement in FALSE_ACCEPT_RATE/margin separation
+relative to the original SAFE-01 result (validation FAR=0.649, test
+FAR=0.689) - this experiment tests whether that expectation holds, not
+whether the fix alone "solves" safety. A null or even slightly negative
+result (within noise given ~10 fewer minority-class examples) would
+NOT contradict D031b's value, since D031b's value was already
+independently established via the V1 validator's
+`true_accept_removed=8` finding, not via this retrain.
+
+**Action taken:** wrote `n29_d035_safe01_fixed_corpus_train.py`,
+reusing `n29_safe01_train.py`'s `training_step` UNCHANGED by import.
+Held IDENTICAL to the original N29-SAFE-01: architecture
+(`SafetyGatedSRSM`/`SRSMConfigPresets.tiny()`), seed (20260927),
+optimizer/lr/betas, epochs (5), MAX_LEN (1500), sampler (fixed-seed
+shuffle, first N<=1500-char train examples), loss, head, and the exact
+same eval/threshold protocol will be applied afterward (D029/D030's
+scripts, re-pointed at this new checkpoint). ONLY change: `N_SMOKE=676`
+(vs 686), reflecting the corrected corpus's actual available count.
+Separate checkpoint path
+(`12_checkpoints/n29_d035_safe01_fixed_corpus/checkpoint.pt`) and
+result path (`N29_D035_training_result.json`) - the original
+N29-SAFE-01 checkpoint (D027/D028's historical evidence) is untouched.
+
+**Corpus count verification (before launch):** post-D031b-fix
+train<=1500 = 676 examples, `by_safety={'SAFE_TO_ACCEPT': 540,
+'NOT_SAFE_TO_ACCEPT': 136}` (vs original SAFE-01's 686/{540, 146} -
+confirms the fix measurably changed the corpus in the expected
+direction: fewer NOT_SAFE_TO_ACCEPT, ACCEPT unchanged).
+
+**Status:** training launched in the background (checkpointed/
+resumable per the D014 precedent, survives SIGTERM/WSL `E_UNEXPECTED`
+per this trial's standing infrastructure risk, D003). Not yet complete
+at this entry's time of writing. Evaluation (mirroring
+`n29_safe01_eval.py`, applied to this new checkpoint on the SAME
+validation/test split) and the four delta metrics the user requested
+(`ΔFAR_parserfix`, `ΔNOT_ACCEPT_recall`, `Δmargin_separation`,
+`ΔCoverage`) will be recorded in a follow-up entry once training
+completes, per the "declare before, record after" pattern already
+used for D027->D028, D029->D030, D033A->D033B.
+
+---
+
+## D036 — 2026-09-28 — WRONG_CONDITION subtype analysis run in PARALLEL with D035 (no training required, per user's explicit permission)
+
+**Context:** the same relayed review explicitly permitted the
+WRONG_CONDITION subtype/representation analysis to proceed in parallel
+with D035's training, since it requires no new training - it reuses
+the ALREADY-TRAINED, frozen N29-SAFE-01 checkpoint (D027/D028) purely
+as a fixed feature extractor. Flagged three separate times now (D026's
+S_cand ranking, D032's residual taxonomy showing WRONG_CONDITION among
+the dominant residual error types, and this review's explicit
+recommendation) as the top candidate for testing "semantic difference
+is large while representational difference is small," the motivating
+hypothesis for a future pairwise/contrastive objective (D037).
+
+**Action taken:** wrote
+`n29_d036_wrong_condition_subtype_analysis.py`. Tabulates real
+`condition_operator`/`candidate_condition_operator` pairs from N26's
+own `make_wrong_condition_negative()` generator (D024) - the actual
+substituted-operator distribution, not an invented taxonomy. For each
+WRONG_CONDITION negative with a resolvable positive twin
+(`corrupted_from_example_id`), computes: textual edit distance between
+the true and candidate operator strings, `decide_hidden` L2 distance
+between the positive and negative (reusing D026 Diagnostic-B's
+paired-candidate-distance methodology, restricted to this error_type),
+and the frozen SAFE-01 checkpoint's Stage-1 margin on the negative
+(positive margin = still predicts SAFE_TO_ACCEPT, i.e. undetected).
+
+**Scope note:** `CONDITION_OPERATOR_FAMILY` (D024) is
+`["EQ","NE","GT","GE","LT","LE"]` with a uniform-random substitution
+from the remaining 5 - so the real subtype distribution is whatever
+`rng.choice` actually produced across the corpus, not a designed-equal
+split across the user's proposed semantic subtypes (`GT_vs_GE` etc.);
+this script reports the REAL pairs observed rather than forcing them
+into the user's proposed subtype labels, since N26 does not currently
+generate AND/OR/NOT-insertion or operand-swap variants at all (those
+remain OPEN categories for a future corpus extension - D036 does not
+invent data to fill them).
+
+**Result:** pending execution (script written, not yet run at this
+entry's time of writing - to be run and its result recorded in a
+follow-up entry per the same declare-before/record-after discipline).
+
+---
