@@ -883,3 +883,101 @@ MEASURED. Per Section 25's own rule, any class-imbalance correction
 adjustment) requires a NEW, separately-declared, pre-registered
 experiment - proposed as the next concrete step, not silently folded
 into this one.
+
+---
+
+## D021 — 2026-09-27 — N29-AUDIT: critical branch resolved (TRAIN also collapses); decision head shows near-constant logits regardless of input
+
+**Context:** per the Master Instruction's explicit mandate (Section 11:
+"Before modifying training, audit... Do not jump directly to a model
+modification. First determine whether this is a DATA/INFRASTRUCTURE/
+LABEL/LOSS/MODEL/GENERALIZATION problem"), ran the required N29-AUDIT
+phase before designing any fix for D020's FALSE_ACCEPT_RATE=1.0 finding.
+
+**Critical branch test (Section 11's explicit decision rule):**
+```
+if TRAIN minority also collapses -> training/loss/data bug
+if TRAIN minority succeeds but heldout collapses -> generalization failure
+```
+Built `n29_audit_train_confusion.py` (reuses `n29_structured_eval.py`'s
+UNCHANGED `evaluate_split()`, applied to the exact 581-example TRAIN
+smoke_set instead of held-out data - does not modify the historical N29
+artifact, writes a separate `N29_AUDIT_train_confusion.json`). Result:
+
+```
+TRAIN false_accept_rate = 1.0 (12/12)
+TRAIN open_recall       = 0.0 (0/29)
+TRAIN decision accuracy = 92.94%  (vs operation 96.82%, open_reason 96.55% on the SAME examples)
+```
+
+**TRAIN minority ALSO collapses completely - resolves the branch: this
+is a training/loss/data problem, not primarily a generalization gap.**
+The model cannot even fit its own training examples for the CORRECT/OPEN
+classes, while OTHER heads (`operation`, `open_reason`) reading the SAME
+`decide_hidden` representation on the SAME examples learn well (>96%) -
+ruling out a shared-backbone-representation collapse; the failure is
+specific to the `decision_head`'s own classifier.
+
+**Logit margin inspection (Section 11: "per-class logits, per-class
+margins" - built `n29_audit_logit_margins.py`):** inspected raw
+`decision_logits` for 10 TRAIN OPEN examples, 10 TRAIN CORRECT examples,
+and 5 TRAIN ACCEPT-control examples. Finding: the ACCEPT logit sits in a
+narrow band (~-1.5 to -1.9) **regardless of the example's true class** -
+OPEN examples: -1.81 to -1.86; CORRECT examples: -1.56 to -1.91;
+ACCEPT-control examples: -1.55 to -1.92. Same pattern for the other
+logit components. **The decision head's output is nearly constant/
+input-independent** - a more specific and more severe finding than
+"majority-class bias": it has not learned to use `decide_hidden` to
+discriminate decision classes AT ALL, converging instead to a
+near-prior-matching constant output. (Two OPEN examples, EX-002282/
+EX-002283, showed byte-identical logits - consistent with the
+already-disclosed IQ-007 residual near-duplicate-input issue for some
+FILEIO0.cob READ statements with no distinguishing candidate field;
+this explains those TWO specific cases but not the broader pattern
+across all 25 inspected examples spanning many different programs.)
+
+**Other Section 11 audit items checked by direct code inspection (not
+just assumed):**
+- Label encoding: `DECISION_IDX` is built once in
+  `n28_structured_srsm_model.py`'s `DECISION_VOCAB` and imported by both
+  training and evaluation code from the same source - single source of
+  truth, no train/eval index mismatch possible by construction.
+- Active-head masking / loss dilution: checked whether OPEN examples
+  (many from N23's file-IO OPEN entries, `operation=None` since file-IO
+  verbs aren't in `OPERATION_VOCAB`) get a SMALLER decision-loss share
+  under F01's `loss = sum(losses)/len(losses)` normalization. Found the
+  OPPOSITE: OPEN examples typically have FEWER active tasks (often just
+  decision + open_reason = 2), giving decision loss a LARGER share
+  (1/2) than a typical ACCEPT example (up to 4 active tasks, 1/4 share).
+  This rules OUT task-count dilution as an explanation - if anything it
+  should have HELPED the OPEN class.
+- Program/source split integrity: re-confirmed via D017's own build
+  script (`assign_program_splits`) - splits by whole program, already
+  verified train=1632/val=357/test=342 with no program in two splits.
+- Candidate-pair (positive/negative) leakage: D017 already made
+  negatives inherit their positive twin's split - re-confirmed no
+  cross-split leakage by construction.
+
+**Conclusion (Section 3's discipline: root-cause hypothesis, not yet
+absolute certainty):** the best-supported explanation is severe,
+unweighted class imbalance in the decision label specifically (541
+ACCEPT / 12 CORRECT / 29 OPEN / 0 REJECT among the 581 train examples -
+93.1%/2.1%/5.0%/0%) causing the linear `decision_head` to converge to a
+near-prior-matching, input-independent solution - a well-documented
+failure mode for unweighted cross-entropy under this degree of skew,
+now CONFIRMED (not just hypothesized) by both the TRAIN-collapse result
+and the near-constant-logit pattern. Not yet fully ruled out: whether
+`decide_hidden` itself, though clearly informative enough for
+`operation`/`open_reason`, carries genuinely SEPARABLE signal for the
+specific ACCEPT-vs-CORRECT-vs-OPEN distinction - this is exactly what
+the next controlled experiment (class-weighted loss) will test, since a
+weighted loss that STILL fails to separate the classes would point back
+to a representation-capacity limitation rather than a pure
+loss-imbalance one.
+
+**Next step per Section 12/13:** design `N29-IMB-01` (moderate
+class-weighted decision loss: ACCEPT=1.0, OPEN≈5.0, CORRECT≈8.0),
+frozen identical train/val/test split, seed, architecture, optimizer,
+and epochs - changing ONLY the decision-loss weighting, evaluated
+against this EXACT same held-out split for a fair, controlled
+comparison against D020's historical (now-frozen) result.

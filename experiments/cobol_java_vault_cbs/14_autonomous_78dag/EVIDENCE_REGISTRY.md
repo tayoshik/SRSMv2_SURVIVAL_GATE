@@ -42,6 +42,9 @@ its result here.
 | CLM-IR22-B32-001 | B3.2 proves every individual CMIR layer/boundary is defective | **CONTRADICTED** | B3.2 evaluated the COUPLED long-serialization route only, never isolated an individual boundary - evidence against coupled long-serialization, not against every CMIR layer |
 | CLM-N29-001 | N28's decision head generalizes across ACCEPT/CORRECT/OPEN on held-out programs, not just the majority class | **CONTRADICTED** | FALSE_ACCEPT_RATE=1.0, OPEN recall=0.0 on BOTH val (n=230) and test (n=248) - model collapsed to always-predict-ACCEPT; 97% decision "accuracy" is base-rate matching, not discrimination |
 | CLM-N29-002 | The 100% false-accept rate is a precise, low-variance estimate | OPEN | only 3-7 minority-class examples per split evaluated - direction (consistent 0% across both splits) is solid, exact rate is not |
+| CLM-N29-AUDIT-001 | N28's decision-head collapse is a held-out generalization failure only | **CONTRADICTED** | TRAIN false_accept_rate=1.0 (12/12), TRAIN open_recall=0.0 (0/29) - model fails on its OWN training minority examples too; other heads learn fine (>96%) on the same examples |
+| CLM-N29-AUDIT-002 | The collapse stems from a label/masking/index-mismatch bug | **CONTRADICTED** | direct code inspection ruled out label encoding mismatch, active-task dilution (works opposite direction), and split/candidate-pair leakage |
+| CLM-N29-AUDIT-003 | decision_head's output is input-dependent | **CONTRADICTED** | 25 inspected TRAIN examples show near-constant decision_logits regardless of true class - converged to a near-prior-matching constant, not learned discrimination; motivates N29-IMB-01 |
 
 ## Update discipline
 
