@@ -54,6 +54,7 @@ its result here.
 | CLM-N29-D031-001 | Deterministic symbol-existence validator (V1) meaningfully reduces FAR beyond margin thresholding alone | CONDITIONAL | real reduction at unthresholded op point (0.649->0.541 val, 0.689->0.622 test) but near-zero incremental value once combined with the FAR<=0.10 threshold - substantial overlap; only 1/7 planned rules implemented. Found+fixed a figurative-constant bug (D031b) while building this. |
 | CLM-N29-D032-001 | V1 provides complementary safety value beyond the margin gate | **CONTRADICTED** | V\M = 0% on both splits - V1's contribution is entirely subsumed by the margin gate once thresholded |
 | CLM-N29-D032-002 | Residual false accepts are a homogeneous set of hard mechanical corruptions | **CONTRADICTED** | residual mixes deliberate corruptions (WRONG_TARGET dominant, 62.5% test) with a genuine OPEN/ambiguity case - two different problems needing different solutions |
+| CLM-N29-D033A-001 | A pure PIC/type-compatibility validator (V6) could catch the large majority of WRONG_TARGET/WRONG_SOURCE corruptions | CONDITIONAL | real but partial ceiling: 63.0%/45.2% differ in PIC type (catchable), but 35.2%/54.8% are same-type hard negatives no type check can ever catch - quantifies the genuine relational-reasoning tier |
 
 ## Update discipline
 

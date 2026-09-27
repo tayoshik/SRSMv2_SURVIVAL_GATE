@@ -1726,3 +1726,57 @@ case, not just "hard mechanical corruptions"). Both added to
 hypothesis `H-N29-12` ("a PIC/type-compatibility validator would catch
 a meaningful fraction of the WRONG_TARGET/WRONG_SOURCE residual") -
 `ACTIVE`, motivated but untested.
+
+---
+
+## D033-A — 2026-09-28 — Static PIC/type upper-bound analysis before building V6: real but partial ceiling, hard-negative tier now quantified
+
+**Context:** per the user's relayed review, rather than building V6
+directly from D032's 12 residual test examples (which would be
+test-derived tuning, prohibited by Section 16), first estimated V6's
+theoretical ceiling STATICALLY - using only COBOL PIC semantics already
+in N09, over the ENTIRE `WRONG_TARGET`/`WRONG_SOURCE` corruption
+population (train+val+test combined, n=193) - a structural/type-
+comparison statistic, not a tuned decision, so using the full
+population (not just held-out data) is appropriate here.
+
+**Method (`n29_d033a_wrong_target_subtype_analysis.py`):** for each
+`WRONG_TARGET`/`WRONG_SOURCE` example, compared the TRUE symbol's PIC
+category (from N09: `DECIMAL_SIGNED`/`DECIMAL_UNSIGNED`/`STRING`/
+`GROUP`) against the CANDIDATE (substituted) symbol's PIC category.
+Classified each as `wrong_type` (categories differ - a pure PIC/type
+validator could plausibly catch it), `same_type_different_symbol` (same
+category, different symbol - a type check CANNOT distinguish this from
+a valid substitution; genuinely needs relational/semantic reasoning),
+or `unresolvable` (missing field data).
+
+**Result:**
+```
+                      wrong_type   same_type_different_symbol   unresolvable   n
+WRONG_TARGET            63.0%              35.2%                   1.9%      162
+WRONG_SOURCE            45.2%              54.8%                   0.0%       31
+```
+
+**Honest, quantified answer to "is V6 worth building?": YES for
+`WRONG_TARGET` (63% theoretical ceiling - a substantial, real
+opportunity), but WITH A REAL LIMIT - even in the best case, 35.2% of
+`WRONG_TARGET` and the MAJORITY (54.8%) of `WRONG_SOURCE` are
+`same_type_different_symbol` "hard negatives" that NO type/PIC check
+can ever catch**, confirming and quantifying exactly the "unary validity
+vs relational validity" distinction from the user's review: these
+require knowing whether THIS SPECIFIC symbol (not just its type) is the
+semantically correct one for THIS operation/context - genuinely
+requiring the kind of cross-context reasoning SRSM is meant to provide,
+not a simple deterministic check.
+
+**Decision:** V6 is worth implementing (real, quantified, non-trivial
+ceiling for `WRONG_TARGET` specifically), but per Section 16/26's
+explicit rule, it must be VALIDATED on a fresh holdout, not re-scored
+against D030's already-used test set, before its real-world
+complementary value (`V6 \ M`) can be trusted. **Not yet implemented
+or evaluated** - recorded as the next concrete step, contingent on
+first constructing the `SAFETY-HOLDOUT` (Section 26) this analysis
+itself now motivates more strongly. Recorded `CLM-N29-D033A-001`.
+`H-N29-12` updated with this quantified evidence (still `ACTIVE`, now
+with a concrete expected ceiling rather than just a qualitative
+motivation).
