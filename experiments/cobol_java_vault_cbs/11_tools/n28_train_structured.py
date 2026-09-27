@@ -45,6 +45,8 @@ CKPT_PATH = FACT_GRAPH.parent.parent / "12_checkpoints" / "n28_structured_scaleu
 
 import string as _string  # noqa: E402
 
+GRAD_CLIP = 1.0  # matches every other training script in this trial (bootstrap_step_a/b/b2/b3*_train.py) - n28 never had it, see D019
+
 DECISION_IDX = {v: i for i, v in enumerate(DECISION_VOCAB)}
 OPERATION_IDX = {v: i for i, v in enumerate(OPERATION_VOCAB)}
 CONDOP_IDX = {v: i for i, v in enumerate(CONDITION_OP_VOCAB)}
@@ -149,6 +151,7 @@ def training_step(model, optimizer, tokenizer, ex, max_len=2000):
                                         torch.tensor([labels["open_reason"]])))
     loss = sum(losses) / len(losses)  # F01: normalized by active-task count
     loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP)
     optimizer.step()
     return loss.item()
 
@@ -258,13 +261,20 @@ def main():
                         "N25 section 1 and its worked Example 3), conflicting-duplicate input groups fell "
                         "from 67 to 12 (out of 2331 examples; the residual 12 stem from genuine upstream "
                         "N21/N23 fact-capture gaps - some OPEN/CONTROL_FLOW_LOOP entries record no "
-                        "distinguishing field at all - disclosed, not silently patched here), and this "
-                        "run's loss trajectory is now a clean monotonic decrease with no spikes. Pointer "
-                        "task is still NARROW (at most 2 real candidates per example - source_operand and "
-                        "target_operand themselves, no distractor symbols - see find_pointer_candidates "
-                        "docstring), a real limitation; richer candidate rendering remains a disclosed "
-                        "follow-up. control_target pointer head still unused (no PERFORM/CALL examples "
-                        "wired into the loss yet)."),
+                        "distinguishing field at all - disclosed, not silently patched here). "
+                        "Gradient clipping (GRAD_CLIP=1.0, matching every sibling training script in "
+                        "this trial) was added after that fix (D019); a controlled A/B (identical seed/"
+                        "config, clip on vs effectively off) did NOT show a clear reduction in loss-spike "
+                        "frequency at n=30/150 steps - kept anyway on ML-engineering-precedent grounds "
+                        "(bounds weight-update magnitude), NOT because spike reduction was demonstrated. "
+                        "Isolated single-example loss spikes (up to ~50-100 on individual hard examples) "
+                        "remain a genuine, disclosed characteristic of single-example (batch=1) SGD on "
+                        "this multi-task/multi-class corpus, distinct from the D012 data-bug class of "
+                        "spike. Pointer task is still NARROW (at most 2 real candidates per example - "
+                        "source_operand and target_operand themselves, no distractor symbols - see "
+                        "find_pointer_candidates docstring), a real limitation; richer candidate "
+                        "rendering remains a disclosed follow-up. control_target pointer head still "
+                        "unused (no PERFORM/CALL examples wired into the loss yet)."),
     }
     json.dump(result, open(OUT, "w", encoding="utf-8"), indent=2)
     print(json.dumps(result, indent=2))
