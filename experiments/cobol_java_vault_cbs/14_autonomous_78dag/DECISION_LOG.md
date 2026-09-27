@@ -1160,3 +1160,68 @@ split-integrity guarantee). OPEN recall is NOT expected to improve from
 this specific experiment (OPEN class unchanged) - a separate follow-up
 would be needed for that. Actual effect to be recorded in a follow-up
 entry once training/evaluation complete.
+
+---
+
+## D025 — 2026-09-27 — N29-IMB-02 result: marginal, asymmetric improvement - first crack in the collapse, still critically unsafe
+
+**Note on evaluation pool size:** because N26's corpus expansion (D024)
+added negatives to ALL programs (including validation/test programs,
+since negatives inherit their positive twin's split per D017), the
+held-out pools grew too: validation 357->410 examples (260 evaluated
+after the max_len filter), test 342->400 (287 evaluated). Same 24
+programs, same split assignment - only the per-program example COUNT
+increased. This gives a substantially larger, more statistically
+meaningful FALSE_ACCEPT_RATE test than D020's original (3-4 known-
+incorrect examples) - now 33 (validation) and 43 (test).
+
+**Actual effect:**
+```
+                  validation (n=33 negatives)   test (n=43 negatives)
+FALSE_ACCEPT_RATE       1.0 (33/33)                  0.977 (42/43)
+OPEN recall              0.0                           0.0
+decision accuracy      85.77% (down from 96.96%)     83.97% (down from 97.58%)
+operation accuracy     98.91% (up from 80.50%)       95.54% (up from 83.91%)
+```
+
+**Validation: STILL complete collapse (33/33 false accepts, now with
+much stronger statistical confidence that this is real, not small-
+sample noise).** **Test: for the FIRST time across every experiment in
+this line (D020/D023), ONE negative example (1/43) was correctly
+classified as CORRECT rather than ACCEPT** - confusion matrix shows
+`CORRECT->CORRECT: 1` and a new failure mode `ACCEPT->CORRECT: 2` (2
+false corrections on genuinely-correct examples - a different, milder
+error than false-accepting a wrong candidate). Decision accuracy DROPPED
+(as Section 19 anticipated it might, and explicitly said not to treat as
+a regression by itself) while `operation` accuracy substantially
+IMPROVED - consistent with the larger, more diverse corpus benefiting
+the shared `decide_hidden` representation generally, even though the
+`decision` head itself barely moved.
+
+**Verdict per Section 30:** a genuine but marginal, asymmetric
+improvement (test only, not validation) - NOT a resolution.
+`FALSE_ACCEPT_RATE` remains critically unsafe by any production
+standard (97.7%-100% of wrong candidates are still approved). This is
+qualitatively different from D023's N29-IMB-01 (zero measurable
+movement anywhere) - hard-negative expansion produced the first
+detectable crack, weight-only reweighting produced none. Recorded
+`CLM-N29-IMB02-001` (CONDITIONAL - "partially/marginally supported,
+far from sufficient") rather than a clean VERIFIED or CONTRADICTED.
+
+**Interpretation:** 9.75x more CORRECT examples (12->117 in train) moved
+test FAR by only ~2 percentage points and validation FAR by 0%. This
+suggests the earlier D023 hypothesis ("minority count is THE binding
+constraint") is at best PARTIALLY correct - simple linear scaling of
+example count is not going to close this gap within a feasible number
+of additional synthetic examples at the current rate of improvement.
+Two paths forward, per the Master Instruction's own sequencing
+(Sections 15-18), neither yet attempted:
+1. `N29-SAFE-01` - the two-stage safety-head decomposition
+   (SAFE_TO_ACCEPT vs NOT, then CORRECT-vs-OPEN) - directly targets the
+   asymmetric cost of false-accept vs conservative-OPEN, rather than
+   asking one 4-way softmax to do all the work.
+2. A much larger, more diverse safety holdout/train corpus (Section 18:
+   target >=300, then >=3000 negatives) - the current few hundred may
+   simply be below the threshold where any approach can work reliably.
+Neither started yet - recorded here as the next decision point, not
+silently chosen. `IMPROVEMENT_QUEUE.jsonl`'s IQ-004 remains CRITICAL.

@@ -46,6 +46,7 @@ its result here.
 | CLM-N29-AUDIT-002 | The collapse stems from a label/masking/index-mismatch bug | **CONTRADICTED** | direct code inspection ruled out label encoding mismatch, active-task dilution (works opposite direction), and split/candidate-pair leakage |
 | CLM-N29-AUDIT-003 | decision_head's output is input-dependent | **CONTRADICTED** | 25 inspected TRAIN examples show near-constant decision_logits regardless of true class - converged to a near-prior-matching constant, not learned discrimination; motivates N29-IMB-01 |
 | CLM-N29-IMB01-001 | Moderate class-weighted loss (8x/5x) resolves the FALSE_ACCEPT_RATE=1.0/OPEN-recall=0.0 collapse | **CONTRADICTED** | confusion matrices numerically IDENTICAL to unweighted D020 result despite verified genuinely-different model weights; motivates N29-IMB-02 (hard-negative expansion) next |
+| CLM-N29-IMB02-001 | Deterministic hard-negative expansion (9.75x more CORRECT examples) resolves the collapse | CONDITIONAL | marginal/asymmetric: test FAR 1.0->0.977 (1/43 first-ever correct catch), validation FAR unchanged (33/33); still critically unsafe - motivates N29-SAFE-01 or a much larger negative corpus next |
 
 ## Update discipline
 
