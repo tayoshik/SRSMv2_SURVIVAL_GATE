@@ -1038,3 +1038,68 @@ NOT the metric of interest (Section 19) and may even decrease.
 in a follow-up decision-log entry once training and evaluation
 complete** - this entry records the pre-registered design only, per
 Section 3/41's discipline against fitting the report to the outcome.
+
+---
+
+## D023 — 2026-09-27 — N29-IMB-01 result: moderate class weighting did NOT resolve the collapse (FAILED, preserved as CONTRADICTED evidence)
+
+**Actual effect (measured on the EXACT same held-out split as D020, via
+`n29_imb01_eval.py`, which reuses `n29_structured_eval.py`'s
+`evaluate_split()` unchanged):**
+
+```
+                  validation    test
+FALSE_ACCEPT_RATE   1.0 (3/3)    1.0 (4/4)   <- UNCHANGED from D020
+OPEN recall          0.0          0.0         <- UNCHANGED from D020
+decision accuracy   96.96%       97.58%       <- UNCHANGED from D020
+```
+
+**The confusion matrices are numerically identical to D020's historical
+result** (val: ACCEPT->ACCEPT 223/223, CORRECT->ACCEPT 3/3, OPEN->ACCEPT
+4/4; test: ACCEPT->ACCEPT 242/242, CORRECT->ACCEPT 4/4, OPEN->ACCEPT
+2/2). Before accepting this at face value, verified it was not an
+evaluation-script bug reusing the wrong checkpoint: confirmed the two
+checkpoint files have genuinely DIFFERENT model weights
+(`torch.equal(...)` on `decision_head.weight` returns `False`; training
+loss trajectories also differ: unweighted `[0.665,0.337,0.300,0.258,
+0.269]` vs weighted `[0.689,0.439,0.557,0.348,0.307]`) - this is a real,
+verified null result, not an artifact.
+
+**Deeper inspection (raw decision_logits, same TRAIN examples, both
+checkpoints):** the weighted model's logits did NOT move toward the
+minority classes - for several CORRECT examples, the ACCEPT logit
+became LESS negative (e.g. -1.64 -> -0.75, -1.91 -> -0.79 - i.e. MORE
+confident in the wrong answer) and the CORRECT logit became MORE
+negative (moving further away). Direction was inconsistent across the
+inspected OPEN examples too. Cross-entropy's `weight` parameter does
+not reverse gradient direction by construction (only scales magnitude),
+so this is not a formula bug; the most likely explanation is single-
+example-SGD noise given the tiny minority sample counts (12 CORRECT /
+29 OPEN out of 581) - a genuinely uncertain, disclosed finding, not
+forced into a tidy causal story.
+
+**Verdict per Section 30 ("kept only if predeclared target metric
+improves AND no critical metric regresses"): N29-IMB-01 FAILED its
+pre-registered goal.** FALSE_ACCEPT_RATE and OPEN recall did not improve
+at all on the frozen held-out split. Per Section 24 ("never delete
+contradictory evidence... preserve it as CONTRADICTED"), this result is
+KEPT in the record, not discarded. Recorded `CLM-N29-IMB01-001`
+(CONTRADICTED) in `EVIDENCE_REGISTRY.jsonl`.
+
+**Implication for the root-cause hypothesis (D021):** this weakens the
+simple "just reweight the existing loss" explanation - moderate
+reweighting alone, at this sample size and with single-example SGD, is
+insufficient. Two live hypotheses remain, not yet distinguished:
+(a) the minority sample COUNT itself (not just its loss weight) is the
+binding constraint - motivates `N29-IMB-02` (deterministic hard-negative
+expansion, Section 14) as the next step, since it increases minority
+sample DIVERSITY/COUNT rather than just reweighting the existing few
+examples; (b) `decide_hidden`'s representation may not carry robustly
+separable signal for this specific distinction under single-example SGD
+regardless of loss weighting - would motivate revisiting architecture
+(Section 15's safety-head decomposition) or batching/optimizer changes
+before further loss-engineering. Per Section 40 (one experiment, one
+question), proceeding to `N29-IMB-02` next since it is the smaller,
+more targeted intervention of the two, consistent with Section 13's
+"start with the smallest controlled intervention" applied to the next
+uncertainty in sequence.
