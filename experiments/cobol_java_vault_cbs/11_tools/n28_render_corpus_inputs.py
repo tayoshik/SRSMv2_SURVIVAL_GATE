@@ -93,6 +93,17 @@ def candidate_line(ex):
         parts.append(f"target_operand={tgt}")
     if cond:
         parts.append(f"condition_operator={cond}")
+        # D046/Section-16 input-audit fix: the operands are NEVER corrupted
+        # (only the operator is, for WRONG_CONDITION) - always render the
+        # true left/right operand identities so positive/negative pairs are
+        # no longer near-textually-identical with zero disambiguating
+        # context when a paragraph contains multiple relational conditions.
+        left = ex.get("condition_left")
+        right = ex.get("condition_right")
+        if left is not None:
+            parts.append(f"condition_left={left}")
+        if right is not None:
+            parts.append(f"condition_right={right}")
     if not parts:
         return None
     return "<CANDIDATE> " + " ".join(parts) + "\n"

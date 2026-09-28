@@ -77,6 +77,13 @@ def operand_to_dict(op):
         return {"kind": "STRING", "value": val}
     if kind == "ARR":
         return {"kind": "ARRAY_REF", "name": val}
+    if kind == "FIGURATIVE":
+        # D047 finding: parse_operand_with_function_support (D031b) already
+        # correctly parses figurative constants (SPACES/ZERO/etc.) as
+        # ("FIGURATIVE", word) - this function just never had a case for
+        # that kind, falling through to UNKNOWN. Same bug family as D031b,
+        # a different call site (condition operands, not MOVE/arithmetic).
+        return {"kind": "FIGURATIVE", "value": val}
     return {"kind": "UNKNOWN", "raw": str(op)}
 
 

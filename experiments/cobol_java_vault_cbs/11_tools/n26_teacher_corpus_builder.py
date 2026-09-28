@@ -96,7 +96,32 @@ def positive_from_n22(program, para, stmt, src_ids, seq):
     cond = stmt.get("cond") or stmt.get("value")
     if isinstance(cond, dict) and "op" in cond:
         base["condition_operator"] = cond["op"]
+        # D046/Section-16 input audit finding: N22's own cond dict already
+        # carries the left/right operand identities (verified 100% by N22),
+        # but this builder previously discarded them, leaving the rendered
+        # <CANDIDATE> segment as a bare "condition_operator=EQ" with NO way
+        # to tell which of potentially many same-paragraph conditions it
+        # refers to - positive/negative pairs became near-textually-identical.
+        # Render each operand to a simple, stable string form.
+        base["condition_left"] = _render_operand_dict(cond.get("left"))
+        base["condition_right"] = _render_operand_dict(cond.get("right"))
     return base
+
+
+def _render_operand_dict(op):
+    """Renders an N22 cond left/right operand dict to a short stable
+    string - not a full CMIR expression renderer, just enough to
+    disambiguate which condition a CONDITION_TEST example refers to."""
+    if not isinstance(op, dict):
+        return None
+    kind = op.get("kind")
+    if kind == "VAR":
+        return op.get("name")
+    if kind in ("INT", "STRING", "FIGURATIVE"):
+        return str(op.get("value"))
+    if kind == "ARRAY_REF":
+        return op.get("name")
+    return None
 
 
 def positive_from_n23(program, para, stmt, src_ids, seq):

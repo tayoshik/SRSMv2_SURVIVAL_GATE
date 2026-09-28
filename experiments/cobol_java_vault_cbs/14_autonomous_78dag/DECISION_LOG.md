@@ -2962,3 +2962,142 @@ uninterpretable results. SAME_PARENT_WRONG_TARGET's positive signal
 remains a live, separate research thread.
 
 ---
+
+## D047 — 2026-09-28 — Section 16 Input Audit for WRONG_CONDITION: found and fixed a SEVERE upstream information-insufficiency bug - the candidate segment never identified WHICH condition (of potentially many per paragraph) was under judgment, nor its operands
+
+**Context:** per D046's "A FAIL / B FAIL" outcome, ran the Master
+Instruction's explicit next step - Section 16's WRONG_CONDITION Input
+Audit ("verify the model receives all information needed... do not
+assume that because text differs, semantic binding is preserved").
+Inspected the actual `rendered_input` text for real WRONG_CONDITION
+pairs directly, rather than any summary statistic.
+
+**Finding (severe, previously undiscovered):** the `<CANDIDATE>`
+segment for every CONDITION_TEST example was rendered as literally
+just `operation=CONDITION_TEST condition_operator=EQ` (or `GT`, etc.)
+- **no operand identity, no source-location pointer, nothing that
+indicates WHICH of potentially many relational conditions in the
+paragraph's `<COBOL>` text this refers to.** Real example inspected:
+paragraph `CHECK-BATCH-TOTALS` (`ACHRECV0.cob`) contains **8 distinct
+IF conditions**; the positive (EX-001684) and its WRONG_CONDITION
+negative twin (EX-002530) rendered to BYTE-IDENTICAL `<COBOL>` text and
+an ALMOST-byte-identical `<CANDIDATE>` line differing only in the
+single token `EQ` vs `GT` - **with no way, even for a human reader, to
+determine which of the 8 conditions is under judgment.** This
+directly explains D043's below-chance ranking, D045's failure to
+memorize even 11 training pairs, and D046's frozen-probe failure
+against its own permuted-label control - **none of these were
+representation-learning failures at all; the task as rendered was
+frequently under-determined from the input alone.**
+
+**Root cause traced to source (Continuous Determinization / earliest-
+divergence principle):** N22's own raw output (`N22_if_evaluate_
+mapping.json`) already contains PRECISE, 100%-verified per-condition
+`left`/`right` operand data for every `if_stmt` (confirmed by direct
+inspection - e.g. `{"op":"EQ","left":{"kind":"VAR","name":"LS-ACH-
+BATCH-COUNT"},"right":{"kind":"INT","value":0}}`). `n26_teacher_
+corpus_builder.py`'s `positive_from_n22()` (line ~96-98) extracted
+ONLY `cond["op"]`, silently discarding `cond["left"]`/`cond["right"]`
+that were sitting right there in the same dict. This information loss
+then propagated unchanged through `_make_negative_base`'s shallow
+`dict(pos)` copy into every WRONG_CONDITION negative, and
+`n28_render_corpus_inputs.py`'s `candidate_line()` never rendered
+fields that were never populated in the first place.
+
+**A SECOND, related bug found while fixing the first:** `N22_if_
+evaluate_mapper.py`'s own `operand_to_dict()` had no case for the
+`FIGURATIVE` operand kind (D031b's figurative-constant fix, e.g.
+`SPACES`/`ZERO`) - it correctly REUSES `parse_operand_with_function_
+support` (D031b's already-fixed parser, confirmed by import), so
+figurative constants were already being TOKENIZED correctly, but
+`operand_to_dict()` fell through to `{"kind":"UNKNOWN","raw":...}` for
+them, dropping the value. Same bug FAMILY as D031b (figurative
+constants mishandled), a DIFFERENT call site (N22's condition-operand
+dict conversion, not N21's move/arithmetic operand parsing) -
+confirms Section 35/46's "bug search must generalize" principle:
+finding one instance should prompt searching for the structural
+pattern elsewhere, which is exactly how this second instance was found.
+
+**Fixes implemented (all local, additive, verified against existing
+conventions):**
+1. `n26_teacher_corpus_builder.py`: `positive_from_n22()` now also
+   captures `condition_left`/`condition_right` via a new
+   `_render_operand_dict()` helper (VAR/INT/STRING/FIGURATIVE/ARRAY_REF
+   -> a short stable string). Negatives inherit these unchanged via the
+   existing `_make_negative_base()` shallow-copy mechanism (zero
+   changes needed there) - correct, since the operands are NEVER
+   corrupted for WRONG_CONDITION, only the operator is.
+2. `n22_if_evaluate_mapper.py`: `operand_to_dict()` gained a
+   `FIGURATIVE` case (mirroring D031b's precedent exactly).
+3. `n28_render_corpus_inputs.py`: `candidate_line()` now renders
+   `condition_left=`/`condition_right=` alongside `condition_operator=`
+   whenever present.
+
+**Regression verified:** re-ran N22 (`deterministic_mapping_rate`
+unchanged at 1.0, same node counts - confirms this only changed WHICH
+sub-fields are populated, not which statements are recognized), then
+N26, then `n28_render_corpus_inputs.py`. Spot-checked a WRONG_TARGET
+example's rendering is completely unaffected (no condition fields
+leak into non-condition examples). All 25/25 real WRONG_CONDITION
+examples now carry complete `condition_left`/`condition_right` (0
+missing, verified exhaustively - the one case that initially showed
+`condition_right=None`, EX-002092/`WS-PAYOFF-AMT < ZERO`, was exactly
+the FIGURATIVE-constant bug above, now fixed and correctly rendering
+`condition_right=ZERO`).
+
+**IMPORTANT METHODOLOGICAL FINDING, disclosed precisely (not hidden):**
+rebuilding N26 revealed that `n26_teacher_corpus_builder.py`'s
+negative-sampling uses a SINGLE, SHARED `random.Random(NEGATIVE_
+SAMPLE_SEED)` instance consumed SEQUENTIALLY across ALL programs in a
+fixed processing order. This means ANY upstream change to ANY
+program's example population (even one wholly unrelated to a given
+downstream program) shifts the exact sequence of `rng.choice()`/
+`rng.sample()` calls made for every LATER program's negatives - this
+N26 rebuild, run AFTER D038 (N09 PIC fix, 2 examples) and D039 (N23
+OPEN/CLOSE fix, up to 30 examples) were already committed but their
+corpus effects never yet materialized in N26, shows small (+/-1 to
++/-2) ripple changes in MANY unrelated programs' negative counts
+(`ACHRECV0.cob`, `BSACTRO.cob`, `CTRFIL0.cob`, `DATEUTIL.cob`,
+`DISPMGT0.cob`, `DORMANT0.cob`, `EODPROC0.cob`, `EOMPROC0.cob`,
+`HOLDCALC0.cob`, `LOANPMT0.cob`, `ODMGMT0.cob`, `WIREXFR0.cob`) purely
+from this RNG-state cascade, NOT from any semantic change to those
+programs. `FILEIO0.cob` (-29, D039's effect - `positive_from_n23`
+does not yet convert `file_open_stmt`/`file_close_stmt` into
+positives, so these 30 closed-OPEN cases currently just DISAPPEAR from
+N26 rather than becoming new ACCEPT examples, a disclosed follow-up
+gap) and `APYCALC0.cob`/`INTCALC0.cob` (D038's effect, +1 each) are
+the only SEMANTICALLY meaningful deltas; total corpus count moved
+2716 -> 2688. **This means this N26 rebuild bundles FOUR distinct,
+individually-verified causes (D038, D039, my condition_left/right
+addition, the FIGURATIVE fix) rather than being cleanly isolated to
+my intended change alone** - disclosed fully rather than glossed
+over, per Section 32/39's "correctness overrides metric convenience"
+(reverting to the old, bug-laden N26 to preserve artificial isolation
+was judged worse than accepting and disclosing this bundling, since
+D038/D039's fixes are independently already-verified and KEPT).
+Recorded as `IQ-005` in `IMPROVEMENT_QUEUE.jsonl`: replace the shared
+sequential RNG with a per-program-deterministic RNG (e.g. seeded from
+a hash of `(NEGATIVE_SAMPLE_SEED, program_name)`) so future single-
+factor corpus experiments can be cleanly isolated without reverting
+verified upstream fixes.
+
+**What was deliberately NOT done:** did NOT regenerate N28's training
+data / retrain any model on this newly-corrected corpus in this pass.
+This fix's PREDICTIVE impact (does giving the model operand-level
+disambiguation actually resolve WRONG_CONDITION's difficulty, as
+strongly suggested but not yet proven) is explicitly deferred to a
+FUTURE, separately-labeled, pre-registered experiment - per this
+trial's own repeated causal-isolation discipline (D035/D038/D039/D042).
+
+**Decision: KEEP** (Section 41's "correctness overrides metric
+convenience" - a genuine, severe, previously-undiscovered information-
+insufficiency bug, fixed and regression-verified, independent of any
+predictive-metric outcome). This is arguably the single highest-value
+finding in the entire WRONG_CONDITION research thread (D032->D036->
+D037->D043->D044/D045->D046->D047): three independent negative
+pairwise-learning results (D043, D045, D046) may have been measuring
+an artificially unsolvable task rather than testing the representation
+or objective at all. Recorded `CLM-N26-D047-001` and updated
+`H-WC-BIND` to reflect this more precise, upstream-traced root cause.
+
+---
