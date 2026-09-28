@@ -2613,3 +2613,97 @@ remains a SEPARATE, future, similarly-isolated experiment, per the
 same causal-isolation discipline D035 itself was built to demonstrate.
 
 ---
+
+## D043 — 2026-09-28 — Track E: admission-gated hard-negative pair corpus built (30/30 pairs PASS); training-free pairwise diagnostic reveals a MORE PESSIMISTIC picture than the margin analysis alone suggested (P(ΔS>0)=0.43, below chance)
+
+**Context:** per the user's explicit Track E plan, before any pairwise/
+contrastive TRAINING is attempted (Section 23's admission gate), built
+a small, high-purity pair corpus from the two families D037/D040
+already characterized (WRONG_CONDITION; same-parent WRONG_TARGET), and
+ran a training-FREE diagnostic on the frozen N29-SAFE-01 checkpoint to
+separate two competing explanations BEFORE committing to a training
+direction: "ranking signal exists but the classification objective
+doesn't use it" vs. "no ordering information exists in the
+representation/score at all."
+
+**Admission gate (10-point, verified per pair, not assumed by
+construction):** ran `n29_d043_hard_pair_corpus.py` over all real
+`WRONG_CONDITION` (25) and same-parent `WRONG_TARGET` (5, from D040's
+`same_type_same_parent` classification) examples with a resolvable
+positive twin. **Result: 30/30 pairs ADMITTED, 0 rejected** - every
+pair independently verified: positive is a real deterministic ACCEPT,
+negative is a real deterministic CORRECT/OPEN, same source/paragraph
+context, exactly one semantic mutation (operator swap or target-symbol
+swap, nothing else differs), rendering genuinely differs, no label
+inversion, same train/val/test split on both sides of the pair (no
+leakage), correctly stratified by family, no trivial `INVALID_SYMBOL`
+mixed in, full `example_id`/`corrupted_from_example_id` provenance
+preserved. Written to `N29_D043_hard_pair_corpus.jsonl` (30 records).
+
+**Training-free pairwise diagnostic** (`Delta_S = margin(positive) -
+margin(negative)`, using the SAFE-01 checkpoint's existing safety-logit
+margin - no new training, no new architecture): of the 30 admitted
+pairs, 14 have both members resolvable within `MAX_LEN=1500` (11
+WRONG_CONDITION, 3 same-parent WRONG_TARGET - the other 16 exist in the
+corpus with full provenance but were not evaluated here, disclosed not
+hidden).
+
+```
+                          n    mean Delta_S    median Delta_S   P(Delta_S>0)
+overall                   14    -0.606           -0.014            0.429
+WRONG_CONDITION            11    -0.815           -0.014            0.364
+SAME_PARENT_WRONG_TARGET    3    +0.159           +0.051            0.667
+quantiles (overall): q10=-0.430  q25=-0.097  q75=+0.053  q90=+0.133
+```
+
+**Honest interpretation - this is NOT the result that would most
+cleanly motivate Track F, and is reported precisely rather than
+spun:** `P(Delta_S>0)=0.429` overall is BELOW 0.5 (below what pure
+chance on a symmetric distribution would suggest), with the median
+essentially at zero (-0.014). **For WRONG_CONDITION specifically
+(n=11), `P(Delta_S>0)=0.364` and the mean is substantially negative
+(-0.815)** - the model does not even reliably rank the CORRECT
+candidate above the WRONG one in relative terms, not just in absolute
+margin terms. This is a materially more pessimistic finding than
+D037's margin-only analysis alone suggested: D037 showed 100% of
+WRONG_CONDITION negatives are absolutely misclassified (margin>0,
+predicted SAFE); D043 now additionally shows that even the RELATIVE
+ordering between the matched positive and negative is frequently
+wrong too (median Delta_S slightly negative). **Per the user's own
+pre-registered interpretation (Section "either... or"): this result
+leans toward "no reliable ordering information exists in the current
+representation for this family," not merely "ranking signal exists but
+the classification objective/threshold doesn't use it."** A naive
+pairwise/ranking loss trained on top of the SAME representation may
+therefore have a harder time than hoped - the representation itself,
+not just the objective, may need attention (e.g. richer encoding of
+the condition-operator's role, or an architecture change) for
+WRONG_CONDITION specifically.
+
+**SAME_PARENT_WRONG_TARGET shows the opposite direction
+(`P(Delta_S>0)=0.667`, positive mean/median)** - mildly encouraging for
+this family, but `n=3` is far too small to draw any conclusion, and is
+explicitly NOT treated as confirmation here.
+
+**Decision: KEEP the pair corpus as a genuine, admission-gate-verified
+artifact for future use (Track F or otherwise)**, but **REVISE the
+prior framing** that Track F is now "increasingly motivated" by
+D037/D040 alone - Track E's own diagnostic (run BEFORE committing to
+training, exactly as designed to do) shows the WRONG_CONDITION family
+specifically may need more than a change of training objective. This
+is preserved as first-class negative-leaning evidence per Section
+46/47 (hypothesis ledger discipline: do not delete hypotheses that
+weaken, record them). Updated `H-N29-13`/`H-N29-14`-adjacent reasoning:
+recorded a NEW hypothesis `H-N29-15` capturing this specific,
+falsifiable distinction.
+
+**What was deliberately NOT done:** did not proceed to Track F
+(pairwise training) this pass - per Section 23's own gate, this
+diagnostic result is exactly the kind of finding that should be
+resolved (or at least explicitly acknowledged as a known risk) BEFORE
+scaling, not after. Per Section 24, only ONE baseline objective
+(pairwise logistic OR margin ranking, not both) should be tried first
+if training proceeds - not yet decided which, pending further
+consideration of whether representation changes should come first.
+
+---
