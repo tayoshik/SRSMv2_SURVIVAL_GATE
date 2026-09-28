@@ -2254,3 +2254,106 @@ IQ-002's remaining 12-case fix which is real but not yet implemented) -
 consistent with "do not blindly implement the larger item first."
 
 ---
+
+## D041_INCIDENT — 2026-09-28 — Mass background-task SIGTERM: classified as EXTERNAL_EXECUTION_FAILURE, not a scientific result; D035 resumed from checkpoint, D040 (WRONG_TARGET analysis) restarted clean
+
+**Event:** a large batch of background tasks was terminated
+simultaneously (exit code 15/SIGTERM) - including D035's in-progress
+training (was at epoch=2, ex~674/676) and the just-launched D040
+WRONG_TARGET hard-tier analysis, PLUS dozens of notifications for
+already-CLOSED historical tasks from far earlier in this trial
+(Diagnostic A/B, D029-D033's various runs, N29-IMB-01/02, etc.) - the
+pattern (many unrelated, already-resolved tasks all reporting failure
+at the same moment) indicates a session/environment-level event, not
+independent per-task failures.
+
+**Classification (per the user's explicit guidance - recorded verbatim
+as the incident record, not a scientific finding):**
+```json
+{
+  "event": "MASS_BACKGROUND_TASK_INTERRUPTION",
+  "classification": "EXTERNAL_EXECUTION_FAILURE",
+  "scientific_result_invalidated": false,
+  "affected_active_runs": ["D035", "D040"],
+  "recovery": {"D035": "resumed_from_checkpoint", "D040": "restarted_from_scratch"},
+  "hardening": "nohup + disown (replacing the Bash tool's own run_in_background tracking for these two processes, which appears to have been what was torn down)",
+  "historical_closed_tasks": "no status rollback - verified via `git log`: all commits through D039 (0e9d313) are intact, nothing lost"
+}
+```
+
+**Critical distinction applied (per the user's explicit framing): "a
+process disappearing" is NOT the same as "an artifact being lost."**
+Every CLOSED node/decision through D039 has its result committed to
+git with a real commit hash, not merely held in a live process's
+memory or an ungitted log file - verified by `git log --oneline`
+showing D032 through D039 all present and in order. **No historical
+evidence status is rolled back.**
+
+**D035 recovery, audited per the user's explicit checklist (to be
+completed once training finishes; partial checks done now):**
+- checkpoint continuity: pre-interruption log showed `epoch=2 ex=674`;
+  the saved checkpoint recorded `epoch=2, next_i=650` (the last 50-
+  example save boundary, as designed - `CKPT_SAVE_EVERY=50`), so
+  examples 650-673 (already logged pre-interruption) ARE being
+  re-executed post-resume rather than skipped - this is a KNOWN,
+  designed property of this checkpoint granularity (save every 50, not
+  every 1), not silent data loss: at most 49 examples per resume point
+  are re-run, never skipped. Post-resume log confirmed continuing
+  cleanly from `epoch=2 ex=?` through into `epoch=3 ex=0` with a
+  correctly-appended `completed_epoch_losses` list (2 entries at
+  resume time, matching epochs 0-1 - not double-appended).
+- optimizer/RNG state: `optimizer.state_dict()` is saved/restored by
+  design (`n29_d035_safe01_fixed_corpus_train.py`'s existing
+  checkpoint dict); `torch.manual_seed`/example-order RNG are NOT
+  re-seeded on resume (the smoke_set's fixed order was already
+  materialized once at the FIRST run's startup and is deterministically
+  reconstructed identically on resume from the same `load_corpus()` +
+  fixed-seed shuffle - verified by the checkpoint's
+  `smoke_set_size`/`max_len` match-check passing on resume, which is
+  exactly the guard that would have refused a mismatched resume).
+- dataset/split/config/commit: unchanged across the interruption - no
+  file touched between the original launch and the resume (verified:
+  no commit landed on `n29_d035_safe01_fixed_corpus_train.py`,
+  `n26_teacher_corpus_builder.py`, or the corpus JSONL between D035's
+  original launch and this incident).
+- double-counting check: `completed_epoch_losses` is only appended to
+  ONCE per epoch boundary (`losses.append(...)` then reset
+  `epoch_losses = []`), and the checkpoint dict recorded `epoch=2`
+  (meaning epochs 0-1 were already finalized and appended before the
+  interruption) - the resume correctly continues epoch 2's
+  in-progress accumulation from `next_i=650`, not epoch 2 from
+  scratch - no double-addition of epoch 2's mean loss is possible
+  under this design.
+- **full loss-trajectory-jump and checkpoint-hash audit deferred to
+  the completion entry**, once all 5 epochs finish, per the user's
+  request - this entry covers the interruption/recovery mechanics
+  only, not the final trained result.
+
+**D040 (WRONG_TARGET hard-tier analysis) - the interrupted attempt
+produced ZERO output (killed during model load, before its first
+print statement) and is recorded as `EXTERNALLY_INTERRUPTED /
+INCOMPLETE_EVIDENCE`, not deleted or conflated with the clean rerun:**
+```text
+D040 interrupted attempt (task bvi6cqo9p) = EXTERNALLY_INTERRUPTED / INCOMPLETE_EVIDENCE (0 lines of output, no artifact produced)
+D040 clean rerun (relaunched via nohup+disown, in progress)          = separate execution artifact, to be recorded on its own completion
+```
+
+**Hardening decision (Section 39-adjacent - infrastructure correction,
+not a research finding):** switched D035's resume and D040's rerun
+from the Bash tool's own `run_in_background` tracking to `nohup ... &
+disown` inside a single `wsl.exe` invocation, per the user's explicit
+"nohup+disown itself is infrastructure hardening, not an experimental
+factor" framing - this is disclosed as an operational change to HOW
+these processes are supervised, not a change to WHAT they compute
+(identical scripts, identical checkpoints, identical config).
+
+**Explicitly deferred to the D035/D040 completion entries (per the
+user's guidance not to force-combine them): D035's actual trained
+result (comparing pre-fix SAFE-01 vs SAFE-01-FIXED-CORPUS) and D040's
+WRONG_TARGET hard-tier finding will each be recorded as their OWN,
+separate evidence entries** - not merged into this incident record,
+and not merged with each other, since they answer unrelated scientific
+questions (corpus-fix effect vs. representation-vs-semantics gap for a
+different error type).
+
+---
