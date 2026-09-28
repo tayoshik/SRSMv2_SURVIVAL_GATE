@@ -1985,3 +1985,85 @@ entry's time of writing - to be run and its result recorded in a
 follow-up entry per the same declare-before/record-after discipline).
 
 ---
+
+## D037 — 2026-09-28 — D036 result: WRONG_CONDITION confirmed as a genuine representation-vs-semantics gap (100% undetected, small same-checkpoint S_cand); KEEP as evidence, prioritize relational/pairwise objective
+
+**Falsifier (declared in D036, now resolved):** the hypothesis
+"semantic difference is large while representational difference is
+small" for WRONG_CONDITION would be CONTRADICTED if `S_cand` for this
+error type were comparable to or larger than D026's overall corpus
+`S_cand` (0.72-0.90), or if the SAFE-01 checkpoint's margin frequently
+rejected these negatives (margin<=0).
+
+**Result (n=11 of 25 total WRONG_CONDITION examples - the other 14
+either lack a resolvable positive twin via `corrupted_from_example_id`
+or exceed `MAX_LEN=1500`; disclosed as a small-sample result, not
+generalized beyond this count):**
+
+```
+mean decide_hidden distance (positive vs WRONG_CONDITION negative): 2.080
+same-checkpoint baseline (50 random unrelated pairs, SAFE-01 ckpt):  5.596
+S_cand_WRONG_CONDITION (SAFE-01 checkpoint):                        0.372
+
+mean Stage-1 margin on the negative (SAFE_TO_ACCEPT - NOT_SAFE...):  +5.417
+fraction still predicted SAFE_TO_ACCEPT (margin > 0):                11/11 = 1.00
+```
+
+**Interpretation:** `S_cand_WRONG_CONDITION = 0.372` is meaningfully
+SMALLER than D026's overall corpus-wide `S_cand` (0.72 pre-expansion,
+0.90 post-expansion) - directionally consistent with, and now measured
+on a DIFFERENT checkpoint than, D026's own per-error-type finding that
+`WRONG_CONDITION` (0.45) showed the smallest raw candidate-driven
+distance of any error type on the D025 checkpoint. Caveat disclosed:
+these two `S_cand` figures are not from the same checkpoint/
+architecture (D026 = pre-SAFE-01 IMB-02 checkpoint; D037 = SAFE-01's
+two-stage checkpoint) and are not strictly a controlled A/B - the
+comparison is directional corroboration, not a controlled ratio test.
+
+**The margin result is the stronger, more decision-relevant finding:**
+every single WRONG_CONDITION negative with a resolvable twin (11/11)
+is CONFIDENTLY predicted SAFE_TO_ACCEPT by the frozen SAFE-01
+checkpoint (mean margin +5.42, not a borderline near-zero value) -
+this is not a marginal blind spot, it is a complete, confident miss
+for this entire sampled error type. Combined with the small `S_cand`,
+this jointly SUPPORTS the Section 12 hypothesis: WRONG_CONDITION's
+semantic effect (a relational operator flip changes program behavior
+completely) is large while its effect on `decide_hidden` is small
+relative to ordinary between-example variation on the same checkpoint.
+
+**Per Section 50's explicit branching rule ("if WRONG_CONDITION hidden
+distances are tiny: prioritize pairwise/relational objective")**:
+this result satisfies that condition. Decision: **KEEP** this analysis
+as confirmed diagnostic evidence (not a validator, not a training
+change - a pure diagnostic per Section 41's resource discipline,
+correctly sequenced as a cheap static/frozen-checkpoint probe BEFORE
+any new training). Updates `H-N29-12`-adjacent reasoning: a
+type/PIC-style deterministic validator (V6's family) CANNOT plausibly
+catch this class (both operands are the same field, only the relational
+operator differs - no PIC/type mismatch exists to detect), reinforcing
+D032's original Class-A/Bucket-A classification of WRONG_CONDITION as
+requiring learned relational discrimination, not a validator.
+
+**No corpus was invented to force the user's proposed
+`GT_vs_GE`/`AND_vs_OR`/etc. subtype taxonomy** - N26's actual generator
+(D024) produces uniform-random substitution across
+`{EQ,NE,GT,GE,LT,LE}`, yielding the 13 real pairs tabulated in D036
+(e.g. `EQ_vs_GE`=4, `EQ_vs_LE`=4, `GT_vs_LT`=3, each other pair 1-2).
+AND/OR/NOT-insertion and operand-swap variants remain genuinely absent
+from the corpus, not silently substituted with invented data - flagged
+as a concrete, scoped input for Track E (hard residual pairwise
+corpus) rather than fabricated here.
+
+**Next implication (Section 53.18):** this is now the strongest
+available justification for prioritizing Track E/F (hard relational
+near-miss corpus + pairwise ranking objective) over further V7/V8
+deterministic-validator construction for this specific error class,
+per Section 14/15's admission criteria - a PIC/type validator has
+near-zero theoretical complementarity against same-operand relational
+flips. Deterministic-validator effort should instead concentrate on
+Class A families where a real structural check exists (e.g. same-type
+WRONG_TARGET's sub-categories, Section 13), not WRONG_CONDITION.
+
+---
+
+---
