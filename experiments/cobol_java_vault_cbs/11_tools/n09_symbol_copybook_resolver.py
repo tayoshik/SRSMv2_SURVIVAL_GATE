@@ -102,6 +102,7 @@ def split_sentences(division_text):
 
 PIC_TOKEN_RE = re.compile(
     r"PIC(?:TURE)?\s+(?:IS\s+)?(?P<sign>S)?9\((?P<intlen>\d+)\)(?:V9\((?P<declen>\d+)\)|V(?P<decbare>9+))?"
+    r"|PIC(?:TURE)?\s+(?:IS\s+)?(?P<vsign>S)?V(?:9\((?P<vdeclen>\d+)\)|(?P<vdecbare>9+))"
     r"|PIC(?:TURE)?\s+(?:IS\s+)?(?P<xsign>S)?9(?P<int9s>9*)V?(?P<dec9s>9*)"
     r"|PIC(?:TURE)?\s+(?:IS\s+)?X\((?P<xlen>\d+)\)"
     r"|PIC(?:TURE)?\s+(?:IS\s+)?(?P<xbare>X+)",
@@ -117,6 +118,12 @@ def parse_pic(rest):
         int_len = int(m.group("intlen"))
         dec_len = int(m.group("declen")) if m.group("declen") else (len(m.group("decbare")) if m.group("decbare") else 0)
         return {"kind": "DECIMAL", "signed": bool(m.group("sign")), "int_digits": int_len, "dec_digits": dec_len}
+    if m.group("vdeclen") is not None or m.group("vdecbare") is not None:
+        # all-fractional decimal (implied decimal point before any integer
+        # digit, e.g. PIC V9(18)) - int_digits=0, distinct from the S9(n)V9(m)
+        # branch above which requires at least one leading integer digit.
+        dec_len = int(m.group("vdeclen")) if m.group("vdeclen") else len(m.group("vdecbare"))
+        return {"kind": "DECIMAL", "signed": bool(m.group("vsign")), "int_digits": 0, "dec_digits": dec_len}
     if m.group("xlen") is not None:
         return {"kind": "STRING", "length": int(m.group("xlen"))}
     if m.group("xbare") is not None:

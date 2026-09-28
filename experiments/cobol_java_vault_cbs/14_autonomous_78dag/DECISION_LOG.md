@@ -2066,4 +2066,121 @@ WRONG_TARGET's sub-categories, Section 13), not WRONG_CONDITION.
 
 ---
 
+## D038 — 2026-09-28 — Track D (IQ-001/IQ-002 feasibility): IQ-002's own stated root cause was WRONG for all 14 real cases; found and fixed a genuine N09 PIC-parser bug, closing 2/14 with zero semantic modeling; the remaining 12/14 reduce to one clean idiom
+
+**Context:** per the new Master Instruction's Section 18/49 (Track D:
+IQ-001/IQ-002 closure feasibility, chosen over blindly implementing
+the larger item first), inspected the actual 14 real
+`GROUP_LEVEL_COMPOSITE_NOT_MODELED` cases behind IQ-002 (D034's
+Under-Specification Ledger) rather than trusting the queue's own
+`root_cause_hypothesis` ("extend N21/N22/N23's shared tokenizer to
+recognize subscripted/qualified group-member references"). Pulled
+each case's real target field name directly from N21's raw output and
+cross-checked it against N09's symbol table.
+
+**Finding 1 (dominant pattern, 12/14 = 85.7%):** every one of these 12
+cases is the SAME COBOL idiom - `MOVE FUNCTION CURRENT-DATE TO
+<group>` (5x `WS-CURRENT-DATE-DATA`, 7x `WS-CURRENT-DATE-TIME`, across
+8 different programs). Verified the target groups' subordinate
+elementary fields in N09: both group shapes sum to exactly 21 bytes
+(matching `FUNCTION CURRENT-DATE`'s fixed 21-character COBOL-standard
+return format, YYYYMMDDHHMMSSss+HHMM), just broken into different
+subordinate-field granularities per program (3 fields in ACCTMGMT.cob,
+10 in AUDTLOG0.cob). **The improvement queue's stated root cause
+(subscripted/qualified-reference resolution) does not match a single
+one of the 14 real cases** - no subscript or qualifier is involved in
+any of them.
+
+**Finding 2 (2/14 = 14.3%, a genuinely different, unrelated bug):**
+`WS-PERIOD-RATE` (APYCALC0.cob) and `WS-DAILY-RATE` (INTCALC0.cob) are
+COMPUTE targets, both declared `PIC V9(18)` in the real source -
+verified via direct grep, confirmed as the ONLY 2 occurrences of this
+picture pattern in the entire 24-program corpus. **These are genuine
+ELEMENTARY decimal fields (0 integer digits, 18 fractional digits),
+never composite groups at all.** N09's `PIC_TOKEN_RE` regex
+(`n09_symbol_copybook_resolver.py`) has two DECIMAL branches, both
+requiring a leading `9` before any `V` - a picture starting with `V`
+(no integer part) matches neither, so `parse_pic()` silently returned
+`None`, and N20/N21 then correctly (given that false input) treated a
+`pic=None` field as a group header. This is a real, previously-
+undiscovered upstream semantic-extraction bug, in the same family as
+D031b (figurative constants) and D011 (FUNCTION-in-COMPUTE) - found by
+the same discipline (do not trust the aggregate label; trace each real
+case back to its source before designing a fix).
+
+**Fix implemented (`n09_symbol_copybook_resolver.py`):** added a
+dedicated `V9(n)`/bare-`V9...9` alternative to `PIC_TOKEN_RE` and a
+corresponding `parse_pic()` branch (`int_digits=0`, `dec_digits=`
+however many `9`s follow the `V`). Unit-verified against `PIC V9(18)`
+(now correctly `{DECIMAL, int_digits:0, dec_digits:18}`) and all 4
+pre-existing pattern shapes (`S9(n)V9(m)`, `9(n)V99`, `X(n)`, bare `9`)
+to confirm zero regression in existing parsing behavior.
+
+**Regression check across the full N09-dependent chain (re-ran N09 ->
+N20 -> N21 -> N22 -> N23 -> N24 -> N24B, diffed every output against a
+pre-fix backup, matching the D004/D011/D031b precedent exactly):**
+```
+N09:  exactly 2 fields changed (WS-PERIOD-RATE, WS-DAILY-RATE); 2802 other fields byte-identical
+N20:  deterministic_mapping_rate 0.8826 -> 0.8846 (2 fewer false-positive OPEN groups)
+N21:  deterministic_mapping_rate 0.9903 -> 0.9915; GROUP_LEVEL_COMPOSITE_NOT_MODELED 14 -> 12
+N22:  unchanged (1.0, 0 OPEN) - not affected by this fix
+N23:  unchanged (0.6923, FILE_IO_NOT_MODELED=64 only) - not affected by this fix (separate, IQ-001)
+N24:  unchanged (88-level/REDEFINES logic does not touch these 2 fields)
+N24B: gate_result FLIPPED PASS->FAIL on first re-run
+```
+
+**N24B's gate flip investigated before accepting it as a regression
+(per Section 33's "audit both sides" discipline) - traced to a
+hardcoded magic number, not a real defect:** `n24b_composite_type_
+mapper.py`'s own gate check asserted `total_groups == 119` (baked in
+from when the corpus had 119 apparent groups, 2 of which were the
+`WS-PERIOD-RATE`/`WS-DAILY-RATE` false positives this fix correctly
+removes). Updated the constant to `117` (the now-correct real
+composite-group count) with an inline comment explaining why it
+changed and pointing at this decision. Re-ran: `gate_result: PASS`,
+`total_group_decls: 117` (verified this is a stale-assumption
+correction, not a silently-loosened check - `group_occurs`/`redefines`
+counts and all other gate checks are unchanged).
+
+**Under-Specification Ledger updated per Section 19's explicit
+requirement (never silently delete an OPEN case):** `EX-000241`
+(APYCALC0.cob) and `EX-001119` (INTCALC0.cob) transitioned
+`OPEN -> CLOSED_BY_DETERMINISTIC_SEMANTICS`, each carrying a
+`closure_provenance` field recording the real root cause, the fix, and
+the regression check - not deleted, not silently reclassified.
+
+**`IMPROVEMENT_QUEUE.jsonl`'s IQ-002 entry corrected (not just its
+status - its actual `root_cause_hypothesis` and `proposed_fix`, since
+the original text was factually wrong against the real 14 cases, per
+Section 35's "bug search must generalize" and Section 47's evidence
+discipline):** status ->
+`PARTIALLY_CLOSED_ROOT_CAUSE_CORRECTED`, corrected root-cause text
+records both findings above, `proposed_fix` narrowed to the real
+remaining task (a narrow, low-regression-risk N21 code path triggered
+only when source is exactly `FUNCTION CURRENT-DATE` and target is a
+group - splitting the function's fixed format across the group's
+subordinate fields by declared PIC width, NOT a general tokenizer
+change), `regression_risk` downgraded from MEDIUM to LOW accordingly.
+
+**What was deliberately NOT done this pass (Section 23/39 causal-
+isolation discipline):** did NOT regenerate N26's teacher corpus or
+N28's training data yet, and did NOT implement the remaining 12-case
+`MOVE FUNCTION CURRENT-DATE` fix yet. D035 (SAFE-01-FIXED-CORPUS) is
+still training in the background, specifically isolating D031b's
+corpus effect alone - stacking a second corpus correction into N26 now
+would contaminate that experiment's causal interpretation. This N09
+fix's downstream corpus/model effect will be measured as its OWN
+separate, isolated experiment (a future D040-class retrain) once D035
+completes and its result is recorded, per the same discipline D031b's
+own downstream retrain (D035) already followed.
+
+**Decision: KEEP** (Section 39 - correctness overrides performance;
+this is a verified defect fix, hardening data quality regardless of
+any future model-metric effect) for the N09 fix and N24B gate
+correction, both already regression-checked and committed. IQ-002's
+corrected root-cause record is itself the Track D feasibility
+deliverable this cycle asked for - the remaining 12-case fix is scoped
+but deliberately NOT implemented yet, to avoid the causal-isolation
+violation above.
+
 ---

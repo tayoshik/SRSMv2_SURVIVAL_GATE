@@ -96,7 +96,10 @@ def main():
     redefines_cases = [v for v in all_group_nodes.values() if v["redefines"]]
 
     gate_checks = {
-        "all_119_group_headers_representable": total_groups == 119,
+        # was 119 pre-D038 (N09 PIC parser fix): WS-PERIOD-RATE/WS-DAILY-RATE
+        # (PIC V9(18), all-fractional) were misparsed as headerless groups
+        # (pic=None) before that fix; the true composite-group count is 117.
+        "all_117_group_headers_representable": total_groups == 117,
         "all_observed_fixed_occurs_representable": len(group_occurs_cases) == 2,
         "all_4_redefines_structurally_representable": len(redefines_cases) == 4,
         "canonicalization_idempotent": all_idempotent,
