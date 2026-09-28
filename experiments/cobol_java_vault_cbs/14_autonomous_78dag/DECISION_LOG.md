@@ -3249,3 +3249,139 @@ distance-reordering) whose COMBINED effect that future retrain would
 measure, disclosed precisely as bundled rather than single-factor.
 
 ---
+
+## D050 — 2026-09-29 — IQ-006 cross-family validation (WRONG_OPCODE), pre-registered before results
+
+**Synchronization guard (Section 2 of the latest Master Instruction):**
+verified `git log` shows D049 (`c8f8609`) as the current HEAD, no
+active processes, no uncommitted changes - canonical state confirmed
+synced before starting new work.
+
+**Question:** does D049's readout-distance sensitivity finding
+(established on a SINGLE WRONG_CONDITION pair via controlled ablation)
+generalize to a DIFFERENT corruption family, per Section 33's explicit
+instruction that cross-family validation is stronger evidence than
+repeated manipulation of one WRONG_CONDITION pair? `WRONG_OPCODE` is
+the natural next test: its discriminating field
+(`operation=DECIMAL_SUBTRACT` vs the true `DECIMAL_ADD`) is currently
+rendered FIRST in the `<CANDIDATE>` line, followed by unchanged
+`source_operand=`/`target_operand=`, then `<DECIDE>` - i.e., already
+maximally far from the readout among this line's fields, the opposite
+end of the spectrum from D049's fix.
+
+**Hypothesis (`H-IQ006-GEN`):** WRONG_OPCODE pairs will show LOW or
+degenerate `decide_hidden` distance on the CURRENT (operation-first)
+rendering, and moving `operation=` to be LAST (immediately before
+`<DECIDE>`) will restore substantially higher sensitivity - mirroring
+D049's pattern in an independent family.
+
+**Falsifier:** if WRONG_OPCODE already shows robust, nonzero
+`hidden_distance` on the CURRENT (operation-first) rendering despite
+the corrupted field being maximally distant, this WEAKENS
+`H-IQ006-GEN` (suggests the D049 effect may be WRONG_CONDITION-
+specific, or governed by something other than raw distance - e.g. a
+token/segment-boundary effect, per Section 17's explicit instruction
+not to assume character distance alone is the mechanism).
+
+**Changed factor:** field order only (operation-first [current] vs
+operation-last [test variant]), on the SAME frozen N29-SAFE-01
+checkpoint, SAME real WRONG_OPCODE pairs. **Held fixed:** model
+weights, source COBOL context, source/target operand identities,
+corruption content (which operation was substituted).
+
+**Metrics recorded (Section 17/23):** character distance to
+`<DECIDE>`, TOKEN distance to `<DECIDE>` (checked separately - not
+assumed identical to character distance, per Section 17's explicit
+caution, though this tokenizer is confirmed character-level so they
+are expected to coincide), `decide_hidden` L2 distance, Stage-1 margin
+delta, for BOTH the current and reordered renderings, across ALL
+resolvable within-`MAX_LEN` WRONG_OPCODE pairs (not a single cherry-
+picked example, per Section 34's "avoid post-hoc storytelling").
+
+**Status:** pre-registered before implementation/results. Result to
+follow in a separate entry.
+
+---
+
+## D051 — 2026-09-29 — D050 result: `H-IQ006-GEN` NOT SUPPORTED as stated - WRONG_OPCODE shows ROBUST sensitivity at distances where WRONG_CONDITION collapsed to zero, falsifying "distance alone" as the mechanism; refined hypothesis proposed
+
+**Falsifier resolution:** the pre-registered falsifier is TRIGGERED.
+Of 11 real `WRONG_OPCODE` negatives, 5 had a resolvable positive twin
+within `MAX_LEN`. **All 5 show ROBUST, clearly nonzero
+`decide_hidden` distance (3.59 to 8.90) at character/token distances
+of 25-61 from `<DECIDE>`** - distances comparable to or GREATER than
+D049's WRONG_CONDITION pair where sensitivity collapsed to EXACTLY
+0.0 at ~33 characters. **Reordering `operation=` to be last (mirroring
+D049's fix) produced essentially NO change** (4/5 pairs: identical or
+near-identical hidden_dist before/after; 1/5 pair: a small DECREASE,
+not increase, after reordering):
+```
+negative_id   char/token_dist   current_hidden_dist   reordered_hidden_dist
+EX-002296          54                 7.531                 7.531   (unchanged)
+EX-002297          32                 3.586                 3.586   (unchanged)
+EX-002298          58                 5.740                 4.279   (DECREASED after reorder)
+EX-002302          25                 7.715                 7.715   (unchanged)
+EX-002305          61                 8.900                 8.900   (unchanged)
+mean                                  6.694                 6.402
+```
+
+**`H-IQ006-GEN` (naive form: "sensitivity decreases with effective
+readout distance, generalizing across families") is NOT SUPPORTED by
+this cross-family test.** Per Section 33's own explicit framing (a
+cross-family relationship is stronger evidence than repeated
+manipulation of one WRONG_CONDITION pair), this is treated as a real
+falsification of the BROAD claim, not explained away. D049's finding
+on the single WRONG_CONDITION pair is NOT retracted (it was a clean,
+controlled, reproducible ablation on real data) - but it does NOT
+generalize to WRONG_OPCODE in the simple "distance alone" form.
+
+**Refined hypothesis proposed (`H-IQ006-MAGNITUDE`), NOT yet
+confirmed - a candidate explanation for the family difference, per
+Section 34's "state hypothesis, don't explain results into existence
+after the fact" (recorded as a hypothesis for FUTURE testing, not
+asserted as established here):** the surviving `decide_hidden`
+sensitivity may depend on BOTH distance AND the magnitude/length of
+the differing substring, not distance alone. `WRONG_CONDITION`'s
+corrupted field is a 2-character code (`EQ`/`GT`/etc., 6-way choice);
+`WRONG_OPCODE`'s corrupted field is an 11-16 character string
+(`DECIMAL_ADD` vs `DECIMAL_SUBTRACT`/`DECIMAL_MULTIPLY`/
+`DECIMAL_DIVIDE`) - a substantially larger token-level perturbation.
+If some renewal-kernel/attention mechanism attenuates (rather than
+hard-cuts) information as a function of distance, a LARGER initial
+perturbation could survive to a detectable nonzero residual at a
+distance where a SMALLER perturbation decays below floor - consistent
+with, but not proven by, the data gathered so far (n=1 clean ablation
+per family, not yet a controlled magnitude sweep).
+
+**Alternative, equally unconfirmed explanation also disclosed (not
+adjudicated here):** a renewal-event/segment-boundary effect tied to
+delimiter density within the differing span itself, rather than
+substring length per se - `DECIMAL_ADD`/`DECIMAL_SUBTRACT` both
+contain an internal `_`, `EQ`/`GT` do not; this is a DIFFERENT
+mechanism than magnitude and would need its own discriminating test
+(e.g., a same-length synthetic substitution with vs without an
+internal delimiter) to distinguish from `H-IQ006-MAGNITUDE`.
+
+**Decision: `IQ-006` remains OPEN, scope narrowed and clarified rather
+than closed** - the risk is REAL and confirmed for at least
+`WRONG_CONDITION`-style short-code corruptions, but does NOT
+automatically extend to all corruption families as originally
+worried. Per Section 25's explicit caution, do NOT tune field order
+per-error-type indefinitely without a general principle - `H-IQ006-
+MAGNITUDE` (or the delimiter-density alternative) needs a proper
+controlled test (varying substitution length/content while holding
+distance fixed) BEFORE deciding whether WRONG_TARGET/WRONG_SOURCE/
+INVALID_SYMBOL/OPERAND_REVERSAL need reordering fixes too - do not
+extrapolate D049's WRONG_CONDITION-specific fix to other families
+without their own evidence, per this entry's own finding.
+
+**Recorded `CLM-N29-D051-001`** and updated `H-IQ006-GEN` to
+WEAKENED (falsified in its broad/naive form; a narrower, magnitude-
+conditioned version remains plausible and testable). This is exactly
+the kind of self-correction Section 30/56 requires - a hypothesis that
+looked well-supported after ONE pair (D049) did NOT survive its first
+independent cross-family test, and that result is preserved and
+reported precisely rather than reframed to protect the earlier
+narrative.
+
+---
