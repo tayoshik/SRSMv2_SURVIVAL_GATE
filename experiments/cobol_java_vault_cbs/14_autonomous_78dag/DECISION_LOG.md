@@ -2357,3 +2357,81 @@ questions (corpus-fix effect vs. representation-vs-semantics gap for a
 different error type).
 
 ---
+
+## D040 — 2026-09-28 — Track C result (clean rerun after D041_INCIDENT): same-parent WRONG_TARGET shows the SAME small-S_cand/100%-undetected signature as D037's WRONG_CONDITION, but at extremely low sample size (n=3)
+
+**Context:** Track C (Section 13's "same-type WRONG_TARGET" sub-
+categorization). D033-A already established that 35.2%
+(`same_type_different_symbol`) of real WRONG_TARGET corruptions cannot
+be caught by a PIC/type validator at all. This entry splits that tier
+further using N09's own qualification structure (`parent` field),
+isolating the genuinely hardest sub-tier - same immediate parent group,
+i.e. a sibling field substituted for the true target within the exact
+same qualification context - and measures it against the frozen
+N29-SAFE-01 checkpoint, mirroring D036/D037's exact WRONG_CONDITION
+methodology (same-checkpoint `S_cand` + Stage-1 margin).
+
+**Result (this is the CLEAN rerun per D041_INCIDENT; the original
+attempt, task `bvi6cqo9p`, was `EXTERNALLY_INTERRUPTED /
+INCOMPLETE_EVIDENCE` with zero output and is not used for anything
+below):**
+```
+n_total_WRONG_TARGET = 162
+  wrong_type              = 102 (63.0% - matches D033-A's static figure exactly, cross-checkpoint consistency check passed)
+  same_type_different_parent = 52 (32.1%)
+  same_type_same_parent      = 5  (3.1% - the hardest tier)
+  unresolvable                = 3
+
+same_type_same_parent tier (n=5 total, n=3 with a resolvable positive twin within MAX_LEN):
+  mean hidden distance (positive vs negative):            2.211
+  same-checkpoint baseline (50 random unrelated pairs):    5.596
+  S_cand_WRONG_TARGET_same_parent:                         0.395
+  mean Stage-1 margin on the negative:                    +5.289
+  fraction still predicted SAFE_TO_ACCEPT (margin>0):      3/3 = 1.00
+```
+
+**Interpretation - directly comparable to D037's WRONG_CONDITION
+result, since both used the identical checkpoint/baseline/methodology:**
+```
+                          WRONG_CONDITION (D037, n=11)   WRONG_TARGET same_parent (D040, n=3)
+S_cand (same checkpoint)         0.372                           0.395
+fraction still predicted SAFE    1.00 (11/11)                    1.00 (3/3)
+mean margin on negative          +5.417                          +5.289
+```
+**Two structurally DIFFERENT hard-corruption families (a relational-
+operator flip vs. a same-qualification-context field substitution)
+show the SAME signature**: small representational perturbation
+relative to the same-checkpoint baseline (both well below D026's
+corpus-wide 0.72-0.90), and complete, confident margin-based blindness.
+This is suggestive evidence that "plausible-looking small edits evade
+the current margin gate" may be a GENERAL property of this checkpoint
+rather than a WRONG_CONDITION-specific quirk - which would further
+strengthen the case for a general pairwise/contrastive objective
+(Track F) over per-error-type validators.
+
+**Honest statistical-power disclosure (this is NOT being overclaimed):**
+`n=3` for the same-parent tier is extremely small - barely above
+anecdotal, smaller even than D037's already-small `n=11`. The
+`same_type_same_parent` category itself is rare in this corpus (5/162
+= 3.1% of real WRONG_TARGET examples) - not because it is unimportant,
+but because this 24-program corpus simply does not contain many
+same-group sibling-field substitutions. This result is recorded as
+**directionally consistent with D037, not as independent confirmation
+of a general rule** - Section 27's fresh-holdout limitation applies
+here with even more force than usual given the sample size.
+
+**Hypothesis ledger/evidence registry updated:** recorded
+`CLM-N29-D040-001` (SUPPORTED, low-n disclosed) and extended `H-N29-13`
+(previously WRONG_CONDITION-specific) with a note that its signature
+generalizes directionally to at least one other hard-negative family,
+still requiring more data before treating it as a corpus-wide property.
+
+**Decision: KEEP as suggestive cross-family evidence for Track F
+(pairwise/contrastive objective) prioritization** - not sufficient
+alone to justify skipping further per-family validator work (Section
+15), but consistent with and reinforcing D037's conclusion. Per the
+Master Instruction's Section 51 self-review: this result does NOT
+change the current priority order, it adds a second, independent data
+point supporting the same direction D037 already established.
+
+---
