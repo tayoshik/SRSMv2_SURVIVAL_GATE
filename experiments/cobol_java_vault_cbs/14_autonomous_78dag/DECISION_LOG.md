@@ -2707,3 +2707,78 @@ if training proceeds - not yet decided which, pending further
 consideration of whether representation changes should come first.
 
 ---
+
+## D044 — 2026-09-28 — Tiny Pairwise Memorization Gate (Section 14), pre-registered before results
+
+**Question:** given D043's diagnostic showed WRONG_CONDITION's frozen
+`decide_hidden` distance is measurably NONZERO (`S_cand=0.372`, D037)
+yet the EXISTING `safety_head`'s linear readout of that representation
+ranks positive-over-negative BELOW chance (`P(ΔS>0)=0.364`), is this
+closer to Section 13's Case B ("representation carries a difference,
+current score head may not organize it usefully - try a small pairwise
+head") or Case C ("representation itself doesn't encode the
+distinction - audit input/context before scaling")? A tiny, cheap,
+non-scaled memorization test on a NEW dedicated pairwise head can
+discriminate between these before any real Track F training commitment.
+
+**Hypothesis:** a freshly-initialized linear pairwise-score head
+(reading the SAME frozen-backbone `decide_hidden`, backbone fine-tuned
+jointly) CAN be trained to rank positive-over-negative on this tiny
+14-pair set to a high accuracy, supporting Case B (the representation
+already carries usable signal, just not exploited by the existing
+`safety_head`'s specific linear direction).
+
+**Falsifier:** if pairwise ranking accuracy on this SAME 14-pair
+TRAINING set (a memorization test, not a generalization test) fails to
+reach a high threshold (pre-registered: >=90%) after substantial
+training (60 epochs, matching D026 Diagnostic A's precedent), this
+CONTRADICTS Case B and instead supports Case C - the representation
+path itself may not sufficiently encode the distinction for
+WRONG_CONDITION, and per Section 14's explicit instruction, scale-up
+to a real Track F run must STOP pending an implementation/representation
+audit (pair orientation, rendering, loss sign, score calculation,
+gradient flow, head parameter update - all to be checked BEFORE
+concluding representation is the bottleneck, since an implementation
+bug can look identical to a capacity failure).
+
+**Changed factor:** ONE new `pairwise_score_head` (`Linear(d,1)`) added
+on top of the SAME frozen-backbone-derived `decide_hidden` (backbone
+weights initialized from N29-SAFE-01's checkpoint, then fine-tuned
+jointly with the new head - not frozen, to give this diagnostic every
+reasonable chance per Section 49's cheap-diagnostic-before-escalation
+discipline); trained via ONE simple objective only (Section 15/16's
+pairwise logistic loss, `L = log(1+exp(-(S(pos)-S(neg))))`) - no
+contrastive/triplet/focal loss, no new sampler, no architecture change.
+
+**Held fixed:** dataset (D043's 14 within-MAX_LEN admitted pairs, 11
+WRONG_CONDITION + 3 SAME_PARENT_WRONG_TARGET - the class imbalance is
+disclosed, not hidden, since the corpus genuinely has only 5 total
+same-parent WRONG_TARGET examples), backbone architecture
+(`SafetyGatedSRSM`'s `StructuredSRSM`), tokenizer (SAFE-01's), seed
+(20260927), optimizer family (Adam, matching every other script in
+this trial).
+
+**Design note on Section 21 (pair-order sanity):** this design scores
+each candidate INDEPENDENTLY (`S(pos|E)` and `S(neg|E)` are two
+separate forward passes, never a single joint-sequence encoding of
+both candidates together) - under this design, `Delta_S` reversing
+sign when the pair is presented in the opposite order is ALGEBRAIC
+TAUTOLOGY (`S(neg)-S(pos) = -(S(pos)-S(neg))`), not an empirical test
+of shortcut learning. Disclosed precisely rather than reported as if
+it were a meaningful passed test - Section 21's check is most relevant
+for architectures that jointly encode both candidates in one sequence,
+which this is not.
+
+**Minimum meaningful effect (pre-declared):** >=90% pairwise ranking
+accuracy on the 14-pair training set after 60 epochs = PASS (supports
+Case B, motivates a real Track F pairwise-head experiment next).
+<70% = FAIL (supports Case C or an implementation defect - triggers the
+Section 14 audit checklist before any further scale-up). Between
+70-90% = INCONCLUSIVE, to be disclosed as such, not rounded to either
+side.
+
+**Status:** pre-registered before implementation/results, per Section
+33's explicit admission rule. Implementation and result to follow in a
+separate entry.
+
+---
