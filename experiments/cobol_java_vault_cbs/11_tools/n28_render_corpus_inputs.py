@@ -92,18 +92,25 @@ def candidate_line(ex):
     if tgt:
         parts.append(f"target_operand={tgt}")
     if cond:
-        parts.append(f"condition_operator={cond}")
-        # D046/Section-16 input-audit fix: the operands are NEVER corrupted
-        # (only the operator is, for WRONG_CONDITION) - always render the
-        # true left/right operand identities so positive/negative pairs are
-        # no longer near-textually-identical with zero disambiguating
-        # context when a paragraph contains multiple relational conditions.
+        # D047/D049 finding: decide_hidden's sensitivity to a corrupted
+        # token is overwhelmingly dominated by its DISTANCE from the
+        # <DECIDE> readout position, not merely its presence in the input -
+        # a controlled test on this exact checkpoint showed hidden_dist
+        # going from 0.089 (operator near the end) to EXACTLY 0.0 (operator
+        # followed by left/right) to 12.89 (operator moved back to last,
+        # right before <DECIDE>) for the identical pair. condition_left/
+        # condition_right are NEVER corrupted (only condition_operator is,
+        # for WRONG_CONDITION) - rendering them BEFORE the operator keeps
+        # the one field that actually varies between positive/negative
+        # maximally close to the readout position, while still providing
+        # full operand disambiguation (D047) earlier in context.
         left = ex.get("condition_left")
         right = ex.get("condition_right")
         if left is not None:
             parts.append(f"condition_left={left}")
         if right is not None:
             parts.append(f"condition_right={right}")
+        parts.append(f"condition_operator={cond}")
     if not parts:
         return None
     return "<CANDIDATE> " + " ".join(parts) + "\n"

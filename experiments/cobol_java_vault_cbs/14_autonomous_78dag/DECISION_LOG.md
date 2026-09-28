@@ -3101,3 +3101,151 @@ or objective at all. Recorded `CLM-N26-D047-001` and updated
 `H-WC-BIND` to reflect this more precise, upstream-traced root cause.
 
 ---
+
+## D048 — 2026-09-28 — Post-D047-fix paired re-evaluation (frozen, never-retrained checkpoint): rendering audit PASSES (25/25), but Delta_S collapses to EXACTLY 0.0 for every evaluated WRONG_CONDITION pair - a NEW, deeper finding under investigation
+
+**Context:** per the user's explicit request, rebuilt the hard-pair
+corpus against the corrected N26/N28 (D047's operand-disambiguated
+rendering) and re-ran the training-free pairwise diagnostic with the
+SAME frozen N29-SAFE-01 checkpoint used throughout D036-D046 (valid
+since the tokenizer is character-level, confirmed no OOV risk).
+
+**Lineage verification limitation, disclosed:** exact old-pair
+content-key matching against D043 was NOT possible - the pre-D047 N26
+snapshot was overwritten by the rebuild, and D043's own pair-corpus
+file stored only IDs/family/split, not the content fields needed to
+reconstruct a retroactive match. Reported instead: old vs new admitted
+COUNTS by family (WRONG_CONDITION unchanged at 25; SAME_PARENT_
+WRONG_TARGET grew 5->8, attributable to the disclosed RNG-ripple effect
+from D047, not a change to this fix's own logic).
+
+**Rendering audit: PASS.** 25/25 WRONG_CONDITION negatives now carry
+`condition_left`/`condition_right` (matches D047's regression check).
+
+**Result - unexpected and more extreme than anticipated:** of 16
+pairs evaluated (17 skipped as exceeding `MAX_LEN=1500` - the rendering
+fix made examples longer), **WRONG_CONDITION (n=10) shows
+`mean_delta_s=0.0`, `median_delta_s=0.0`, `P(Delta_S>0)=0.0` -
+EVERY SINGLE evaluated pair produced EXACTLY zero difference**, not
+merely small or noisy. This is a qualitatively different (and much
+more extreme) result than D043's pre-fix measurement on the SAME
+family (`mean=-0.815`, genuinely varying, nonzero). Investigated
+immediately rather than accepted at face value, per this trial's own
+"verify before trusting a diagnostic" discipline - continued in D049.
+
+---
+
+## D049 — 2026-09-28 — Root cause of D048's exact-zero collapse found: decide_hidden sensitivity is dominated by DISTANCE from the readout position, not information presence - a genuine architectural property, confirmed by controlled ablation and fixed via candidate-field reordering
+
+**Investigation:** direct inspection confirmed `decide_hidden` (not
+just the downstream `safety_head` output) was BIT-IDENTICAL
+(`torch.equal`=True, L2 distance exactly 0.0) between positive and
+negative for every within-`MAX_LEN` WRONG_CONDITION pair, despite the
+input TOKENS genuinely differing at a position 1-40 characters before
+`decide_position` (confirmed NOT a truncation artifact - the
+differing token was always well before the sequence end in every
+case checked).
+
+**Controlled, single-pair ablation (isolates the causal factor
+cleanly - one text, three renderings, same model/weights):**
+```
+Variant                                                  hidden_dist
+1. OLD short rendering (bare condition_operator only,
+   operator ~9 chars before <DECIDE>)                       0.0891
+2. D047 rendering (operator, THEN left/right after it,
+   operator ~33 chars before <DECIDE>)                      0.0000   <- exact zero
+3. D047 rendering + extra filler text after right
+   (operator pushed even further back)                      0.0000   <- still exact zero
+4. D047 rendering REORDERED (left/right FIRST, operator
+   LAST, immediately before <DECIDE> again)                12.8884   <- by far the LARGEST
+                                                                         distance measured
+                                                                         anywhere in this trial
+```
+**This is a clean, decisive, controlled confirmation: `decide_hidden`'s
+sensitivity to a corrupted token is dominated by that token's DISTANCE
+from the `<DECIDE>` readout position, with an apparent HARD (not
+gradual) cutoff somewhere between ~9 and ~33 characters** - variant 2
+and 3 both land at EXACTLY 0.0 despite being at different distances
+from each other, consistent with the differing token already being
+fully outside whatever effective receptive field applies at
+`decide_position` in both cases, not a smoothly decaying signal.
+
+**This is a NEW, independent, likely fundamental finding about this
+"tiny" SRSM config's renewal-kernel mechanism** (this repo's own
+`test_srsm_causality.py` already documents a related but DISTINCT
+property - `fft_mode="legacy_global"` vs `"causal_reference"`,
+concerning future-leakage/causality; this finding is about
+INSUFFICIENT propagation from legitimately-causal PAST positions,
+the opposite direction, not previously characterized in this trial).
+**D047's fix, while correct and necessary for information
+completeness, INADVERTENTLY pushed the one field that actually varies
+between positive/negative (`condition_operator`) further from
+`decide_position` than before - moving the corpus from "genuinely
+under-determined" (D047's finding) to "determinable in principle but
+architecturally unreadable at this exact position" (this finding).**
+
+**Fix implemented:** reordered `n28_render_corpus_inputs.py`'s
+`candidate_line()` so `condition_left=`/`condition_right=` (NEVER
+corrupted) render BEFORE `condition_operator=` (the field that DOES
+vary for WRONG_CONDITION) - preserving all of D047's operand-
+disambiguation value while keeping the one field that actually differs
+maximally close to the readout position. Regenerated
+`N28_rendered_corpus.jsonl`.
+
+**Re-ran D048's diagnostic against the reordered rendering:**
+```
+                    WRONG_CONDITION (n=10)
+before reorder:       P(Delta_S>0)=0.000  mean=0.000   (degenerate exact-zero)
+after reorder:        P(Delta_S>0)=0.200  mean=-0.595  median=-0.013 (genuinely varying again)
+```
+**Sensitivity is RESTORED (no longer degenerate) but ranking quality
+on this FROZEN, NEVER-RETRAINED checkpoint remains poor** - expected
+and explicitly disclosed in the diagnostic script's own header: this
+exact token arrangement (reordered, operand-disambiguated) was never
+seen during N29-SAFE-01's original training, so a frozen zero-shot
+transfer was never guaranteed to rank well even with sensitivity
+restored. This does NOT contradict the distance-effect finding itself
+(cleanly established by the controlled ablation above) - it separates
+"can information reach decide_hidden at all" (now YES, confirmed) from
+"does the current, never-retrained head correctly use it" (still
+unknown, requires an actual retrain to test).
+
+**General implication flagged, NOT yet investigated further (scope
+discipline - one clean finding per pass):** this distance-sensitivity
+property likely affects EVERY corrupted-candidate-field family in this
+corpus (WRONG_TARGET/WRONG_SOURCE/WRONG_OPCODE), not just
+WRONG_CONDITION - `candidate_line()`'s current field order
+(`operation=` FIRST, `target_operand=`/`source_operand=` in the
+middle) may silently under-expose OTHER corruption types' signal too,
+depending on which specific field is corrupted for each error_type.
+Recorded as `IQ-006` (HIGH priority - a broader rendering-order audit
+across ALL corruption types) rather than expanding this pass's scope
+without disclosure.
+
+**Hypothesis updates:**
+- New hypothesis `H-DECIDE-DISTANCE` recorded: SUPPORTED (the
+  controlled ablation IS the discriminating experiment, not merely
+  suggestive correlation).
+- `H-WC-REP`/`H-WC-HEAD` (D046): remain WEAKENED as recorded - this
+  finding does not resurrect them, since D046's frozen-probe failure
+  was measured on the OLD (pre-D047) rendering, where the operator WAS
+  already close to the end (variant-1-equivalent, hidden_dist=0.089,
+  nonzero) - D046's failure was a genuine head/probe-organization
+  failure on real (if small) signal, not a distance-collapse artifact.
+- `H-WC-BIND`: remains SUPPORTED for its original scope (information
+  completeness) with this entry adding a SEPARATE, compounding
+  architectural factor - both are now established, independent
+  contributors to WRONG_CONDITION's historical difficulty.
+
+**Decision: KEEP** the reordering fix (Section 39 - correctness/
+information-reachability improvement, zero cost, regression-verified
+via the rendering audit). **Recorded `CLM-N29-D049-001`.** The
+predictive question (does a FULL RETRAIN on this corrected+reordered
+corpus resolve WRONG_CONDITION's ranking difficulty) remains explicitly
+OPEN, deferred to a future isolated experiment per this trial's
+causal-isolation discipline - now with TWO stacked, independently-
+verified upstream fixes (D047 information-completeness + D049
+distance-reordering) whose COMBINED effect that future retrain would
+measure, disclosed precisely as bundled rather than single-factor.
+
+---
