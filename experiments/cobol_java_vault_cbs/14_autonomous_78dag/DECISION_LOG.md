@@ -2782,3 +2782,86 @@ side.
 separate entry.
 
 ---
+
+## D045 — 2026-09-28 — D044 result: end-to-end micro-overfit SPLITS by family - SAME_PARENT_WRONG_TARGET memorizes perfectly (3/3), WRONG_CONDITION does not (7/11), never stabilizing across 60 epochs
+
+**Falsifier resolution (declared in D044):** `final_accuracy` (epoch
+59's actual value, not any mid-run peak) = **0.7143 (10/14)** - falls
+in the pre-registered 0.70-0.90 INCONCLUSIVE band by the pre-registered
+pooled criterion. Per this trial's own Section 26 statistical
+discipline (raw counts must always accompany percentages, do not
+report small-n percentages as population estimates), the pooled number
+obscures a much more informative SPLIT:
+
+```
+                              raw counts (final epoch)   final accuracy
+SAME_PARENT_WRONG_TARGET          3/3                        1.0000  (PERFECT)
+WRONG_CONDITION                   7/11                       0.6364
+pooled                            10/14                      0.7143
+```
+
+**SAME_PARENT_WRONG_TARGET memorizes perfectly** (all 3 pairs
+correctly ranked at the final epoch) - though `n=3` is far too small
+to treat as confirmed, this is a clean, complete fit for this family
+under end-to-end fine-tuning, consistent with D043's diagnostic
+already trending positive for this family (`P(Delta_S>0)=0.667`
+pre-training).
+
+**WRONG_CONDITION does NOT reliably memorize** even its own 11-pair
+training set: `mean_loss` trends generally downward across 60 epochs
+(0.656 -> ~0.40s, noisy) but `pairwise_accuracy` **never stabilizes** -
+it oscillates in roughly the 0.43-0.93 range for the ENTIRE 60-epoch
+run with no visible convergence trend in the back half (epochs 40-59
+show the same variance character as epochs 20-39). Two isolated
+epochs (37, 43) touched 0.9286 but immediately regressed the next
+epoch (0.6429, 0.6429 respectively) - **not a stable pass**, correctly
+excluded from the verdict by using `epoch_accuracies[-1]` rather than
+any peak, per the pre-registration's explicit anti-cherry-picking rule.
+
+**Limitation disclosed:** only POOLED accuracy was tracked per-epoch
+during training (a design gap, not caught before launch) - per-family
+accuracy was only computed once, at the final epoch, from the
+already-trained model state. The full per-family trajectory across all
+60 epochs is NOT available, only the pooled trajectory and the final
+per-family snapshot. This does not change the headline finding (final
+per-family split is unambiguous) but limits confidence in
+characterizing exactly WHEN or WHETHER WRONG_CONDITION's sub-accuracy
+was ever transiently higher earlier in training.
+
+**Interpretation under the newest Master Instruction's Interpretation
+Matrix (Section 14, mapping this run to "Experiment B" - end-to-end
+micro-overfit with backbone fine-tuning):** this is a genuine, mixed
+"B" result, not a clean PASS or FAIL - **B PASSES for
+SAME_PARENT_WRONG_TARGET, B does NOT reliably PASS for
+WRONG_CONDITION.** Per the Matrix, this motivates running "Experiment
+A" (frozen backbone + a NEW pairwise head only, no backbone
+fine-tuning) SPECIFICALLY for WRONG_CONDITION, to distinguish:
+- **A PASS + B unstable-for-WC** -> suspect that fine-tuning the
+  ENTIRE backbone on only 11 examples is itself optimization-unstable
+  (too many trainable parameters relative to data - a classic
+  small-n fine-tuning instability, not necessarily evidence the
+  representation lacks the distinction) - implementation/optimization
+  is the primary suspect, per the Matrix's "A PASS/B FAIL" row.
+- **A FAIL for WC too** -> strengthens the case that WRONG_CONDITION's
+  representation genuinely lacks sufficiently organized signal even
+  for a maximally simple, cheaply-optimized linear readout - per the
+  Matrix's "A FAIL/B FAIL" row, motivating an input/representation
+  audit (Section 16's WRONG_CONDITION Input Audit) before further
+  pairwise-training investment.
+
+**Decision: OPEN, split by family.** SAME_PARENT_WRONG_TARGET's
+perfect (if tiny-n) memorization is preserved as a positive, KEEP-class
+result supporting further investment in that family specifically once
+more examples exist (Section 21). WRONG_CONDITION's unstable,
+non-converging result does NOT yet support either "representation
+contains the signal" or "it does not" - Experiment A is required next
+to discriminate, per the newest Master Instruction's explicit
+admission rule (Section 22: large pairwise training may proceed only
+once A or B is genuinely supported - B is NOT genuinely supported for
+WRONG_CONDITION as currently run).
+
+**Next action:** run Experiment A (frozen backbone probe) for
+WRONG_CONDITION specifically - implementation to follow in a separate
+entry.
+
+---
