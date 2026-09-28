@@ -2865,3 +2865,100 @@ WRONG_CONDITION specifically - implementation to follow in a separate
 entry.
 
 ---
+
+## D046 — 2026-09-28 — Experiment A (frozen backbone probe) for WRONG_CONDITION: FAILS cleanly, and real labels underperform a permuted-label control - "A FAIL + B FAIL" cell reached, motivating a representation/input audit before further pairwise-training investment
+
+**Question (declared before running, continuing D045's "Next action"):**
+with the backbone COMPLETELY FROZEN (decide_hidden computed once from
+the SAFE-01 checkpoint, zero fine-tuning), can a freshly-initialized
+linear or small-MLP head rank WRONG_CONDITION pairs correctly? This
+isolates "does the frozen representation already carry usable signal"
+(D045's Experiment B conflates this with "is full-backbone fine-tuning
+on n=11 itself optimization-unstable").
+
+**Mandatory control (Section 11):** the SAME probe architecture
+trained on RANDOMLY PERMUTED pair labels - a null baseline. If the
+real-label probe does not clearly exceed its own permuted-label
+control, no separability claim is supportable regardless of the raw
+accuracy number.
+
+**Result (n=11 WRONG_CONDITION pairs, 200 epochs, converged/stable in
+all four conditions - no oscillation like D045's end-to-end run):**
+```
+                          real labels    permuted-label control    real > control?
+linear probe (Linear(d,1))    0.6364          0.8182                    NO
+small MLP (d->32->1)          0.8182          0.9091                    NO
+```
+
+**BOTH probe types perform WORSE on the true labels than on a random
+relabeling of the exact same 11 pairs.** This is a clean, decisive,
+well-controlled negative result, not a borderline one: it is not
+merely that the real-label accuracy falls short of the 0.90 pass bar
+(which D045's linear result already suggested) - the real-label result
+falls short of what a RANDOM split of the same data achieves. This
+rules out the interpretation "the sample is just small and noisy but a
+real signal is there, slightly obscured" - a genuine signal exceeding
+noise would be expected to at least MATCH its own permuted-label
+control, not underperform it.
+
+**Interpretation under the newest Master Instruction's Interpretation
+Matrix (Section 14):** **Experiment A = FAIL (both linear and MLP,
+against their own controls). Combined with D045's Experiment B = FAIL
+(never stabilizes above ~0.79, ends at 0.6364) for the same family:
+this reaches the "A FAIL / B FAIL" cell** - "input/context
+representation or task formulation likely lacks critical relational
+semantics. Do not immediately scale pairwise training. Audit
+input/context/representation first" (Section 22's explicit admission
+rule: large pairwise training may proceed only if A or B is genuinely
+supported - **neither is, for WRONG_CONDITION**).
+
+**Hypothesis updates:**
+- `H-WC-HEAD` ("representation carries the distinction, existing head
+  just doesn't organize it") - **WEAKENED**: Experiment A directly
+  tested a FRESH head on the frozen representation and it also failed,
+  against its own permuted-label baseline no less - this was the exact
+  discriminating experiment for this hypothesis.
+- `H-WC-REP` ("frozen decide_hidden contains recoverable
+  WRONG_CONDITION-distinguishing information") - **WEAKENED**, not yet
+  CONTRADICTED (n=11 remains too small to fully rule out; a genuinely
+  more expressive probe or more data could still reveal structure this
+  simple linear/small-MLP test missed - disclosed as a real
+  limitation, not overclaimed as definitive).
+- `H-WC-BIND` ("operator+operand+control-context+validity are not
+  sufficiently bound into a single coherent relational signal at
+  decide_hidden") - **STRENGTHENED**: this is now the best-supported
+  remaining explanation among the four hypotheses, consistent with
+  both D045 and D046.
+- `H-PAIR` (pairwise training can reshape representation to
+  discriminate hard near-misses) - remains **WEAKENED specifically for
+  WRONG_CONDITION** (now with TWO independent, well-controlled negative
+  results: D045's unstable end-to-end fit and D046's controlled frozen
+  probe), while still **SUPPORTED for SAME_PARENT_WRONG_TARGET**
+  (D045's perfect n=3 memorization) - the family split from D045 is
+  now further sharpened, not just maintained.
+
+**Decision: OPEN, WRONG_CONDITION specifically redirected upstream.**
+Per Section 22/58's explicit instruction not to scale pairwise
+training when both A and B fail, and per this trial's own "change the
+roadmap when evidence demands it" discipline (Section 30's "Avoid
+Momentum Bias", explicitly citing D043 as the model precedent for
+exactly this kind of course correction): **the next highest-value step
+for WRONG_CONDITION is Section 16's Input Audit** (verify the model
+actually RECEIVES sufficient information to distinguish operator
+identity, operand identities/order, condition scope, compound-condition
+structure, branch target/context in its rendered input/tokenization -
+"do not assume that because text differs, semantic binding is
+preserved"), not further pairwise-objective experimentation on the
+current representation.
+
+**What remains genuinely positive and preserved (Section 27's explicit
+instruction not to frame the whole cycle as failure):** the
+methodology itself worked exactly as designed - a cheap, controlled,
+properly-negative-controlled diagnostic (total wall-clock cost: a few
+minutes) correctly prevented committing to a large, expensive Track F
+training run on a premise that would likely have failed or produced
+uninterpretable results. SAME_PARENT_WRONG_TARGET's positive signal
+(D045) is untouched by this WRONG_CONDITION-specific finding and
+remains a live, separate research thread.
+
+---
