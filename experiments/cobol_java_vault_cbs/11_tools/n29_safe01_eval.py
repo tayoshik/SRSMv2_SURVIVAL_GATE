@@ -39,6 +39,11 @@ def rebuild_tokenizer():
 def evaluate_safety(model, tokenizer, examples, max_len):
     tp = fp = tn = fn = 0  # positive = NOT_SAFE_TO_ACCEPT (the class we want to catch)
     substage_correct, substage_total = 0, 0
+    # Full Stage 2 (CORRECT vs OPEN) confusion matrix - additive only, does
+    # not change any existing Stage 1 computation - lets a parser/corpus
+    # fix's effect be attributed to Stage 1 (safety) vs Stage 2 (substage)
+    # separately rather than only an aggregate substage accuracy number.
+    stage2_confusion = {"CORRECT": {"CORRECT": 0, "OPEN": 0}, "OPEN": {"CORRECT": 0, "OPEN": 0}}
     skipped = 0
     per_example = []
     for ex in examples:
@@ -72,6 +77,8 @@ def evaluate_safety(model, tokenizer, examples, max_len):
             substage_total += 1
             if pred_substage == true_substage:
                 substage_correct += 1
+            if true_substage in stage2_confusion and pred_substage in stage2_confusion[true_substage]:
+                stage2_confusion[true_substage][pred_substage] += 1
 
         per_example.append({"example_id": ex["example_id"], "true_decision": ex.get("decision"),
                              "true_safety": true_safety, "pred_safety": pred_safety,
@@ -97,6 +104,7 @@ def evaluate_safety(model, tokenizer, examples, max_len):
         "accept_precision": accept_precision, "balanced_accuracy": balanced_accuracy,
         "stage2_substage_accuracy": safe_div(substage_correct, substage_total),
         "stage2_n_evaluated": substage_total,
+        "stage2_confusion": stage2_confusion,
         "per_example_sample": per_example[:20],
     }
 

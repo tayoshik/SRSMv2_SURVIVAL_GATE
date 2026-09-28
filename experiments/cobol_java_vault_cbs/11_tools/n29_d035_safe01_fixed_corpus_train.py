@@ -11,9 +11,11 @@ import. Separate checkpoint/result paths - does not touch or
 overwrite the original N29-SAFE-01 checkpoint (D027/D028's historical
 evidence is preserved).
 """
+import hashlib
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 import torch
@@ -30,9 +32,29 @@ from n29_safe01_train import training_step  # noqa: E402, reused UNCHANGED
 FACT_GRAPH = Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/14_autonomous_78dag/FACT_GRAPH")
 OUT = FACT_GRAPH / "N29_D035_training_result.json"
 CKPT_PATH = FACT_GRAPH.parent.parent / "12_checkpoints" / "n29_d035_safe01_fixed_corpus" / "checkpoint.pt"
+# Durable progress manifest on the Windows-backed mount (survives a WSL VM
+# restart, unlike /tmp) - written at every checkpoint save so a resume/audit
+# after an external interruption does not depend on any log file that may
+# have been lost with /tmp. Added after two mid-training WSL VM restarts
+# (see DECISION_LOG.md D041_INCIDENT and its follow-up).
+MANIFEST_PATH = CKPT_PATH.parent / "progress_manifest.json"
 
 MAX_LEN = 1500
 N_SMOKE = 676  # ALL available train examples <=1500 chars in the POST-D031b-fix corpus
+
+
+def sha256_of(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def write_manifest(epoch, next_i, smoke_set_size):
+    manifest = {
+        "epoch": epoch, "next_i": next_i, "smoke_set_size": smoke_set_size, "max_len": MAX_LEN,
+        "checkpoint_sha256": sha256_of(CKPT_PATH) if CKPT_PATH.exists() else None,
+        "train_script_sha256": sha256_of(__file__),
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    json.dump(manifest, open(MANIFEST_PATH, "w", encoding="utf-8"), indent=2)
 
 
 def main():
@@ -92,6 +114,7 @@ def main():
                             "epoch": epoch, "next_i": i + 1, "completed_epoch_losses": losses,
                             "in_progress_epoch_losses": epoch_losses,
                             "smoke_set_size": len(smoke_set), "max_len": MAX_LEN}, CKPT_PATH)
+                write_manifest(epoch, i + 1, len(smoke_set))
         losses.append(sum(epoch_losses) / len(epoch_losses) if epoch_losses else None)
         print(f"epoch={epoch} mean_loss={losses[-1]}", flush=True)
         epoch_losses = []
@@ -99,6 +122,7 @@ def main():
         torch.save({"model_state": model.state_dict(), "optimizer_state": optimizer.state_dict(),
                     "epoch": epoch + 1, "next_i": 0, "completed_epoch_losses": losses,
                     "smoke_set_size": len(smoke_set), "max_len": MAX_LEN}, CKPT_PATH)
+        write_manifest(epoch + 1, 0, len(smoke_set))
 
     result = {
         "node": "N29-D035", "experiment_id": "SAFE-01-FIXED-CORPUS",

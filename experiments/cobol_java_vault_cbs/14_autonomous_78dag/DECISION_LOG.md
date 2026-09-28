@@ -2435,3 +2435,181 @@ change the current priority order, it adds a second, independent data
 point supporting the same direction D037 already established.
 
 ---
+
+## D042 — 2026-09-28 — D035 (SAFE-01-FIXED-CORPUS) result: Pattern B - training/execution audit PASS, but the isolated parser-fix effect is small, mixed in direction, and NOT a clean safety improvement
+
+### Part 1 — Execution-continuity audit (separate from the scientific result)
+
+**Execution-event history (5 total interruptions across D035's run, ALL
+classified `EXTERNAL_EXECUTION_FAILURE`, none invalidating the
+eventual scientific result):**
+```json
+{
+  "execution_events": [
+    {"n": 1, "type": "MASS_BACKGROUND_TASK_INTERRUPTION", "detail": "dozens of tasks incl. D035 and D040 killed simultaneously (exit 15)", "recovery": "resumed from checkpoint (epoch=2, next_i=650)"},
+    {"n": 2, "type": "WSL_VM_RESTART", "detail": "/tmp wiped, D035 process gone; checkpoint on /mnt/c (Windows-backed) untouched", "recovery": "resumed from checkpoint (epoch=4, next_i=200), sha256=026d0f78..."},
+    {"n": 3, "type": "WSL_VM_RESTART", "detail": "same checkpoint sha256 (026d0f78...) as event 2 - zero progress made between events 2 and 3, confirming no silent double-work", "recovery": "resumed from checkpoint (epoch=4, next_i=200); added durable progress_manifest.json on /mnt/c (infrastructure hardening, disclosed in Part 3)"},
+    {"n": 4, "type": "WSL_VM_RESTART", "detail": "/tmp wiped again; manifest (on /mnt/c) showed epoch=4, next_i=500 - training had progressed to 74% of the final epoch", "recovery": "resumed from checkpoint (epoch=4, next_i=500)"},
+    {"n": 5, "type": "WSL_VM_RESTART", "detail": "hit AFTER D035's training had already fully completed (epoch=5) and D035's own eval script had already written its result file (11:55) - the eval process died but its output survived on /mnt/c", "recovery": "none needed - result already durable"}
+  ],
+  "scientific_result_invalidated": false,
+  "historical_results_rollback": false
+}
+```
+
+**15-point audit (extends D041_INCIDENT's 12-point checklist with the
+user's 3 additions - `/tmp` loss inventory, durable-checkpoint
+reconstruction, relaunched-evaluation identity):**
+
+| # | Check | Result |
+|---|---|---|
+| 1 | checkpoint SHA256 continuity | Trail: `026d0f78...` (epoch=4/next_i=200, unchanged across events 2-3) -> `ee8a9e9b...` (next_i=250) -> ... -> **`528ca8c2...`** (FINAL, epoch=5/next_i=0) - confirmed by independent `sha256sum` matching the training script's own last-written `progress_manifest.json` exactly |
+| 2 | resume epoch/global_step continuity | epoch/next_i strictly non-decreasing across every resume (2->4->4->4->5); `global_step` is not tracked as a raw counter by this script but is fully DERIVABLE as `epoch*676+next_i` at every checkpoint - not a gap, a design choice disclosed here |
+| 3 | optimizer state continuity | `checkpoint.pt` keys confirmed: `['model_state', 'optimizer_state', 'epoch', 'next_i', 'completed_epoch_losses', 'smoke_set_size', 'max_len']` - `optimizer_state` present and reloaded via `optimizer.load_state_dict()` on every resume (script logic, unchanged) |
+| 4 | scheduler state continuity | **N/A** - this design (matching every other N28/N29 training script in this trial) uses a fixed LR (1e-3, Adam-family `configure_optimizers`), no LR scheduler exists to checkpoint |
+| 5 | RNG/seed restoration | **NOT a serialized-RNG checkpoint** - by design, `smoke_set` (the exact training example ORDER) is a deterministic PURE FUNCTION of a fixed seed (20260927) + the corpus file's content (`load_corpus()` -> filter split=="train" -> `random.Random(20260927).shuffle()` -> filter `max_len` -> slice `[:676]`), reconstructed IDENTICALLY on every process start (fresh or resumed). The checkpoint's `smoke_set_size`/`max_len` match-check is the guard that would refuse a resume into a DIFFERENT reconstruction. This is a different but equally valid reproducibility mechanism than a literal `torch.get_rng_state()` snapshot - disclosed precisely, not silently assumed equivalent |
+| 6 | dataset/split hashes unchanged | `N26_teacher_corpus.jsonl` sha256 = `7de026aaa3d68beff1f0311d609a7b7ce06de4199e5d83a2d0e49e396bf7b939`; `git log --follow` confirms its last modifying commit is `f961bd9` (D031/D031b) - BEFORE D035 was ever launched (D035's own launch commit is `db146e7`); zero commits between `db146e7` and now touch this file - **confirmed unchanged across all 5 interruptions** |
+| 7 | model/config/commit unchanged | `config_presets.py` (SRSMConfigPresets.tiny()) shows 0 diff in `git status`; the ONLY uncommitted change for the entire D035 window is the disclosed manifest-writer addition to `n29_d035_safe01_fixed_corpus_train.py` (Part 3) - no model/architecture file touched |
+| 8 | duplicate minibatch/metric accumulation | `completed_epoch_losses` is appended exactly once per epoch boundary (`losses.append(...)` then `epoch_losses=[]` reset) BEFORE the epoch-boundary checkpoint save; every resume loaded this list as-is with no re-append - final list has exactly 5 entries (`[0.914, 0.509, 0.533, 0.511, 0.396]`), matching 5 epochs, not 6+ |
+| 9 | loss discontinuity at resume boundaries | epoch=2/next_i=650 boundary and epoch=4/next_i=200/250/500 boundaries all show ordinary-range losses immediately after resume (no anomalous spike distinguishable from ordinary per-example variance already documented elsewhere in this trial, e.g. D019) |
+| 10 | final checkpoint integrity | `epoch=5, next_i=0` - a clean, fully-completed final state, matches the durable manifest's own last entry exactly (sha256 `528ca8c2...`) |
+| 11 | regression checks | N23/N09/N24B outputs (D038/D039's fixes) are UNRELATED to and unaffected by this training run - confirmed no file overlap |
+| 12 | comparison against pre-fix SAFE-01 | see Part 2 |
+| 13 | `/tmp` loss inventory | ONLY transient log files (`n29_d035_train*.log`, `n29_safe01_eval*.log`) were lost across the 5 interruptions - ZERO scientific artifacts lived exclusively in `/tmp`; every checkpoint, manifest, and final result JSON lives on the Windows-backed `/mnt/c` mount and survived every event |
+| 14 | durable checkpoint reconstruction | confirmed: `epoch=5`/`next_i=0`/`optimizer_state` were reloaded PURELY from `checkpoint.pt` on the final successful resume - no log file or external state was needed to reconstruct training continuity |
+| 15 | relaunched evaluation identity | the SAFE-01 regression-check eval (`n29_safe01_eval.py`) was relaunched 3 times (events 1, 3-inclusive via the shared retry pattern, and a final serial rerun after killing a CPU-starved concurrent copy) - each relaunch is the IDENTICAL script/config/checkpoint/dataset; the FINAL successful run's Stage 1 numbers exactly reproduce D033-B's own already-recorded values (below), confirming identity was preserved across every relaunch |
+
+**Audit verdict: PASS on all 15 points.**
+
+### Part 2 — Scientific result: ΔFAR and the Stage1/Stage2 causal-chain trace
+
+**Important correction to the originally-planned comparison baseline:**
+D028's ORIGINAL SAFE-01 numbers (validation FAR=0.649, test FAR=0.689)
+were computed on the PRE-D031b corpus. Re-evaluating that SAME frozen,
+never-retrained SAFE-01 checkpoint against the CURRENT (post-D031b-fix)
+corpus - the only fair, current baseline for isolating D035's
+retraining effect - gives **validation FAR=0.658, test FAR=0.761**
+(the labels changed for the ~10 affected examples, not the model).
+This number is NOT new: it is byte-identical to D033-B's own
+already-recorded raw-argmax baseline, confirming "evaluation
+regression PASS" (the additive Stage 2 confusion-matrix change
+introduced zero change to any existing Stage 1 computation).
+
+**Stage 1 (SAFE_TO_ACCEPT vs NOT_SAFE_TO_ACCEPT) result:**
+```
+                  original SAFE-01 (re-eval'd on current corpus)   D035 (SAFE-01-FIXED-CORPUS)
+validation FAR         0.6579  (TP=13,FP=4,TN=219,FN=25)            0.5526  (TP=17,FP=17,TN=206,FN=21)   Delta=-0.105 (IMPROVED)
+test FAR                0.7609  (TP=11,FP=12,TN=230,FN=35)           0.8043  (TP=9,FP=1,TN=241,FN=37)     Delta=+0.043 (WORSENED)
+validation NOT_ACCEPT_recall  0.3421 -> 0.4474   Delta=+0.105
+test NOT_ACCEPT_recall        0.2391 -> 0.1957   Delta=-0.043
+validation ACCEPT_precision   0.8975 -> 0.9075   Delta=+0.010
+test ACCEPT_precision         0.8679 -> 0.8669   Delta=-0.001
+validation balanced_accuracy  0.6621 -> 0.6856   Delta=+0.024
+test balanced_accuracy        0.5948 -> 0.5958   Delta=+0.001
+Coverage (n_evaluated)        261/261 (val), 288/288 (test) - Delta=0 BOTH (identical held-out example sets; the corpus fix only changed TRAIN composition, not which validation/test examples exist)
+```
+**Validation improves meaningfully (10.5pp FAR reduction); test
+WORSENS (4.3pp FAR increase) - an INCONSISTENT direction across
+splits**, driven by a small absolute number of individual examples
+flipping (validation: 4 examples moved FN->TP; test: 2 examples moved
+TP->FN), fully consistent with the tiny minority-class counts
+(`NOT_SAFE` n=38 validation, n=46 test) already flagged throughout
+this trial (D029/D030/D033-B) as a source of high percentage-point
+volatility from small absolute changes.
+
+**Stage 2 (CORRECT vs OPEN) result - a DIFFERENT, more consistent
+pattern than Stage 1:**
+```
+                                original SAFE-01              D035
+validation stage2_accuracy      0.8684 -> 0.8158   Delta=-0.053 (WORSENED)
+test stage2_accuracy            0.9348 -> 0.8696   Delta=-0.065 (WORSENED)
+validation OPEN recall (confusion) 0/4=0%  -> 2/4=50%   IMPROVED, same direction both splits
+test OPEN recall (confusion)       0/2=0%  -> 1/2=50%   IMPROVED, same direction both splits
+validation CORRECT recall          33/34=97.1% -> 29/34=85.3%  WORSENED
+test CORRECT recall                43/44=97.7% -> 39/44=88.6%  WORSENED
+```
+**Aggregate Stage 2 accuracy WORSENED on BOTH splits (a consistent
+direction, unlike Stage 1's split-inconsistent FAR), but the
+underlying confusion matrix shows a real, CROSS-SPLIT-CONSISTENT
+qualitative shift: OPEN recall improved from 0% to 50% on both
+validation and test, at the cost of more CORRECT examples being
+misclassified as OPEN.** Given the tiny OPEN counts (4 and 2 true
+cases per split), "50%" means exactly 2 and 1 additional correct OPEN
+catches respectively - a real, disclosed, directionally-consistent
+signal, but far too small in absolute count to support a general claim.
+
+**Causal-chain trace (the reason this experiment was designed,
+per the Master Instruction's Section 9-10 framing):** the D031b corpus
+correction's measurable propagated effect is NOT concentrated in Stage
+1 (which shows a small, split-INCONSISTENT FAR change) but shows a
+more consistent, if still tiny-sample, signature in Stage 2 (OPEN
+recall doubling on both splits, aggregate substage accuracy dropping
+on both splits because CORRECT is the majority class). This is
+plausible given D031b's actual mechanism: removing 10 previously-
+mislabeled figurative-constant train examples changed the exact mix of
+Class A negatives available to Stage 2's CORRECT/OPEN distinction
+(D031b's own entry disclosed `WRONG_SOURCE`/`OPERAND_REVERSAL`
+negative counts also shrank, 434->422, as a side effect) - a concrete,
+traceable path from the upstream parser fix to a downstream Stage 2
+behavior change, even though the aggregate metric moved in the
+"worse" direction.
+
+**Δmargin_separation: NOT YET MEASURED.** A D029-style risk-coverage
+sweep on D035's checkpoint was not run this pass (would require
+building a parallel `n29_d035_risk_coverage.py`) - disclosed honestly
+as a gap, not fabricated or silently skipped. Recorded as a candidate
+follow-up if D035 is promoted further.
+
+### Part 3 — Infrastructure hardening disclosed (does not touch model/data/seed/loss computation)
+
+1. **Durable progress manifest** added to
+   `n29_d035_safe01_fixed_corpus_train.py` mid-run (after interruption
+   2): writes `epoch`/`next_i`/`checkpoint_sha256`/`train_script_sha256`/
+   `timestamp_utc` to `12_checkpoints/n29_d035_safe01_fixed_corpus/
+   progress_manifest.json` (on the Windows-backed `/mnt/c` mount,
+   survives a WSL VM restart unlike `/tmp`) at every checkpoint save.
+   Verified working across interruptions 3 and 4. Does not alter
+   `training_step`, the optimizer, the seed, or example ordering in any
+   way - purely additive instrumentation.
+2. **Additive Stage 2 confusion-matrix tracking** added to
+   `n29_safe01_eval.py`'s `evaluate_safety()` (a NEW `stage2_confusion`
+   dict field) - verified to introduce ZERO change to any pre-existing
+   returned field (Stage 1 confusion/FAR/recall/precision/balanced_accuracy
+   and Stage 2 aggregate accuracy are all unchanged from before this
+   edit, confirmed via the regression-check rerun matching D033-B's
+   historical numbers exactly).
+3. Both hardenings are disclosed per Section 39's "correctness
+   overrides performance" principle - neither was needed to produce a
+   favorable result, both simply make future audits and causal-chain
+   analysis more precise.
+
+### Part 4 — Classification and decision
+
+**Pattern: B (audit PASS + negligible/mixed delta).** Per the
+pre-registered interpretation rule (D035's own launch entry, Section
+10 of the Master Instruction): **"semantic correctness was improved,
+while the measured predictive effect of the 3.3% corpus correction was
+small within this scope."** D031b's fix **remains KEPT as semantic-
+correctness/infrastructure hardening** (a real, previously-
+undiscovered upstream bug, fixed and regression-verified independently
+of this retrain's outcome - D031b's own justification never depended
+on this experiment). This retrain does **NOT** establish "upstream
+semantic-extraction quality materially affected downstream safety
+learning" as a general claim - the Stage 1 effect is small and
+direction-inconsistent across splits; the Stage 2 effect, while
+cross-split-consistent in direction, rests on 2-4 example counts per
+split, far too few to generalize.
+
+**Recorded `CLM-N29-D042-001`** (CONDITIONAL/SUPPORTED-SMALL-EFFECT) in
+`EVIDENCE_REGISTRY.jsonl`. Updated `H-N29-12`-adjacent reasoning: this
+is now the SECOND experiment (after D033-B) to show that Stage 2
+(CORRECT/OPEN) is more sensitive to upstream corpus composition changes
+than Stage 1 (SAFE/NOT_SAFE) is - a pattern worth tracking, not yet a
+supported general claim (n too small both times).
+
+**What was deliberately NOT done:** did not regenerate N26/N28's
+corpus to fold in D038/D039's fixes as part of this entry - that
+remains a SEPARATE, future, similarly-isolated experiment, per the
+same causal-isolation discipline D035 itself was built to demonstrate.
+
+---
