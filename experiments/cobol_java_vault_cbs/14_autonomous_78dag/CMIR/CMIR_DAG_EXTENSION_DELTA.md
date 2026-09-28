@@ -45,16 +45,23 @@ though `perform_para` can already reference one by name)
 | `redefines` suffix on `var_decl` | append `("REDEFINES" NAME)?` | N09: 3 real REDEFINES fields (N16: classified AMBIGUOUS - aliasing semantics deferred, but the DECLARATION itself must still be representable so N20 does not have to silently drop the field). |
 | `and_cond` / `or_cond` / `not_cond` | `"AND_COND" cond cond`, `"OR_COND" cond cond`, `"NOT_COND" cond` (recursive - `cond` becomes `condop operand operand \| "TRUE_88" NAME \| "NOT_88" NAME \| and_cond \| or_cond \| not_cond`) | N22 (found here, not N19): v0.1's `cond` grammar has no compound-condition support at all (only a single relop-pair or an 88-level test). Real IF conditions use `AND`/`OR` ~29+ times by a rough count (verified via grep before deciding this was needed, not assumed); one case is parenthesized (`IF (A OR B)`), none found with 3+ chained operators - simple binary recursion is sufficient, not full precedence-climbing. |
 | `perform_until` | `"PERFORM_UNTIL" cond stmt* "END_PERFORM"` | N23 (found here, not N19): v0.1 only has `perform_times`/`perform_varying`, no standalone while-loop form; 2 real occurrences use bare `PERFORM UNTIL <cond>` with no `VARYING` clause at all (`DATEUTIL.cob`, `EODPROC0.cob`). |
+| `file_open_stmt` | `"FILE_OPEN" ("INPUT"\|"OUTPUT"\|"I-O"\|"EXTEND") NAME` | D038/IQ-001 incremental closure (found via Track D feasibility analysis, not blindly implementing the full file-IO model first): 18 real `OPEN` statements, all in `FILEIO0.cob`, exhaustively grep-verified single-mode/single-file, no `WITH`/`LOCK`/`REWIND`/inline `FILE STATUS` clause - a bounded, low-risk subset of the general COBOL `OPEN` grammar (which also permits multiple files per mode and multiple mode-clauses chained in one statement, neither observed in this corpus). |
+| `file_close_stmt` | `"FILE_CLOSE" NAME` | D038/IQ-001, same scope discipline as `file_open_stmt`: 12 real `CLOSE` statements, all single-file, no `WITH LOCK`/`WITH NO REWIND` clause. |
 
 ## What is deferred via the EXISTING `open_node` escape hatch (no grammar change)
 
-- File I/O statement semantics (`OPEN`/`READ`/`WRITE`/`CLOSE`/`START`/
+- File I/O RECORD-level statement semantics (`READ`/`WRITE`/`START`/
   `DELETE`/`REWRITE` as COBOL statements - not to be confused with
   CMIR's own unrelated `open_node ::= "OPEN" NAME` marker, which reuses
-  the keyword coincidentally). N16 classified all 6 FILE_DEPENDENCY
-  facts UNSUPPORTED for exactly this reason. Represented for now as
-  `OPEN "FILE_IO_NOT_MODELED"` wherever one of these statements would
-  otherwise need a CMIR node - explicit, never silently dropped.
+  the keyword coincidentally). N16 classified all 6
+  FILE_DEPENDENCY facts UNSUPPORTED for exactly this reason; `OPEN`/
+  `CLOSE` themselves were moved OUT of this deferred set by D038 (see
+  `file_open_stmt`/`file_close_stmt` above) since their semantics are a
+  pure state transition with no record buffer/key/FILE STATUS/INVALID
+  KEY involved - genuinely simpler than the remaining 5 verbs.
+  Represented for now as `OPEN "FILE_IO_NOT_MODELED"` wherever one of
+  these REMAINING 5 statements would otherwise need a CMIR node -
+  explicit, never silently dropped.
 - REDEFINES storage-aliasing *semantics* (the declaration is now
   representable per above, but no mapper reasons about what writing
   through the alias does to the base field yet) - `OPEN

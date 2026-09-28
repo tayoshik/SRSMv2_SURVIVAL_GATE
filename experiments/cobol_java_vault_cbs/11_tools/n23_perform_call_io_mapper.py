@@ -31,6 +31,7 @@ FACT_GRAPH = Path("/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java
 OUT = FACT_GRAPH / "N23_perform_call_io_mapping.json"
 
 FILE_IO_VERBS = {"OPEN", "READ", "WRITE", "CLOSE", "START", "DELETE", "REWRITE"}
+OPEN_MODES = {"INPUT", "OUTPUT", "I-O", "EXTEND"}
 
 
 def scan_paragraph(tokens, var_names, array_names, const88_names):
@@ -42,7 +43,39 @@ def scan_paragraph(tokens, var_names, array_names, const88_names):
             ts.next()
             continue
         w = tok[1].upper()
-        if w in FILE_IO_VERBS:
+        if w == "OPEN":
+            # D038/IQ-001 incremental closure: only the verified-bounded
+            # single-mode/single-file shape is handled; anything else
+            # (multi-file, chained modes, WITH clauses - none observed in
+            # this corpus, but not assumed absent elsewhere) safely falls
+            # back to the existing FILE_IO_NOT_MODELED marker rather than
+            # risking a silently-wrong parse.
+            start_i = ts.i
+            ts.next()
+            try:
+                mode_tok = ts.next()
+                mode = mode_tok[1].upper() if mode_tok[0] == "WORD" else None
+                if mode not in OPEN_MODES:
+                    raise CMIRExtractError(f"unsupported OPEN mode token {mode_tok!r}")
+                name_tok = ts.next()
+                if name_tok[0] != "WORD":
+                    raise CMIRExtractError(f"unsupported OPEN file-name token {name_tok!r}")
+                results.append({"cmir_node": "file_open_stmt", "mode": mode, "file": name_tok[1]})
+            except CMIRExtractError as e:
+                results.append({"cmir_node": "OPEN", "reason_code": "FILE_IO_NOT_MODELED", "verb": "OPEN", "detail": str(e)})
+                ts.i = start_i + 1
+        elif w == "CLOSE":
+            start_i = ts.i
+            ts.next()
+            try:
+                name_tok = ts.next()
+                if name_tok[0] != "WORD":
+                    raise CMIRExtractError(f"unsupported CLOSE file-name token {name_tok!r}")
+                results.append({"cmir_node": "file_close_stmt", "file": name_tok[1]})
+            except CMIRExtractError as e:
+                results.append({"cmir_node": "OPEN", "reason_code": "FILE_IO_NOT_MODELED", "verb": "CLOSE", "detail": str(e)})
+                ts.i = start_i + 1
+        elif w in FILE_IO_VERBS:
             ts.next()
             results.append({"cmir_node": "OPEN", "reason_code": "FILE_IO_NOT_MODELED", "verb": w})
         elif w == "PERFORM":
@@ -94,7 +127,8 @@ def main():
     call_program_count = len(n15["call_parameter_bindings"])
 
     all_results = []
-    counts = {"perform_times": 0, "perform_varying": 0, "perform_until": 0, "OPEN": 0}
+    counts = {"perform_times": 0, "perform_varying": 0, "perform_until": 0,
+              "file_open_stmt": 0, "file_close_stmt": 0, "OPEN": 0}
     open_reasons = {}
     for prog_name, prog in programs_by_name.items():
         text = (BASE / "src" / prog_name).read_text(encoding="utf-8", errors="replace")

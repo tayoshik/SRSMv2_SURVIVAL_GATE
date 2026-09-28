@@ -2184,3 +2184,73 @@ but deliberately NOT implemented yet, to avoid the causal-isolation
 violation above.
 
 ---
+
+## D039 — 2026-09-28 — IQ-001 incrementally closed for OPEN/CLOSE (30/64 FILE_IO_NOT_MODELED cases): implemented the genuinely-simpler state-transition subset first, per Section 18's explicit instruction not to implement the larger item wholesale
+
+**Context:** continuing Track D, examined IQ-001's real 64
+`FILE_IO_NOT_MODELED` cases (all in `FILEIO0.cob`) by
+`construct_family`: `OPEN`=18, `CLOSE`=12, `READ`=12, `WRITE`=6,
+`START`=6, `REWRITE`=5, `DELETE`=5. `OPEN`+`CLOSE` alone (30/64=46.9%)
+have a genuinely simpler semantics than the other five verbs: a pure
+file-handle state transition (available/unavailable + access mode),
+with no record buffer, no key-based access, no `FILE STATUS`/`INVALID
+KEY` branching - none of which the CMIR grammar or N23 could represent
+at all before this fix, but none of which OPEN/CLOSE actually needs.
+Verified via exhaustive grep across all 30 real occurrences: every one
+is a plain `OPEN {INPUT|OUTPUT|I-O|EXTEND} <single-file-name>` or
+`CLOSE <single-file-name>` - zero multi-file statements, zero `WITH
+LOCK`/`WITH NO REWIND` clauses, zero inline `FILE STATUS` clauses.
+
+**Action taken:** added `file_open_stmt`/`file_close_stmt` productions
+to the CMIR delta (`cmir_dag_extension_grammar.json`/
+`CMIR_DAG_EXTENSION_DELTA.md`), explicitly scoped to the verified
+single-mode/single-file shape (not the fully general COBOL `OPEN`
+grammar, which also allows multiple files per mode-clause and multiple
+chained mode-clauses - neither observed in this corpus, not assumed
+absent elsewhere). Extended `n23_perform_call_io_mapper.py` with real
+parsing for `OPEN`/`CLOSE` that falls back safely to the existing
+`OPEN "FILE_IO_NOT_MODELED"` marker (never a silently-wrong parse) if
+the statement doesn't match the verified shape - `READ`/`WRITE`/
+`START`/`REWRITE`/`DELETE` remain deliberately deferred, still needing
+the full record-buffer/`FILE STATUS`/`INVALID KEY` semantic model
+IQ-001 originally scoped.
+
+**Result:** `file_open_stmt`=18, `file_close_stmt`=12 - exactly
+matching the pre-fix ledger counts, **zero fallback cases** among
+OPEN/CLOSE (confirms the exhaustive-grep scoping was accurate, not
+optimistic). N23's `deterministic_mapping_rate` improved 0.6923 ->
+0.8365. No regression in any other N23 construct
+(`perform_times`/`perform_varying`/`perform_until`/reused
+`perform_para`/`call_program` counts all unchanged: 1/5/2/122/14).
+
+**Under-Specification Ledger updated per Section 19 (never silently
+delete an OPEN case):** the 30 corresponding `EX-*` entries
+transitioned `OPEN -> CLOSED_BY_DETERMINISTIC_SEMANTICS` with
+`closure_provenance` recording the fix and regression check (not
+deleted). Combined with D038's 2 closures, the ledger now shows 32/94
+total real under-specification cases closed by deterministic work this
+cycle (34% of the original 94, all via genuine semantic-coverage
+fixes, zero via relabeling or threshold changes).
+
+**`IMPROVEMENT_QUEUE.jsonl`'s IQ-001 updated:** status ->
+`PARTIALLY_CLOSED`, `source_ids`/`proposed_fix`/`expected_metric_effect`/
+`regression_risk` all revised to reflect the real remaining scope (34
+cases: READ/WRITE/START/REWRITE/DELETE, still HIGH complexity) versus
+what's now closed.
+
+**What was deliberately NOT done (Section 23/39 causal-isolation
+discipline, same as D038):** did NOT regenerate N26/N28's corpus yet.
+D035 (SAFE-01-FIXED-CORPUS) remains mid-training, isolating D031b's
+effect alone; D038 and D039's combined corpus effect (2+30=32 fewer
+Class-B OPEN examples, once N26 is rebuilt) will be measured as its
+own separate, clearly-labeled experiment after D035 completes.
+
+**Decision: KEEP** (Section 39 - a verified, regression-checked
+semantic-coverage improvement, zero cost, exactly the incremental-
+closure outcome Section 18 asked to evaluate before choosing between
+IQ-001/IQ-002). Per Section 51's self-review: this was the higher-
+information-gain choice this cycle (30 cases closed at LOW risk, vs
+IQ-002's remaining 12-case fix which is real but not yet implemented) -
+consistent with "do not blindly implement the larger item first."
+
+---
