@@ -4641,3 +4641,69 @@ semantically), or (b) return attention to the parallel, never-blocked
 Deterministic/Compiler/Audit tracks.
 
 ---
+
+## D067 — 2026-09-30 — Pre-DOE-3R admission-gate audit: N28_render_summary.json's stale 2716-vs-2688 total_rendered diff is a Category A stale derived artifact, NOT an unexplained corpus mutation - closed, next DOE unblocked
+
+Per the user's own explicit instruction to close this diff as an
+admission gate before any DOE-3R (Residual SRSM Architecture Value)
+preregistration, audited the exact cause of
+`FACT_GRAPH/N28_render_summary.json` showing `total_rendered: 2716`
+at HEAD while the working tree (and, it turns out, the already-
+committed corpus data itself) showed 2688.
+
+**Root cause, traced deterministically, not guessed:**
+
+1. Read `n28_render_corpus_inputs.py`'s `main()` directly: it writes
+   exactly one N28 output line per N26 input line, unconditionally,
+   with zero filtering/dropping logic (`n_rendered` increments once
+   per loop iteration over every line of `N26_teacher_corpus.jsonl`).
+   So `total_rendered` is definitionally `len(N26_teacher_corpus.jsonl)`
+   at render time - the N28 render step itself cannot be the source
+   of a silent drop.
+2. `git log` on `N26_teacher_corpus.jsonl` and
+   `N28_rendered_corpus.jsonl` both show the SAME transition, at the
+   SAME commit: 2716 -> 2688 lines at `4e70848` (D047) /
+   `c8f8609` (D048/D049) - i.e. this count change is not new; it has
+   been sitting correctly committed in git history since D047, two
+   weeks of trial-time ago. D047's own commit message already
+   explicitly discloses the mechanism: the N26 rebuild folded in
+   D038/D039's now-materializing deterministic closures (OPEN/CLOSE
+   file-IO, PIC V9(18) group-header fix) plus a disclosed shared-
+   sequential-RNG ripple across unrelated programs (IQ-005) - both
+   already-known, already-recorded causes for a small corpus-size
+   shift, not a new mystery.
+3. `git log` on `N28_render_summary.json` specifically shows its last
+   commit was `f961bd9` (D031) - i.e. it was simply never included in
+   the D047/D048/D049 commits that correctly updated the two data
+   files. Filesystem mtimes confirm the CURRENT (uncommitted, until
+   this entry) `N28_render_summary.json` and `N28_rendered_corpus.jsonl`
+   were both last written at the exact same timestamp
+   (2026-09-28 16:18:56, one second apart) - i.e. the correct summary
+   WAS generated in the same script run that regenerated the corpus,
+   it just never got staged into that commit. A pure bookkeeping gap
+   in an old commit, not a live/ongoing data mutation.
+4. Independently recomputed n/min/max/mean directly from the current
+   `N28_rendered_corpus.jsonl` (not trusting the summary file's own
+   numbers): n=2688, min=235, max=6658, mean=2218.0509672619046 -
+   exact match to the (uncommitted) working-tree summary, confirming
+   it is accurate, not merely self-consistent-but-wrong.
+
+**Classification (per the pre-registered A/B/C taxonomy):** Category
+A - stale derived artifact. The regeneration already happened (at
+D047/D048/D049); only the report file lagged. Not Category B
+(no NEW filtering decision was made) and not Category C (no
+unexplained semantic/data mutation - the cause was fully disclosed
+in D047's own commit message at the time).
+
+**Action:** committed the corrected `N28_render_summary.json` as its
+own change (not bundled with D065/D066's DOE-2 commit, since it
+predates and is unrelated to that work), with a commit message
+recording this provenance chain so the gap does not need
+re-investigating in the future.
+
+**Decision:** admission gate CLEARED. DOE-3R (Residual SRSM
+Architecture Value) preregistration may proceed per the user's own
+Step 1 (freeze canonical dataset + hashes) / Step 2 (DOE-3R
+preregistration) sequencing.
+
+---
