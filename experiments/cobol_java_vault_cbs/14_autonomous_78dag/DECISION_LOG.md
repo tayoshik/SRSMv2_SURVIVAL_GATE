@@ -5207,4 +5207,50 @@ example) does NOT require trained champions and can be built in
 parallel while DOE-3R's training completes - recorded as the next
 concrete, unblocked step.
 
+**BUILT (same session, parallel to DOE-3R's still-running training):**
+`n29_doe4f_stage1_dataset.py`. Extended D043's `admit_pair()` 10-point
+gate to the two additional Hard families (`OPERAND_REVERSAL`,
+`WRONG_SOURCE`) after directly inspecting their corpus schema first
+(not assumed) - both carry `corrupted_from_example_id` plus
+family-specific `candidate_*` fields matching the existing two
+families' pattern, so the same general admission logic applies with a
+family-specific single-mutation check for each. Result: **95/95 Hard-
+family candidate pairs admitted, 0 rejected** (25 WRONG_CONDITION, 8
+SAME_PARENT_WRONG_TARGET, 31 OPERAND_REVERSAL, 31 WRONG_SOURCE).
+
+**Coverage disclosure (Section 7's NOT_APPLICABLE discipline applied
+honestly, not smoothed over):** a first attempt using the full filler
+paragraph (~460 chars, a real paragraph from an unrelated program,
+`ACCTMGMT.cob`) for both Factor D (Interference) and Factor E (Length)
+found only 3/94 pairs retained all 8 C x D x E cells within
+MAX_LEN=1500 - LONG+INTERFERENCE combined added ~920 chars on top of
+already-substantial base renderings. Reduced the filler to a fixed
+150-char prefix of the same real paragraph (still real COBOL text,
+never synthetic/fabricated, just capped in size - comparable in scale
+to Factor C's existing 30-char filler convention). Final coverage:
+**24/94 pairs (26%) have all 8 cells applicable** (8 WRONG_CONDITION,
+7 OPERAND_REVERSAL, 5 SAME_PARENT_WRONG_TARGET, 4 WRONG_SOURCE -
+reasonable spread across all 4 Hard families, not concentrated in
+one), **44/94 (47%) have at least 1 applicable cell**. Per-cell
+applicability ranges from 44/94 (NEAR/CLEAN/SHORT, closest to the
+existing baseline rendering) down to 24/94 (FAR/INTERFERENCE/LONG, the
+most extreme combined condition) - the ceiling is set primarily by how
+many admitted pairs' BASE rendering already approaches MAX_LEN (this
+tiny corpus already had a wide length range, min=235/max=6658 per
+D067's audit), not primarily by the DOE-4F factors' own overhead.
+NOT_APPLICABLE cells are recorded in the dataset with an explicit
+`applicable: false` + `reason` field, never dropped silently.
+
+Wrote `DOE_DOM22_FACTORIAL/00_PREREG/DOE4F_stage1_admitted_pairs.json`
+(admission audit trail) and `01_DATASET/DOE4F_stage1_dataset.jsonl`
+(752 records = 94 pairs x 8 scenario cells, both applicable and
+not-applicable, with full provenance).
+
+**Status of Stage-1 dataset specifically:** COMPLETE, ready for
+evaluation once DOE-3R's frozen S*/T* champions are available. The
+24-pair full-factorial subset is the primary analysis population;
+the wider 44-pair partial-coverage subset supports cell-specific
+(non-fully-crossed) secondary analysis, per Section 26's discipline of
+disclosing which population each statistic is drawn from.
+
 ---

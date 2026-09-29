@@ -1,0 +1,1816 @@
+{
+  "admitted_pairs": [
+    {
+      "positive_id": "EX-000398",
+      "negative_id": "EX-002265",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000262",
+      "negative_id": "EX-002266",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000182",
+      "negative_id": "EX-002267",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001552",
+      "negative_id": "EX-002268",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000769",
+      "negative_id": "EX-002269",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001213",
+      "negative_id": "EX-002270",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000678",
+      "negative_id": "EX-002271",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000238",
+      "negative_id": "EX-002272",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000522",
+      "negative_id": "EX-002273",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000976",
+      "negative_id": "EX-002274",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001183",
+      "negative_id": "EX-002275",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000832",
+      "negative_id": "EX-002276",
+      "family": "OPERAND_REVERSAL",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000762",
+      "negative_id": "EX-002277",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000550",
+      "negative_id": "EX-002278",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001011",
+      "negative_id": "EX-002279",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000297",
+      "negative_id": "EX-002280",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000895",
+      "negative_id": "EX-002281",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001416",
+      "negative_id": "EX-002282",
+      "family": "OPERAND_REVERSAL",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000725",
+      "negative_id": "EX-002283",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001535",
+      "negative_id": "EX-002284",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001625",
+      "negative_id": "EX-002285",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001068",
+      "negative_id": "EX-002286",
+      "family": "OPERAND_REVERSAL",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000658",
+      "negative_id": "EX-002287",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000690",
+      "negative_id": "EX-002288",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000545",
+      "negative_id": "EX-002289",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001265",
+      "negative_id": "EX-002290",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000910",
+      "negative_id": "EX-002291",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000924",
+      "negative_id": "EX-002292",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000840",
+      "negative_id": "EX-002293",
+      "family": "OPERAND_REVERSAL",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000810",
+      "negative_id": "EX-002294",
+      "family": "OPERAND_REVERSAL",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000918",
+      "negative_id": "EX-002295",
+      "family": "OPERAND_REVERSAL",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000483",
+      "negative_id": "EX-002323",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000461",
+      "negative_id": "EX-002340",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001163",
+      "negative_id": "EX-002376",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000506",
+      "negative_id": "EX-002379",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001018",
+      "negative_id": "EX-002380",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000910",
+      "negative_id": "EX-002439",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000867",
+      "negative_id": "EX-002446",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000917",
+      "negative_id": "EX-002452",
+      "family": "SAME_PARENT_WRONG_TARGET",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000868",
+      "negative_id": "EX-002470",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001501",
+      "negative_id": "EX-002471",
+      "family": "WRONG_SOURCE",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001070",
+      "negative_id": "EX-002472",
+      "family": "WRONG_SOURCE",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001494",
+      "negative_id": "EX-002473",
+      "family": "WRONG_SOURCE",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000916",
+      "negative_id": "EX-002474",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000741",
+      "negative_id": "EX-002475",
+      "family": "WRONG_SOURCE",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000865",
+      "negative_id": "EX-002476",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000522",
+      "negative_id": "EX-002477",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001238",
+      "negative_id": "EX-002478",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001630",
+      "negative_id": "EX-002479",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001312",
+      "negative_id": "EX-002480",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001072",
+      "negative_id": "EX-002481",
+      "family": "WRONG_SOURCE",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001535",
+      "negative_id": "EX-002482",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000645",
+      "negative_id": "EX-002483",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000917",
+      "negative_id": "EX-002484",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000644",
+      "negative_id": "EX-002485",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001231",
+      "negative_id": "EX-002486",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000993",
+      "negative_id": "EX-002487",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000891",
+      "negative_id": "EX-002488",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000990",
+      "negative_id": "EX-002489",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001008",
+      "negative_id": "EX-002490",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000998",
+      "negative_id": "EX-002491",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000840",
+      "negative_id": "EX-002492",
+      "family": "WRONG_SOURCE",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000966",
+      "negative_id": "EX-002493",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001495",
+      "negative_id": "EX-002494",
+      "family": "WRONG_SOURCE",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000570",
+      "negative_id": "EX-002495",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000661",
+      "negative_id": "EX-002496",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000902",
+      "negative_id": "EX-002497",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001552",
+      "negative_id": "EX-002498",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000867",
+      "negative_id": "EX-002499",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-000856",
+      "negative_id": "EX-002500",
+      "family": "WRONG_SOURCE",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002092",
+      "negative_id": "EX-002501",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002082",
+      "negative_id": "EX-002502",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002063",
+      "negative_id": "EX-002503",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002067",
+      "negative_id": "EX-002504",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002109",
+      "negative_id": "EX-002505",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001762",
+      "negative_id": "EX-002506",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001785",
+      "negative_id": "EX-002507",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001710",
+      "negative_id": "EX-002508",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001996",
+      "negative_id": "EX-002509",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001877",
+      "negative_id": "EX-002510",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001824",
+      "negative_id": "EX-002511",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002077",
+      "negative_id": "EX-002512",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001738",
+      "negative_id": "EX-002513",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002108",
+      "negative_id": "EX-002514",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001881",
+      "negative_id": "EX-002515",
+      "family": "WRONG_CONDITION",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001714",
+      "negative_id": "EX-002516",
+      "family": "WRONG_CONDITION",
+      "split": "test",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002130",
+      "negative_id": "EX-002517",
+      "family": "WRONG_CONDITION",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001666",
+      "negative_id": "EX-002518",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002148",
+      "negative_id": "EX-002519",
+      "family": "WRONG_CONDITION",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002197",
+      "negative_id": "EX-002520",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002088",
+      "negative_id": "EX-002521",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-002124",
+      "negative_id": "EX-002522",
+      "family": "WRONG_CONDITION",
+      "split": "validation",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001706",
+      "negative_id": "EX-002523",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001735",
+      "negative_id": "EX-002524",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    },
+    {
+      "positive_id": "EX-001736",
+      "negative_id": "EX-002525",
+      "family": "WRONG_CONDITION",
+      "split": "train",
+      "checks": {
+        "1_positive_deterministically_correct": true,
+        "2_negative_deterministically_wrong": true,
+        "3_same_source_context": true,
+        "4_single_semantic_mutation": true,
+        "5_rendering_differs": true,
+        "6_no_label_inversion": true,
+        "7_same_split_no_leakage": true,
+        "8_stratified_family_tagged": true,
+        "9_not_trivial_invalid_symbol": true,
+        "10_provenance_preserved": true
+      },
+      "admitted": true
+    }
+  ],
+  "rejected": [],
+  "by_family": {
+    "OPERAND_REVERSAL": 31,
+    "SAME_PARENT_WRONG_TARGET": 8,
+    "WRONG_SOURCE": 31,
+    "WRONG_CONDITION": 25
+  }
+}
