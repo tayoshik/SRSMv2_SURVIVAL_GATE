@@ -4866,4 +4866,171 @@ concrete step: build `FixedWindowCausalAttention` (A3) and the DOE-3R
 6-cell training/eval runner, reusing n29_safe01_train.py's protocol
 unchanged except for the Factor A/B swap.
 
+**IMPLEMENTED AND LAUNCHED (same session):** `FixedWindowCausalAttention`
+built in `n29_transformer_control_attention.py`, self-tested for
+causality and exact window membership (both PASS). `SRSMBlock.forward`
+confirmed by direct code read to be fully generic over its attention
+submodule (only requires `(output, reg_stats)`, `reg_stats` never
+inspected), so the swap is a clean drop-in with zero changes to the
+unmodified backbone/heads/objective. 6-cell screening runner
+(`n29_doe3r_screening.py`) built, pre-flight smoke-tested (all 6 cells
+train without error; TRANSFORMER_CONTROL ~5x faster per step, as
+expected with no regularity/K41/Leray-Hopf overhead), and launched in
+the background (per-cell checkpoint/resume, ~6h estimated). Results
+pending - see D070+ once complete.
+
+---
+
+## D069 — 2026-09-30 — H-DOM22: pre-registered 22-test falsification program (USER-DESIGNED) for the post-DOE-3R "Transformer dominates SRSM everywhere" null hypothesis
+
+Following D066's Pattern B result and the reframed optimistic scenario
+(renewal-routing abandoned in favor of "residual SRSM as hard-residual
+specialist / cross-layer consistency engine within the 22-layer
+source-centered graph"), the user specified a deliberately
+SRSM-unfavorable null hypothesis and a pre-registered 22-test battery
+designed to find a counterexample to it, rather than to confirm SRSM.
+
+**H-DOM22 (the null to be falsified):** a fairly-tuned Transformer
+control is at or above SRSM on every one of 22 pre-registered
+evaluation axes, and no axis exists on which SRSM is materially
+better. Falsifying H-DOM22 requires only ONE reproducible,
+multiplicity-corrected, multi-seed-confirmed SRSM counterexample among
+the 22 - it does NOT require SRSM to win generally. Conversely, if
+H-DOM22 survives all 22 tests, that is strong (though not universal)
+evidence for de-prioritizing SRSM's learned path for this task.
+
+**Fairness protocol (Stage A-D), directly continuous with D068/DOE-3R:**
+```
+Stage A: equal tuning budget per architecture
+Stage B: champion selection using validation only
+Stage C: freeze both champions (S* = SRSM champion, T* = Transformer champion)
+Stage D: run the untouched 22-test suite once, no further tuning
+```
+Critically, DOE-3R's already-running 6-cell screening (D068, launched
+this session) directly instantiates Stage A/B for this program:
+SRSM_FIXED_SOFTMAX/SRSM_FIXED_SOFTMAXFREE vs TRANSFORMER_CONTROL IS
+the "renewal fixed/neutralized as primary, not re-tuned" comparison
+the user specifies here - no separate champion-selection run is
+needed. Once DOE-3R's screening completes, its winning SRSM arm and
+its TRANSFORMER_CONTROL arm become S*/T* for H-DOM22 directly.
+
+**Sign convention:** every test's SRSM-advantage direction is
+unified as `Delta_j = Metric_SRSM - Metric_Transformer` (higher-is-
+better metrics) or `Delta_j = Metric_Transformer - Metric_SRSM`
+(lower-is-better metrics, e.g. FAR/latency/memory), so `Delta_j > 0`
+always means SRSM advantage regardless of the underlying metric's own
+directionality.
+
+**Practical-significance margin + multiplicity control:** a raw
+`Delta_j > 0` is NOT sufficient to count as a counterexample. Each
+test has a pre-declared minimum meaningful margin `delta_j > 0`;
+counterexample requires `lower_confidence_bound(Delta_j) > delta_j`
+AFTER Holm correction across all 22 tests (or a paired-bootstrap
+simultaneous confidence interval across all 22), per Section 26's
+statistical discipline extended to the specific problem of testing 22
+hypotheses at once without inflating the false-positive rate.
+
+**The 22 tests, grouped:**
+```
+Group A - Operational Safety (T01-T04): FAR at matched coverage,
+  SafeCoverage at matched FAR, critical false accepts, NOT_ACCEPT
+  recall at matched ACCEPT precision. Highest-priority group.
+
+Group B - Hard Semantic Residuals (T05-T10): WRONG_CONDITION,
+  SAME_PARENT_WRONG_TARGET, WRONG_SOURCE, OPERAND_REVERSAL,
+  WRONG_CONTROL_TARGET, WRONG_OPCODE (length-matched, confound-free
+  per D055/D056's correction) pair-ranking (P(Delta_S>0)-style).
+  Directly executable against the EXISTING D043-style admitted pair
+  corpus and the current frozen N26/N28 dataset - no new benchmark
+  needed.
+
+Group C - Generalization/Robustness (T11-T16): program-disjoint
+  generalization, semantic-family holdout, position-relocation
+  robustness (reuses D052-D061's controlled-perturbation methodology,
+  NOT a renewal re-test - a representation-robustness comparison
+  instead), long-context robustness, irrelevant-context-injection
+  robustness, validation-to-test calibration transfer. Also directly
+  executable against existing infrastructure.
+
+Group D - Global/Graph Semantic Tests (T17-T20): cross-file
+  dependency inconsistency detection, cross-layer semantic
+  contradiction detection (e.g. L05 Business Rule vs L13 Source),
+  missing-relation candidate ranking (MRR/Hits@k over a masked-edge
+  Source-Anchor Graph), legacy-to-modern migration-divergence
+  detection. THESE ARE THE TESTS THAT DIRECTLY PROBE THE REFRAMED
+  OPTIMISTIC SCENARIO (D066's closing analysis) rather than the
+  already-closed flat-sequence renewal-routing question - the user
+  explicitly flags T17-T20 as the most interesting/informative tests
+  post-D066.
+
+Group E - Engineering Cost (T21-T22): inference latency (p50/p95/p99),
+  peak memory. Directly executable, cheap, and should be audited for
+  the same kind of confound D055/D056 found in the FFT tail-energy
+  computation before being trusted.
+```
+
+**Honest gap disclosed up front (per Section 43's no-pseudo-
+generalization / Never silently omit discipline):** Groups A-C and E
+(T01-T16, T21-T22) are executable against infrastructure that already
+exists in this trial today. Group D (T17-T20) is NOT - it requires an
+actual populated cross-artifact/cross-layer graph benchmark with
+verified (not merely schematic) ground-truth contradictions, missing
+edges, and migration divergences. The 22-layer IR model
+(`CLM-IR22-001` through `006`) currently exists only as a reference
+taxonomy plus the CMIR family - no populated Business-Rule-to-Source,
+Design-to-Source, or Legacy-to-Modern-graph benchmark with verified
+defects has been built in this trial yet. T17-T20 therefore require a
+dedicated benchmark-construction sub-task before they are runnable at
+all; they are recorded here as pre-registered test DESIGNS, not as
+work ready to execute this week.
+
+**Counterexample strength hierarchy (as specified):** Level 1
+(engineering: T21-T22) < Level 2 (robustness: T11-T16) < Level 3
+(semantic: T05-T10, T17-T20) < Level 4 (operational safety: T01-T04).
+A win on T01/T02 or on T17-T20 would be far more consequential than a
+memory-only win, even though both formally falsify H-DOM22 - this
+ranking guides interpretation, not the pass/fail mechanics themselves.
+
+**Outcome classification (pre-registered):**
+```
+Case F1 - Counterexample Found: >=1 test clears its margin+multiplicity
+  bar AND replicates across seeds -> H-DOM22 FALSIFIED (SRSM has at
+  least one genuine, reproducible advantage)
+Case F2 - Transformer Dominates All 22: every test's upper confidence
+  bound sits below -delta_j -> very strong de-prioritization evidence
+Case F3 - No counterexample, but not full dominance either (e.g. most
+  tests inconclusive/tied) -> H-DOM22 survives but is NOT strongly
+  confirmed - must not be reported as equivalent to Case F2
+```
+
+**Execution plan (6 phases, as specified):** Phase 0 (admission
+gate - already CLEARED, D067) -> Phase 1 (fair champion selection -
+already IN PROGRESS via DOE-3R's running screening, D068) -> Phase 2
+(T01-T16, existing infrastructure) -> Phase 3 (T17-T20, requires new
+graph-benchmark construction - not yet started) -> Phase 4 (T21-T22)
+-> Phase 5 (Holm/simultaneous inference across all 22) -> Phase 6
+(multi-seed confirmation, ONLY for cells that cleared Phase 5's bar,
+not all 22).
+
+**Explicit pre-declared research posture, not a prediction:** per the
+user's own framing, the working assumption to try hardest to falsify
+is "Transformer dominates all 22" - this is deliberately adversarial
+to SRSM, not a forecast of the likely outcome. Given D058/D061/D064/
+D066's four consecutive negative results on the (different, now-
+closed) renewal-routing question, no directional prediction is
+recorded for H-DOM22 itself; K41, Leray-Hopf, and the Group D
+graph-level questions have never been tested in any form before, so
+this really is an open, non-foregone-conclusion program, distinct
+from the renewal-routing thread.
+
+Recorded `H-DOM22` in HYPOTHESIS_LEDGER.jsonl as ACTIVE (pre-
+registered, dependent on DOE-3R's Phase 1 champion selection
+completing first; Phase 3 additionally blocked on unbuilt graph-
+benchmark infrastructure).
+
+**Status:** pre-registered before implementation/results. T01-T16 and
+T21-T22 can begin as soon as DOE-3R's screening (D068) produces S*/T*
+champions. T17-T20 require a separate benchmark-construction effort,
+scope not yet started.
+
 ---
