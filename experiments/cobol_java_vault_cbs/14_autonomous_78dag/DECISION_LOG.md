@@ -5430,3 +5430,123 @@ champions are available. G18/G20 remain BLOCKED, unchanged from this
 entry's earlier finding.
 
 ---
+
+## D072 — 2026-09-30 — DOE-6A: Matched Graph Adaptation and Sample-Efficiency Test, pre-registered (USER-DESIGNED)
+
+Directly motivated by D071's finding that DOE-5G, as designed, only
+tests ZERO-SHOT transfer (S*/T* receive no graph-specific training at
+all). DOE-6A separates "can the architecture transfer zero-shot" from
+"can the architecture learn graph semantics efficiently when given a
+small amount of graph-specific supervision" - the second question
+survives even if DOE-5G's zero-shot result is an uninformative tie for
+both engines, per D071's own explicit caveat that a mutual-chance
+result must not be read as either architecture's finding.
+
+**H-DOM-GRAPH-ADAPT (the null):** given the SAME small graph-specific
+training budget, a Transformer control shows graph-semantic
+performance at or above SRSM at every tested budget level.
+Falsified by >=1 budget level where SRSM's effect clears its
+pre-declared margin after multiplicity correction and replication.
+
+**Factor A - Engine:** A- = T*, A+ = S* (same DOE-3R champions,
+lightly adapted rather than left fully frozen - a DIFFERENT protocol
+from DOE-4F/DOE-5G's strict no-retrain discipline, since sample-
+efficient adaptation is the entire point of this DOE).
+
+**Factor B - Graph Adaptation Budget:** B0=0 (=DOE-5G's zero-shot
+result, reused not re-run), B1=4, B2=8, B3=16 query groups - counted
+in QUERY GROUPS (one per masked true edge), not raw examples, per the
+user's explicit instruction, and additionally made PROGRAM-DISJOINT
+(not just query-group-disjoint) between the training pool and the
+held-out evaluation pool - a query group's "distractor" negatives
+still reveal the SAME program's field-name-to-domain signal as its
+positive, so leaving even one query group from a program in training
+while others from that SAME program are held out for eval would let
+a model trivially memorize that program's identity rather than learn
+transferable relation semantics. This is a stricter leakage standard
+than the user's own literal spec (which specified query-group
+disjointness only) - adopted proactively per this trial's standing
+"audit infrastructure before trusting a result" discipline, disclosed
+here rather than silently applied.
+
+**Factor C - Graph Distance** (Near/Far, same definition as D071) and
+**Factor D - Distractor Density** (Clean/Rich, same definition as
+D071) are retained as factors, exactly as specified.
+
+**Task handled as BLOCK, not factor, per the user's explicit
+instruction:** only G17/G19 exist (G18/G20 remain BLOCKED per D071) -
+two task-blocks, not a generalizable factor level.
+
+**PROGRAM-DISJOINT SPLIT (built this session, data-engineering only,
+does not require trained models):** partitioned the 18 Near/Far-
+qualifying programs (from D071's G0/G1 extraction) into a FIXED
+held-out evaluation pool and a training pool, preserving both
+Distance levels in the eval pool for a fair, budget-independent test
+set across all 4 budget levels. Selection rule: the first 3 Near and
+first 2 Far programs in alphabetical order go to eval (a simple,
+disclosed, non-cherry-picked rule, not chosen after looking at which
+split "looked best"). ACTUAL RESULT (an initial prose estimate written
+before running the script was WRONG by a wide margin - EODPROC0.cob
+alone contributes 8 query groups, not the ~3 assumed - corrected here
+rather than left standing, per Section 58):
+```
+Held-out eval pool (fixed across B0-B3): APYCALC0.cob, AUDTLOG0.cob,
+  CIFMGMT.cob (Near) + ACHRECV0.cob, EODPROC0.cob (Far) = 14 query
+  groups total - never touched during adaptation at any budget level.
+Training pool (source for B1/B2/B3, nested - B1 subset of B2 subset
+  of B3, drawn by interleaving shuffled Near/Far program order so
+  early budgets mix both distances): remaining 8 Near + 5 Far programs
+  = 27 query groups available. All three budgets (4/8/16) confirmed
+  APPLICABLE (16 <= 27) and nesting VERIFIED programmatically (each
+  smaller budget's query-group set is a strict subset of the next).
+```
+Exact program assignments and the verified B1/B2/B3 nested draw are
+recorded in `DOE_DOM22_GRAPH/03_DESIGN/DOE6A_budget_split.json` with
+full provenance (which programs, which query groups, why each was
+assigned to eval vs training).
+
+**Primary response - Sample Efficiency:** not final accuracy alone,
+but `eta = Delta_Performance / NumberOfTrainingGroups` and the full
+learning curve (MRR/Hits@1/pairwise-accuracy at b=0,4,8,16) - a
+SRSM-learns-faster-but-converges-to-the-same-ceiling result is treated
+as a genuine (if narrower) counterexample, distinct from a SRSM-wins-
+at-every-budget result, per the outcome classification below.
+
+**Outcome classification (Patterns A-D, exactly as specified):**
+```
+A - SRSM zero-shot AND adapted advantage (strongest)
+B - Zero-shot tie, SRSM rises faster with adaptation (sample-
+    efficiency-specific counterexample - a new, narrower but still
+    genuine value proposition if found)
+C - Zero-shot tie, only Transformer improves with adaptation ->
+    H-DOM-GRAPH-ADAPT strongly supported, graph optimistic scenario
+    further weakened
+D - Neither engine learns meaningfully above chance at any budget ->
+    do NOT conclude an architecture comparison; suspect serialization/
+    task-formulation/signal-availability/dataset-size instead, per the
+    user's own explicit instruction - return to interface audit, not
+    to a "Transformer wins" conclusion
+```
+
+**Standing significance of the CMIR->Java gap, reiterated:** D071's
+G20-BLOCKED finding is now understood to block not only its own
+migration-divergence test but the entire future extension of both
+DOE-5G and any analogous adaptation test on legacy-vs-modern data.
+Running the CMIR->Java pipeline (N31+, the standing, repeatedly-noted
+gap in every Master Instruction) would simultaneously (1) advance
+deterministic modernization itself, (2) unlock G20's ground truth,
+(3) enable a genuine Legacy<->Modern graph comparison, and (4) enable
+a migration-divergence-specific SRSM/Transformer test - four
+independent sources of value from one piece of work, raising its
+priority. G18 is explicitly NOT solved by this track - it requires
+business-rule/requirement/design documents this corpus has never
+contained, and per the user's own instruction is recorded as
+`OUT_OF_SCOPE_FOR_CURRENT_CORPUS` rather than chased with a
+constructed substitute.
+
+**Status:** pre-registered. The program-disjoint budget split is
+built (data-engineering, no models needed). The actual light-
+adaptation training loop and evaluation are BLOCKED on DOE-3R's
+frozen S*/T* champions, same dependency as DOE-4F/DOE-5G.
+
+---

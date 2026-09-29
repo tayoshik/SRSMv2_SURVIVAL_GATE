@@ -1,0 +1,146 @@
+{
+  "node": "DOE-6A",
+  "task": "PROGRAM_DISJOINT_BUDGET_SPLIT",
+  "seed": 20260930,
+  "eval_pool": {
+    "programs": [
+      "ACHRECV0.cob",
+      "APYCALC0.cob",
+      "AUDTLOG0.cob",
+      "CIFMGMT.cob",
+      "EODPROC0.cob"
+    ],
+    "near_programs": [
+      "APYCALC0.cob",
+      "AUDTLOG0.cob",
+      "CIFMGMT.cob"
+    ],
+    "far_programs": [
+      "ACHRECV0.cob",
+      "EODPROC0.cob"
+    ],
+    "query_groups": [
+      "ACHRECV0.cob::mask=CPYACCT",
+      "ACHRECV0.cob::mask=CPYAUDT",
+      "ACHRECV0.cob::mask=CPYOFAC",
+      "APYCALC0.cob::mask=CPYACCT",
+      "AUDTLOG0.cob::mask=CPYAUDT",
+      "CIFMGMT.cob::mask=CPYCIF",
+      "EODPROC0.cob::mask=CPYACCT",
+      "EODPROC0.cob::mask=CPYAUDT",
+      "EODPROC0.cob::mask=CPYBATCH",
+      "EODPROC0.cob::mask=CPYCONST",
+      "EODPROC0.cob::mask=CPYCTR",
+      "EODPROC0.cob::mask=CPYGL",
+      "EODPROC0.cob::mask=CPYHOLD",
+      "EODPROC0.cob::mask=CPYTXN"
+    ],
+    "n_query_groups": 14
+  },
+  "train_pool": {
+    "programs": [
+      "CTRFIL0.cob",
+      "DORMANT0.cob",
+      "EOMPROC0.cob",
+      "FILEIO0.cob",
+      "GLPOST0.cob",
+      "HOLDCALC0.cob",
+      "INTCALC0.cob",
+      "LOANPMT0.cob",
+      "ODMGMT0.cob",
+      "OFACCHK0.cob",
+      "SARFIL0.cob",
+      "TXNPOST0.cob",
+      "WIREXFR0.cob"
+    ],
+    "n_query_groups_available": 27,
+    "ordered_groups_for_nested_draw": [
+      "CTRFIL0.cob::mask=CPYCTR",
+      "TXNPOST0.cob::mask=CPYACCT",
+      "TXNPOST0.cob::mask=CPYCONST",
+      "TXNPOST0.cob::mask=CPYTXN",
+      "INTCALC0.cob::mask=CPYACCT",
+      "HOLDCALC0.cob::mask=CPYCONST",
+      "HOLDCALC0.cob::mask=CPYERR",
+      "HOLDCALC0.cob::mask=CPYHOLD",
+      "OFACCHK0.cob::mask=CPYOFAC",
+      "ODMGMT0.cob::mask=CPYACCT",
+      "ODMGMT0.cob::mask=CPYCONST",
+      "ODMGMT0.cob::mask=CPYERR",
+      "FILEIO0.cob::mask=CPYFIO",
+      "WIREXFR0.cob::mask=CPYACCT",
+      "WIREXFR0.cob::mask=CPYOFAC",
+      "WIREXFR0.cob::mask=CPYWIRE",
+      "DORMANT0.cob::mask=CPYACCT",
+      "EOMPROC0.cob::mask=CPYACCT",
+      "EOMPROC0.cob::mask=CPYAUDT",
+      "EOMPROC0.cob::mask=CPYBATCH",
+      "EOMPROC0.cob::mask=CPYCONST",
+      "EOMPROC0.cob::mask=CPYFEE",
+      "EOMPROC0.cob::mask=CPYGL",
+      "EOMPROC0.cob::mask=CPYTXN",
+      "LOANPMT0.cob::mask=CPYACCT",
+      "GLPOST0.cob::mask=CPYGL",
+      "SARFIL0.cob::mask=CPYSAR"
+    ]
+  },
+  "budgets": {
+    "B0_n0": {
+      "requested": 0,
+      "available": 0,
+      "applicable": true,
+      "query_groups": [],
+      "note": "= DOE-5G's zero-shot result, reused not re-run"
+    },
+    "B1_n4": {
+      "requested": 4,
+      "available": 27,
+      "applicable": true,
+      "query_groups": [
+        "CTRFIL0.cob::mask=CPYCTR",
+        "TXNPOST0.cob::mask=CPYACCT",
+        "TXNPOST0.cob::mask=CPYCONST",
+        "TXNPOST0.cob::mask=CPYTXN"
+      ]
+    },
+    "B2_n8": {
+      "requested": 8,
+      "available": 27,
+      "applicable": true,
+      "query_groups": [
+        "CTRFIL0.cob::mask=CPYCTR",
+        "TXNPOST0.cob::mask=CPYACCT",
+        "TXNPOST0.cob::mask=CPYCONST",
+        "TXNPOST0.cob::mask=CPYTXN",
+        "INTCALC0.cob::mask=CPYACCT",
+        "HOLDCALC0.cob::mask=CPYCONST",
+        "HOLDCALC0.cob::mask=CPYERR",
+        "HOLDCALC0.cob::mask=CPYHOLD"
+      ]
+    },
+    "B3_n16": {
+      "requested": 16,
+      "available": 27,
+      "applicable": true,
+      "query_groups": [
+        "CTRFIL0.cob::mask=CPYCTR",
+        "TXNPOST0.cob::mask=CPYACCT",
+        "TXNPOST0.cob::mask=CPYCONST",
+        "TXNPOST0.cob::mask=CPYTXN",
+        "INTCALC0.cob::mask=CPYACCT",
+        "HOLDCALC0.cob::mask=CPYCONST",
+        "HOLDCALC0.cob::mask=CPYERR",
+        "HOLDCALC0.cob::mask=CPYHOLD",
+        "OFACCHK0.cob::mask=CPYOFAC",
+        "ODMGMT0.cob::mask=CPYACCT",
+        "ODMGMT0.cob::mask=CPYCONST",
+        "ODMGMT0.cob::mask=CPYERR",
+        "FILEIO0.cob::mask=CPYFIO",
+        "WIREXFR0.cob::mask=CPYACCT",
+        "WIREXFR0.cob::mask=CPYOFAC",
+        "WIREXFR0.cob::mask=CPYWIRE"
+      ]
+    }
+  },
+  "nesting_verified": true
+}
