@@ -4121,3 +4121,161 @@ completed experiments (D020-D058) is not mistaken for programmatic
 success merely because much work was done.
 
 ---
+
+## D060 — 2026-09-29 — Post-hoc eps_star recalibration sweep, pre-registered before results
+
+**Question (D059's identified next action):** does the renewal gate's
+saturation (D058: 100% laminar at `eps_star=0.05`, `Q_max~0.008`)
+reflect a fixable calibration artifact, or does the gate remain
+saturated/degenerate even at much lower `eps_star`? This bears
+directly on Success A (reachability) and Success B (relevance
+routing) simultaneously.
+
+**Hypothesis:** sweeping `eps_star` from the default (0.05) down
+toward the observed `Q(i)` range (~0.001-0.008) will produce genuine,
+non-degenerate laminar/turbulent variation, and at sufficiently low
+`eps_star` the attended set for `decide_position` will become
+NON-contiguous (sparse events reaching further back than the current
+fixed 16-token window) rather than remaining a fixed local block.
+
+**Falsifier:** if `frac_laminar` never drops meaningfully even at
+`eps_star` far below the observed `Q(i)` range, or the attended set
+remains contiguous/local regardless of `eps_star`, this would suggest
+the saturation is NOT simply a calibration artifact and Success A/B
+require a different intervention (e.g. training a fresh checkpoint
+with `eps_star` calibrated from the start, or a `w_geom`/`w_freq`
+reweighting, not just a post-hoc threshold change).
+
+**Method:** post-hoc, no retraining - `eps_star` is a plain float
+attribute on each layer's frozen `RegularityMonitor` instance, swept
+across `[0.05, 0.01, 0.005, 0.003, 0.002, 0.001, 0.0005, 0.0001]` on
+the SAME frozen checkpoint and SAME example (`EX-002507`), monitoring
+`frac_laminar`, the size/contiguity of `decide_position`'s attended
+set, and the maximum character distance reached.
+
+**Status:** pre-registered before implementation/results.
+
+---
+
+## D061 — 2026-09-29 — D060 result: recalibration DOES restore non-degenerate gating (falsifier not triggered) - but the un-saturated pattern is a hard POSITIONAL step function (early-sequence=laminar, late-sequence=turbulent), not semantic content - a corrected, more sobering read than the sweep's first appearance suggested
+
+**Falsifier resolution:** NOT triggered - `frac_laminar` drops
+smoothly and monotonically from 1.0 (at `eps_star=0.05`) to 0.04 (at
+`eps_star=0.0001`), and the attended set becomes genuinely
+NON-contiguous, reaching from a 15-character fixed window up to
+761 characters back (out of a 777-character sequence) as `eps_star`
+decreases:
+```
+eps_star   frac_laminar   n_attended   max_char_distance_reached   contiguous?
+0.05         1.0000          16                  15                  YES
+0.01         0.8893          17                 101                  NO
+0.005        0.3925          17                 487                  NO
+0.003        0.2999          17                 559                  NO
+0.002        0.1261          17                 694                  NO
+0.001        0.1197          17                 699                  NO
+0.0005       0.0952          17                 717                  NO
+0.0001       0.0399          17                 761                  NO
+```
+**Confirms the saturation IS a calibration artifact, not a hard
+architectural ceiling** - genuine sparse, non-local event selection is
+mechanically POSSIBLE in this architecture once `eps_star` is set
+appropriately relative to this checkpoint's actual `Q(i)` distribution.
+
+**Immediate follow-up (before over-interpreting this as a clean win for
+Success A/B): checked WHAT the newly-non-degenerate laminar
+classification actually correlates with**, at `eps_star=0.003`
+(`frac_laminar=0.30`, a reasonable middle calibration). Character-class
+distribution between laminar/non-laminar positions showed only a mild
+difference (laminar skews toward uppercase/space, away from
+lowercase/punctuation - COBOL text in this corpus is almost entirely
+uppercase by convention, so this alone is weak evidence). **The
+decisive check: `frac_laminar` BY SEQUENCE-POSITION DECILE:**
+```
+decile 0 (pos   0- 77): frac_laminar=1.000
+decile 1 (pos  77-155): frac_laminar=1.000
+decile 2 (pos 155-233): frac_laminar=1.000
+decile 3 (pos 233-310): frac_laminar=0.000
+decile 4 (pos 310-388): frac_laminar=0.000
+decile 5 (pos 388-466): frac_laminar=0.000
+decile 6 (pos 466-543): frac_laminar=0.000
+decile 7 (pos 543-621): frac_laminar=0.000
+decile 8 (pos 621-699): frac_laminar=0.000
+decile 9 (pos 699-777): frac_laminar=0.000
+```
+**This is a HARD STEP FUNCTION purely by absolute sequence position** -
+100% laminar for the first ~30% of the sequence (positions 0-232),
+then EXACTLY 0% laminar for the remaining ~70% (positions 233-777),
+with ZERO relationship to which specific tokens/content occupy those
+positions. This is mechanically well-explained (not mysterious): the
+causal-reference tail-energy FFT (`regularity_monitor.py`'s
+`_tail_energy_fft_causal_reference`) computes its FFT over the
+CAUSAL PREFIX `x[:, :t+1, :]` at every position `t` - for SHORT
+prefixes (early positions) the accumulated high-frequency ("tail")
+power is mechanically small; as the prefix grows, accumulated
+hidden-state fluctuation naturally increases tail energy, crossing
+`eps_star` at some roughly-fixed absolute position regardless of what
+the actual text says there. **This is a property of PREFIX LENGTH, not
+of semantic content.**
+
+**Corrected interpretation - materially more sobering than D060's
+sweep result alone suggested:** recalibrating `eps_star` does NOT
+"restore reachability" in any way that helps the actual task. At a
+well-calibrated `eps_star`, `decide_position` (near the END of the
+sequence, in the turbulent/non-laminar region) would select its "last
+k events" ENTIRELY from the EARLY, laminar region of the document -
+attending almost exclusively to the OPENING of the COBOL paragraph,
+NOT to the semantically decisive `<CANDIDATE>` segment immediately
+preceding `<DECIDE>` (which sits deep in the turbulent, non-laminar
+region under this calibration). **Neither calibration extreme serves
+the task**: saturated-high `eps_star` (default) gives a fixed
+last-16-token LOCAL window (misses distant relevant content, as
+D048/D049/D055/D056 established); a well-calibrated LOW `eps_star`
+would instead give a fixed EARLY-DOCUMENT window (misses the
+decision-critical recent content near `<DECIDE>` instead) - trading
+one blind spot for a different, arguably worse one for THIS specific
+task shape (where the decisive information is always near the end,
+in the `<CANDIDATE>` segment).
+
+**Direct bearing on the formal success criteria (D059):**
+- **Success A (reachability): still NOT achieved for the task as
+  currently formulated.** The mechanism can technically reach far back
+  (falsifier not triggered), but not SELECTIVELY toward whatever is
+  actually relevant - it reaches back UNIFORMLY toward "early in the
+  document," a fixed positional bias, not a content-aware one.
+- **Success B (semantic relevance routing): further WEAKENED, now with
+  positive evidence of an ALTERNATIVE, non-semantic explanation
+  (prefix-length-driven positional step function) rather than merely
+  "no variance to test" (D058's earlier finding). This is a stronger
+  negative result than D058's: not just "untested due to no variance"
+  but "the variance that DOES exist, once unlocked, is explained by
+  prefix length, not semantics."**
+
+**What remains genuinely open:** whether a DIFFERENTLY DESIGNED
+regularity signal (not purely causal-prefix-length-dependent - e.g. a
+fixed-window local statistic instead of a growing-prefix one, or
+`w_freq`/`w_geom` reweighting, or a differently-trained checkpoint
+where the model learns to counteract this positional bias through its
+own parameters) could produce genuine content-sensitive gating. This
+finding characterizes the CURRENT mechanism's behavior precisely, not
+an unfixable ceiling - but it does mean simple post-hoc recalibration
+alone does not deliver Success A or B.
+
+**Recorded `CLM-N29-D061-001`.** Updated `H-IQ006-SATURATED-GATE`
+(SUPPORTED, D058) with a refinement: saturation IS an `eps_star`
+calibration artifact (confirmed), but the UN-saturated behavior is
+ALSO not semantically meaningful - governed by prefix length instead.
+New hypothesis `H-IQ006-POSITIONAL-STEP` recorded: SUPPORTED. `H-SRSM-
+GSCE` further WEAKENED (not contradicted - the "differently designed
+signal" escape hatch above remains genuinely open, but two consecutive
+tests, D058 and this entry, have now found no semantic-routing
+evidence at any tested calibration).
+
+**Decision: per Section 58, this correction is preserved precisely -
+the sweep's FIRST-GLANCE positive framing (falsifier not triggered,
+reachability restored) was correct on its own narrow terms but would
+have been MISLEADING if reported alone without the follow-up
+content/position check.** Both results are recorded together, in the
+same entry, specifically so the encouraging headline number is never
+separated from the sobering mechanism behind it.
+
+---
