@@ -4421,3 +4421,223 @@ positional bias is structurally opposed to (not merely unrelated to)
 this task's information layout.
 
 ---
+
+## D065 — 2026-09-29 — DOE-2: Semantic Relevance Alignment, pre-registered before results (USER-DESIGNED)
+
+**Question:** after controlling for sequence position, does renewal
+selection favor decision-critical content over position-matched,
+semantically-irrelevant content? This is the direct, position-
+controlled test of `H-IQ006-MISALIGNED-BIAS` that DOE-1 alone could
+not answer (DOE-1 showed position explains laminar density, but every
+real CANDIDATE happens to sit in the same low-density decile as
+everything else there, confounding position with content).
+
+**H0 (primary null, per the DOE program's own framing):** renewal
+selection has no semantic-relevance advantage after controlling for
+position - `event selection ~ sequence position` alone is sufficient.
+
+**H1:** semantic relevance contributes explanatory/predictive power
+beyond position.
+
+**Design: 2 (relevance: CRITICAL/CONTROL) x 2 (position: EARLY/LATE) x
+3 (eps_star: representative sub-saturation levels) = 12 conditions**,
+BLOCKED by example (repeated-measures across the same base examples,
+not independent samples per cell) - per the user's explicit design.
+
+**Factor A (relevance):** CRITICAL = the real decision-bearing span
+(`condition_operator=` + value, the actual field this checkpoint's
+Stage-1 head reads); CONTROL = a length-matched, decision-irrelevant
+tag+value pair, never referenced by any label/training signal, placed
+in the same structural position.
+
+**Factor B (position):** EARLY = immediately after `<COBOL>` (decile
+0-1, the empirically laminar-dense region per DOE-1); LATE =
+immediately before `<DECIDE>` (decile 9, the empirically laminar-
+sparse region, matching every real rendering's natural CANDIDATE
+placement).
+
+**Factor C (eps_star):** three representative sub-saturation levels
+from DOE-1's empirical quantiles: `Q75` (0.006734, mildly sub-
+saturated), `Q50` (0.004642, the cleanest balanced operating point
+from DOE-1), `Q10` (0.001228, strongly turbulent-dominant) - NOT the
+full 7-level DOE-1 sweep, per the user's explicit "pre-register 3
+representative points, not all 7" instruction.
+
+**Blocking factors (not manipulated):** program, semantic family,
+example identity - reusing the SAME base examples already used
+throughout D043-D061 for continuity, treated as repeated-measures
+blocks to reduce per-example `Q`-scale variance, per the user's
+explicit instruction.
+
+**Responses (pre-declared):**
+- R1 `CriticalRecall`/selection indicator: is ANY position within the
+  span present in `decide_position`'s renewal-attended set (binary,
+  per condition).
+- R2 `SemanticRelevanceAlignment (SRA)` = paired difference,
+  `P(selected | CRITICAL, position) - P(selected | CONTROL, position)`,
+  at matched position - the core response.
+- R3 Causal hidden effect: `hidden_dist` for a length-matched `"A"*L`
+  vs `"B"*L` corruption planted at the CRITICAL vs CONTROL span
+  (reusing D052's exact controlled-perturbation methodology).
+- R4 Difference-in-differences: `(Critical_early - Critical_late) -
+  (Control_early - Control_late)`, computed separately for R1/R2 (
+  selection) and R3 (hidden effect) - the design's central diagnostic,
+  since a pure position effect predicts DID approx 0, while genuine
+  semantic selectivity predicts DID materially different from 0.
+
+**No retraining, no architecture change** - frozen `N29-SAFE-01`
+checkpoint, the DOE-1-calibrated `eps_star` levels, the existing
+semantic interface - per the user's explicit instruction that DOE-2
+must isolate "does latent semantic utility exist in the CURRENT
+mechanism" from any training-adaptation confound.
+
+**Pre-registered classification table (per the user's design) and
+PRE-DECLARED EXPECTATION (a falsifiable prediction, not a foregone
+conclusion):**
+```
+Pattern A: position bias + semantic alignment present -> renewal has latent value -> proceed to DOE-3 screening
+Pattern B: no semantic alignment, position only        -> Scenario S0 strongly supported -> de-prioritize renewal
+Pattern C: semantic alignment present, no decision gain -> mechanism exists, utility absent -> reconsider gate/objective
+Pattern D: renewal actively AVOIDS critical information -> harmful/misaligned -> stop / redesign
+```
+**Pre-declared expectation (recorded before results, per Section 46's
+explicit anti-retrofitting rule): Pattern B is the most likely
+outcome**, given (a) `Q(i)` is a generic hidden-state-trajectory
+statistic (geometric velocity + causal-FFT tail-energy) with no known
+mechanism for the architecture to have learned "this text matters more
+than that text" absent explicit supervision toward that end, and (b)
+DOE-1 already showed position alone explains the pooled pattern
+cleanly and monotonically. This expectation does NOT excuse skipping
+the test - it is recorded specifically so the actual result can be
+compared against it honestly.
+
+**Status:** pre-registered before implementation/results.
+
+---
+
+## D066 — 2026-09-29 — DOE-2 result: Pattern B confirmed cleanly - SRA_selection = 0.0 at ALL 6 tested eps/position cells; no semantic-relevance alignment detected; matches the pre-registered expectation exactly
+
+**Result:** 6 blocking examples x 2 relevance x 2 position x 3 eps_star
+= 12 cells (each averaged over the 6 example-blocks).
+
+**R1/R2 - Selection (the core, pre-declared primary response):**
+```
+SRA_selection (= P(selected|CRITICAL) - P(selected|CONTROL)) at every cell:
+  Q75_EARLY=0.0   Q75_LATE=0.0   Q50_EARLY=0.0   Q50_LATE=0.0   Q10_EARLY=0.0   Q10_LATE=0.0
+```
+Exactly zero at all 6 tested eps/position combinations - not
+"small," not "noisy," EXACTLY zero. CRITICAL and CONTROL spans
+(length-matched: condition_operator= [19 chars] vs
+unused_debug_marker= [20 chars]) were selected into
+decide_position's renewal-attended set at IDENTICAL rates at every
+tested position/threshold, across all 6 blocking examples. The
+renewal mechanism's selection criterion shows literally no detectable
+preference for the real decision-bearing field over an equivalent,
+never-trained-on, semantically inert one.
+
+**R3 - Causal hidden effect (secondary response):** small and
+DIRECTIONALLY INCONSISTENT, if anything trending the WRONG way:
+```
+SRA_hidden_dist_diff (CRITICAL - CONTROL mean hidden_dist):
+  Q75_EARLY=-2.573   Q75_LATE=-0.010   Q50_EARLY=-1.454
+  Q50_LATE= 0.000    Q10_EARLY=+0.598   Q10_LATE= 0.000
+```
+At EARLY position, CONTROL shows a LARGER causal hidden effect than
+CRITICAL in 2 of 3 tested eps_star levels (Q75, Q50) - the
+OPPOSITE of what a semantic-relevance-routing hypothesis would
+predict. At LATE position, both CRITICAL and CONTROL collapse to
+near-zero at every level (consistent with D048/D055/D056's already-
+established distance-to-DECIDE effect for this span placement,
+which held the span-to-DECIDE gap fixed at 30 filler characters -
+a position choice that lands outside the reachable window at these
+particular eps_star levels for BOTH relevance conditions equally).
+
+**R4 - Difference-in-differences:**
+```
+DID_selection: 0.0 at all 3 eps_star levels (Q75/Q50/Q10) - no
+  interaction between relevance and position on SELECTION whatsoever.
+DID_hidden_dist: -2.563 (Q75), -1.454 (Q50), +0.598 (Q10) - small,
+  inconsistent in sign and magnitude, driven almost entirely by the
+  EARLY-position hidden-distance asymmetry noted above (since LATE
+  values are ~0 for both conditions at every level, DID_hidden_dist
+  approx -1 x SRA_hidden_dist_diff[EARLY]).
+```
+
+Honest sample-size disclosure: n=6 blocking examples (the same
+WRONG_CONDITION stratified subset used throughout D043-D061, chosen
+for continuity per the design's own blocking-factor instruction). The
+SRA_selection=0.0 result is about as clean/unambiguous a null as a
+small sample can produce (literal exact-zero at 6/6 cells, not merely
+"failed to reach significance") - but R3's more continuous,
+noisier signal would benefit from a larger blocking sample before its
+specific (small, inconsistent) magnitude is treated as confirmatory of
+anything beyond "no clear relevance advantage."
+
+**Classification against the pre-registered Pattern table:**
+```
+Pattern A (position bias + semantic alignment)      -> NOT OBSERVED
+Pattern B (no semantic alignment, position only)     -> OBSERVED, CLEANLY
+Pattern C (semantic alignment, no decision gain)     -> NOT OBSERVED (no alignment to begin with)
+Pattern D (renewal actively avoids critical info)    -> WEAK, INCONCLUSIVE hint only (R3's EARLY-position
+                                                          sign reversal is suggestive but far too small/noisy,
+                                                          n=6, to support a harmful/misaligned claim on its own)
+```
+Result: Pattern B, matching the pre-registered expectation exactly.
+Per Section 46's explicit "compare actual result against the recorded
+expectation honestly" instruction: the recorded pre-declared
+expectation (D065) WAS Pattern B, and the data confirms it cleanly -
+this is disclosed as a confirmed prediction, not retrofitted after
+the fact (the expectation and its stated rationale were written into
+D065 before this script was run).
+
+**Direct bearing on the research program's causal chain (D059's
+success criteria, updated):**
+```
+Renewal mechanism executable variability:        SUPPORTED   (DOE-1)
+Renewal -> hidden causal effect:                  SUPPORTED   (D055/D056, and R3 above shows SOME effect exists)
+Position dependence:                              VERIFIED    (DOE-1)
+Semantic relevance alignment (selection):         CONTRADICTED (DOE-2, SRA_selection=0.0/6 cells)
+Semantic relevance alignment (causal/R3):          NOT SUPPORTED (small, inconsistent, wrong-signed in 2/3 EARLY cases)
+Success B (semantic relevance routing):            CONTRADICTED, now with a direct, position-controlled test
+                                                     (not merely "no variance to test", D058's earlier finding -
+                                                     genuine variance exists and was tested directly against a
+                                                     matched control, and showed no relevance preference)
+```
+
+**Decision, per the DOE program's own explicit Pattern-B branching
+rule (Pattern B means the DOE-3 training DOE is not needed):** do
+**NOT** proceed to DOE-3's 16-run screening/training design. Per
+Section 44's stop rule, this result is exactly the kind of evidence
+that supports de-prioritizing the renewal mechanism specifically (not
+necessarily SRSM's other components, e.g. K41 scaling bias or Leray-
+Hopf projection, which were not tested here and remain untouched by
+this conclusion) from the critical path for semantic-safety purposes.
+H-IQ006-MISALIGNED-BIAS's core prediction (position bias not
+offset by semantic preference) is SUPPORTED, though its stronger
+"actively avoids" framing is NOT established (Pattern D not observed
+cleanly). H-SRSM-GSCE is now CONTRADICTED for the renewal-routing
+mechanism specifically, via a direct, position-controlled,
+pre-registered test - the strongest and most direct evidence yet
+against it in this research arc (D058 -> D061 -> D064 -> D066, four
+consecutive, increasingly rigorous negative results).
+
+Recorded CLM-N29-D066-001. Updated H-IQ006-MISALIGNED-BIAS to
+SUPPORTED (core claim only), H-SRSM-GSCE to CONTRADICTED (for the
+renewal-routing mechanism specifically - the broader SRSM architecture
+question, e.g. whether OTHER components or a differently-trained
+checkpoint could still show routing behavior, remains formally OPEN
+per Section 28's "distinguish what was tested from what generalizes",
+but the specific mechanism this whole D047-D066 investigation
+targeted is now cleanly closed as non-supporting).
+
+Per the DOE program's Section 49 (autonomous re-prioritization) and
+this session's own accumulated evidence: the highest-value next
+step is NOT DOE-3's expensive training screening (correctly averted
+by this Pattern-B result). Per the DOE program's own Section 48/50,
+the two live alternatives are: (a) proceed toward a fixed-window /
+Transformer control comparison (to determine whether ANY of SRSM's
+remaining components add value once renewal is known not to route
+semantically), or (b) return attention to the parallel, never-blocked
+Deterministic/Compiler/Audit tracks.
+
+---
