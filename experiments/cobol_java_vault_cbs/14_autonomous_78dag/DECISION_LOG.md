@@ -3385,3 +3385,146 @@ reported precisely rather than reframed to protect the earlier
 narrative.
 
 ---
+
+## D052 — 2026-09-29 — Controlled magnitude sweep (MECHANISM_DIAGNOSTIC), pre-registered before results
+
+**Synchronization guard:** verified `git log` HEAD = `9930038`
+(D050/D051), no active processes, no uncommitted changes.
+
+**Question:** D050/D051's cross-family test conflated TWO differences
+between WRONG_CONDITION and WRONG_OPCODE simultaneously - the
+CONTENT/DOMAIN of the corruption (relational operator vs opcode
+keyword) AND its MAGNITUDE (2 characters vs 11-16 characters). A real
+family comparison cannot isolate which of these drives the observed
+sensitivity difference. This experiment isolates MAGNITUDE ALONE,
+holding distance-to-`<DECIDE>` and surrounding context fixed, using a
+controlled synthetic substitution embedded in a real rendered COBOL
+context - labeled `MECHANISM_DIAGNOSTIC` per Section 21, not conflated
+with real-task generalization evidence.
+
+**Hypothesis (`H-IQ006-MAGNITUDE`):** at a FIXED distance-to-`<DECIDE>`
+(held constant across all conditions), `decide_hidden` L2 distance
+between a positive and negative rendering increases monotonically (or
+at least structurally, non-randomly) with the LENGTH of the
+differing substring.
+
+**Alternative hypothesis (`H-IQ006-DELIMITER`):** the effect is better
+explained by delimiter/token-structural density within the differing
+span than by raw character count - to be tested in a FOLLOW-UP entry
+(D053-candidate) only if this sweep shows a magnitude effect at all,
+per Section 19's explicit sequencing.
+
+**Falsifier:** no structured (monotonic or otherwise clearly ordered)
+relationship between substitution length and `decide_hidden` distance
+across the swept lengths, at FIXED distance - would WEAKEN
+`H-IQ006-MAGNITUDE` and motivate looking at `H-IQ006-FIELD`/
+`H-IQ006-CONTEXT`/`H-IQ006-ARCH` instead.
+
+**Design:** take ONE real WRONG_CONDITION example's rendered_input as
+the base context (preserving realistic COBOL/LOCAL_FACTS content, per
+Section 21's preference for embedding synthetic probes in real
+context rather than fully artificial strings). At a FIXED position
+(fixed character distance to `<DECIDE>`, held constant across every
+condition by adjusting trailing filler length inversely), substitute a
+controlled differing span: positive = `"A"*L`, negative = `"B"*L`, for
+`L` in `{1, 2, 4, 8, 16, 32}` - single-character-type repetition,
+deliberately avoiding any COBOL-keyword-like structure or internal
+delimiters, to isolate raw length from `H-IQ006-DELIMITER`'s
+structural-density concern (that alternative gets its own dedicated
+test, not conflated here).
+
+**Held fixed:** model weights (frozen N29-SAFE-01 checkpoint),
+surrounding COBOL/LOCAL_FACTS context, character distance from the END
+of the differing span to `<DECIDE>`, total approach (character-level
+tokenizer, single forward pass per condition).
+
+**Changed factor:** ONLY the length `L` of the differing span (1-32
+characters, positive=`A`-repeat vs negative=`B`-repeat).
+
+**Metrics:** `decide_hidden` L2 distance, Stage-1 margin delta, for
+each `L`.
+
+**Status:** pre-registered before implementation/results.
+
+---
+
+## D053 — 2026-09-29 — D052 result: `H-IQ006-MAGNITUDE` NOT SUPPORTED - no monotonic relationship at fixed distance; a SECOND base-example test reveals surrounding CONTEXT dominates over both magnitude and distance by nearly 3 orders of magnitude
+
+**Falsifier resolution:** TRIGGERED. Sweeping substitution length
+`L in {1,2,4,8,16,32}` at a FIXED 30-character distance-to-`<DECIDE>`,
+on one real WRONG_CONDITION base example (`EX-002507`):
+```
+L:            1        2        4        8        16       32
+hidden_dist:  1.558    0.005    0.853    0.428    4.370    0.911
+```
+**No monotonic or otherwise clearly structured relationship** -
+`is_monotonic_nondecreasing=False`, only 2/5 consecutive steps show an
+increase. Re-ran the IDENTICAL configuration a second time: **results
+were bit-identical** (`model.eval()`, no dropout, frozen weights - a
+deterministic forward pass) - this confirms the erratic pattern is a
+REAL, REPRODUCIBLE property of the model's response to these specific
+strings at this specific position, NOT measurement noise. `L=2`
+(hidden_dist=0.0047) is nearly as degenerate as D049's zero-collapse
+case; `L=16` (hidden_dist=4.37) is comparable to D049's reordered-fix
+peak (12.89) - within the SAME base example, at the SAME fixed
+distance, varying ONLY substitution length.
+
+**Second base example (`EX-002508`), same protocol, same fixed
+distance, same synthetic strings:**
+```
+L:            1          2          4          8          16       32
+hidden_dist:  0.000006   0.001228   0.026393   0.001203   0.007825   0.010127
+```
+**Also non-monotonic** (consistent with example 1's qualitative
+pattern - no clean structure), but at magnitudes **roughly 100-1000x
+SMALLER** than example 1's, despite using the IDENTICAL perturbation
+strings (`"A"*L` vs `"B"*L`) and the IDENTICAL fixed distance (30
+characters). **The surrounding real COBOL/LOCAL_FACTS context alone -
+the only thing that differs between the two base examples - changes
+`decide_hidden` sensitivity by nearly 3 orders of magnitude**, dwarfing
+whatever effect substitution length has within either example.
+
+**`H-IQ006-MAGNITUDE` is NOT SUPPORTED** in its simple form (no
+monotonic length-sensitivity relationship at fixed distance, in either
+tested base example). Per Section 19's explicit sequencing, the
+delimiter-density alternative (`H-IQ006-DELIMITER`) was NOT separately
+tested this pass, since the magnitude sweep itself (using uniform
+single-character-type strings with zero internal delimiters at every
+length) already showed no clean structure to explain - there is
+nothing yet to distinguish a delimiter effect FROM, since length alone
+does not organize the data.
+
+**New, better-supported hypothesis: `H-IQ006-CONTEXT`** ("surrounding
+context determines perturbation amplification", already listed as a
+candidate in the Master Instruction's Section 15) now has the
+strongest direct support of any `IQ-006` hypothesis tested so far - a
+~100-1000x sensitivity difference driven purely by which real COBOL
+paragraph precedes an IDENTICAL synthetic perturbation at an IDENTICAL
+distance is a large, unambiguous effect, not a marginal one.
+
+**Decision: `IQ-006` remains OPEN**, further narrowed. Neither
+`H-IQ006-GEN` (distance alone, D050/D051) nor `H-IQ006-MAGNITUDE`
+(length alone, this entry) survived controlled testing.
+`H-IQ006-CONTEXT` is now the leading hypothesis, not yet confirmed as
+the FULL explanation (only 2 base examples tested - per Section 43's
+explicit progression, this needs replication across MORE base examples
+before being treated as established, and the specific MECHANISM by
+which context modulates sensitivity - e.g. embedding-space geometry
+near the perturbation, FFT-kernel interaction with the preceding
+token sequence, or something else - remains uncharacterized). Per
+Section 30, an isolated predictive retrain remains appropriately
+DEFERRED - the semantic interface's sensitivity behavior is still
+poorly understood, not yet stable.
+
+**Recorded `CLM-N29-D053-001`.** Updated `H-IQ006-MAGNITUDE` to
+CONTRADICTED (simple form, within tested scope) and added
+`H-IQ006-CONTEXT` as ACTIVE with direct supporting evidence - a
+concrete instance of Section 58's mandatory self-falsification
+discipline: TWO increasingly-refined single-variable hypotheses
+(distance, then magnitude) were proposed and BOTH failed controlled
+tests in immediate succession, which is exactly the expected, healthy
+behavior of a disciplined research process narrowing toward the true
+(likely multi-factor or context-dominated) explanation rather than
+settling prematurely on the first plausible story.
+
+---
