@@ -4279,3 +4279,145 @@ same entry, specifically so the encouraging headline number is never
 separated from the sobering mechanism behind it.
 
 ---
+
+## D062 — 2026-09-29 — DOE-0: pooled + stratified Q(i) characterization, pre-registered before results
+
+**Synchronization guard:** a new Master Instruction arrived formalizing
+a staged DOE program (`DOE_SRSM_RENEWAL/`); its "Section 3: Canonical
+Scientific State Through D058" predates this session's actual state
+(HEAD at D061 per `git log`) - classified SUPERSEDED for that section
+specifically, but the DOE METHODOLOGY it defines is directly adopted
+going forward since it formalizes and extends work already in progress
+(D060/D061 was, in substance, an informal single-example version of
+"DOE-1"). Created the `DOE_SRSM_RENEWAL/` directory structure per
+Section 39.
+
+**Question:** D061's positional-step-function finding was established
+on a SINGLE example (`EX-002507`). Per Section 9-10's explicit
+requirement, before choosing DOE-1's `eps_star` sweep levels from
+empirical quantiles (rather than arbitrary decimals, as D060 used),
+characterize the POOLED, STRATIFIED `Q(i)` distribution across a
+representative sample of the corpus - extending D061's finding to
+proper statistical scale and providing principled level choices for a
+redone DOE-1.
+
+**Method:** stratified sample (up to 6 examples per family/decision
+category, 8 categories, target ~45 examples, fixed seed 20260927) from
+the 1212 within-`MAX_LEN` corpus examples. For each, captures final-
+layer `Q(i)` for every position via the same monkey-patch
+instrumentation as D055/D058/D060 (no project file modified). Reports
+pooled quantiles (Q01-Q99), current-`eps_star`-relative operating-point
+ratios, and pooled decile-stratified laminar fraction at the current
+default `eps_star=0.05` (extending D061's single-example positional
+finding).
+
+**Status:** pre-registered before implementation/results.
+
+---
+
+## D063 — 2026-09-29 — DOE-0 result: 45,826 pooled Q(i) positions confirm D058's saturation at scale; eps_star=0.05 is ~3x ABOVE the observed corpus-wide MAXIMUM - launching DOE-1 (stratified sweep) to test whether D061's positional-step finding generalizes
+
+**Result:** stratified sample of 47 examples (6 per family x 8
+families: ACCEPT, OPEN, OPERAND_REVERSAL, WRONG_OPCODE, WRONG_TARGET,
+WRONG_SOURCE, WRONG_CONDITION, INVALID_SYMBOL), 45,826 pooled `Q(i)`
+positions, completed in 84 seconds.
+```
+Pooled quantiles:  Q01=0.0000159  Q05=0.000507  Q10=0.001228  Q25=0.002832
+                   Q50=0.004642   Q75=0.006734  Q90=0.009324
+                   Q95=0.011025   Q99=0.014516
+Pooled min=0.0  max=0.016366  mean=0.005039  std=0.003144
+eps_star (current) = 0.05
+eps_star / Q50  = 10.77x
+eps_star / Q90  =  5.36x
+eps_star / Q99  =  3.44x
+eps_star / max  =  3.06x  <- eps_star exceeds the observed MAXIMUM Q
+                              across all 45,826 sampled positions by 3x
+```
+**Decisively confirms and extends D058's finding at proper statistical
+scale (45,826 positions across all 8 families and 21 programs, not
+just 6 WRONG_CONDITION examples):** `frac_laminar=1.0` in EVERY decile
+of EVERY family, pooled - the saturation is total, not
+family-specific, and the current `eps_star` sits comfortably above
+even the single largest `Q(i)` value observed anywhere in this sample.
+
+**Immediately launching DOE-1** (stratified `eps_star` sweep, levels
+derived from these empirical quantiles per Section 11, across the
+SAME 47-example sample) to test whether D061's single-example
+positional-step-function finding (100% laminar early / 0% laminar
+late, observed at `eps_star=0.003` on one example) generalizes, or was
+specific to that example - per Section 43's explicit "no pseudo-
+generalization from one pair" requirement. Result to follow.
+
+---
+
+## D064 — 2026-09-29 — DOE-1 result: the positional-step finding is DECISIVELY CONFIRMED at scale - monotone decay from ~100% to ~1% laminar across decile, consistent at EVERY sub-saturation eps_star level, pooled across 47 examples / 8 families / 21 programs
+
+**Result - clean, monotone, and fully replicated (satisfies Section
+43's no-pseudo-generalization-from-one-pair requirement directly):**
+```
+level         eps_star    mean_frac_lam   decile_0 -> decile_9 (pooled, 47 examples, 8 families)
+control_0.05   0.050000       1.0000      1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0   (SATURATED)
+Q95            0.011025       0.9651      1.0  1.0  1.0  1.0  1.0  1.0 .937 .913 .876 .774
+Q75            0.006734       0.7934      1.0  1.0 .964 .935 .931 .864 .768 .525 .298 .212
+Q50            0.004642       0.5346      1.0 .961 .916 .813 .604 .366 .189 .104 .034 .009
+Q10            0.001228       0.1103       .842 .148 .007  0    0    0    0    0    0    0
+Q05            0.000507       0.0557       .489 .009  0    0    0    0    0    0    0    0
+Q01            0.000016       0.0113       .100  0    0    0    0    0    0    0    0    0
+```
+Every single sub-saturation level shows a MONOTONE NON-INCREASING
+decile pattern (is_monotone_nonincreasing=True at all 7 levels,
+verified programmatically, not just visually). At Q50 specifically
+(a genuinely balanced ~53% laminar operating point, not near either
+saturation extreme), the pattern is a clean, smooth, near-linear decay
+from 1.0 (decile 0) to 0.009 (decile 9) - this is D061's single-
+example finding, now confirmed as a GENERAL property of this
+checkpoint's regularity signal, not an artifact of one example.
+
+Mechanistic explanation carried forward from D061 remains the best-
+supported account: the causal-reference tail-energy FFT computes
+over a GROWING causal prefix at every position - later positions have
+systematically larger accumulated high-frequency content purely as a
+function of prefix length, independent of what the text says there.
+This DOE-1 result is exactly what that mechanism predicts: a smooth,
+monotone, POSITION-driven (not content-driven) laminar-fraction decay,
+reproducing cleanly regardless of family (ACCEPT/OPEN/all 6
+corruption types) or program (21 distinct COBOL sources pooled).
+
+Classification per the DOE Master Instruction's own framework
+(Section 13/23): gate variation clearly EXISTS once properly
+calibrated (rules out Case A - a structurally inactive mechanism).
+Combined with D055/D056's finding that gate variation DOES materially
+change decide_hidden (up to 12.89 hidden-distance), this is
+Case C: gate variation materially changes hidden states, proceed
+to semantic-utility testing. However, given the confirmed POSITIONAL
+(not content) driver, the honest prior heading into that semantic-
+utility test now leans toward Scenario S0 (Null / Fixed-Window
+Reality: calibration changes the gate, but the change is not
+positioned to help) - a purely positional gate is structurally
+unlikely to satisfy Section 21's explicit distinction between generic
+sensitivity and useful semantic sensitivity, since it has no
+mechanism to track WHERE relevant content actually sits.
+
+Concrete, falsifiable next test (directly motivated by this result,
+not decided in advance of it): every rendered example in this corpus
+places its decision-critical CANDIDATE segment at the very END
+(immediately before DECIDE) - i.e., in the LATE deciles, exactly
+where this DOE-1 result shows laminar/event density is LOWEST at
+every calibration level. This predicts (Section 21's
+SemanticRelevanceAlignment response) that the CURRENT positional
+bias is structurally MISALIGNED with task-relevant content, at ANY
+eps_star calibration - not merely under-calibrated, but calibrated
+toward the WRONG region regardless of threshold. This is a sharper,
+falsifiable version of Case C's proceed-to-semantic-utility-testing
+step, to be tested directly next.
+
+Recorded CLM-N29-D064-001. Updated H-IQ006-POSITIONAL-STEP
+from SUPPORTED_SINGLE_EXAMPLE_NEEDS_REPLICATION to VERIFIED
+(47-example pooled, monotone at 7/7 tested sub-saturation levels).
+H-SRSM-GSCE remains WEAKENED with this additional, much stronger
+disconfirming replication. New hypothesis H-IQ006-MISALIGNED-BIAS
+recorded: ACTIVE - the specific, falsifiable prediction that the
+positional bias is structurally opposed to (not merely unrelated to)
+this task's information layout.
+
+---

@@ -1,0 +1,128 @@
+{
+  "node": "DOE-1",
+  "task": "FROZEN_EPS_STAR_SWEEP_STRATIFIED",
+  "n_examples": 47,
+  "eps_levels_derived_from": "DOE-0 pooled quantiles",
+  "results": {
+    "control_0.05": {
+      "eps_star": 0.05,
+      "mean_frac_laminar_across_examples": 1.0,
+      "decile_frac_laminar": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q95": {
+      "eps_star": 0.011024653911590576,
+      "mean_frac_laminar_across_examples": 0.9650602100926974,
+      "decile_frac_laminar": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9980392156862745,
+        0.9373499235974678,
+        0.9129770992366413,
+        0.8762549105194238,
+        0.7743915807936856
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q75": {
+      "eps_star": 0.006733609829097986,
+      "mean_frac_laminar_across_examples": 0.7933753075460728,
+      "decile_frac_laminar": [
+        1.0,
+        1.0,
+        0.9640287769784173,
+        0.9349202882725486,
+        0.9305373525557011,
+        0.8644880174291939,
+        0.7675180091683038,
+        0.5247546346782987,
+        0.2981230903535574,
+        0.21223415917561939
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q50": {
+      "eps_star": 0.004641503561288118,
+      "mean_frac_laminar_across_examples": 0.5345708009671322,
+      "decile_frac_laminar": [
+        1.0,
+        0.9611353711790394,
+        0.9156311314584696,
+        0.8130596200043677,
+        0.6041939711664482,
+        0.36579520697167756,
+        0.18925998690242304,
+        0.10381679389312977,
+        0.03360977738978612,
+        0.009427757070817803
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q10": {
+      "eps_star": 0.0012275385670363903,
+      "mean_frac_laminar_across_examples": 0.11030378099507263,
+      "decile_frac_laminar": [
+        0.8420595263958288,
+        0.14781659388646287,
+        0.006540222367560497,
+        0.00021838829438742082,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q05": {
+      "eps_star": 0.000506815908011049,
+      "mean_frac_laminar_across_examples": 0.05566869257779512,
+      "decile_frac_laminar": [
+        0.4894633934390615,
+        0.009388646288209608,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    },
+    "Q01": {
+      "eps_star": 1.5868086848058738e-05,
+      "mean_frac_laminar_across_examples": 0.01126104799991698,
+      "decile_frac_laminar": [
+        0.10036932435368238,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "is_monotone_nonincreasing_by_decile": true
+    }
+  },
+  "elapsed_seconds": 83.11691617965698
+}

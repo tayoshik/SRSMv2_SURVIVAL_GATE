@@ -1,0 +1,554 @@
+{
+  "node": "DOE-0",
+  "task": "Q_CHARACTERIZATION",
+  "n_examples_sampled": 47,
+  "n_families": 8,
+  "sample_per_family_target": 6,
+  "seed": 20260927,
+  "pooled_n_positions": 45826,
+  "pooled_quantiles": {
+    "Q01": 1.5868086848058738e-05,
+    "Q05": 0.000506815908011049,
+    "Q10": 0.0012275385670363903,
+    "Q25": 0.002832217374816537,
+    "Q50": 0.004641503561288118,
+    "Q75": 0.006733609829097986,
+    "Q90": 0.00932384841144085,
+    "Q95": 0.011024653911590576,
+    "Q99": 0.014516439288854599
+  },
+  "pooled_min": 0.0,
+  "pooled_max": 0.0163661390542984,
+  "pooled_mean": 0.005039289765128263,
+  "pooled_std": 0.0031438110479631593,
+  "current_eps_star": 0.05,
+  "eps_star_over_Q50": 10.77237135333015,
+  "eps_star_over_Q90": 5.362592546940959,
+  "eps_star_over_Q99": 3.444370827106954,
+  "eps_star_over_max": 3.055088303607442,
+  "pooled_decile_laminar_fraction_at_current_eps_star": [
+    {
+      "decile": 0,
+      "n": 4603,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 1,
+      "n": 4580,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 2,
+      "n": 4587,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 3,
+      "n": 4579,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 4,
+      "n": 4578,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 5,
+      "n": 4590,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 6,
+      "n": 4581,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 7,
+      "n": 4585,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 8,
+      "n": 4582,
+      "frac_laminar": 1.0
+    },
+    {
+      "decile": 9,
+      "n": 4561,
+      "frac_laminar": 1.0
+    }
+  ],
+  "per_example_records": [
+    {
+      "example_id": "EX-002031",
+      "family": "ACCEPT",
+      "program": "HOLDCALC0.cob",
+      "T": 691,
+      "q_min": 0.0,
+      "q_max": 0.005588490050286055,
+      "q_mean": 0.003385479859779231,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000486",
+      "family": "ACCEPT",
+      "program": "DATEUTIL.cob",
+      "T": 567,
+      "q_min": 0.0,
+      "q_max": 0.007834531366825104,
+      "q_mean": 0.004232669819018318,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000948",
+      "family": "ACCEPT",
+      "program": "FILEIO0.cob",
+      "T": 1257,
+      "q_min": 0.0,
+      "q_max": 0.011830605566501617,
+      "q_mean": 0.005271185979272986,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000669",
+      "family": "ACCEPT",
+      "program": "EODPROC0.cob",
+      "T": 1476,
+      "q_min": 0.0,
+      "q_max": 0.015566183254122734,
+      "q_mean": 0.009319467907647596,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000335",
+      "family": "ACCEPT",
+      "program": "BSACTRO.cob",
+      "T": 609,
+      "q_min": 0.0,
+      "q_max": 0.005655414890497923,
+      "q_mean": 0.003171331218401365,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000219",
+      "family": "ACCEPT",
+      "program": "ACHRECV0.cob",
+      "T": 619,
+      "q_min": 0.0,
+      "q_max": 0.0058638486079871655,
+      "q_mean": 0.003312223276304977,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000397",
+      "family": "OPEN",
+      "program": "CTRFIL0.cob",
+      "T": 1328,
+      "q_min": 0.0,
+      "q_max": 0.01606702245771885,
+      "q_mean": 0.0075610437185319205,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002242",
+      "family": "OPEN",
+      "program": "FILEIO0.cob",
+      "T": 1111,
+      "q_min": 0.0,
+      "q_max": 0.009299024008214474,
+      "q_mean": 0.004688284066155694,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002239",
+      "family": "OPEN",
+      "program": "FILEIO0.cob",
+      "T": 1031,
+      "q_min": 0.0,
+      "q_max": 0.00907777901738882,
+      "q_mean": 0.005077107376266581,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002238",
+      "family": "OPEN",
+      "program": "FILEIO0.cob",
+      "T": 1031,
+      "q_min": 0.0,
+      "q_max": 0.00907777901738882,
+      "q_mean": 0.005077107376266581,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002248",
+      "family": "OPEN",
+      "program": "FILEIO0.cob",
+      "T": 991,
+      "q_min": 0.0,
+      "q_max": 0.007821513339877129,
+      "q_mean": 0.004122859723064759,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-000411",
+      "family": "OPEN",
+      "program": "CTRFIL0.cob",
+      "T": 890,
+      "q_min": 0.0,
+      "q_max": 0.010101566091179848,
+      "q_mean": 0.005148890544404147,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002271",
+      "family": "OPERAND_REVERSAL",
+      "program": "EODPROC0.cob",
+      "T": 1499,
+      "q_min": 0.0,
+      "q_max": 0.0163661390542984,
+      "q_mean": 0.009458219977340317,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002266",
+      "family": "OPERAND_REVERSAL",
+      "program": "AUDTLOG0.cob",
+      "T": 882,
+      "q_min": 0.0,
+      "q_max": 0.00933271273970604,
+      "q_mean": 0.004917502130418343,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002267",
+      "family": "OPERAND_REVERSAL",
+      "program": "ACHRECV0.cob",
+      "T": 1470,
+      "q_min": 0.0,
+      "q_max": 0.010818940587341785,
+      "q_mean": 0.004844557210285406,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002287",
+      "family": "OPERAND_REVERSAL",
+      "program": "EODPROC0.cob",
+      "T": 1203,
+      "q_min": 0.0,
+      "q_max": 0.008198811672627926,
+      "q_mean": 0.004212635618597502,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002282",
+      "family": "OPERAND_REVERSAL",
+      "program": "SARFIL0.cob",
+      "T": 950,
+      "q_min": 0.0,
+      "q_max": 0.010508276522159576,
+      "q_mean": 0.005795450646689556,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002295",
+      "family": "OPERAND_REVERSAL",
+      "program": "FILEIO0.cob",
+      "T": 1209,
+      "q_min": 0.0,
+      "q_max": 0.011285855434834957,
+      "q_mean": 0.005553489074437802,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002298",
+      "family": "WRONG_OPCODE",
+      "program": "TXNPOST0.cob",
+      "T": 788,
+      "q_min": 0.0,
+      "q_max": 0.006738416850566864,
+      "q_mean": 0.0038070962435891873,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002296",
+      "family": "WRONG_OPCODE",
+      "program": "ACCTMGMT.cob",
+      "T": 912,
+      "q_min": 0.0,
+      "q_max": 0.0076439399272203445,
+      "q_mean": 0.0038761929531636753,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002302",
+      "family": "WRONG_OPCODE",
+      "program": "DATEUTIL.cob",
+      "T": 570,
+      "q_min": 0.0,
+      "q_max": 0.008015870116651058,
+      "q_mean": 0.0042825995273333,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002297",
+      "family": "WRONG_OPCODE",
+      "program": "EODPROC0.cob",
+      "T": 719,
+      "q_min": 0.0,
+      "q_max": 0.00660120602697134,
+      "q_mean": 0.003325007558585131,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002305",
+      "family": "WRONG_OPCODE",
+      "program": "ACHRECV0.cob",
+      "T": 1473,
+      "q_min": 0.0,
+      "q_max": 0.01075731310993433,
+      "q_mean": 0.004849204654508186,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002311",
+      "family": "WRONG_TARGET",
+      "program": "BSACTRO.cob",
+      "T": 1432,
+      "q_min": 0.0,
+      "q_max": 0.012510506436228752,
+      "q_mean": 0.006053441736901626,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002452",
+      "family": "WRONG_TARGET",
+      "program": "FILEIO0.cob",
+      "T": 1205,
+      "q_min": 0.0,
+      "q_max": 0.011115392670035362,
+      "q_mean": 0.00552451720443184,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002397",
+      "family": "WRONG_TARGET",
+      "program": "GLPOST0.cob",
+      "T": 835,
+      "q_min": 0.0,
+      "q_max": 0.006191817112267017,
+      "q_mean": 0.003618218217899155,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002332",
+      "family": "WRONG_TARGET",
+      "program": "EOMPROC0.cob",
+      "T": 1144,
+      "q_min": 0.0,
+      "q_max": 0.010314878076314926,
+      "q_mean": 0.004827286045774861,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002399",
+      "family": "WRONG_TARGET",
+      "program": "CIFMGMT.cob",
+      "T": 831,
+      "q_min": 0.0,
+      "q_max": 0.009099505841732025,
+      "q_mean": 0.005229976571462606,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002453",
+      "family": "WRONG_TARGET",
+      "program": "INTCALC0.cob",
+      "T": 629,
+      "q_min": 0.0,
+      "q_max": 0.0075675612315535545,
+      "q_mean": 0.004345855546903374,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002471",
+      "family": "WRONG_SOURCE",
+      "program": "TXNPOST0.cob",
+      "T": 1314,
+      "q_min": 0.0,
+      "q_max": 0.011764424853026867,
+      "q_mean": 0.005148311294909082,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002474",
+      "family": "WRONG_SOURCE",
+      "program": "FILEIO0.cob",
+      "T": 1214,
+      "q_min": 0.0,
+      "q_max": 0.0118660693988204,
+      "q_mean": 0.005609324379472946,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002473",
+      "family": "WRONG_SOURCE",
+      "program": "TXNPOST0.cob",
+      "T": 1329,
+      "q_min": 0.0,
+      "q_max": 0.01188803743571043,
+      "q_mean": 0.005204503985890269,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002492",
+      "family": "WRONG_SOURCE",
+      "program": "FEECALC0.cob",
+      "T": 1359,
+      "q_min": 0.0,
+      "q_max": 0.015409566462039948,
+      "q_mean": 0.007294017966310773,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002481",
+      "family": "WRONG_SOURCE",
+      "program": "HOLDCALC0.cob",
+      "T": 754,
+      "q_min": 0.0,
+      "q_max": 0.007041996344923973,
+      "q_mean": 0.0038744734502977165,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002499",
+      "family": "WRONG_SOURCE",
+      "program": "FILEIO0.cob",
+      "T": 939,
+      "q_min": 0.0,
+      "q_max": 0.005554030649363995,
+      "q_mean": 0.003131596919617063,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002519",
+      "family": "WRONG_CONDITION",
+      "program": "TXNPOST0.cob",
+      "T": 454,
+      "q_min": 0.0,
+      "q_max": 0.0049813007935881615,
+      "q_mean": 0.0027933680095953597,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002508",
+      "family": "WRONG_CONDITION",
+      "program": "ACHRECV0.cob",
+      "T": 733,
+      "q_min": 0.0,
+      "q_max": 0.006198578514158726,
+      "q_mean": 0.00402308429226221,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002507",
+      "family": "WRONG_CONDITION",
+      "program": "DATEUTIL.cob",
+      "T": 777,
+      "q_min": 0.0,
+      "q_max": 0.007186695467680693,
+      "q_mean": 0.004238970865442851,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002515",
+      "family": "WRONG_CONDITION",
+      "program": "EOMPROC0.cob",
+      "T": 836,
+      "q_min": 0.0,
+      "q_max": 0.007720062509179115,
+      "q_mean": 0.0045519861857614115,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002523",
+      "family": "WRONG_CONDITION",
+      "program": "ACHRECV0.cob",
+      "T": 1379,
+      "q_min": 0.0,
+      "q_max": 0.009619589895009995,
+      "q_mean": 0.004471488824309368,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002513",
+      "family": "WRONG_CONDITION",
+      "program": "BSACTRO.cob",
+      "T": 1137,
+      "q_min": 0.0,
+      "q_max": 0.010161424055695534,
+      "q_mean": 0.004641230325159475,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002536",
+      "family": "INVALID_SYMBOL",
+      "program": "DATEUTIL.cob",
+      "T": 1007,
+      "q_min": 0.0,
+      "q_max": 0.011721901595592499,
+      "q_mean": 0.005576778741375633,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002573",
+      "family": "INVALID_SYMBOL",
+      "program": "HOLDCALC0.cob",
+      "T": 710,
+      "q_min": 0.0,
+      "q_max": 0.0060303695499897,
+      "q_mean": 0.0034384082372529083,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002607",
+      "family": "INVALID_SYMBOL",
+      "program": "DATEUTIL.cob",
+      "T": 433,
+      "q_min": 0.0,
+      "q_max": 0.004103568848222494,
+      "q_mean": 0.0019587738345581084,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002616",
+      "family": "INVALID_SYMBOL",
+      "program": "FILEIO0.cob",
+      "T": 954,
+      "q_min": 0.0,
+      "q_max": 0.005718583706766367,
+      "q_mean": 0.003172544303033618,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002535",
+      "family": "INVALID_SYMBOL",
+      "program": "HOLDCALC0.cob",
+      "T": 704,
+      "q_min": 0.0,
+      "q_max": 0.0064221820794045925,
+      "q_mean": 0.0034644836658453667,
+      "frac_laminar_at_current_eps": 1.0
+    },
+    {
+      "example_id": "EX-002592",
+      "family": "INVALID_SYMBOL",
+      "program": "DATEUTIL.cob",
+      "T": 441,
+      "q_min": 0.0,
+      "q_max": 0.006128315813839436,
+      "q_mean": 0.0037689552159953154,
+      "frac_laminar_at_current_eps": 1.0
+    }
+  ],
+  "elapsed_seconds": 84.19430446624756
+}
