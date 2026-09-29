@@ -5034,3 +5034,177 @@ champions. T17-T20 require a separate benchmark-construction effort,
 scope not yet started.
 
 ---
+
+## D070 — 2026-09-30 — DOE-4F: Factorial Counterexample Search, pre-registered before results (USER-DESIGNED)
+
+Refines H-DOM22 (D069) from a flat 22-test battery into a factorial
+design that searches directly for INTERACTIONS where SRSM might beat a
+Transformer control, rather than only main effects - motivated by the
+observation that a specialist advantage (SRSM wins only under a
+specific combination of hard difficulty + long distance + irrelevant
+context) would be invisible to a pooled/averaged comparison. This is
+explicitly NOT a DOE aimed at making SRSM look good - it is a
+falsification search: the goal is to find whether ANY reproducible
+counterexample to Transformer dominance exists anywhere in the
+pre-registered search space, and to report honestly if none is found.
+
+**Relationship to DOE-3R (D068):** DOE-4F does not replace DOE-3R.
+DOE-3R's already-running screening supplies the frozen champions
+(S* = winning SRSM engine variant, T* = TRANSFORMER_CONTROL) that
+DOE-4F evaluates WITHOUT further retraining - evaluation condition and
+training adaptation are kept strictly separate, per the same
+frozen-checkpoint discipline used throughout DOE-0 through DOE-3R.
+DOE-4F is therefore BLOCKED on DOE-3R's completion (in progress at
+time of writing - cell 1/6, epoch 1/5 complete, ~10h remaining
+estimated at observed per-epoch pace).
+
+**Factor design (5 factors, 2 levels each):**
+```
+A - Engine: A- = T* (Transformer champion), A+ = S* (SRSM champion).
+    The primary factor; all others are evaluation-condition factors
+    applied identically to both engines (paired comparison).
+
+B - Semantic Difficulty: B- = Easy, B+ = Hard.
+    GROUNDED IN THIS CORPUS'S ACTUAL AVAILABLE FAMILIES (audited
+    directly, not assumed): error_type counts are WRONG_TARGET=163,
+    INVALID_SYMBOL=163, OPERAND_REVERSAL=31, WRONG_SOURCE=31,
+    WRONG_CONDITION=25, WRONG_OPCODE=11. Easy = INVALID_SYMBOL (large,
+    existence-level substitution, D026 showed this produces the
+    LARGEST candidate-driven decide_hidden distance of any family).
+    Hard = WRONG_CONDITION, same-parent WRONG_TARGET (the
+    same_type_same_parent subset identified via D043's pic_category()
+    admission logic, reused unchanged), OPERAND_REVERSAL, WRONG_SOURCE.
+    HONEST GAP: the user's spec also named WRONG_CONTROL_TARGET
+    (PERFORM/CALL control-transfer target corruption) as a candidate
+    Hard family - this error_type does NOT exist in the current N26/
+    N28 corpus (0 examples; control-transfer target corruption was
+    never implemented as a corruption generator in this trial).
+    Recorded as a disclosed scope gap, not silently substituted or
+    fabricated - DOE-4F proceeds with the 4 available Hard families.
+
+C - Semantic Position: C- = Near, C+ = Far. Reuses D049/D055/D056's
+    established reordering/filler-padding technique (move the
+    corrupted candidate field's rendering position relative to
+    <DECIDE>) on REAL corruption pairs (not DOE-2's synthetic spans) -
+    the actual corrupted field is the manipulated variable, so this
+    factor also indirectly tests whether D047-D049's reachability fix
+    generalizes across all 4 Hard families, not just WRONG_CONDITION.
+
+D - Context Interference: D- = Clean, D+ = Irrelevant realistic COBOL
+    context inserted (label-preserving, reuses D052's realistic-
+    context-splicing methodology from the magnitude-sweep diagnostic).
+
+E - Context Length: E- = Short, E+ = Long (label- and relation-
+    preserving truncation/padding of surrounding context).
+```
+
+**Design:** conceptually a 2^4 (B x C x D x E) = 16 evaluation
+scenarios, each run under BOTH engines (paired, same exact rendered
+example modulo the engine itself) = 32 evaluations per blocking base
+example. Program/semantic-family/base-example are BLOCKING factors,
+not design factors - per Section 7's explicit instruction, a cell that
+cannot be constructed from a given base example (e.g. Position=Far
+exceeds MAX_LEN for a very long base program) is recorded as
+NOT_APPLICABLE, never fabricated or silently dropped.
+
+**Pairing discipline:** S* and T* always evaluated on the EXACT SAME
+rendered example per cell (same tokenization, same candidate spans) -
+isolates the engine effect from example-level variance, per Section 6.
+
+**Primary responses (sign-unified so Delta_j > 0 always means SRSM
+advantage, matching D069's convention):** R1 hard-pair ranking
+(P(Delta_S>0)), R2 FAR at matched coverage, R3 SafeCoverage at matched
+FAR, R4 NOT_ACCEPT recall at matched ACCEPT precision, R5 margin
+separation, R6 robustness loss (performance drop from the
+Clean/Near/Short baseline condition). Secondary: OPEN recall, ACCEPT
+precision, AUPRC, balanced accuracy, exact semantic tuple accuracy,
+hidden-state distance, latency, memory (engineering responses kept
+separate from semantic-superiority responses per Section 9).
+
+**Priority interactions (more important than main effects for this
+DOE's purpose):** Engine x Difficulty, Engine x Position, Engine x
+Interference, Engine x Length, and especially the 3-way Engine x
+Difficulty x Interference and Engine x Difficulty x Length - these
+directly test the reframed post-D066 optimistic scenario (does SRSM
+show a specialist advantage specifically under hard-semantics-plus-
+noise/hard-semantics-plus-distance, even if it shows no advantage on
+average).
+
+**Counterexample criteria (matches D069/H-DOM22's discipline exactly,
+not a separate lower bar):** a candidate counterexample requires
+`lower_simultaneous_confidence_bound(Delta) > delta` (pre-declared
+minimum meaningful effect) after Holm correction (or paired
+bootstrap/permutation simultaneous CIs) across the full response x
+cell family, THEN multi-seed replication on the SAME condition before
+being reported as confirmed - a single favorable cell is a candidate,
+never a conclusion.
+
+**Sequential execution (2 stages, cheaper-first):** Stage 1 fixes
+B=Hard and sweeps the remaining 2^3=8 (C x D x E) scenarios under both
+engines (16 evaluations) - the region judged most likely to contain
+any SRSM specialist advantage, if one exists. Stage 2 (Easy controls,
+same 8 C x D x E scenarios) runs ONLY if Stage 1 produces a candidate
+counterexample, to test whether the advantage is Hard-semantics-
+specific (the specialist-hypothesis signature) or a general artifact.
+
+**Counterexample strength tiers (C1-C4, as specified):** C1
+engineering-only (latency/memory) < C2 robustness (position/
+interference/length) < C3 semantic (hard-pair ranking) < C4 safety
+(FAR/SafeCoverage) - guides interpretation, not pass/fail mechanics.
+
+**Outcome classification:**
+```
+Pattern F-A: >=1 condition clears the counterexample bar, replicated
+  -> H-DOM22 CONTRADICTED, that condition flagged as an SRSM
+     specialist-domain candidate for further characterization
+Pattern F-B: no main-effect advantage, but a genuine Engine x
+  (Difficulty/Position/Interference/Length) interaction clears the
+  bar -> H-DOM22 CONTRADICTED, but SRSM_GENERAL_SUPERIORITY remains
+  NOT SUPPORTED while SRSM_SPECIALIST_HYPOTHESIS becomes SUPPORTED -
+  explicitly flagged as a DIFFERENT, more valuable-if-true outcome
+  than a blanket win
+Pattern F-C: no cell clears the bar, but not every cell cleanly favors
+  Transformer either (inconclusive remainder) -> H-DOM22 NOT
+  FALSIFIED, but NOT to be reported as VERIFIED/strongly confirmed -
+  the inconclusive-vs-dominant distinction must be preserved
+Pattern F-D: near-uniform Transformer dominance (every cell's upper
+  bound sits within tie range or favors Transformer beyond delta)
+  -> H-DOM22 STRONGLY SUPPORTED, strong grounds to de-prioritize
+     flat-sequence SRSM specifically
+```
+
+**Kill rule:** if Stage 1's full 8-scenario Hard sweep shows
+Transformer favored beyond the minimum-effect margin in every cell,
+AND any nominally-favorable SRSM cells vanish under multiplicity
+correction, Stage 2's large easy-control sweep is skipped as low
+expected value - matching this trial's standing discipline (D044's
+Pattern-B-skips-DOE-3 precedent) of not running expensive confirmatory
+stages once a screening stage has already produced a clean negative.
+
+**Explicit non-inclusion of Group D (T17-T20) graph tests:** DOE-4F
+deliberately stays within the existing flat/structured semantic
+infrastructure. Cross-layer/cross-file/missing-relation/migration-
+divergence detection is deferred to a SEPARATE, not-yet-started
+DOE-5G ("Graph Semantic Dominance Test"), since flat-sequence
+candidate-judgment and 22-layer graph-level consistency-checking are
+different tasks that should not be conflated under one factorial
+design - DOE-5G's promotion condition is an actual ground-truthable
+graph benchmark (known cross-file relations, known cross-layer
+contradictions, masked-and-verified edges, known migration
+divergences), none of which exist in this trial yet. A DOE-4F loss
+for SRSM does NOT automatically close the door on T17-T20/DOE-5G,
+since they test a materially different hypothesis space.
+
+**Artifact structure created this session (empty skeleton, per the
+user's spec):** `DOE_DOM22_FACTORIAL/{00_PREREG,01_DATASET,
+02_CHAMPIONS,03_DESIGN,04_RAW,05_ANALYSIS,06_COUNTEREXAMPLES,
+07_REPLICATION,08_REPORT}/`.
+
+**Status:** pre-registered before implementation/results. BLOCKED on
+DOE-3R (D068) producing frozen S*/T* champions. The Stage-1 paired
+scenario dataset (16 C x D x E conditions per Hard-family blocking
+example) does NOT require trained champions and can be built in
+parallel while DOE-3R's training completes - recorded as the next
+concrete, unblocked step.
+
+---
