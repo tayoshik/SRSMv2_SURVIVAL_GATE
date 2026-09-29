@@ -3989,3 +3989,135 @@ described above is a cheap, immediate next diagnostic before any
 predictive retrain.
 
 ---
+
+## D059 — 2026-09-29 — Formal success criteria for the SRSM research program (USER-DIRECTED, recorded verbatim); honest mapping against all accumulated evidence (D020-D058)
+
+**Context:** the user defined five explicit, falsifiable success
+conditions - at least ONE must be demonstrated for this research
+program to be called successful. Recorded verbatim, then mapped
+against the FULL accumulated evidence base rather than left as an
+abstract target, per this trial's standing discipline of not letting a
+new framing sit undigested against existing evidence.
+
+**Success criteria, recorded verbatim:**
+```text
+Success A - Semantic Reachability: reliably preserve important
+  semantic differences across long context.
+Success B - Semantic Relevance Routing: amplify semantically
+  important perturbations, suppress irrelevant ones.
+Success C - Hard Residual Superiority: reproducible advantage over a
+  Transformer control on WRONG_CONDITION / same-parent WRONG_TARGET /
+  cross-file inconsistency.
+Success D - Operational Safety Value: FAR down at equal coverage, OR
+  SafeCoverage up at equal FAR.
+Success E - Zero-Unmanaged Contribution: reproducibly discover a
+  missing semantic relationship that known deterministic rules do not
+  easily find.
+```
+
+**Honest mapping against accumulated evidence (D020-D058) - each
+assessed on its own merits, not toward a predetermined conclusion:**
+
+**Success A (Semantic Reachability): NOT ACHIEVED, evidence points
+AGAINST it as currently measured.** D048 established `decide_hidden`
+distance collapses to EXACTLY zero for information outside a narrow
+window; D055/D056 identified this window as a hard `k=16`-TOKEN
+boundary (this "tiny" config's `renewal_k`); D058 found the gate that
+is SUPPOSED to allow the window to extend further back for genuinely
+important distant content is currently saturated (always laminar),
+meaning the window is a FIXED 16 tokens with no ability to reach
+further, regardless of importance. Semantic differences beyond ~16
+tokens from `<DECIDE>` are NOT preserved at all at this checkpoint -
+the opposite of Success A's bar. **Status: CONTRADICTED at this
+checkpoint** (not necessarily architecturally impossible - see the
+`eps_star` calibration caveat carried from D058).
+
+**Success B (Semantic Relevance Routing): NOT ACHIEVED, directly
+tested and found NOT SUPPORTED.** D058 is the direct test: the
+renewal gate shows zero variance (100% laminar, all 6 examples) - it
+cannot be "amplifying important perturbations and suppressing
+irrelevant ones" because it is not discriminating between ANY
+positions at all. **Status: NOT SUPPORTED, calibration-dependent
+(same open `eps_star` sweep as Success A could, in principle, still
+unlock this - genuinely untested at proper calibration).**
+
+**Success C (Hard Residual Superiority vs Transformer): ENTIRELY
+UNTESTED, remains fully OPEN.** No Transformer control has been run
+anywhere in the N29 structured-decision line (D020-D058) - every
+Master Instruction through this cycle explicitly DEFERRED architecture
+comparison until the semantic interface stabilizes (Section 39/49 of
+the relevant instructions), and that deferral remains correctly in
+force: comparing architectures while the rendering interface was still
+being actively corrected (D047, D049) and while the checkpoint's own
+gating is saturated (D058) would not be interpretable. **Status: OPEN,
+correctly untested, not evidence of absence.**
+
+**Success D (Operational Safety Value): PARTIAL evidence exists, none
+of it decisively attributable to SRSM's architecture specifically.**
+D029 established margin-based ranking reduces TEST FAR at every
+pre-declared coverage point relative to raw argmax - a real, reproduced
+effect - but D030 disclosed the exact calibration does not transfer
+cleanly validation->test, and D027/D028's break in collapse came from
+TASK FORMULATION (two-stage decomposition) more than from anything
+SRSM-specific (the same decomposition would plausibly help a
+Transformer equally, untested per Success C's OPEN status). D033-B's
+V6 gave a real FAR improvement, but V6 is a DETERMINISTIC PIC/type
+validator, not an SRSM contribution. D042 (D035's fixed-corpus retrain)
+showed small, cross-split-INCONSISTENT Stage-1 effects - not a clean
+demonstrated win. **Status: PARTIAL/OPEN - real safety-relevant signal
+exists in this pipeline, but no clean, reproduced FAR↓/SafeCoverage↑
+result is yet attributable to SRSM's architecture AS OPPOSED TO task
+formulation + deterministic validators, which could in principle be
+paired with any backbone including a Transformer.**
+
+**Success E (Zero-Unmanaged Contribution): NOT ACHIEVED BY SRSM,
+worth stating with complete precision.** Reviewing the full bug-
+discovery history of this trial: D004 (N12 tokenizer keyword gap),
+D006 (composite-type gap), D011 (FUNCTION-in-COMPUTE parser bug),
+D012 (missing CANDIDATE segment), D019 (missing gradient clipping),
+D031b (figurative-constant misclassification), D038 (N09 PIC-parser
+bug), D039 (file-IO closure gap), D047 (candidate-rendering
+information loss), D050's length-confound correction - **EVERY SINGLE
+ONE of these ~10 real infrastructure/semantic defects found across
+this entire trial was discovered through deterministic validator
+disagreement, direct source-code/data inspection, or manual auditing
+by Claude Code - NONE was discovered via SRSM's own predictions,
+attention pattern, or any learned signal flagging an anomaly.**
+**Status: NOT ACHIEVED, 0/10 - the discovery mechanism throughout this
+entire research program has been deterministic/manual auditing, never
+the neural model itself.** This is disclosed with the same rigor as
+every favorable finding - it is a real, currently negative data point
+for this specific success criterion.
+
+**Overall program status against the five criteria: 0/5 currently
+ACHIEVED.** Two (A, B) are actively CONTRADICTED/NOT SUPPORTED at this
+checkpoint's current calibration (with an open, cheap, untested
+recalibration path that could change this). Two (C, D) remain
+genuinely OPEN - correctly untested (C) or only partially/ambiguously
+evidenced (D) pending architecture comparison. One (E) shows a clean
+negative track record (0/10 real bugs found by SRSM itself) that is
+unlikely to reverse without a materially different evaluation setup
+(e.g., deliberately withholding a known bug from deterministic checks
+and testing whether SRSM's signal flags it independently - not yet
+attempted).
+
+**This is not being reported to close the research program - `IQ-006`
+already identified a concrete, cheap, un-run next step (the `eps_star`
+recalibration sweep) that DIRECTLY bears on both Success A and Success
+B simultaneously, and has not yet been attempted.** Per Section 58's
+discipline, an honest 0/5 status is preserved as first-class evidence,
+not softened, while the next discriminating experiment (already
+identified, not yet run) remains the correct next action rather than
+premature closure.
+
+**Recorded `CLM-N29-D059-001`** capturing this full mapping.
+Hypothesis-ledger note: this entry does not introduce new hypotheses -
+it is a status ROLLUP against hypotheses already tracked
+(`H-SRSM-GSCE`, `H-IQ006-SATURATED-GATE`, `H-IQ006-SEMANTIC-ROUTING`,
+etc.), performing the explicit function this trial's own Evidence
+Registry discipline requires: "task CLOSED does not imply claim
+VERIFIED" - here applied in reverse, making sure a LARGE volume of
+completed experiments (D020-D058) is not mistaken for programmatic
+success merely because much work was done.
+
+---
