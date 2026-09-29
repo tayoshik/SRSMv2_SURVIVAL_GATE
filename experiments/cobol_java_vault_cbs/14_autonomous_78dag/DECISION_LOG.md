@@ -3785,3 +3785,100 @@ research program, and that flaw is disclosed precisely rather than
 protected.
 
 ---
+
+## D057 — 2026-09-29 — Strategic reframing (USER-DIRECTED, recorded verbatim): SRSM as candidate "Global Semantic Consistency Engine"; the central open question becomes whether context-dependent sensitivity is semantic relevance routing or unexplained gating pathology
+
+**Context:** the user proposed a long-term architectural framing for
+SRSM's role in the migration program, explicitly distinct from two
+roles SRSM is NOT being proposed for: a "legacy-code-regenerating AI"
+and a generic LLM code generator. The proposed framing: SRSM as a
+**Global Semantic Consistency Engine** - monitoring semantic
+relationships across a large existing system, selectively activating
+relevant information depending on context, and surfacing contradictions/
+insufficiencies. Closer analogy offered: "the semantic nervous system
+of an enterprise software system" than a compiler or code generator.
+
+**Proposed responsibility separation (recorded as a durable
+architectural framing, not yet implemented or verified):**
+```text
+deterministic compiler:  handles what is exactly determinable
+SRSM:                     evaluates broad context / ambiguous semantic
+                           relations / contradiction candidates
+OPEN:                      explicitly marks insufficient evidence
+behavioral verification:  final correctness authority
+```
+This is consistent with, and gives a strategic "why" for, this trial's
+entire existing architecture (Section 4 of every prior Master
+Instruction) - it does not change the architecture, it proposes a
+motivated INTERPRETATION of SRSM's box within it.
+
+**Central reframing of D054-D056's finding:** the ~6.5-million-fold
+context-dependent sensitivity (D054), now mechanistically explained as
+hard renewal-event-window membership (D055/D056), is reframed as
+**possibly the first empirical sign of this envisioned role** -
+IF the window/gating pattern turns out to track genuine SEMANTIC
+RELEVANCE (i.e., the model selectively "activates" attention to
+positions that matter semantically, suppressing irrelevant context) -
+**or possibly a sign of serious, unprincipled instability** if the
+gating pattern is better explained by incidental geometric/spectral
+properties of the text (local hidden-state velocity `dh2`, causal-FFT
+tail-energy) unrelated to semantic content. **Both interpretations
+remain equally consistent with D054-D056's existing evidence** - this
+entry does NOT resolve which is correct, it precisely states the
+question that must be resolved next.
+
+**New central question, recorded as the project's own framing (not
+authored here, transcribed for durability):** can `context-dependent
+sensitivity` be explained, reproduced, and CONTROLLED as
+`semantic relevance-sensitive routing`? If yes, this gives SRSM a
+concrete, non-accuracy-competition justification distinct from
+Transformer. If no, SRSM remains a research-interesting model, and
+production responsibility should revert to the deterministic compiler
+plus a simpler control model for the safety/ranking role.
+
+**Evidence status recorded verbatim, per the user's own formulation:**
+```json
+{
+  "SRSM_as_Global_Semantic_Consistency_Engine": "HIGH-VALUE HYPOTHESIS",
+  "Context_dependent_semantic_sensitivity": "SUPPORTED",
+  "Adaptive_semantic_relevance_routing": "OPEN",
+  "SRSM_superiority_over_Transformer": "OPEN",
+  "Production_safety": "OPEN"
+}
+```
+
+**Immediate, cheap, concrete next test (proceeding autonomously per
+this trial's standing authorization, since the user's message frames a
+question rather than issuing a stop instruction):** D055's already-
+captured traces provide free data to take a FIRST, low-cost look at
+`Adaptive_semantic_relevance_routing` before designing a larger
+experiment - checking whether `is_laminar`/"event" positions in the
+already-traced examples correspond to anything a human would recognize
+as semantically load-bearing (field names, keywords, statement
+boundaries) versus appearing effectively arbitrary relative to
+surface-level text content. Result to follow in a separate entry.
+
+**Registered as new hypotheses (Section-appropriate ledger discipline
+- a strategic framing is not self-verifying; it must cash out as
+falsifiable sub-hypotheses):**
+- `H-SRSM-GSCE` ("SRSM functions as a Global Semantic Consistency
+  Engine, selectively routing attention by genuine semantic
+  relevance") - status: ACTIVE, HIGH-VALUE, not yet directly tested.
+- `H-IQ006-SEMANTIC-ROUTING` (the falsifiable, mechanistic core of
+  `H-SRSM-GSCE`: `is_laminar`/renewal-event classification correlates
+  with semantically meaningful content, not merely incidental
+  geometric/spectral text properties) - status: ACTIVE, the
+  discriminating experiment for `H-SRSM-GSCE`.
+- `H-IQ006-ARBITRARY-GATING` (competing/null hypothesis: the observed
+  gating pattern is adequately explained by `dh2`/tail-energy
+  properties with no semantic correlation, i.e. instability rather
+  than routing) - status: ACTIVE, the explicit alternative that must
+  be ruled out, not assumed false.
+
+**Decision: OPEN, both hypotheses live.** Per Section 58's mandatory
+self-falsification discipline (already applied twice in this same
+research arc, D050->D051 and D050->D056), `H-SRSM-GSCE` will be tested
+against `H-IQ006-ARBITRARY-GATING` with equal rigor - a favorable
+result for SRSM is not assumed more likely than an unfavorable one.
+
+---
