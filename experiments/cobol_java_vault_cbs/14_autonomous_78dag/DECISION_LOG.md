@@ -3882,3 +3882,110 @@ against `H-IQ006-ARBITRARY-GATING` with equal rigor - a favorable
 result for SRSM is not assumed more likely than an unfavorable one.
 
 ---
+
+## D058 — 2026-09-29 — D057's first cheap test result: the renewal gate is COMPLETELY SATURATED at this checkpoint (100% laminar, every position, all 6 examples tested) - NEITHER semantic routing NOR content-dependent instability; a THIRD, more mundane explanation - a degenerate fixed local window
+
+**Test:** captured `is_laminar` and `Q(i)` directly (via the same
+monkey-patch instrumentation as D055) for the final layer, across all
+6 available within-`MAX_LEN` WRONG_CONDITION base examples used
+throughout D052-D054.
+
+**Result - decisive, uniform, and NOT the hoped-for finding:**
+```
+example      frac_laminar   Q_min   Q_max     Q_mean    eps_star
+EX-002507       1.0000      0.0     0.00719   0.00424     0.05
+EX-002508       1.0000      0.0     0.00620   0.00402     0.05
+EX-002510       1.0000      0.0     0.00598   0.00318     0.05
+EX-002515       1.0000      0.0     0.00772   0.00455     0.05
+EX-002518       1.0000      0.0     0.00629   0.00390     0.05
+EX-002519       1.0000      0.0     0.00498   0.00279     0.05
+```
+**`is_laminar` is `True` for EVERY position, in EVERY example, at the
+final layer - a complete, unbroken 100% saturation.** `Q(i)` never
+exceeds `~0.008`, roughly 6-16x BELOW `eps_star=0.05` in every case
+tested. The `is_laminar` boolean therefore carries ZERO discriminative
+information for these examples - it is not selectively marking SOME
+positions as semantically significant "events" while excluding
+others; it marks ALL of them, unconditionally.
+
+**Direct mechanistic consequence (resolves the earlier open question
+from D056's item #2):** when every position is laminar, "select the
+last `k` EVENTS at or before query position `i`" is mathematically
+IDENTICAL to "select the last `k` RAW positions at or before `i`", for
+EVERY query, in EVERY example - this is EXACTLY why D055/D056 observed
+a clean, contiguous `[i-15, i]` attended window with no exceptions:
+not because the renewal mechanism identified those 16 positions as
+special, but because the renewal mechanism is currently unable to
+distinguish ANY position from any other. **The "renewal event kernel"
+is, AT THIS CHECKPOINT, functionally indistinguishable from a fixed
+local-window attention mechanism** (a simpler, well-known pattern with
+no adaptive/semantic component at all).
+
+**Direct bearing on D057's two competing hypotheses - NEITHER is
+supported as originally framed:**
+- `H-IQ006-SEMANTIC-ROUTING` (is_laminar correlates with semantic
+  content): **NOT SUPPORTED** - there is no correlation to test,
+  since `is_laminar` has zero variance across all 1532+ positions in
+  every tested example. A constant cannot correlate with anything.
+- `H-IQ006-ARBITRARY-GATING` (gating varies but tracks incidental
+  geometric/spectral noise, not semantics): **ALSO NOT SUPPORTED** in
+  its literal form - this hypothesis presupposes the gate actually
+  VARIES (just not meaningfully); it does not vary at all here.
+- **Third explanation, better supported by this data:
+  `H-IQ006-SATURATED-GATE`** (new, recorded below) - the renewal
+  mechanism has collapsed into a degenerate always-laminar state at
+  this checkpoint, functioning as an ordinary fixed local window; D054's
+  context-dependent sensitivity is fully explained by WHICH CONTENT
+  happens to occupy that mechanically-fixed trailing slice, not by any
+  adaptive attention/routing decision.
+
+**Honest reframing of D057's strategic question:** the evidence
+gathered so far does **NOT** support `H-SRSM-GSCE` ("Global Semantic
+Consistency Engine" via adaptive relevance routing) at this specific,
+small, lightly-trained checkpoint - not because the underlying
+architecture is provably incapable of it, but because THIS checkpoint's
+`eps_star=0.05`/`sigma_q=0.01` calibration sits far above the actual
+`Q(i)` distribution this model produces, so the turbulent/laminar
+DISTINCTION the architecture is designed to make is never actually
+exercised. This is disclosed precisely rather than spun favorably -
+per Section 58, the exciting hypothesis was tested with the same rigor
+as the null, and the honest result is more mundane than either
+competing hypothesis proposed.
+
+**What this does NOT settle (Section 28's discipline - distinguish
+what was tested from what generalizes):** whether a DIFFERENTLY
+calibrated checkpoint (different `eps_star`, or genuine full-scale
+training rather than this trial's small smoke-training regime) would
+show real, content-sensitive laminar/turbulent variation remains
+completely open - this result characterizes THIS checkpoint's ACTUAL
+behavior, not a proof about the architecture's ceiling. Testing that
+would require either (a) sweeping `eps_star` post-hoc against this
+frozen checkpoint's actual `Q(i)` distribution (cheap, diagnostic-only,
+does not require retraining), or (b) training a fresh checkpoint with
+`eps_star` calibrated to the model's own `Q(i)` statistics from the
+start (per `RegularityMonitor.update_running_stats`, which exists but
+whose output was apparently never fed back into `eps_star` for this
+checkpoint - worth checking directly as a natural next step).
+
+**Recorded `CLM-N29-D058-001`.** Updated `H-SRSM-GSCE` to WEAKENED
+(not contradicted - the calibration caveat above keeps this open, but
+current evidence does not support it), `H-IQ006-SEMANTIC-ROUTING` and
+`H-IQ006-ARBITRARY-GATING` to NOT SUPPORTED (both presupposed
+variance that does not exist in the tested data), and recorded
+`H-IQ006-SATURATED-GATE` as SUPPORTED. This is the THIRD consecutive
+instance in this research arc (after D050->D051 and D050->D056) of a
+hypothesis - including one proposed by the user's own strategic
+framing - being tested rigorously rather than assumed, with an honest,
+sometimes deflating result reported precisely.
+
+**Decision: `IQ-006` substantially closed for THIS checkpoint** (the
+mechanism - saturated gate, fixed local window - is now fully
+understood and requires no further black-box probing). **OPEN,
+higher-value next question:** is this saturation a property of the
+ARCHITECTURE's default hyperparameter choices interacting with a
+smoke-scale, small checkpoint (fixable via `eps_star` calibration), or
+would it persist even at production scale? The `eps_star` sweep
+described above is a cheap, immediate next diagnostic before any
+predictive retrain.
+
+---
