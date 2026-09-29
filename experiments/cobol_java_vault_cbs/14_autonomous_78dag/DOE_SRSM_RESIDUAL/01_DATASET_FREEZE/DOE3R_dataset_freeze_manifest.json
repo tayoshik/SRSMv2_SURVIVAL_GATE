@@ -1,0 +1,46 @@
+{
+  "node": "DOE-3R-STEP-1",
+  "task": "CANONICAL_DATASET_FREEZE",
+  "n26_teacher_corpus_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+  "n26_line_count": 2688,
+  "n28_rendered_corpus_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+  "n28_line_count": 2688,
+  "split_counts": {
+    "train": 1905,
+    "test": 398,
+    "validation": 385
+  },
+  "family_counts": {
+    "ACCEPT": 2216,
+    "OPEN": 48,
+    "OPERAND_REVERSAL": 31,
+    "WRONG_OPCODE": 11,
+    "WRONG_TARGET": 163,
+    "WRONG_SOURCE": 31,
+    "WRONG_CONDITION": 25,
+    "INVALID_SYMBOL": 163
+  },
+  "tokenizer_config": {
+    "n_smoke": 686,
+    "split_seed": 20260927,
+    "max_len": 1500,
+    "smoke_set_size": 686,
+    "vocab_size": 97
+  },
+  "smoke_set_example_ids_sha256": "fb2c28791c698d59a6f4f9fcdf95752658b486dd68c9c8a45d7384843b33c72e",
+  "vocab_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+  "reference_checkpoint": {
+    "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/12_checkpoints/n29_safe01/checkpoint.pt",
+    "sha256": "ed53dc67eaaab6e6f74f77d7a458e93a5e02107e24759380d1cd83bb17ade89b",
+    "note": "N29-SAFE-01 - reference only, DOE-3R trains fresh models per engine variant, does NOT reuse this checkpoint's weights"
+  },
+  "frozen_invariants_for_all_6_DOE3R_cells": [
+    "N26_teacher_corpus.jsonl content (sha256 above)",
+    "N28_rendered_corpus.jsonl content (sha256 above)",
+    "program-level train/val/test split assignment (inherited from N26)",
+    "tokenizer/vocab (built once from this exact smoke_set, reused verbatim across all 6 cells)",
+    "MAX_LEN=1500 token/char cutoff",
+    "N_SMOKE=686 training example count and its exact seed-20260927 selection"
+  ],
+  "note": "Continuity choice, not a new experimental decision: reuses the exact smoke-scale corpus/tokenizer convention established by N29-IMB-02 and used unchanged through every D-numbered experiment in this trial (D020-D066), so DOE-3R's engine-variant comparison is not confounded by ALSO changing corpus scale at the same time. A future larger-corpus DOE is a separate, independently-motivated experiment, not bundled here."
+}

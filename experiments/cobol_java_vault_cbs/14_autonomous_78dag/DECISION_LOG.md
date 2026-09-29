@@ -4707,3 +4707,163 @@ Step 1 (freeze canonical dataset + hashes) / Step 2 (DOE-3R
 preregistration) sequencing.
 
 ---
+
+## D068 — 2026-09-30 — DOE-3R: Residual SRSM Architecture Value, pre-registered before results (USER-DESIGNED, code-grounded)
+
+Per the user's explicit DOE-3R specification, this is a DIFFERENT
+question from DOE-0/1/2 (which closed the renewal-routing mechanism
+specifically, D058-D066). With renewal routing known to add no
+semantic-relevance value, the question now is whether SRSM's
+non-renewal machinery (K41 positional bias, Leray-Hopf projection,
+SoftmaxFree normalization) has any residual value over a matched
+Transformer control.
+
+**H0-RESIDUAL-SRSM:** with context budget, dataset, tokenizer,
+objective, and training budget matched, SRSM provides no reproducible
+semantic or safety advantage over a Transformer control.
+**H1-RESIDUAL-SRSM:** some non-renewal SRSM component provides
+reproducible incremental value on hard semantic residuals. No
+component-level assumption (K41 vs Leray-Hopf vs SoftmaxFree) is made
+yet - DOE-3R evaluates the residual SRSM *package* as a whole first.
+
+**Architecture mapping (verified by direct code read of `attention.py`,
+`block.py`, `model.py` at the SRSMv2_COBOL_JAVA_TRIAL root, not
+assumed):** `SRSMBlock.forward` is fully generic over
+`self.attention` - it only requires `attention(hidden_states) ->
+(output, reg_stats)` and never inspects `reg_stats` itself (`block.py`
+line 69-78). This means a drop-in attention-module swap is
+architecturally clean: embeddings, heads (`safety_head`,
+`substage_head`, decision/operation/condition heads), FFN, layer
+norms, and the two-stage `SafetyGatedSRSM` training objective are
+ALL untouched by Factor A - only the attention submodule differs.
+
+**Factor A - Engine Variant (3 levels):**
+```
+A1 SRSM_FIXED_SOFTMAX:
+  Unmodified SRSMAttention pipeline (RegularityMonitor -> QKV/scores
+  -> K41 bias -> RenewalEventKernel mask -> softmax -> Leray-Hopf
+  projection), eps_star=0.05 (the existing default). D058/DOE-0
+  already proved this eps_star saturates is_laminar to 100% True at
+  this checkpoint scale, so renewal is ALREADY an ordinary fixed
+  last-renewal_k window by construction - no code change needed for
+  this arm; it is architecturally identical to every prior N29-SAFE-01
+  training run, just retrained fresh for this controlled comparison.
+
+A2 SRSM_FIXED_SOFTMAXFREE:
+  Identical to A1 except normalization="shifted_l1" (the existing
+  block.attention.normalization knob used by the historical Step B-SF
+  A/B experiment, CLM-B32-002/003 - reused, not reimplemented).
+
+A3 TRANSFORMER_CONTROL:
+  A NEW attention module (to be built: FixedWindowCausalAttention,
+  matching SRSMBlock's exact (output, reg_stats=None) interface) -
+  standard multi-head scaled-dot-product softmax attention, causal,
+  restricted to a fixed backward window of exactly renewal_k
+  positions (self + preceding renewal_k-1) so its EFFECTIVE receptive
+  field at the readout position is identical in SIZE to A1/A2's -
+  but with NO K41 positional bias, NO Leray-Hopf projection, and NO
+  regularity-monitor/renewal-event gating machinery at all. This is
+  deliberately the FULL SRSM-vs-vanilla-windowed-Transformer contrast
+  (A1 vs A3 isolates the value of ALL SRSM-specific machinery
+  combined, not just renewal specifically - renewal alone was already
+  closed out by DOE-2).
+```
+
+**Factor B - Context Budget (2 levels):** `renewal_k in {16, 32}` -
+reuses this codebase's own existing tiny/small preset values directly
+(config_presets.py line 54 and 85) rather than arbitrary numbers.
+Applied identically to A1/A2 via `config.renewal_k` and to A3 via the
+new module's matching `window_size` parameter, so all three engines
+see an IDENTICALLY SIZED fixed causal window at every position -
+without this, an SRSM-vs-Transformer difference could be confounded
+by an accidental context-budget mismatch rather than architecture.
+
+**Design:** 3 engines x 2 budgets = 6 cells, 1 screening seed each (6
+training runs total) - a screening tier, not yet a confirmatory
+replication. Per Section 26's statistical discipline, n=1 per cell at
+this stage is disclosed as a real limitation up front; only the
+winning arm(s) get multi-seed confirmatory replication (Step 5A/5B
+below), not all 6 cells.
+
+**Frozen invariants (Step 1, `DOE_SRSM_RESIDUAL/01_DATASET_FREEZE/
+DOE3R_dataset_freeze_manifest.json`, sha256-verified):** N26 teacher
+corpus content, N28 rendered corpus content, program-level
+train/val/test split assignment, tokenizer/vocab (built once from the
+existing N_SMOKE=686/seed=20260927 smoke set, reused verbatim across
+all 6 cells - continuity with every D020-D066 experiment, not a new
+choice), MAX_LEN=1500. Also held fixed across all 6 cells, per the
+tiny config preset: d_model=256, n_layers=4, n_heads=4, d_ff (tiny
+default), dropout (tiny default), optimizer, LR schedule, training
+steps/epochs, and the SafetyGatedSRSM two-stage objective/loss
+weights - i.e. everything n29_safe01_train.py already fixes for A1,
+reused unchanged for A2/A3 except the one attention-module swap.
+
+**Primary responses (priority-ordered, per the user's spec):** (1)
+FALSE_ACCEPT_RATE, (2) critical false-accept count, (3) NOT_ACCEPT
+recall, (4) OPEN recall, (5) ACCEPT precision, (6) SafeCoverage, (7)
+hard-pair ranking (P(Delta_S>0) style, reusing D043's admitted pair
+corpus), (8) P(Delta_S>0) itself, (9) exact semantic tuple accuracy,
+(10) latency/memory. Hard-negative families (WRONG_CONDITION,
+same-parent WRONG_TARGET, WRONG_SOURCE, OPERAND_REVERSAL,
+WRONG_CONTROL_TARGET) are reported disaggregated, never pooled-only,
+per Section 26's discipline (D032's WRONG_TARGET-dominance finding
+would have been invisible under pooled-only reporting).
+
+**Deterministic-only reference baseline:** NOT a DOE-3R cell, but
+explicitly needed as a reference point (learned-model value must beat
+FAR=0/SafeCoverage=X from deterministic validators alone to have any
+operational value at all, per the user's own framing). Disclosed
+honestly: the existing V1/V6 FAR numbers (D031/D033-B) were computed
+against a DIFFERENT, older corpus/split snapshot (pre-D047's operand-
+disambiguation and pre the 2716->2688 regeneration) - they are NOT
+directly comparable to DOE-3R's cells without re-running the
+deterministic validators against the CURRENT frozen split. This
+re-run is a small, separate, deterministic-only task, tracked here so
+it is not silently skipped or silently treated as still-valid.
+
+**Decision rule (Pattern R-A/B/C/D, exactly as specified by the
+user):**
+```
+R-A: A1 (and/or A2) > A3 clearly on safety+hard-residual responses,
+     replicated under multi-seed confirmation
+     -> renewal specifically failed (DOE-2) but OTHER SRSM components
+        have value -> proceed to DOE-4 component ablation (K41 ON/OFF
+        x Leray-Hopf ON/OFF x SoftmaxFree ON/OFF, renewal held FIXED/
+        OFF, 2^3=8 runs)
+
+R-B: A2 > A1 AND A2 > A3
+     -> SoftmaxFree-specific interaction candidate -> narrow follow-up
+        isolating normalization alone
+
+R-C: A1 ~= A2 ~= A3 (no meaningful difference)
+     -> no evidence justifies SRSM's added complexity -> de-prioritize
+        SRSM from the critical path, return to Deterministic/
+        Compiler/Audit tracks
+
+R-D: A3 > A1/A2 clearly, replicated
+     -> strong evidence AGAINST the SRSM learned path specifically for
+        this task -> de-prioritize, return to Deterministic/Compiler/
+        Audit tracks (same action as R-C, stronger evidence)
+```
+R-C and R-D both terminate the SRSM architecture-comparison thread for
+this task; only R-A or R-B motivate further SRSM-specific DOE work.
+
+**Explicit pre-declared expectation, recorded before any run per
+Section 46's anti-retrofitting discipline:** given DOE-2's clean
+Pattern B result already showed the MOST direct, position-controlled
+test of SRSM's signature routing mechanism found no semantic value,
+and given D059's full success-criteria rollup showed 0/5 criteria met
+before DOE-3R even started, the analytically-favored prior going into
+this screening is Pattern R-C (no meaningful difference) or R-D
+(Transformer control wins) - NOT a confident prediction, since K41/
+Leray-Hopf have never been directly tested in isolation before (they
+were always confounded together with renewal in every prior
+experiment, D020-D066), so this remains a genuinely open empirical
+question, not a foregone conclusion.
+
+**Status:** pre-registered before implementation/results. Next
+concrete step: build `FixedWindowCausalAttention` (A3) and the DOE-3R
+6-cell training/eval runner, reusing n29_safe01_train.py's protocol
+unchanged except for the Factor A/B swap.
+
+---
