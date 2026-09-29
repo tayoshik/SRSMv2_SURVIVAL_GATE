@@ -5254,3 +5254,131 @@ the wider 44-pair partial-coverage subset supports cell-specific
 disclosing which population each statistic is drawn from.
 
 ---
+
+## D071 — 2026-09-30 — DOE-5G: Graph Semantic Dominance Falsification, pre-registered - MAJOR SCOPE FINDING: 2 of the 4 named graph tasks (G18, G20) are BLOCKED, no fabrication substituted
+
+Per the user's explicit design, DOE-5G directly tests the reframed
+post-D066 SRSM optimistic scenario (22-layer source-centered graph
+semantic consistency) rather than the already-closed flat-sequence
+renewal-routing question DOE-0 through DOE-2 tested. Dataset/ground-
+truth construction proceeds NOW, in parallel with DOE-3R's still-
+running training; actual S*/T* evaluation is blocked until DOE-3R
+completes, exactly as DOE-4F is.
+
+**H-DOM22-GRAPH (the null):** a fairly-tuned Transformer control is at
+or above SRSM on every graph-semantic task, under matched input
+representation, ground truth, and context budget. Falsified by >=1
+task/condition where SRSM's effect clears its pre-declared margin
+after multiplicity correction and independent (seed + program-
+disjoint) replication.
+
+**MOST IMPORTANT FINDING OF THIS ENTRY (Section G0/G1 audit, run
+BEFORE writing any factor design, per Section 2's "never let AI
+construct graph truth" instruction applied to the prerequisite
+question of whether the truth CAN be constructed at all):** of the
+user's 4 named graph tasks, only 2 are buildable with artifacts that
+actually exist in this trial today:
+
+```
+G17 (Cross-File Dependency Inconsistency): BUILDABLE.
+  N09_symbol_copybook_resolution.json contains a REAL, already-
+  deterministically-resolved Program<->Copybook usage graph: 25
+  programs, 16 copybooks, verified many-to-many usage relations (e.g.
+  CPYACCT used by 14 of 25 programs, CPYCTR by 3, etc. - full table
+  audited, not sampled). This is genuine cross-file dependency
+  structure with existing provenance (N09's own "resolved" status),
+  usable as ground truth without any new construction.
+  HOWEVER: the user's own illustrative example for G17 ("Program A
+  CALL-> Program B") does NOT exist in this corpus - audited
+  N23_perform_call_io_mapping.json across all 25 programs' 
+  per-paragraph statement lists directly: 0 call_program statements
+  found (cmir_node counts: OPEN=34, file_open_stmt=18,
+  file_close_stmt=12, perform_varying=5, perform_until=2,
+  perform_times=1, call_program=0). This trial's 25-program corpus
+  has NO inter-program CALL relations at all - they are independent
+  programs sharing copybooks, not a call graph. G17 therefore uses
+  ONLY the Program<->Copybook usage relation, not a CALL-based
+  relation, which is a narrower (but still genuine, still verified)
+  form of cross-file dependency than the user's illustrative example.
+
+G18 (Cross-Layer Semantic Contradiction, e.g. L05 Business Rule vs L13
+  Source): BLOCKED. Directly searched this entire trial's directory
+  tree for business-rule, requirement, or design documents (L01-L12
+  of the 22-layer taxonomy) - zero found. This trial has NEVER
+  ingested any business/requirement/design artifact; its only inputs
+  have always been raw COBOL source (L13) plus deterministically-
+  derived CMIR (a source-code-level intermediate representation, not
+  an independent upper-layer artifact). There is no verified L05-vs-
+  L13 contradiction to mask/test because there is no L05 content of
+  any kind in this trial. FABRICATING placeholder business-rule
+  documents to populate this task would violate the explicit
+  'Graph Truth must come from real deterministic/verified sources,
+  never from AI' principle the user themselves stated for this exact
+  DOE - so this task is recorded as BLOCKED, not worked around.
+
+G19 (Missing-Relation Candidate Ranking): BUILDABLE, on the SAME
+  verified Program<->Copybook graph as G17 - mask a known true
+  Program->Copybook edge and rank it against the other 15 candidate
+  copybooks using each engine's own learned representation.
+
+G20 (Legacy-to-Modern Migration-Divergence Detection): BLOCKED.
+  Directly checked: the `JAVA/` output directory (this DAG's own
+  designated location for modernized output) is EMPTY. The CMIR-to-
+  Java lowering pipeline (N31+ per the original 78-node DAG) has never
+  been run in this entire trial - this is the same standing gap noted
+  in every Master Instruction as "must never be blocked by SRSM
+  research" but which has, in practice, not been actively worked in
+  this session. There is no G^(2) (modernized Java graph) to compare
+  against G^(0) (legacy COBOL graph), so no migration-divergence
+  ground truth can exist yet. This is recorded as a genuine external
+  blocker, not a DOE-5G-specific failure - and it is a concrete,
+  evidence-based reason to prioritize the CMIR->Java track soon, since
+  it is now blocking a second line of research (not just its own
+  original migration-completeness goal).
+```
+
+**Revised DOE-5G scope (this session):** Factor B (Graph Task) is
+narrowed from the specified 4 levels to 2: `{G17, G19}`, both built on
+the real Program<->Copybook usage graph. G18 and G20 remain formally
+part of DOE-5G's design (not deleted from the record) but are marked
+BLOCKED pending upstream artifacts that do not currently exist -
+revisit if/when business-rule documents are ever ingested (G18) or the
+CMIR->Java pipeline is run (G20).
+
+**Revised factor design (grounded in what's actually buildable):**
+```
+A - Engine: A- = T*, A+ = S* (same DOE-3R champions as DOE-4F)
+B - Graph Task (2 levels, not 4): B1 = G17 (cross-file dependency
+    classification), B2 = G19 (missing-copybook-relation ranking)
+C - Graph Distance: for this single-hop-dominant real graph (a program
+    directly uses a copybook, no deeper verified multi-hop chain
+    exists in this data), Near/Far is INSTANTIATED as "1 known
+    copybook" (Near, unambiguous) vs "program uses >=3 copybooks"
+    (Far, more candidate confusability) rather than a hop-count that
+    this flat usage graph does not actually have - disclosed as an
+    adapted, not literal, instantiation of the user's original factor
+D - Distractor Density: D- = candidate set restricted to copybooks
+    used by at least one OTHER program in the same broad domain
+    (plausible-looking distractors); D+ = full 16-copybook candidate
+    pool (higher distractor density, all real, never fabricated)
+E - Evidence Completeness: E- = full working-storage field list
+    visible; E+ = a subset of the program's own field declarations
+    masked (partial context, but never the answer itself)
+```
+Design: 2 Engine x 2 Task x 2 Distance x 2 Distractor x 2 Completeness
+= 32 cells (16 graph scenarios x 2 engines, paired).
+
+**Everything else (sign convention, practical-margin + Holm
+correction, Stage 1 "Far x Distractor-rich" high-information screen,
+multi-seed + program-disjoint replication requirement, Pattern G-A/B/
+C/D outcome classification, kill rule) adopted EXACTLY as specified by
+the user** - no changes needed to the statistical/decision-theoretic
+machinery, only to which graph tasks are populated with real data.
+
+**Status:** pre-registered. BLOCKED on DOE-3R's frozen S*/T*
+champions for actual evaluation (same dependency as DOE-4F). G0
+(relation schema freeze) and G1 (verified graph extraction) for the 2
+buildable tasks (G17, G19) do NOT require trained champions and are
+the next concrete, unblocked, parallelizable step - proceeding now.
+
+---
