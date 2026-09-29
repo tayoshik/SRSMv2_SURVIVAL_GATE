@@ -5381,4 +5381,52 @@ champions for actual evaluation (same dependency as DOE-4F). G0
 buildable tasks (G17, G19) do NOT require trained champions and are
 the next concrete, unblocked, parallelizable step - proceeding now.
 
+**Important interpretive caveat, recorded now (before evaluation) so
+it cannot be retrofitted later:** per the user's own explicit "freeze,
+do not retune" discipline (shared with DOE-4F), S*/T* will be
+evaluated on G17/G19 in a purely ZERO-SHOT manner - neither champion
+will receive ANY graph-relation-specific fine-tuning. Since S*/T* were
+trained exclusively on the WRONG_CONDITION-family candidate-judgment
+objective (D068), DOE-5G is therefore specifically a test of
+REPRESENTATIONAL TRANSFER to an unseen task structure via the same
+safety-margin readout mechanism, not a test of "trained graph semantic
+capability" in the way DOE-3R/DOE-4F test the original task family. If
+BOTH engines score near chance, that must be reported as "no transfer
+signal detected in either architecture" (a distinct, disclosed
+outcome) - NOT silently folded into "Transformer dominance" (Pattern
+G-D requires Transformer to show a MEANINGFUL margin over SRSM, not
+merely for SRSM to be near chance while Transformer is equally near
+chance).
+
+**BUILT (same session, G0/G1, parallel to DOE-3R's still-running
+training):** `n29_doe5g_graph_dataset.py`. Extracted the verified
+Program<->Copybook graph directly from N09 (**51 real edges**, 25
+programs, 16 copybooks, 2 programs with zero copybook usage
+disclosed and excluded from query generation). Canonical serializer
+(`<GRAPH_TASK id=G17><NODE_A.../><NODE_B.../><CANDIDATE_RELATION>...
+<DECIDE>`) built with stable alphabetical field/candidate ordering and
+verified no label leakage (spot-checked rendered text - candidate
+copybook names never appear as substrings of the program's own field
+names in the inspected example).
+
+Factor C (Near=exactly-1-copybook / Far=>=3-copybooks) applied to the
+REAL distribution (11 Near-qualifying programs, 7 Far-qualifying
+programs out of 23 with any copybook usage; the remaining 5
+programs use exactly 2 copybooks and fall outside this pre-registered
+binary split by design, not by oversight). Result: **1810 records, 41
+query groups (11 Near + 30 Far), 164 true-edge positives** - both
+Distractor Density levels (754 CLEAN / 1056 RICH) and both
+Completeness levels (905/905, an exact split) populated as designed.
+
+Wrote `DOE_DOM22_GRAPH/00_PREREG/DOE5G_relation_schema.json` (schema +
+blocked-task record), `01_DATASET/DOE5G_verified_graph.json` (the raw
+51-edge graph), `01_DATASET/DOE5G_g17_g19_dataset.jsonl` (1810
+records - G19's ranking view is a query_group_id-based aggregation of
+this SAME file at analysis time, not a separate dataset).
+
+**Status of G0/G1 specifically:** COMPLETE for the buildable scope
+(G17/G19). Ready for zero-shot evaluation once DOE-3R's frozen S*/T*
+champions are available. G18/G20 remain BLOCKED, unchanged from this
+entry's earlier finding.
+
 ---

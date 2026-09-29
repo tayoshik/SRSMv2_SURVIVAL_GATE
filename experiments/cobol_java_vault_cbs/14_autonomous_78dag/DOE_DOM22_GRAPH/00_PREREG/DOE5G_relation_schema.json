@@ -1,0 +1,49 @@
+{
+  "node": "DOE-5G-G0",
+  "task": "RELATION_SCHEMA_FREEZE",
+  "node_types": [
+    "SOURCE_PROGRAM",
+    "COPYBOOK"
+  ],
+  "relation_types": [
+    "USES"
+  ],
+  "ground_truth_source": "N09_symbol_copybook_resolution.json (per_program.copybooks_used) - deterministically resolved, already-verified per N09's own acceptance gate",
+  "n_programs": 25,
+  "n_copybooks": 16,
+  "programs_with_zero_copybooks": [
+    "DATEUTIL.cob",
+    "hello.cob"
+  ],
+  "copybook_count_distribution": {
+    "ACCTMGMT.cob": 2,
+    "ACHRECV0.cob": 3,
+    "APYCALC0.cob": 1,
+    "AUDTLOG0.cob": 1,
+    "BSACTRO.cob": 2,
+    "CIFMGMT.cob": 1,
+    "CTRFIL0.cob": 1,
+    "DATEUTIL.cob": 0,
+    "DISPMGT0.cob": 2,
+    "DORMANT0.cob": 1,
+    "EODPROC0.cob": 8,
+    "EOMPROC0.cob": 7,
+    "FEECALC0.cob": 2,
+    "FILEIO0.cob": 1,
+    "GLPOST0.cob": 1,
+    "HOLDCALC0.cob": 3,
+    "INTCALC0.cob": 1,
+    "LOANPMT0.cob": 1,
+    "ODMGMT0.cob": 3,
+    "OFACCHK0.cob": 1,
+    "REGDCHK0.cob": 2,
+    "SARFIL0.cob": 1,
+    "TXNPOST0.cob": 3,
+    "WIREXFR0.cob": 3,
+    "hello.cob": 0
+  },
+  "blocked_tasks": {
+    "G18": "no business-rule/design documents exist in this trial (D071)",
+    "G20": "JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)"
+  }
+}
