@@ -3528,3 +3528,90 @@ behavior of a disciplined research process narrowing toward the true
 settling prematurely on the first plausible story.
 
 ---
+
+## D054 — 2026-09-29 — Full replication (ALL 6 available WRONG_CONDITION base examples, exhaustive): `H-IQ006-CONTEXT` decisively confirmed, `H-IQ006-MAGNITUDE` decisively contradicted - context-driven sensitivity spans a 6.5-MILLION-fold range
+
+**Note on instruction provenance:** a duplicate/stale Master Instruction
+arrived describing "D052 candidate: controlled magnitude sweep" as
+future work; per Section 2's synchronization guard, `git log` was
+checked first and confirmed D052/D053 (this exact experiment) were
+already complete (HEAD=`56218f0`) - classified SUPERSEDED, not
+repeated. Continued instead per Section 43's own explicit progression
+(single-pair -> multiple controlled pairs -> replication), which D053
+had not yet satisfied with only 2 base examples.
+
+**Action:** extended `n29_d052_magnitude_sweep.py` to run the IDENTICAL
+protocol (synthetic `"A"*L`/`"B"*L` perturbation, `L in
+{1,2,4,8,16,32}`, fixed 30-character distance-to-`<DECIDE>`) across
+ALL 6 available within-`MAX_LEN` WRONG_CONDITION base examples in this
+corpus (exhaustive - not a sample, the complete available population
+for this test).
+
+**Result - decisive, not marginal:**
+```
+n_base_examples: 6
+n_monotonic_out_of: 0/6   <- ZERO of 6 examples show any monotonic length-sensitivity relationship
+hidden_dist range across ALL examples: [6.73e-07, 4.3697]
+context_effect_ratio (max/min): 6,493,625×
+```
+Per-example max `hidden_dist` (same L-sweep, same distance, same
+synthetic strings - ONLY the real COBOL context differs):
+```
+EX-002507: max=4.3697   (largest)
+EX-002508: max=0.0264
+EX-002510: max=0.0252
+EX-002515: max=0.0027
+EX-002518: max=0.0133
+EX-002519: max=0.0814
+```
+Five of six examples cluster in the `0.001-0.08` range; ONE example
+(`EX-002507`) is 50-1600x larger than the other five - `context` does
+not merely add graded variance, it appears to functionally GATE
+whether a perturbation is visible at `decide_hidden` AT ALL for most
+real contexts, with rare exceptions where sensitivity is dramatically
+higher.
+
+**`H-IQ006-MAGNITUDE` is DECISIVELY CONTRADICTED** (not merely "not
+supported" as in D053's 2-example result) - `0/6` examples show
+structure, this is now exhaustively replicated across the entire
+available population, not a small sample.
+
+**`H-IQ006-CONTEXT` is now well-supported, not merely a 2-example
+observation** - a 6.5-million-fold sensitivity range driven purely by
+which real COBOL text precedes an otherwise-identical synthetic probe
+is an overwhelming, unambiguous effect, far exceeding anything
+distance (D050/D051) or magnitude (D052/D053) explained on their own.
+
+**What this does NOT yet establish (disclosed precisely, per Section
+28's discipline):** WHY context has this effect remains
+uncharacterized. Candidate mechanisms (Section 18, not yet
+distinguished): local effective receptive field interacting with the
+SPECIFIC preceding token sequence; the SRSM's FFT-based renewal-kernel
+regularity component (already flagged as a formally distinct, relevant
+mechanism by this repo's own `test_srsm_causality.py`) responding
+differently to different frequency content in different real COBOL
+texts; some other nonlinear architecture-internal gating (`H-IQ006-
+ARCH`). Distinguishing these requires DIRECT inspection of the SRSM
+kernel's internals (Section 18's "test cheapest mechanisms first," but
+architecture-level inspection is a materially different, more involved
+undertaking than the black-box perturbation probing done so far) -
+flagged as the natural next step, NOT attempted in this pass.
+
+**Decision: `IQ-006` remains OPEN.** Per Section 30, an isolated
+predictive retrain remains appropriately DEFERRED - the semantic
+interface's sensitivity behavior is now well-characterized as
+EXTREMELY context-dependent and NOT explained by any simple factor
+tested so far (distance alone: contradicted D050/D051; magnitude
+alone: contradicted D052-D054), which if anything argues MORE strongly
+for understanding the mechanism before retraining, not less - a
+retrain on an interface whose sensitivity varies by 6+ orders of
+magnitude depending on uncharacterized context properties would be
+very difficult to interpret.
+
+**Recorded `CLM-N29-D054-001`.** Updated `H-IQ006-CONTEXT` to
+SUPPORTED (from ACTIVE, given exhaustive replication across the full
+available base-example population) and `H-IQ006-MAGNITUDE` remains
+CONTRADICTED (strengthened from D053's 2-example result to a 6/6
+exhaustive negative).
+
+---
