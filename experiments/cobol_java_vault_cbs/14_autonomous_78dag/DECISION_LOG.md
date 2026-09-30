@@ -6756,3 +6756,120 @@ simple/source-sufficient low-coupling units may need neither. This is
 not generalized to all COBOL or the full 65M LOC target.
 
 ---
+
+## D084 — 2026-09-30 — DOE-7C-NC result: BC=0 gives zero P3 gain below ceiling; explicit closure alone restores all dependency-sensitive behavior
+
+**Pre-run lineage:** D083 and machine-readable
+`prereg_manifest.json` were committed as `6f93e3e` before any Java
+result. They froze DISPMGT0, the required-node denominator
+`{DATEUTIL}`, BC=0/1, four input dates, all four cells, the expected
+direction, the falsifier, and the stop rule. Candidate source hashes
+were then frozen before GnuCOBOL emitted any expected date.
+
+**Oracle authority:** existing TEST-DISPMGT and TEST-DATEUTIL passed
+28/28 and 25/25. A thin COBOL driver then called the existing DATEUTIL
+`BDAY +10` implementation for the four pre-registered inputs. It
+produced:
+
+```text
+20260116 -> 20260202
+20260220 -> 20260306
+20261224 -> 20270111
+20240223 -> 20240308
+```
+
+These executed GnuCOBOL values, together with three direct
+TEST-DISPMGT assertions, formed the seven-check Java harness. No
+AI-generated date was used as ground truth.
+
+**Four-cell result:**
+
+| Cell | R1 behavioral equivalence | R2 contradictory cross-unit date relations | R3 compile | Context bytes | OPEN |
+|---|---:|---:|---|---:|---:|
+| SIZE/LOCAL | 3/7 (42.9%) | 4/4 | PASS | 12,076 | 1 |
+| P3/LOCAL | 3/7 (42.9%) | 4/4 | PASS | 17,146 | 1 |
+| SIZE/CLOSURE | 7/7 (100%) | 0/4 | PASS | 32,390 | 0 |
+| P3/CLOSURE | 7/7 (100%) | 0/4 | PASS | 37,460 | 0 |
+
+The LOCAL candidates correctly preserve the unavailable DATEUTIL
+business rule as OPEN and pass all three source-local validation/state
+checks. They fail all four exact deadline relations. P3 adds DORMANT0,
+which contains no DATEUTIL implementation, so it changes neither result
+nor OPEN count. Both CLOSURE candidates independently translate the
+supplied DATEUTIL weekend plus 33-holiday semantics and pass all seven
+checks.
+
+**Derived metrics:**
+
+```text
+BundlingCompleteness                  = 0/1 = 0.0
+BehavioralGain(P3 at LOCAL)           = 3/7 - 3/7 = 0.0
+ContextGain(CLOSURE at SIZE)          = 7/7 - 3/7 = +4/7
+ContextGain(CLOSURE at P3)            = 7/7 - 3/7 = +4/7
+```
+
+This is the non-ceiling pattern requested by the user:
+
+```text
+BC = 0
+SIZE/LOCAL < 100%
+P3/LOCAL = SIZE/LOCAL
+CLOSURE > LOCAL
+```
+
+The registered falsifier did not trigger. P3 did not improve LOCAL at
+all despite receiving 5,070 additional context bytes. The supplied
+decision-critical callee did improve both partition conditions. This
+removes D082's ceiling ambiguity for one independent defect family and
+strengthens the explanation that partition helps when it bundles the
+required semantics, while unrelated co-location alone does not.
+
+**Scope and limitation:** this is a focused DISPMGT0 FILE-deadline
+semantic slice, not a complete migration of all 339 source lines. It is
+also an information-availability test: the LOCAL policy deliberately
+keeps unavailable DATEUTIL behavior OPEN rather than allowing an agent
+to guess a familiar calendar rule. The result therefore supports the
+mechanism cleanly under the project's conservative translation policy;
+it does not estimate how often an unconstrained model might guess the
+callee correctly. Four dates cover weekend, federal-holiday/year-
+boundary, and leap-period behavior, not DATEUTIL's full domain.
+
+**Hypothesis updates:**
+
+```text
+H7C-CONTEXT               = SUPPORTED_SCOPE_LIMITED
+H7C-PARTITION             = SUPPORTED_CONDITIONAL
+H7C-BUNDLING-COMPLETENESS = SUPPORTED_SCOPE_LIMITED
+```
+
+Bundling completeness is stronger than after D082 because its low-BC
+point now has real headroom. It remains scope-limited rather than
+universal because the evidence spans a small number of programs and
+hand-audited semantic slices.
+
+**Resulting 65M-LOC architecture:**
+
+1. **Source-sufficient / low coupling:** SIZE + LOCAL, the cheapest
+   path.
+2. **Dependency-critical with high P3 bundling completeness:** P3 +
+   LOCAL, allowing the partition to internalize needed context.
+3. **Dependency-critical with a partition-crossing required node:**
+   explicit CLOSURE, independent of partition membership.
+
+Canonical Contract remains the outer prevention layer; Cross
+Verification remains the detection/repair layer. P3 also remains a
+context-cost optimization candidate when it captures required nodes,
+as D082 showed, but it is not a universal correctness requirement.
+
+**Tooling events:** the first oracle launch failed before execution
+because PowerShell consumed a Bash output-path variable. A first
+four-cell wrapper later recorded blank exit-code fields for the same
+reason. Candidates and oracle inputs were unchanged; direct reruns
+confirmed identical per-test output and compile/run status. Both events
+are preserved as tooling failures, not scientific outcomes.
+
+**Stop:** DOE-7C-NC stopped after exactly four cells. The remaining 32
+DOE-7C cells were not run. Full artifacts are under
+`JAVA/DOE7C_PILOT/NonCeiling_LowBC/`.
+
+---
