@@ -30,6 +30,84 @@ results.
 
 ---
 
+## D083 — 2026-09-30 — DOE-7C-NC pre-registration: non-ceiling low-BC falsification fixed on DISPMGT0 before Java results
+
+**Why this experiment exists:** D082 completed DOE-7C-F Block 3 at
+16/48 nominal cells and correctly stopped. Its `BC=0 -> gain=0` result
+was directionally consistent with bundling completeness, but every cell
+was already at R1=29/29. The user therefore authorized one narrow
+follow-up rather than the remaining 32 cells: find an independent
+low-BC block with measurable LOCAL headroom and run only the four A x B
+cells at `C=AGENT_LOCAL`, `D=SELF`.
+
+**Static screen performed before selecting the block:** corrected P3
+membership and verified CALL edges were checked for every realistic
+candidate. EODPROC0 had BC=1/4=0.25; EOMPROC0=1/3; HOLDCALC0=1/1;
+WIREXFR0=1/1; ACHRECV0=2/3; and DISPMGT0=0/1. DISPMGT0 was selected
+because it meets every frozen admission condition:
+
+1. corrected P3 unit is `{DISPMGT0,DORMANT0}` and does not contain its
+   sole real callee, DATEUTIL;
+2. required-node denominator is fixed as `{DATEUTIL}` and numerator as
+   `{}`, so BC=0/1=0.0 before results;
+3. CALL coupling is one verified edge, `DISPMGT0 -> DATEUTIL`;
+4. the existing GnuCOBOL suites pass now: TEST-DISPMGT=28/28 and
+   TEST-DATEUTIL=25/25;
+5. DISPMGT0's FILE path really requests `BDAY +10` from DATEUTIL and
+   stores its result as the dispute deadline; and
+6. business-day calendar semantics are a different defect family from
+   Blocks 1-3's audit-call, shared-record, and source-local
+   conversion/aggregation cases.
+
+**Frozen semantic slice:** FILE-dispute deadline calculation only. The
+four exact-date inputs are fixed now as `20260116`, `20260220`,
+`20261224`, and `20240223`. Their expected deadline values will be
+obtained by executing the existing DATEUTIL `BDAY` operation with
+`days=+10` under GnuCOBOL. No expected date will be inferred by AI.
+The three non-date checks are direct transcriptions of existing
+TEST-DISPMGT assertions: valid FILE -> E0000/status P, invalid type ->
+E0085, and zero amount -> E0031.
+
+**Frozen cells:**
+
+| Cell | Context |
+|---|---|
+| SIZE/LOCAL | DISPMGT0 |
+| P3/LOCAL | DISPMGT0 + DORMANT0 |
+| SIZE/CLOSURE | DISPMGT0 + DATEUTIL + CPYDSP + CPYACCT |
+| P3/CLOSURE | DISPMGT0 + DORMANT0 + DATEUTIL + CPYDSP + CPYACCT |
+
+Only A and B vary. Each cell gets an independent Java candidate and is
+compiled/run separately. LOCAL candidates may preserve an explicit OPEN
+for the unavailable DATEUTIL behavior; they may not invent a business-
+day rule. CLOSURE candidates may translate only the real supplied
+DATEUTIL semantics. SELF verification means no cross-agent repair.
+
+**Pre-run prediction and falsifier:**
+
+```text
+BC = 0
+SIZE/LOCAL < 100%
+P3/LOCAL ~= SIZE/LOCAL
+CLOSURE > LOCAL
+BehavioralGain(P3 at LOCAL) ~= 0
+```
+
+If P3/LOCAL materially exceeds SIZE/LOCAL despite BC=0, the current
+bundling-completeness explanation is falsified as sufficient; ordering,
+layout, implicit co-location, or another graph-derived signal becomes a
+new mechanism candidate. If the predicted pattern appears under this
+non-ceiling oracle, the ceiling weakness in D082 is removed for this
+independent block, while the claim remains scoped to the tested corpus.
+
+**Stop rule:** execute exactly these four cells, record all failures and
+tooling events, then stop. This does not authorize the other 32 DOE-7C
+cells. Full machine-readable pre-registration, hashes, membership, BC
+denominator, inputs, and rules are in
+`JAVA/DOE7C_PILOT/NonCeiling_LowBC/prereg_manifest.json`.
+
+---
+
 ## D002 — 2026-09-26 — Branch created from current HEAD, not from an uncommitted branch tip
 
 **Context:** At DAG kickoff, `experiment/cobol-java-vault-cbs-step-b3-2-scheduled-sampling`
