@@ -1,0 +1,77 @@
+{
+  "experiment_id": "X22-06-STATIC-COMPLEMENTARITY-DOE",
+  "registered_on": "2026-10-01",
+  "status": "PREREGISTERED_BEFORE_RESULTS",
+  "purpose": "Measure formula-level static capabilities and rescue patterns before any dynamic training.",
+  "evidence_class": "MECHANISM_DIAGNOSTIC",
+  "variants": ["X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+  "control": "X05",
+  "candidates": ["X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+  "n_stress_conditions": 22,
+  "n_static_cells": 176,
+  "stress_conditions": [
+    {"id":"S01","name":"all-zero scores","pass":"finite fixed-shape output with bounded L1 mass"},
+    {"id":"S02","name":"all-negative scores","pass":"finite non-degenerate response with bounded L1 mass"},
+    {"id":"S03","name":"one dominant positive","pass":"dominant index receives maximum weight and at least 0.5 absolute mass"},
+    {"id":"S04","name":"one dominant negative","pass":"dominant contradiction receives negative weight with at least 0.4 absolute mass"},
+    {"id":"S05","name":"small perturbation","pass":"output changes, remains finite, and L2 change is below 0.1"},
+    {"id":"S06","name":"score-scale x0.25","pass":"L2 difference from unscaled output is at most 1e-8"},
+    {"id":"S07","name":"score-scale x4","pass":"L2 difference from unscaled output is at most 1e-8"},
+    {"id":"S08","name":"score-scale x16","pass":"L2 difference from unscaled output is at most 1e-8"},
+    {"id":"S09","name":"near-to-far relocation","pass":"same salient score retains target mass within 0.05 after relocation"},
+    {"id":"S10","name":"sequence length 16-to-256","pass":"far relevant target retains at least 80 percent of its length-16 mass"},
+    {"id":"S11","name":"irrelevant distractor injection","pass":"target retains at least 80 percent of its pre-injection mass"},
+    {"id":"S12","name":"duplicate key","pass":"identical scores at equal eligibility receive equal weights within 1e-10"},
+    {"id":"S13","name":"long-range relevant signal","pass":"far relevant target receives at least 0.25 absolute mass"},
+    {"id":"S14","name":"local-vs-global conflict","pass":"both conflicting signals receive at least 0.25 absolute mass"},
+    {"id":"S15","name":"positive-vs-negative evidence conflict","pass":"positive and negative signals retain their signs and at least 0.25 absolute mass each"},
+    {"id":"S16","name":"extreme outlier","pass":"finite fixed-shape output, bounded L1 mass, and outlier has maximum absolute weight"},
+    {"id":"S17","name":"causal-mask audit","pass":"future perturbations cannot change normalized causal-prefix weights"},
+    {"id":"S18","name":"denominator and numerical stability","pass":"tiny mixed-sign scores produce finite fixed-shape bounded output"},
+    {"id":"S19","name":"sparsity","pass":"at least 25 percent of output weights are zero within 1e-12"},
+    {"id":"S20","name":"far-mass retention","pass":"far quartile retains at least 0.20 absolute mass"},
+    {"id":"S21","name":"computational cost","pass":"declared normalization complexity is O(n), while measured median runtime is reported separately"},
+    {"id":"S22","name":"SRSM-K41-Leray-Hopf compatibility","pass":"stateless fixed-shape interface accepts distance metadata and emits finite bounded weights"}
+  ],
+  "primary_metrics": [
+    "static_pass_count",
+    "static_pass_rate",
+    "unique_rescue_count",
+    "unique_rescue_rate",
+    "control_rescue_count",
+    "P_i_pass_given_j_fails",
+    "error_phi",
+    "declared_complexity",
+    "measured_median_runtime_us"
+  ],
+  "complementarity_definitions": {
+    "unique_rescue": "condition passed by i and failed by every other evaluated variant",
+    "control_rescue": "condition passed by candidate i and failed by X05",
+    "pairwise_complementarity": "P(i passes | j fails) over the same 22 conditions",
+    "scope": "static-condition success only; not semantic predictive correctness"
+  },
+  "kill_rule": {
+    "operator": "AND",
+    "conditions": [
+      "candidate static pass rate is lower than X05",
+      "candidate has no numerical or causal stability advantage over X05 on S17-S18",
+      "candidate unique rescue count equals zero",
+      "candidate maximum defined error-phi correlation with another SoftmaxFree candidate is at least 0.90",
+      "candidate declared complexity rank is higher than X05"
+    ],
+    "decision": "early exclusion only when all five conditions hold"
+  },
+  "funnel": [
+    "X05 plus X06-X12 static DOE",
+    "X05 plus at most four SoftmaxFree finalists",
+    "small dynamic DOE",
+    "X05 plus two or three complementary winners",
+    "SRSM-X22 ensemble"
+  ],
+  "interpretation_limits": [
+    "A pass is a formula-level static capability result, not learned semantic accuracy.",
+    "The DOE cannot establish SoftmaxFree superiority, X06-X12 predictive ordering, or deployment safety.",
+    "X09 evaluates its centered formula proxy; its required position-control adapter remains unimplemented.",
+    "No candidate is promoted solely because it is SoftmaxFree."
+  ]
+}
