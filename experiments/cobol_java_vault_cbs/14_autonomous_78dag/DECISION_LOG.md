@@ -6307,3 +6307,374 @@ to bundle meaningfully) - a real, falsifiable prediction recorded
 BEFORE running it.
 
 ---
+
+## D081 - 2026-09-30 - DOE-7C-F Block 3 pre-run negative control: Low-Coupling Falsification for the bundling-completeness refinement
+
+D080 is a strong result, but its real value is not just that P3 beat
+SIZE in Block 2. Taken with D079, it refines the mechanism: the
+Partition effect is not binary ("present" vs "absent"). It appears to
+vary continuously with how completely P* captures the defect's true
+dependency neighborhood inside the same work unit.
+
+**Current cross-block interpretation before Block 3:**
+```
+Block 1:
+  P* bundling = partial
+  SIZE/LOCAL  = 33%
+  P3/LOCAL    = 67%
+  -> partial rescue
+
+Block 2:
+  P* bundling = complete
+  SIZE/LOCAL  = 0%
+  P3/LOCAL    = 100%
+  -> full rescue
+
+Both:
+  CLOSURE = 100%
+  -> dependency context remains the dominant fallback
+```
+
+The next priority is therefore DOE-7C-F Block 3, not as a routine
+third replication, but as the negative-control block that makes
+H7C-PARTITION-CONDITIONAL falsifiable.
+
+**Block 3 target and prior:**
+```
+Target programs:
+  {BSACTRO.cob, CTRFIL0.cob}
+
+Known conditions:
+  verified CALL edges = 0
+  copybook coupling   = weak
+```
+
+Pre-run prediction: **P3 should show no meaningful behavioral
+advantage over SIZE in LOCAL context.**
+
+Operationally:
+```
+P3/LOCAL ~= SIZE/LOCAL
+```
+
+If dependency closure contains the decision-critical information, then
+closure should also collapse the partition difference:
+```
+SIZE/CLOSURE ~= P3/CLOSURE
+```
+
+**Block 3 cells to run next, holding C=AGENT_LOCAL and D=SELF:**
+```
+A        B
+----------------
+SIZE     LOCAL
+P3       LOCAL
+SIZE     CLOSURE
+P3       CLOSURE
+```
+
+**Why this block matters:** the current hypothesis is:
+```
+Partition benefit
+  proportional to
+true dependency neighborhood captured by partition
+```
+
+Conceptually:
+```
+P_gain ~= f(BundlingCompleteness)
+f'(x) > 0
+```
+
+Observed so far:
+```
+Block 1:
+  partial bundling -> partial gain
+
+Block 2:
+  complete bundling -> full gain
+```
+
+If Block 3 contributes:
+```
+near-zero meaningful bundling -> near-zero gain
+```
+
+then DOE-7C has a much cleaner three-point series. If it does not,
+the bundling-completeness explanation must be revised.
+
+**Pre-registered interpretation patterns for Block 3:**
+
+Pattern L-A - predicted outcome:
+```
+SIZE/LOCAL ~= P3/LOCAL
+```
+and both closure cells improve.
+
+Interpretation:
+```
+H7C-CONTEXT                 = REPRODUCED
+H7C-PARTITION               = SUPPORTED_CONDITIONAL / REPRODUCED
+H7C-BUNDLING-COMPLETENESS   = SUPPORTED
+```
+
+Pattern L-B - P3 wins even in low coupling:
+```
+P3/LOCAL >> SIZE/LOCAL
+```
+
+Interpretation: the current explanation is insufficient. P3's effect
+cannot be explained only by dependency bundling. Candidate mechanisms
+to investigate include layout effect, context ordering, implicit
+semantic co-location, and shared-copybook proximity.
+
+Pattern L-C - closure also fails to help:
+```
+SIZE/CLOSURE ~= SIZE/LOCAL
+P3/CLOSURE   ~= P3/LOCAL
+```
+
+Interpretation: dependency context was not decision-critical for this
+block, so H7C-CONTEXT must not be generalized as a universal claim.
+
+**Metric to add after Block 3:** introduce a cross-block
+BundlingCompleteness score:
+```
+BC =
+captured required dependency nodes
+/
+all required dependency nodes
+```
+
+Current conceptual mapping:
+```
+Block 1:
+  0 < BC < 1
+  -> partial rescue
+
+Block 2:
+  BC = 1
+  -> full rescue
+
+Block 3:
+  BC ~= 0 predicted
+  -> near-zero partition gain predicted
+```
+
+Then compare against:
+```
+BehavioralGain =
+  BE(P3, LOCAL) - BE(SIZE, LOCAL)
+```
+
+The expected design-useful relationship is:
+```
+BehavioralGain increases as BC increases
+```
+
+**65M LOC architecture implication if Block 3 confirms the prediction:**
+DOE-7C no longer points toward applying P3 uniformly across all COBOL.
+It points toward an adaptive architecture:
+```
+dependency neighborhood identifiable
+and P3 captures it well
+  -> use P3
+
+dependency neighborhood sparse/simple
+  -> SIZE is sufficient
+
+dependency neighborhood crosses partitions
+  -> provide explicit CLOSURE
+```
+
+The stronger design principle becomes:
+
+> Correct context provisioning is the first principle; graph
+> partitioning is an optimization that can internalize that context
+> cheaply when its bundling is complete enough.
+
+**DOE execution implication:** completing all 48 cells is becoming less
+valuable than selectively running the cells that can change the
+architectural conclusion. After Block 3's four A x B cells, DOE-7C-F
+will stand at 16/48 cells. If the A x B structure is clear across all
+three blocks, the remaining 32 cells should not be filled
+mechanically. Instead, C=Canonical Contract and D=Cross Verification
+should be added only where they answer a concrete confirmation question.
+
+**Current provisional structure before Block 3 execution:**
+```
+Dependency Closure
+  -> strongest and reproduced so far
+
+P3 Partition
+  -> value grows as it captures more of the dependency neighborhood
+
+Canonical Contract
+  -> strong as defect prevention
+
+Cross Verification
+  -> strong as defect detection/repair
+
+Contract + Verification
+  -> not super-additive in Block 1
+```
+
+If Block 3 follows Pattern L-A, DOE-7C-F shifts away from the original
+"everything-included architecture is best" picture and toward:
+```
+Context-first
++ Conditional Partition
++ Contract-or-Verification where needed
+```
+
+That is a materially lighter and more actionable architecture for the
+65M LOC design.
+
+---
+
+## D082 - 2026-09-30 - DOE-7C-F Block 3 result: P3 and SIZE tie at the 29-test ceiling; Closure also has zero measured effect (Pattern L-C, ceiling-limited)
+
+**Pre-run record:** D081 fixed the prediction before execution:
+`P3/LOCAL ~= SIZE/LOCAL`, with closure expected to collapse any
+remaining partition difference if dependency context was
+decision-critical. C remained `AGENT_LOCAL`; D remained `SELF`.
+
+**Admission audit changed one premise without changing the cells.** A
+direct reconstruction of the corrected D077 P3 partition found:
+```
+SIZE:
+  BSACTRO -> {BSACTRO}                         241 LOC
+  CTRFIL0 -> {CIFMGMT, CTRFIL0}                339 LOC
+
+P3:
+  BSACTRO -> {BSACTRO, CTRFIL0}                422 LOC
+  CTRFIL0 -> {BSACTRO, CTRFIL0}                422 LOC
+```
+The verified CALL-edge count touching either target is zero, as
+predicted. The copybook relation is not absent: BSACTRO uses CPYCONST
+and CPYCTR; CTRFIL0 uses CPYCTR. P3 therefore literally co-locates the
+two target sources through the weak, hub-discounted CPYCTR relation.
+The informal premise "near-zero bundling" is valid only for required
+external dependency nodes, not for literal source membership.
+
+**BC denominator, frozen before Java results:** the required external
+dependency nodes for the two existing executable suites were fixed as:
+```
+{CPYCTR, CPYCONST}
+```
+Neither copybook is a source-program member of the P3 partition, and
+the peer target source was not required to pass the other program's
+existing tests. Therefore:
+```
+BC = 0 / 2 = 0.0
+```
+This narrower definition and the actual P3 co-location are both kept
+in the manifest; neither was changed after observing results.
+
+**Existing oracle, executed before Java evaluation:**
+```
+TEST-BSAAML / BSACTRO: 17/17 PASS
+TEST-CTRFIL / CTRFIL0: 12/12 PASS
+Total:                 29/29 PASS
+GnuCOBOL:              3.1.2.0
+```
+No expected result was AI-generated. The existing COBOL assertions are
+the authority. The four Java candidates were kept in separate cell
+directories and compiled separately against one common transcription
+of those same 29 assertions. No candidate was repaired after testing.
+
+**Four-cell result (OpenJDK 21.0.12.1):**
+```
+                         LOCAL                 CLOSURE
+SIZE                 R1=29/29               R1=29/29
+                     R2=0/5                 R2=0/5
+                     R3=PASS                R3=PASS
+
+P3                   R1=29/29               R1=29/29
+                     R2=0/5                 R2=0/5
+                     R3=PASS                R3=PASS
+```
+R2 covers five shared-record relations compiled through the same
+cross-program Java record model: customer ID, cash-in total, cash-out
+total, filing status, and filing ID. Compiler output and each test's
+PASS/FAIL line are retained per cell.
+
+**Primary derived metrics:**
+```
+BundlingCompleteness = 0/2 = 0.0
+BehavioralGain       = BE(P3,LOCAL) - BE(SIZE,LOCAL)
+                     = 1.0 - 1.0 = 0.0
+```
+
+**Observed pattern: L-C.** The negative-control prediction that P3
+would show no behavioral advantage is met exactly. Closure also gives
+no measured improvement:
+```
+SIZE/CLOSURE = SIZE/LOCAL = 100%
+P3/CLOSURE   = P3/LOCAL   = 100%
+```
+For these two programs and these 29 tests, source-local information
+was sufficient. Dependency context was not decision-critical in the
+measured behavior.
+
+**Critical limitation:** every cell reached the behavioral ceiling.
+Block 3 therefore cannot distinguish these explanations:
+1. closure and P3 truly add no useful information for this block; or
+2. the existing 29-test oracle does not probe behavior where their
+   additional information matters.
+
+The result supports the three-block BC/gain series only conditionally:
+```
+Block 1: partial bundling  -> partial gain
+Block 2: complete bundling -> full gain
+Block 3: BC=0             -> zero gain (but at ceiling)
+```
+It would be overclaiming to mark bundling completeness fully verified
+from this third point. A fresh low-BC block with non-ceiling
+SIZE/LOCAL behavior would be needed for stronger causal evidence.
+
+**Hypothesis updates:**
+```
+H7C-CONTEXT
+  = SUPPORTED, SCOPE-LIMITED
+  = NOT REPRODUCED in Block 3
+  (do not generalize as universal)
+
+H7C-PARTITION
+  = SUPPORTED_CONDITIONAL
+  (zero gain at BC=0 is directionally consistent, ceiling-limited)
+
+H7C-BUNDLING-COMPLETENESS
+  = SUPPORTED_CONDITIONAL
+  (three-point directional series, one ceiling-confounded point)
+```
+
+**Additional metrics:** context bytes were 19,587 (SIZE/LOCAL), 14,675
+(P3/LOCAL), 22,860 (SIZE/CLOSURE), and 17,948 (P3/CLOSURE). Candidate
+retry count and OPEN count were zero in all cells. Context tokens were
+not available. Physical candidate LOC was recorded but is not used as
+a response because independent formatting density differs sharply.
+
+**Tool failures:** Windows PowerShell had no `javac` on PATH, so the
+already-verified WSL OpenJDK was used. One initial WSL orchestration
+command also failed because PowerShell consumed Bash variable syntax;
+the experiment then used four explicit WSL compile/run invocations.
+Neither failure changed candidate source or oracle results.
+
+**Leak audit:** source hashes, context manifests, partition membership,
+oracle hashes, compiler/runtime versions, candidate source hashes, and
+per-test outputs are retained under `JAVA/DOE7C_PILOT/Block3_LowCoupling`.
+The four cells differ only in A/B context definition and independently
+generated candidate source. C/D and the common oracle harness are
+fixed. No observed A/B-external difference was found.
+
+**DOE status and stop decision:** DOE-7C-F is now 16/48 cells nominally
+evaluated. Per the Block 3 instruction, execution stops here. The
+remaining 32 cells are not automatically authorized and were not run.
+The current architecture conclusion is narrower than D081's predicted
+Pattern L-A: context-first remains supported where closure carries
+decision-critical information, partition remains conditional, and
+simple/source-sufficient low-coupling units may need neither. This is
+not generalized to all COBOL or the full 65M LOC target.
+
+---
