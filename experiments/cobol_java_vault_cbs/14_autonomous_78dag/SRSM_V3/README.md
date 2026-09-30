@@ -8,6 +8,9 @@
 - `ROADMAP.json`: overlay work plan; the top-level 79-node DAG is unchanged.
 - `X22_SPECIALIST_REGISTRY.json`: 22 logical specialist roles, readiness, and failure-mode ownership.
 - `X22_SOFTMAXFREE_FAMILY.json`: X05 Softmax control and the seven X06-X12 SoftmaxFree role/formula mappings.
+- `X22_06_STATIC_DOE_PREREG.json`: frozen 8-variant by 22-condition static DOE contract.
+- `x22_06_static_doe.py`: reproducible 176-cell static runner, complementarity matrix, and Kill Rule.
+- `X22_06_STATIC_DOE_RESULT.json` / `X22_06_STATIC_DOE_REPORT.md`: raw static result and scoped interpretation.
 - `X22_ARCHITECTURE.md`: sparse complementary-portfolio and non-majority arbitration design.
 - `X22_EVALUATION_CONTRACT.json`: frozen stages, metrics, and prohibitions for future predictive DOE.
 - `x22_portfolio.py`: reference router, X22 arbiter, diversity matrix, and kill rule.

@@ -7049,3 +7049,51 @@ comparison group. Which variant, if any, improves semantic safety or adds
 complementary rescue over X05 remains OPEN pending X22-05/X22-06.
 
 ---
+
+## D088 — 2026-10-01 — X22-06 Static Complementarity DOE completed: X07 and X09 provide the only strict unique rescues; no candidate killed (USER-DIRECTED DOE)
+
+**Pre-registration:** committed `41ea353` before execution. It fixed X05 plus
+X06-X12, 22 identical stress conditions, 176 cells, every binary pass
+criterion, UniqueRescue and pairwise-complementarity definitions, and the
+five-condition AND Kill Rule. The static runner is independent of the older
+untracked 22-formula script, which was inspected but not used as canonical
+evidence.
+
+**Result:** X05 passed 14/22 conditions. SoftmaxFree pass counts were X06
+18/22, X07 20/22, X08 19/22, X09 20/22, X10 16/22, X11 15/22, and X12
+17/22. Every candidate rescued at least five conditions failed by X05, though
+most rescues overlapped.
+
+**Strict complementarity:** X07 alone passed S15 (positive-versus-negative
+evidence conflict), and X09 alone passed S11 (240 irrelevant-distractor
+injections). X07 and X09 each passed every condition failed by the other,
+giving reciprocal pairwise rescue of 1.0, but the denominator is only two
+failed conditions each. X08's S15 negative weight was
+`-0.249999999999975`, just below the frozen `abs(weight)>=0.25` boundary due
+to denominator epsilon; X07's strict uniqueness is therefore valid under the
+pre-registered rule but is not treated as a large practical separation.
+
+**Role corrections from evidence:** X09's centered-formula proxy, not X12,
+was the only S11 distractor-injection pass. X12's top-quarter rule still
+admitted many weak positive distractors as length increased. The role names
+remain design hypotheses. X09's full position-control adapter is still
+unimplemented, so the proxy result does not verify position neutrality.
+
+**Kill Rule:** no X06-X12 candidate met all five exclusion conditions. X12
+had higher declared complexity and zero strict unique rescue, but exceeded
+X05's pass rate and stayed below the error-correlation cutoff. No post-result
+threshold was changed and no candidate was removed.
+
+**Verification and limits:** 18/18 combined SRSM-v3 tests pass. S17 verifies
+the causal-prefix harness rather than end-to-end SRSM causality; S22 verifies
+formula-level interface compatibility rather than trained K41/Leray-Hopf
+integration. Runtime is a local Python/NumPy diagnostic. The DOE establishes
+static capability diversity only; SoftmaxFree predictive superiority,
+X06-X12 learned ordering, and ensemble value remain OPEN.
+
+**Decision:** KEEP all seven candidates after the static gate. Prioritize X07
+and X09 in the next small dynamic DOE because they have measured strict static
+rescue. Freeze a separate rule before choosing the other two finalists; do not
+select them post hoc from this result. X05 remains mandatory as the control.
+
+---

@@ -2,6 +2,13 @@
   "family": "SRSM-X22 Softmax/SoftmaxFree comparison group",
   "version": "1.0",
   "status": "FORMAL_DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
+  "static_doe": {
+    "status": "COMPLETED_MECHANISM_DIAGNOSTIC",
+    "preregistration": "X22_06_STATIC_DOE_PREREG.json",
+    "result": "X22_06_STATIC_DOE_RESULT.json",
+    "report": "X22_06_STATIC_DOE_REPORT.md",
+    "predictive_status": "OPEN"
+  },
   "control": {
     "logical_type": "X05",
     "formula_id": "CTRL_Softmax",

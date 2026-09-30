@@ -143,3 +143,11 @@ Primary safety responses are FALSE_ACCEPT_RATE, SafeCoverage, OPEN recall, unres
 The registry is motivated by measured failure families, including context incompleteness, position effects, WRONG_CONDITION, same-parent WRONG_TARGET, false acceptance, and cross-file inconsistency. That evidence justifies distinct roles. It does not verify that each proposed specialist can learn its role or add portfolio value.
 
 No X22 predictive DOE was run in D086. The implementation verifies registry integrity, sparse routing, non-majority arbitration, complementarity calculations, and kill-rule mechanics only.
+
+## 10. X22-06 static result
+
+The pre-registered X22-06 mechanism diagnostic executed 176 cells (X05-X12
+across 22 static conditions). X07 and X09 each supplied one strict unique
+rescue; no candidate met the five-condition AND Kill Rule. These are
+formula-level static results. Predictive superiority, learned semantic value,
+and ensemble value remain OPEN. See `X22_06_STATIC_DOE_REPORT.md`.

@@ -8,10 +8,11 @@
     {"id":"X22-03","title":"Non-majority deterministic arbiter","status":"CLOSED_REFERENCE_IMPLEMENTATION","artifacts":["x22_portfolio.py"]},
     {"id":"X22-04","title":"Complementarity matrix and kill rule","status":"CLOSED_REFERENCE_IMPLEMENTATION","artifacts":["x22_portfolio.py","X22_EVALUATION_CONTRACT.json"]},
     {"id":"X22-05","title":"Freeze specialist evaluation dataset and thresholds","status":"PENDING","deps":["V3-05","X22-04"]},
-    {"id":"X22-06","title":"Run matched X05 control versus X06-X12 SoftmaxFree comparison","status":"PENDING","deps":["X22-05","V3-06"],"contract":"X22_SOFTMAXFREE_FAMILY.json"},
+    {"id":"X22-06","title":"Run X05 plus X06-X12 static complementarity DOE","status":"CLOSED_MECHANISM_DIAGNOSTIC","artifacts":["X22_06_STATIC_DOE_PREREG.json","X22_06_STATIC_DOE_RESULT.json","X22_06_STATIC_DOE_REPORT.md"]},
+    {"id":"X22-06D","title":"Run matched small dynamic DOE with X05 and pre-frozen SoftmaxFree finalists","status":"PENDING","deps":["X22-05","V3-06","X22-06"]},
     {"id":"X22-07","title":"Implement and evaluate semantic specialists X13-X16","status":"PENDING","deps":["X22-05","V3-05"]},
     {"id":"X22-08","title":"Implement and evaluate graph specialists X17-X20","status":"PENDING","deps":["X22-05","V3-03"]},
-    {"id":"X22-09","title":"Prune by frozen complementarity kill rule","status":"PENDING","deps":["X22-06","X22-07","X22-08"]},
+    {"id":"X22-09","title":"Prune by frozen complementarity kill rule","status":"PENDING","deps":["X22-06D","X22-07","X22-08"]},
     {"id":"X22-10","title":"Frozen sparse-portfolio independent test","status":"PENDING","deps":["X22-09"]}
   ],
   "execution_constraint": "No specialist receives a predictive claim until its own held-out result and incremental portfolio value are measured."
