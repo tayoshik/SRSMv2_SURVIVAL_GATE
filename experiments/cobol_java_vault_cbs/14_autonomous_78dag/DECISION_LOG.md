@@ -5928,3 +5928,66 @@ per the user's own pre-registered next-step rule. Not yet started in
 this entry - correctly scoped as the next, separate piece of work.
 
 ---
+
+## D077 — 2026-09-30 — DOE-8P-R1: CALL-graph correction audit - P3 remains selected as P*, but ITS ACTUAL CLUSTER MEMBERSHIP CHANGES once CALL edges are correctly weighted; D076's pilot cluster is NOT exactly what the corrected P* would output
+
+Closes D075's open follow-up before proceeding to the full factorial,
+per the user's explicit "short correction audit, not a new large DOE"
+framing. `n29_doe8p_r1_call_correction.py` re-ran the SAME P0/P1/P2/P3
+comparison as D074, now including the 14 real, verified CALL edges
+from N15 (D075), weighted `w_CALL=5.0` per edge vs `w_COPYBOOK=1.0`
+per shared copybook (`w_CALL > w_COPYBOOK`, fixed before running, per
+pre-registration discipline - CALL is a direct point-to-point
+execution relation, not hub-discounted the way a widely-shared
+copybook is). D074's original script was left unmodified as a record
+of what was actually run at that time; this is an explicit, separate
+correction pass, not a silent edit of prior results.
+
+**P* selection outcome: P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH remains
+selected**, still passing all 4 pre-registered gates, and now also
+edging out P2 on the primary R2 metric too (weighted_cut_ratio 0.5707
+vs P2's 0.5767 - P3 corrected is the lower/better of the two, not just
+tied as it appeared to be in D074's uncorrected comparison). The
+CALL-inclusive correction did NOT overturn the policy choice.
+
+**What DID change, and matters directly for DOE-7C-F's block
+design:** the internal graph geometry shifted enough that P3's ACTUAL
+cluster membership around AUDTLOG0.cob is now **{ACHRECV0.cob,
+AUDTLOG0.cob, REGDCHK0.cob}** - NOT {ACHRECV0, AUDTLOG0, EODPROC0,
+EOMPROC0}, the 4-program set D076's pilot actually used. Mechanism:
+ACHRECV0.cob has TWO real CALL edges (to REGDCHK0.cob AND to
+AUDTLOG0.cob, each weighted 5.0), while EODPROC0/EOMPROC0's only
+connection to AUDTLOG0 is a shared, hub-discounted copybook edge
+(CPYAUDT, used by 4 programs, weight ~0.25 each) - once CALL edges are
+weighted realistically higher, the greedy size-constrained merge
+(HARD_UPPER=700 LOC; all 6 of ACHRECV0+AUDTLOG0+EODPROC0+EOMPROC0+
+REGDCHK0+OFACCHK0 together would be 1504 LOC, far over the cap) now
+prioritizes ACHRECV0's direct call-partners over the weaker shared-
+schema link to EODPROC0/EOMPROC0. P1 (connected-components) also
+changed shape under CALL edges (now 4 components instead of 5, largest
+still pathological at 22/25=88% of the corpus, still fails the same
+gates as D074 found - the negative-control conclusion is unaffected).
+
+**Direct, honest bearing on D076's pilot (per this trial's standing
+"never let a downstream correction go unlinked to the results it
+affects" discipline):** D076 is NOT invalidated - its actual finding
+(independently-translated real callers of a shared subprogram, verified
+via the N15 CALL graph to be AUDTLOG0's genuine 3 callers, diverge on
+contract details unless a canonical contract is shared) remains a
+true, useful, self-contained result about that specific caller-
+consistency question. What is corrected here is a FRAMING claim: D076
+was written as if that 4-program set WAS "the P3 GRAPH partition's
+output" for this neighborhood - that framing is now known to be
+imprecise. The pilot tested a real, meaningful caller-consistency
+scenario, but not exactly the unit P3 (correctly weighted) would
+actually produce. DOE-7C-F's Block 1 (below) uses the CORRECTED P3
+membership, not D076's original 4-program set, to stay faithful to the
+actual frozen policy.
+
+**Status:** DOE-8P-R1 COMPLETE, closed quickly as instructed. P*
+remains P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH (policy unchanged), full
+corrected partition table in
+`DOE_DOM22_PARTITION/DOE8P_R1_call_corrected_comparison.json`. Proceed
+to DOE-7C-F using the corrected cluster assignments.
+
+---

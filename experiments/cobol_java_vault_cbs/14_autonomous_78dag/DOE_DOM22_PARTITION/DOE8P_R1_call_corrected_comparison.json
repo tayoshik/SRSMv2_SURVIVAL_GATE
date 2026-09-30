@@ -1,0 +1,199 @@
+{
+  "node": "DOE-8P-R1",
+  "task": "CALL_GRAPH_CORRECTION_AUDIT",
+  "weight_scheme": {
+    "w_CALL": 5.0,
+    "w_COPYBOOK": 1.0,
+    "call_hub_discounted": false,
+    "copybook_hub_discounted_in_P3": true
+  },
+  "n_real_call_edges_used": 14,
+  "results": {
+    "P0_SIZE": {
+      "policy": "P0_SIZE",
+      "n_units": 21,
+      "R1_cut_ratio_unweighted": 1.0,
+      "R2_weighted_cut_ratio": 1.0,
+      "R3_size_balance": {
+        "max_LOC": 489,
+        "mean_LOC": 303.9,
+        "coefficient_of_variation": 0.292
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.43,
+      "largest_unit_program_fraction": 0.08,
+      "programs_per_unit": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "audtlog0_cluster_membership": [
+        "APYCALC0.cob",
+        "AUDTLOG0.cob"
+      ]
+    },
+    "P1_CONNECTED_COMPONENT": {
+      "policy": "P1_CONNECTED_COMPONENT",
+      "n_units": 4,
+      "R1_cut_ratio_unweighted": 0.0,
+      "R2_weighted_cut_ratio": 0.0,
+      "R3_size_balance": {
+        "max_LOC": 5680,
+        "mean_LOC": 1595.5,
+        "coefficient_of_variation": 1.482
+      },
+      "R4_oversize_violation_rate": 0.25,
+      "R5_external_dependency_per_unit_mean": 4.0,
+      "largest_unit_program_fraction": 0.88,
+      "programs_per_unit": [
+        22,
+        1,
+        1,
+        1
+      ],
+      "audtlog0_cluster_membership": [
+        "ACCTMGMT.cob",
+        "ACHRECV0.cob",
+        "APYCALC0.cob",
+        "AUDTLOG0.cob",
+        "BSACTRO.cob",
+        "CIFMGMT.cob",
+        "CTRFIL0.cob",
+        "DATEUTIL.cob",
+        "DISPMGT0.cob",
+        "DORMANT0.cob",
+        "EODPROC0.cob",
+        "EOMPROC0.cob",
+        "FEECALC0.cob",
+        "GLPOST0.cob",
+        "HOLDCALC0.cob",
+        "INTCALC0.cob",
+        "LOANPMT0.cob",
+        "ODMGMT0.cob",
+        "OFACCHK0.cob",
+        "REGDCHK0.cob",
+        "TXNPOST0.cob",
+        "WIREXFR0.cob"
+      ]
+    },
+    "P2_BALANCED_GRAPH": {
+      "policy": "P2_BALANCED_GRAPH",
+      "n_units": 14,
+      "R1_cut_ratio_unweighted": 0.7659,
+      "R2_weighted_cut_ratio": 0.5767,
+      "R3_size_balance": {
+        "max_LOC": 635,
+        "mean_LOC": 455.9,
+        "coefficient_of_variation": 0.438
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.79,
+      "largest_unit_program_fraction": 0.12,
+      "programs_per_unit": [
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "audtlog0_cluster_membership": [
+        "ACHRECV0.cob",
+        "AUDTLOG0.cob",
+        "REGDCHK0.cob"
+      ]
+    },
+    "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH": {
+      "policy": "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH",
+      "n_units": 14,
+      "R1_cut_ratio_unweighted": 0.7659,
+      "R2_weighted_cut_ratio": 0.5707,
+      "R3_size_balance": {
+        "max_LOC": 692,
+        "mean_LOC": 455.9,
+        "coefficient_of_variation": 0.411
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.79,
+      "largest_unit_program_fraction": 0.12,
+      "programs_per_unit": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "audtlog0_cluster_membership": [
+        "ACHRECV0.cob",
+        "AUDTLOG0.cob",
+        "REGDCHK0.cob"
+      ]
+    }
+  },
+  "selection_against_prereg_criteria": {
+    "P1_CONNECTED_COMPONENT": {
+      "criterion_1_zero_oversize": false,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": false,
+      "criterion_4_external_context_le_size_baseline": false,
+      "ALL_CRITERIA_MET": false
+    },
+    "P2_BALANCED_GRAPH": {
+      "criterion_1_zero_oversize": true,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": true,
+      "criterion_4_external_context_le_size_baseline": true,
+      "ALL_CRITERIA_MET": true
+    },
+    "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH": {
+      "criterion_1_zero_oversize": true,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": true,
+      "criterion_4_external_context_le_size_baseline": true,
+      "ALL_CRITERIA_MET": true
+    }
+  },
+  "P_star_recommendation": "P2_BALANCED_GRAPH",
+  "DOE7C_P1_pilot_cluster_original": [
+    "ACHRECV0.cob",
+    "AUDTLOG0.cob",
+    "EODPROC0.cob",
+    "EOMPROC0.cob"
+  ],
+  "DOE7C_P1_pilot_cluster_unchanged_under_P3_corrected": false
+}
