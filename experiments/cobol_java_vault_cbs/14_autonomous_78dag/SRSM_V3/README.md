@@ -6,11 +6,16 @@
 - `validation_scenarios.jsonl`: frozen scenarios derived from D079, D080, D082, and D084.
 - `test_context_controller.py`: routing, OPEN, safety, and validation checks.
 - `ROADMAP.json`: overlay work plan; the top-level 79-node DAG is unchanged.
+- `X22_SPECIALIST_REGISTRY.json`: 22 logical specialist roles, readiness, and failure-mode ownership.
+- `X22_ARCHITECTURE.md`: sparse complementary-portfolio and non-majority arbitration design.
+- `X22_EVALUATION_CONTRACT.json`: frozen stages, metrics, and prohibitions for future predictive DOE.
+- `x22_portfolio.py`: reference router, X22 arbiter, diversity matrix, and kill rule.
+- `test_x22_portfolio.py`: registry, routing, arbitration, and complementarity checks.
 
 Run the checks from this directory:
 
 ```powershell
-py -3 -m unittest -v test_context_controller.py
+py -3 -m unittest -v test_context_controller.py test_x22_portfolio.py
 ```
 
 Run one query:

@@ -1,0 +1,34 @@
+{
+  "experiment_family": "SRSM-X22-COMPLEMENTARITY",
+  "status": "DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
+  "unit_of_comparison": "logical specialist contribution on identical frozen cases",
+  "required_freezes_before_run": [
+    "program-level train/validation/test assignment",
+    "specialist implementation and checkpoint hashes",
+    "eligible evidence view per specialist",
+    "router feature schema and max worker count",
+    "arbiter policy",
+    "individual quality floor",
+    "minimum pairwise rescue",
+    "maximum unique-coverage count for exclusion",
+    "cost budget",
+    "primary safety metric and acceptable regression bounds"
+  ],
+  "evaluation_stages": [
+    {"id":"X22-A","name":"individual performance","metrics":["FALSE_ACCEPT_RATE","SafeCoverage","OPEN_recall","balanced_accuracy","cost"]},
+    {"id":"X22-B","name":"pairwise complementarity","metrics":["raw_rescue_count","P_i_correct_given_j_wrong","error_phi","unique_coverage_count"]},
+    {"id":"X22-C","name":"incremental portfolio value","metrics":["delta_FALSE_ACCEPT_RATE","delta_SafeCoverage","delta_OPEN_recall","delta_cost"]},
+    {"id":"X22-D","name":"sparse routing","metrics":["selected_worker_count","router_recall_of_useful_specialists","portfolio_safety","wall_time"]},
+    {"id":"X22-E","name":"frozen independent test","metrics":["all_primary_metrics","contradiction_rate","unmanaged_failure_count"]}
+  ],
+  "admission_rule": "retain a specialist when it meets the individual floor OR supplies predeclared complementary rescue or unique safe coverage without violating a critical safety bound",
+  "kill_rule": "exclude only when individual quality is below threshold AND max pairwise rescue is below threshold AND unique coverage is at or below threshold",
+  "prohibitions": [
+    "no majority-vote safety claim",
+    "no test-set tuning",
+    "no use of oracle portfolio coverage as deployable performance",
+    "no claim that 22 logical roles require 22 checkpoints",
+    "no claim that DOE-SF22 attention candidates are equivalent to SRSM-X22 specialists",
+    "no predictive claim from static screening alone"
+  ]
+}

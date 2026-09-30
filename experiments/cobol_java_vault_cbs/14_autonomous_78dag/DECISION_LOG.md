@@ -6939,3 +6939,67 @@ is V3-03: derive query-specific required nodes from the existing IR22/N15 graph
 with provenance and without output leakage.
 
 ---
+
+## D086 — 2026-10-01 — SRSM-X22 adopted as a complementary logical-specialist portfolio; sparse router, non-majority arbiter, and diversity metrics implemented (USER DIRECTION)
+
+**User direction:** replace the objective `Best single SRSM` with `Best
+complementary SRSM portfolio`. Define 22 intentionally heterogeneous Type-X
+roles across context, attention, robustness, semantic-error, graph/system, and
+safety/meta groups. Route only the relevant specialists per query, treat
+disagreement as evidence, optimize complementarity and low error correlation,
+and prune types that supply neither individual quality nor unique rescue.
+
+**Naming boundary fixed before implementation:** the existing, uncommitted
+`n29_doe_sf22_static_screen.py` describes 22 **attention-normalization
+formulas**. SRSM-X22 describes 22 **logical semantic roles**. They are
+orthogonal experiment spaces and are recorded separately. A normalization
+candidate may later implement part of X06-X10, but static formula diversity is
+not semantic complementarity and cannot establish predictive value.
+
+**Action taken:** created six design/code artifacts under the
+existing `SRSM_V3/` overlay without changing `DAG.yaml`:
+
+1. `X22_SPECIALIST_REGISTRY.json` registers exactly X01-X22, their six groups,
+   tiers, owned failure modes, implementation form, and honest readiness. X01-
+   X03 and X21 are backed by D085's deterministic controller; X22 has a new
+   deterministic reference policy; most neural roles remain `PROPOSED`.
+2. `X22_ARCHITECTURE.md` fixes the six groups, three tiers, sparse execution,
+   non-majority safety rules, complementarity metrics, and DOE sequence.
+3. `x22_portfolio.py` implements a sparse feature router. It selects up to four
+   workers plus X22, and admits X05-X08 attention roles only when an explicitly
+   identified attention experiment requests them.
+4. The same module implements X22's non-majority arbitration and diversity
+   evaluator. Closure requests,
+   accepted-candidate disagreement, ACCEPT/REJECT conflict, X21 OPEN conflict,
+   deterministic-verifier failure, and high-risk cross-check requirements are
+   separate outcomes. Evidence-free decisive outputs are rejected as invalid.
+   It also computes individual quality, `P(i correct | j wrong)`, pairwise
+   error phi, unique coverage, leave-one-out incremental oracle coverage, and
+   total oracle portfolio coverage. Oracle portfolio coverage is explicitly
+   labeled a retrospective upper bound, never deployable performance.
+5. `test_x22_portfolio.py` verifies registry, routing, arbitration, metrics, and
+   pruning behavior independently of any future learned model.
+6. `X22_EVALUATION_CONTRACT.json` and `X22_ROADMAP.json` freeze the evaluation
+   sequence and the three-condition AND kill rule. Thresholds, cost budget,
+   evidence views, split, and safety bounds must be frozen before results.
+
+**Verification:** the combined SRSM-v3/X22 suite passes 14/14 unit tests. The
+eight X22 tests verify exactly 22 contiguous registry IDs, sparse condition-
+aware routing, explicit admission of attention experiments, evidence-backed
+acceptance with candidate identity, disagreement escalation, high-risk cross-
+checking, diversity metrics, preservation of complementary specialists, and
+exclusion of a zero-quality/zero-rescue/zero-unique-coverage specialist.
+
+**Evidence boundary:** this verifies design-contract and software mechanics.
+No predictive X22 specialist DOE was run. No result currently shows that the
+22-role portfolio improves FAR, SafeCoverage, OPEN recall, or contradiction
+detection over Transformer or the strongest single model. D079-D084 and the
+recorded N29 failure families justify role separation; they do not verify the
+future specialists.
+
+**Decision:** KEEP the X22 overlay and reference policies. Do not create 22
+large checkpoints now. The dependency order remains V3-03/V3-05 interface
+freeze -> X22-05 dataset/threshold freeze -> individual/pairwise/incremental
+evaluation -> pruning -> one frozen independent test.
+
+---

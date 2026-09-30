@@ -1,0 +1,42 @@
+{
+  "portfolio": "SRSM-X22 Complementary Semantic Ensemble",
+  "status": "LOGICAL_SPECIALIST_REGISTRY",
+  "important_distinction": "These are 22 semantic roles. DOE-SF22 is a separate set of 22 attention-normalization candidates.",
+  "specialists": [
+    {"id":"X01","name":"Local Minimalist","group":"A_CONTEXT","tier":1,"responsibility":"source-sufficient queries at minimum context cost","failure_modes":["unnecessary_context","local_case_overprocessing"],"implementation_form":"deterministic policy wrapper","status":"REFERENCE_IMPLEMENTED"},
+    {"id":"X02","name":"Dependency Closure","group":"A_CONTEXT","tier":2,"responsibility":"retrieve decision-critical CALL/COPYBOOK/data dependencies","failure_modes":["missing_dependency","cross_partition_semantics"],"implementation_form":"deterministic policy wrapper","status":"REFERENCE_IMPLEMENTED"},
+    {"id":"X03","name":"Graph-Bundled","group":"A_CONTEXT","tier":2,"responsibility":"use a P3 unit that contains the complete required neighborhood","failure_modes":["partition_boundary_error","duplicated_closure_cost"],"implementation_form":"deterministic policy wrapper","status":"REFERENCE_IMPLEMENTED"},
+    {"id":"X04","name":"Long-Range Retriever","group":"A_CONTEXT","tier":2,"responsibility":"retrieve distant decision-critical evidence without relying on sequence position","failure_modes":["far_evidence_loss","position_attenuation"],"implementation_form":"graph retriever","status":"PROPOSED"},
+
+    {"id":"X05","name":"Softmax Baseline SRSM","group":"B_ATTENTION","tier":2,"responsibility":"controlled learned baseline","failure_modes":["attention_ablation_reference"],"implementation_form":"independent architecture candidate","status":"HISTORICAL_BASELINE_UNSAFE"},
+    {"id":"X06","name":"SoftmaxFree Positive","group":"B_ATTENTION","tier":2,"responsibility":"positive relevance evidence","failure_modes":["positive_evidence_ranking"],"implementation_form":"independent architecture candidate","status":"STATIC_CANDIDATE_ONLY"},
+    {"id":"X07","name":"SoftmaxFree Signed","group":"B_ATTENTION","tier":2,"responsibility":"retain negative and contradictory evidence","failure_modes":["contradiction_suppression"],"implementation_form":"independent architecture candidate","status":"STATIC_CANDIDATE_ONLY"},
+    {"id":"X08","name":"Dual-Channel","group":"B_ATTENTION","tier":2,"responsibility":"separate supporting and contradictory evidence channels","failure_modes":["evidence_polarity_conflation"],"implementation_form":"independent architecture candidate","status":"PROPOSED_UNVERIFIED"},
+
+    {"id":"X09","name":"Position-Neutral","group":"C_ROBUSTNESS","tier":1,"responsibility":"reduce absolute-position dependence","failure_modes":["position_bias"],"implementation_form":"shared backbone adapter or architecture","status":"PROPOSED"},
+    {"id":"X10","name":"Near/Far Quota","group":"C_ROBUSTNESS","tier":2,"responsibility":"reserve independent budgets for near and far evidence","failure_modes":["far_evidence_starvation"],"implementation_form":"attention adapter","status":"STATIC_CANDIDATE_ONLY"},
+    {"id":"X11","name":"Length-Robust","group":"C_ROBUSTNESS","tier":1,"responsibility":"preserve important evidence as context length grows","failure_modes":["length_dilution","context_overflow"],"implementation_form":"shared backbone adapter","status":"PROPOSED"},
+    {"id":"X12","name":"Distractor-Resistant","group":"C_ROBUSTNESS","tier":2,"responsibility":"reject irrelevant or high-score distractors","failure_modes":["distractor_capture","irrelevant_context"],"implementation_form":"shared backbone adapter","status":"PROPOSED"},
+
+    {"id":"X13","name":"Condition Specialist","group":"D_SEMANTIC_ERROR","tier":2,"responsibility":"conditions, booleans, and relational-operator near misses","failure_modes":["WRONG_CONDITION","compound_condition_error"],"implementation_form":"specialist head with condition evidence view","status":"PROPOSED_HIGH_PRIORITY"},
+    {"id":"X14","name":"Target Specialist","group":"D_SEMANTIC_ERROR","tier":2,"responsibility":"data, CALL, PERFORM, and control targets","failure_modes":["WRONG_TARGET","WRONG_CONTROL_TARGET"],"implementation_form":"specialist head with target graph view","status":"PROPOSED"},
+    {"id":"X15","name":"Source/Data Specialist","group":"D_SEMANTIC_ERROR","tier":2,"responsibility":"source operands, ownership, and data lineage","failure_modes":["WRONG_SOURCE","field_ownership_error"],"implementation_form":"specialist head with lineage view","status":"PROPOSED"},
+    {"id":"X16","name":"Arithmetic Specialist","group":"D_SEMANTIC_ERROR","tier":2,"responsibility":"operand order, decimal semantics, rounding, and PIC conversion","failure_modes":["OPERAND_REVERSAL","WRONG_OPCODE","decimal_semantics"],"implementation_form":"specialist head with numeric contract view","status":"PROPOSED"},
+
+    {"id":"X17","name":"Cross-File Consistency","group":"E_GRAPH_SYSTEM","tier":3,"responsibility":"Program-COPYBOOK-CALL consistency","failure_modes":["cross_file_contract_drift"],"implementation_form":"graph specialist","status":"PROPOSED"},
+    {"id":"X18","name":"Missing-Relation Detector","group":"E_GRAPH_SYSTEM","tier":3,"responsibility":"rank missing graph edges and required evidence","failure_modes":["missing_relation","incomplete_dependency_set"],"implementation_form":"graph completion specialist","status":"PROPOSED"},
+    {"id":"X19","name":"Migration Divergence","group":"E_GRAPH_SYSTEM","tier":3,"responsibility":"compare COBOL and Java semantic graphs","failure_modes":["migration_divergence"],"implementation_form":"cross-artifact graph specialist","status":"PROPOSED"},
+    {"id":"X20","name":"Runtime Evidence Correlator","group":"E_GRAPH_SYSTEM","tier":3,"responsibility":"correlate source, tests, runtime observations, and incidents","failure_modes":["runtime_source_contradiction"],"implementation_form":"multi-view graph specialist","status":"PROPOSED"},
+
+    {"id":"X21","name":"Uncertainty and OPEN Specialist","group":"F_SAFETY_META","tier":1,"responsibility":"preserve under-specification and refuse unsupported answers","failure_modes":["false_accept","unsupported_certainty"],"implementation_form":"deterministic gate plus future learned residual","status":"REFERENCE_IMPLEMENTED"},
+    {"id":"X22","name":"Complementarity Arbiter","group":"F_SAFETY_META","tier":3,"responsibility":"resolve agreement, contradiction, closure, cross-check, and OPEN across specialists","failure_modes":["correlated_error","expert_conflict","unsafe_consensus"],"implementation_form":"deterministic reference arbiter; learned meta-SRSM remains proposed","status":"REFERENCE_IMPLEMENTED"}
+  ],
+  "portfolio_rules": {
+    "majority_vote_allowed": false,
+    "all_types_run_for_every_query": false,
+    "target_workers_per_query": "2-4 plus X22 when arbitration is needed",
+    "logical_types_need_independent_checkpoints": false,
+    "selection_objective": ["individual_quality", "pairwise_complementarity", "incremental_portfolio_value", "safety_cost"],
+    "kill_rule": "remove only when quality is below threshold AND max rescue of another specialist's failures is below threshold AND unique coverage is at or below threshold"
+  }
+}

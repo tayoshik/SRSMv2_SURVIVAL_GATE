@@ -64,6 +64,7 @@ its result here.
 | Claim ID | Claim | Status | Scope |
 |---|---|---|---|
 | CLM-SRSMV3-D085-001 | The context-controller prototype reproduces the frozen D079/D080/D082/D084 policy routes | **VERIFIED** | 6 unit tests and four hand-audited fixtures; automated dependency discovery and new-system performance remain open |
+| CLM-SRSMV3-D086-001 | The X22 reference implementation enforces registry, sparse routing, non-majority arbitration, complementarity metrics, and the AND kill rule | **VERIFIED** | 8 X22 tests, 14 combined tests; software mechanics only, with no predictive ensemble claim |
 
 - Every new claim gets a unique `CLM-<AREA>-<NNN>` ID, appended to the
   `.jsonl` file (never edited in place once VERIFIED/CONTRADICTED - a
