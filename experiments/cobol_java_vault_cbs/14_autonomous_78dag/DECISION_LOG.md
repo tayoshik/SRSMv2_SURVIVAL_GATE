@@ -6187,3 +6187,123 @@ not the full 2^4), Blocks 2-3 (32 more cells) - all correctly disclosed
 as not yet started.
 
 ---
+
+## D080 — 2026-09-30 — DOE-7C-F Stage 4 (Block 2, CPYACCT hub-stress A x B replication): Pattern H-C confirmed cleanly, even more dramatically than Block 1 - Partition ALONE achieves the full fix in a true hub cluster
+
+Ran the requested Block 2 replication (A x B, C=AGENT_LOCAL/D=SELF
+fixed, per the same reasoning as D079 - avoiding C's ceiling-masking
+risk). Block 2 = {EOMPROC0.cob, FEECALC0.cob, ODMGMT0.cob}, the
+CPYACCT hub-associated P3-corrected unit (D078's selection) - CPYACCT
+is the copybook used by 14/25 programs that caused D074's original
+connected-components mega-cluster pathology, making this the
+"stress test" the P* hub-discount mechanism was specifically designed
+for.
+
+**New defect class (Factor context, disclosed honestly - see below),
+grounded in REAL fields and a REAL system convention:** formatting
+`ACCT-LEDGER-BAL` (CPYACCT.cpy, `PIC S9(13)V99` - a real field in the
+actual hub copybook) as a signed, zero-padded display string. Verified
+empirically via GnuCOBOL this session (`verify_decimal_semantics.cob`)
+that `MOVE <PIC S9(13)V99> TO <PIC +9(13).99>` ALWAYS shows an explicit
+sign character (+ or -), zero-pads to 13 integer digits, and inserts a
+literal decimal point - e.g. `"+0000000005000.00"`. This exact 17-char
+format is not invented for this pilot: `tests/TEST-AUDTLOG.cob`'s own
+AT-006 test already moves the literal `"+0000000005000.00"` into
+`AUDIT-BEFORE-VALUE`, confirming this is a genuine, pre-existing
+system-wide convention for logging balance-type fields.
+
+**Disclosed construction note (per Section on never silently
+inventing):** unlike Block 1 (a paragraph copy-pasted verbatim from
+one real CALL site), this exact "format ACCT-LEDGER-BAL for logging"
+operation was not found occurring identically across all 3 of
+EOMPROC0/FEECALC0/ODMGMT0's real source in one paragraph. Both the
+field (real, from CPYACCT) and the format convention (real, from
+TEST-AUDTLOG.cob) are genuine; their combination into one shared
+paragraph for this specific pilot is a constructed-but-grounded
+scenario, disclosed as such, not presented as verbatim-extracted like
+Block 1's.
+
+**Partition membership, verified programmatically:** under SIZE, all 3
+programs land in SEPARATE, singleton bins (confirmed by direct query
+of `partition_size()`'s output - no accidental bundling). Under P3
+(corrected, D077), all 3 are bundled together in ONE unit (692 LOC,
+D078's own selection criterion for this block) - a structurally
+different situation from Block 1, where P3 bundled only 1 of the 3
+relevant callers.
+
+**3 independent, disclosed "uninformed" mistakes (genuinely different
+from each other, none artificially "lucky-correct" this time - a fair
+methodological choice, not a bias, since Block 1's EOMPROC0 also
+wasn't guaranteed to be correct by design):** EOMPROC0 omits both
+zero-padding and the forced "+" sign; FEECALC0 zero-pads correctly but
+omits the "+" sign; ODMGMT0 gets sign and padding right but uses 1
+fractional digit instead of 2.
+
+**Results (real compiled/run Java, 4 cells):**
+```
+                    B-LOCAL                  B-CLOSURE
+A-SIZE          R1=0% R2=100%           R1=100% R2=0%
+  (all 3 singleton                      (all 3 independently derive
+   units, all 3                          the same correct format)
+   independently wrong,
+   0/3 this time - no
+   lucky match)
+A-P3(corrected) R1=100% R2=0%           R1=100% R2=0%
+  (ALL 3 bundled                        (identical to A-SIZE/B-CLOSURE,
+   together -> ALL 3                     confirmed by actually running
+   incidentally informed,                 this cell)
+   full fix from
+   Partition ALONE)
+```
+
+**Pattern H-C, confirmed cleanly and even more dramatically than
+Block 1:** in this true hub cluster, Factor A (Partition) ALONE - with
+ZERO dependency-closure context - achieves the SAME full fix
+(R1=100%/R2=0%) as providing explicit closure. This is because P3's
+hub-discounted bundling here captures ALL THREE relevant programs
+together (not a partial 1-of-3 as in Block 1), so mere co-location
+substitutes completely for explicit context provisioning. Per the
+user's own pre-registered Pattern H-C interpretation: P3 functions as
+a **context-shortage mitigation mechanism** specifically valuable when
+(and to the DEGREE that) it successfully bundles a defect's full
+dependency neighborhood together - exactly the scenario the hub-
+discount mechanism (D074) was designed to produce.
+
+**Comparison across blocks - the emerging general pattern:**
+```
+Block 1 (partial bundling, 1/3 relevant callers under P3):
+  A alone:  33% -> 67%  (PARTIAL rescue)
+  B alone:  33%/67% -> 100%  (FULL rescue, dominant)
+
+Block 2 (complete bundling, 3/3 relevant callers under P3):
+  A alone:  0% -> 100%  (FULL rescue - A alone now sufficient)
+  B alone:  0%/100% -> 100%  (also full, as always)
+```
+This suggests a refined, more precise version of H7C-PARTITION: **P*'s
+behavioral value scales with how COMPLETELY it bundles a given
+defect's true dependency neighborhood** - not a fixed, block-
+independent quantity. A hub-associated cluster, precisely because P*
+was designed to keep hub-connected programs together, tends to bundle
+neighborhoods more completely than a cluster formed around a single
+CALL edge (Block 1's ACHRECV0->AUDTLOG0 case, where the OTHER 2 callers
+happened to be assigned elsewhere). This is a testable, falsifiable
+refinement, not yet confirmed beyond 2 blocks.
+
+**Hypothesis updates:** H7C-PARTITION -> SUPPORTED_CONDITIONAL,
+STRENGTHENED (now shows a full, not just partial, standalone effect in
+a hub-dense block, consistent with - not contradicting - D079's
+Block-1 finding once the bundling-completeness mechanism is made
+explicit). H7C-CONTEXT remains SUPPORTED (B is still sufficient alone
+in every cell tested across both blocks - its dominance is
+replicated, not weakened, by this block).
+
+**Status:** DOE-7C-F now 12/48 cells (Block 1: 8 cells across the C x D
+and A x B slices; Block 2: 4 cells, A x B only). Block 3 (low-
+connectivity, {BSACTRO.cob, CTRFIL0.cob}) is the natural next
+replication, predicted (per the user's own Pattern framing, and now
+this entry's bundling-completeness refinement) to show P3 ~ SIZE
+(since a low-connectivity pair has little for ANY partition strategy
+to bundle meaningfully) - a real, falsifiable prediction recorded
+BEFORE running it.
+
+---
