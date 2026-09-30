@@ -6105,3 +6105,85 @@ a small, real down payment on a 48-cell design, not as the design
 being "done."
 
 ---
+
+## D079 — 2026-09-30 — DOE-7C-F Stage 3 (A x B, C=AGENT_LOCAL, D=SELF): a real, clean A x B interaction found - Context dominates, Partition's effect is entirely conditional on Context's absence
+
+The user proposed running "Stage 2" (A x B held at C=CANONICAL, D=
+SELF) first. Before building it, checked the logic: C=CANONICAL was
+ALREADY shown (D078) to unconditionally force R1=100%/R2=0% by
+construction (the shared helper is correct regardless of which unit a
+caller is bundled in or what context it's given) - so Stage 2 AS
+PROPOSED would trivially produce identical 100%/0% results in all 4
+cells, revealing NOTHING about A or B for R1/R2 (the exact same
+ceiling-masking risk the user themselves flagged for Factor D applies
+equally to Factor C, which they had fixed at CANONICAL). Ran what the
+user later called "Stage 3" (C=AGENT_LOCAL, D=SELF) FIRST instead,
+since that is the condition where A/B variation can actually be
+observed - flagged this swap explicitly rather than silently
+reordering the user's plan.
+
+**A second real methodological question, resolved before building
+anything:** Factor A (Partition) has no DIRECT mechanism to affect a
+single-field correctness outcome - grouping files into the same work
+unit doesn't itself change what code gets written unless it also
+changes what information (Factor B) a translator has. Rather than
+treat A and B as fully orthogonal (which would make A trivially inert
+whenever B is held fixed, an uninformative design for this defect
+class), operationalized them as genuinely interacting: under B=LOCAL,
+only a caller PHYSICALLY BUNDLED with AUDTLOG0.cob (per the corrected
+P* partition, D077: only ACHRECV0.cob, not EODPROC0/EOMPROC0) gets
+incidental visibility into CPYAUDT.cpy's PIC clauses; under B=CLOSURE,
+ALL callers get explicit dependency-closure context (the "required
+COPYBOOK" the user's own Factor B definition specifies) regardless of
+bundling.
+
+**4 cells, real compiled/run Java, same GnuCOBOL oracle as D076/D078:**
+```
+                    B-LOCAL                  B-CLOSURE
+A-SIZE          R1=33% R2=100%          R1=100% R2=0%
+  (=D076 Cell N,                        (all 3 independently derive
+   reused exactly)                       the same unique correct
+                                          answer - no sharing needed)
+A-P3(corrected) R1=67% R2=67%           R1=100% R2=0%
+  (ACHRECV0, bundled                    (identical to A-SIZE/B-CLOSURE -
+   with AUDTLOG0, becomes               CONFIRMED empirically by
+   correct via incidental               actually running this cell,
+   visibility; EODPROC0/                not assumed from the SIZE
+   EOMPROC0, in DIFFERENT               case)
+   P3 units, do not)
+```
+
+**Clean, mechanistically-explained interaction, not fabricated:**
+Factor B (Context/Closure) has a strong, DOMINANT main effect - it
+fixes the defect regardless of A (33%->100% at A-SIZE; 67%->100% at
+A-P3). Factor A (Partition) has a real but PARTIAL, CONDITIONAL
+effect: it helps (33%->67%) only when B=LOCAL, via the specific,
+disclosed mechanism of incidentally bundling ONE caller with its
+dependency - and this effect is COMPLETELY SUBSUMED once B=CLOSURE is
+provided (both A levels converge to identical 100%/0% - a genuine,
+confirmed A x B interaction: A's marginal value is conditional on B's
+ABSENCE, not additive with it).
+
+**Hypothesis updates:** H7C-CONTEXT -> SUPPORTED (strong main effect,
+this block/defect class). H7C-PARTITION -> SUPPORTED BUT CONDITIONAL
+(real, nonzero, mechanistically-understood effect ONLY in the absence
+of proper dependency-closure provisioning - NOT an independent,
+always-additive benefit). This maps most closely to the user's own
+pre-declared "Case C" framing (closure matters, expensive graph
+partitioning is not independently necessary IF closure is already
+done properly) for this specific defect class - though P3's
+conditional value (when closure is absent) means it is not simply
+"unnecessary," only "redundant given good context provisioning."
+
+**Status:** DOE-7C-F now 8/48 cells complete (Block 1: the original
+C x D 2x2 from D078, plus this entry's A x B 2x2 at C=AGENT_LOCAL/
+D=SELF). The originally-proposed "Stage 2" (A x B at C=CANONICAL) is
+now known in advance to be uninformative for R1/R2 and is DEFERRED
+indefinitely for those responses (though it may still be worth running
+later specifically for R6-R9 cost/operational metrics, which are NOT
+masked by C's ceiling effect). Remaining Block 1 cells (full 16 needs
+A x B x C x D crossed, only 2x2 slices of C x D and A x B done so far,
+not the full 2^4), Blocks 2-3 (32 more cells) - all correctly disclosed
+as not yet started.
+
+---
