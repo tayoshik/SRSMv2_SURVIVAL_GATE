@@ -5755,3 +5755,80 @@ used in any DOE-7C cell). Full results in
 `DOE_DOM22_PARTITION/DOE8P_partition_comparison.json`.
 
 ---
+
+## D075 — 2026-09-30 — SELF-CORRECTION: D071/D074's "0 CALL edges in this corpus" claim was WRONG - a real, verified 14-edge CALL graph exists (N15), missed by querying the wrong field
+
+While preparing DOE-7C-P1's paired pilot on the ACHRECV0/AUDTLOG0/
+EODPROC0/EOMPROC0 cluster, grepped the real source for `CALL
+"AUDTLOG0"` to ground the pilot design in actual call sites - and
+found real, unambiguous CALL statements in ACHRECV0.cob, EODPROC0.cob,
+and EOMPROC0.cob (each in a `WRITE-AUDIT-TRAIL`-style paragraph).
+
+**This directly contradicts D071's and D074's explicit claim** ("N23
+audit... 0 call_program statements... this trial's 25-program corpus
+has NO inter-program CALL relations at all") and DOE-8P's "honest
+scope note" (which repeated the same claim to justify why P2/P3 could
+not weight CALL edges).
+
+**Root cause, traced precisely:** D071's check queried
+`N23_perform_call_io_mapping.json`'s `per_paragraph` field's
+`cmir_node` counts and found zero `call_program` entries there - which
+is CORRECT but answers the wrong question. N23's own docstring (re-
+read carefully this time) states inter-program CALL is "already bound
+and verified by N15... mapped straight to call_program" - i.e. N23
+does not itself scan for CALL statements; it REUSES a count already
+computed by an earlier node (N15) and reports it in a SEPARATE
+top-level field, `reused_from_n15_call_program`, which D071 never
+queried. That field's value is **14**, and N15's own
+`call_parameter_bindings` list contains all 14 real, already-verified
+(0 mismatches, per N15's own acceptance gate) caller->callee edges:
+```
+ACHRECV0.cob -> REGDCHK0.cob, OFACCHK0.cob, AUDTLOG0.cob
+DISPMGT0.cob -> DATEUTIL.cob
+EODPROC0.cob -> GLPOST0.cob, INTCALC0.cob, TXNPOST0.cob, AUDTLOG0.cob
+EOMPROC0.cob -> FEECALC0.cob, TXNPOST0.cob, AUDTLOG0.cob
+HOLDCALC0.cob -> DATEUTIL.cob
+WIREXFR0.cob -> OFACCHK0.cob (x2 - possibly a genuine double-call
+  site, not yet re-verified; disclosed, not resolved here)
+```
+
+**Consequence for prior entries, stated precisely:**
+- D071 (DOE-5G): the "G17 uses only copybook-usage relations, not the
+  user's illustrative CALL-graph example" framing is now WRONG - a
+  real CALL graph existed the whole time and could have been used
+  instead of or alongside copybook-usage for G17/G19's ground truth.
+  NOT retroactively fixing DOE-5G's already-built dataset in this
+  entry (that dataset remains internally valid - it just used a
+  narrower real relation than was actually available); flagged as a
+  legitimate future enhancement, not a currently-broken result.
+- D074 (DOE-8P): P2/P3's edge weighting used ONLY copybook-sharing,
+  missing 14 real CALL edges that the user's own taxonomy would weight
+  "high" (higher than copybook-sharing's "medium"). This means D074's
+  cut-ratio numbers were computed on an INCOMPLETE graph. Re-running
+  DOE-8P with CALL edges included is a legitimate follow-up, not done
+  in this entry.
+
+**Reassuring finding, disclosed alongside the error (per Section 58's
+instruction to report the full picture, not just the mistake):** the
+REAL CALL graph independently confirms the exact cluster DOE-7C-P1 is
+about to pilot - AUDTLOG0.cob's real callers are EXACTLY ACHRECV0.cob,
+EODPROC0.cob, and EOMPROC0.cob, the same 3 programs D074's copybook-
+sharing-based P3 clustering already grouped with AUDTLOG0.cob (all 4
+share CPYAUDT). The copybook-based clustering, despite missing the
+CALL data, happened to recover the same real dependency neighborhood
+for THIS specific cluster - the pilot's target selection is unaffected
+and, if anything, now MORE strongly justified (two independent real
+relations - copybook-sharing AND verified CALL - agree). This does NOT
+excuse the underlying error; it is disclosed as a separate, true fact
+about this specific cluster, not used to minimize the mistake.
+
+**Action:** corrected understanding recorded here. DOE-7C-P1 proceeds
+using the CALL graph as additional, stronger justification for the
+pilot's target cluster (now grounded in real interface/call contracts,
+not merely copybook co-usage, directly matching the user's own
+"call/interface contracts" concern for the pilot). A DOE-8P re-run
+with CALL edges added, and a DOE-5G G17/G19 dataset enrichment using
+the same CALL data, are both recorded as legitimate, not-yet-done
+follow-ups - not silently deferred without a record.
+
+---
