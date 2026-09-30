@@ -1,0 +1,489 @@
+{
+  "doe_id": "DOE-X22-COMP",
+  "stage": 1,
+  "source_artifact": "X22_06_STATIC_DOE_RESULT.json",
+  "source_experiment_id": "X22-06-STATIC-COMPLEMENTARITY-DOE",
+  "evidence_class": "DERIVED_STATIC_MECHANISM_DIAGNOSTIC",
+  "F05": [
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S10",
+    "S11",
+    "S15",
+    "S19"
+  ],
+  "F05_count": 8,
+  "rescue_regions_Ri": {
+    "X06": [
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S19"
+    ],
+    "X07": [
+      "S04",
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S15"
+    ],
+    "X08": [
+      "S04",
+      "S06",
+      "S07",
+      "S08",
+      "S10"
+    ],
+    "X09": [
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S11",
+      "S19"
+    ],
+    "X10": [
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S19"
+    ],
+    "X11": [
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S19"
+    ],
+    "X12": [
+      "S06",
+      "S07",
+      "S08",
+      "S10",
+      "S19"
+    ]
+  },
+  "failure_rescue_rate_FRR": {
+    "X06": {
+      "numerator": 5,
+      "denominator": 8,
+      "value": 0.625
+    },
+    "X07": {
+      "numerator": 6,
+      "denominator": 8,
+      "value": 0.75
+    },
+    "X08": {
+      "numerator": 5,
+      "denominator": 8,
+      "value": 0.625
+    },
+    "X09": {
+      "numerator": 6,
+      "denominator": 8,
+      "value": 0.75
+    },
+    "X10": {
+      "numerator": 5,
+      "denominator": 8,
+      "value": 0.625
+    },
+    "X11": {
+      "numerator": 5,
+      "denominator": 8,
+      "value": 0.625
+    },
+    "X12": {
+      "numerator": 5,
+      "denominator": 8,
+      "value": 0.625
+    }
+  },
+  "unique_rescue_UR": {
+    "X06": {
+      "conditions": [],
+      "count": 0
+    },
+    "X07": {
+      "conditions": [
+        "S15"
+      ],
+      "count": 1
+    },
+    "X08": {
+      "conditions": [],
+      "count": 0
+    },
+    "X09": {
+      "conditions": [
+        "S11"
+      ],
+      "count": 1
+    },
+    "X10": {
+      "conditions": [],
+      "count": 0
+    },
+    "X11": {
+      "conditions": [],
+      "count": 0
+    },
+    "X12": {
+      "conditions": [],
+      "count": 0
+    }
+  },
+  "strict_unique_rescue_candidates": [
+    "X07",
+    "X09"
+  ],
+  "identical_rescue_region_classes": [
+    {
+      "candidates": [
+        "X06",
+        "X10",
+        "X11",
+        "X12"
+      ],
+      "rescue_region": [
+        "S06",
+        "S07",
+        "S08",
+        "S10",
+        "S19"
+      ]
+    }
+  ],
+  "pairwise_complementarity_7x7": {
+    "X06": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 4,
+        "error_phi": 1.0
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 1,
+        "j_fail_count": 2,
+        "error_phi": 0.2608745973749757
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 1,
+        "j_fail_count": 3,
+        "error_phi": 0.49951243284357
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.6708203932499371
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 2,
+        "j_fail_count": 6,
+        "error_phi": 0.7698003589195007
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.42857142857142855,
+        "raw_rescue_count": 3,
+        "j_fail_count": 7,
+        "error_phi": 0.6900655593423544
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.2,
+        "raw_rescue_count": 1,
+        "j_fail_count": 5,
+        "error_phi": 0.8692269873603533
+      }
+    },
+    "X07": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.75,
+        "raw_rescue_count": 3,
+        "j_fail_count": 4,
+        "error_phi": 0.2608745973749757
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.9999999999999998
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 1,
+        "j_fail_count": 3,
+        "error_phi": 0.7958224257542214
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 1.0,
+        "raw_rescue_count": 2,
+        "j_fail_count": 2,
+        "error_phi": -0.10000000000000002
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.8333333333333334,
+        "raw_rescue_count": 5,
+        "j_fail_count": 6,
+        "error_phi": 0.1613743060919757
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.8571428571428571,
+        "raw_rescue_count": 6,
+        "j_fail_count": 7,
+        "error_phi": 0.12344267996967355
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.8,
+        "raw_rescue_count": 4,
+        "j_fail_count": 5,
+        "error_phi": 0.20579830217101064
+      }
+    },
+    "X08": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 2,
+        "j_fail_count": 4,
+        "error_phi": 0.49951243284357005
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.7958224257542214
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 3,
+        "error_phi": 0.9999999999999999
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 1,
+        "j_fail_count": 2,
+        "error_phi": 0.3350831266333563
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.6666666666666666,
+        "raw_rescue_count": 4,
+        "j_fail_count": 6,
+        "error_phi": 0.35147974578331875
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.7142857142857143,
+        "raw_rescue_count": 5,
+        "j_fail_count": 7,
+        "error_phi": 0.29730058149296784
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.6,
+        "raw_rescue_count": 3,
+        "j_fail_count": 5,
+        "error_phi": 0.41663054538992805
+      }
+    },
+    "X09": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 2,
+        "j_fail_count": 4,
+        "error_phi": 0.670820393249937
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 1.0,
+        "raw_rescue_count": 2,
+        "j_fail_count": 2,
+        "error_phi": -0.10000000000000002
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.6666666666666666,
+        "raw_rescue_count": 2,
+        "j_fail_count": 3,
+        "error_phi": 0.3350831266333563
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 1.0
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.6666666666666666,
+        "raw_rescue_count": 4,
+        "j_fail_count": 6,
+        "error_phi": 0.5163977794943221
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.7142857142857143,
+        "raw_rescue_count": 5,
+        "j_fail_count": 7,
+        "error_phi": 0.4629100498862758
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.6,
+        "raw_rescue_count": 3,
+        "j_fail_count": 5,
+        "error_phi": 0.5830951894845302
+      }
+    },
+    "X10": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 4,
+        "error_phi": 0.7698003589195007
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 1,
+        "j_fail_count": 2,
+        "error_phi": 0.16137430609197567
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 1,
+        "j_fail_count": 3,
+        "error_phi": 0.35147974578331875
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.5163977794943221
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 6,
+        "error_phi": 0.9999999999999999
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.14285714285714285,
+        "raw_rescue_count": 1,
+        "j_fail_count": 7,
+        "error_phi": 0.8964214570007951
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.2,
+        "raw_rescue_count": 1,
+        "j_fail_count": 5,
+        "error_phi": 0.6420707920165684
+      }
+    },
+    "X11": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 4,
+        "error_phi": 0.6900655593423543
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 1,
+        "j_fail_count": 2,
+        "error_phi": 0.12344267996967354
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 1,
+        "j_fail_count": 3,
+        "error_phi": 0.29730058149296784
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.46291004988627577
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 6,
+        "error_phi": 0.8964214570007951
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 7,
+        "error_phi": 0.9999999999999999
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.2,
+        "raw_rescue_count": 1,
+        "j_fail_count": 5,
+        "error_phi": 0.5610114914664608
+      }
+    },
+    "X12": {
+      "X06": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 4,
+        "error_phi": 0.8692269873603533
+      },
+      "X07": {
+        "p_i_pass_given_j_fails": 0.5,
+        "raw_rescue_count": 1,
+        "j_fail_count": 2,
+        "error_phi": 0.20579830217101064
+      },
+      "X08": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 1,
+        "j_fail_count": 3,
+        "error_phi": 0.41663054538992805
+      },
+      "X09": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 2,
+        "error_phi": 0.5830951894845301
+      },
+      "X10": {
+        "p_i_pass_given_j_fails": 0.3333333333333333,
+        "raw_rescue_count": 2,
+        "j_fail_count": 6,
+        "error_phi": 0.6420707920165685
+      },
+      "X11": {
+        "p_i_pass_given_j_fails": 0.42857142857142855,
+        "raw_rescue_count": 3,
+        "j_fail_count": 7,
+        "error_phi": 0.5610114914664608
+      },
+      "X12": {
+        "p_i_pass_given_j_fails": 0.0,
+        "raw_rescue_count": 0,
+        "j_fail_count": 5,
+        "error_phi": 0.9999999999999999
+      }
+    }
+  },
+  "static_survivors": [
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12"
+  ],
+  "pattern_classification": "PARTIAL_PATTERN_D_WITH_REDUNDANCY_CLUSTER",
+  "pattern_basis": {
+    "pattern_D_support": "X07 and X09 have different strict unique rescue regions.",
+    "pattern_A_signal": "X06, X10, X11, and X12 have identical X05 rescue regions in Stage 1.",
+    "stage2_rule": "Carry every static survivor into the matched dynamic benchmark; do not select a top-four subset from static rank alone."
+  },
+  "interpretation": "Static formula-level rescue only; dynamic reproducibility and ensemble incremental value remain open."
+}

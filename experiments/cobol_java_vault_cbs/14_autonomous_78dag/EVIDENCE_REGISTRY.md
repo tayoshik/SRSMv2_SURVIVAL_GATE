@@ -67,6 +67,7 @@ its result here.
 | CLM-SRSMV3-D086-001 | The X22 reference implementation enforces registry, sparse routing, non-majority arbitration, complementarity metrics, and the AND kill rule | **VERIFIED** | 8 X22 tests, 14 combined tests; software mechanics only, with no predictive ensemble claim |
 | CLM-SRSMV3-D087-001 | X05 is mechanically fixed as the Softmax control and X06-X12 as seven mapped SoftmaxFree logical types | **VERIFIED** | 9 X22 tests, 15 combined tests; design/software contract only, with all predictive benefits still OPEN |
 | CLM-SRSMV3-D088-001 | X22-06 finds strict static unique rescues for X07/S15 and X09/S11; no X06-X12 candidate triggers the AND Kill Rule | **VERIFIED** | 176 static mechanism cells and 18 tests; no learned or predictive claim |
+| CLM-SRSMV3-D089-001 | DOE-X22-COMP derives F05/Ri/FRR/UR and identifies both distinct rescuers and an X06/X10/X11/X12 redundancy cluster | **VERIFIED** | Immutable D088 static result and 21 tests; dynamic and ensemble value remain open |
 
 - Every new claim gets a unique `CLM-<AREA>-<NNN>` ID, appended to the
   `.jsonl` file (never edited in place once VERIFIED/CONTRADICTED - a

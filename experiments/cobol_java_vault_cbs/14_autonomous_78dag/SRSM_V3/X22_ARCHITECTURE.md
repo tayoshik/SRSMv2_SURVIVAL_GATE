@@ -48,6 +48,15 @@ that the formula already has that property. In particular, SF12 alone is not
 position-neutral, and a local/global mixture is not evidence of length
 robustness until the matched predictive DOE measures it.
 
+The formal research program is `DOE-X22-COMP — SoftmaxFree Failure-Region
+Complementarity Screening`, recorded in
+`DOE_X22_COMP_RESEARCH_CHARTER.json`. Its primary unit is the rescue region
+inside X05's failure set, not overall rank. Stage 1 found strict static unique
+rescues for X07/S15 and X09/S11, while X06/X10/X11/X12 had identical X05
+rescue regions. All seven candidates passed the frozen static Kill Rule, so
+Stage 2 must carry all seven into the matched dynamic screen. Dynamic rescue,
+semantic safety, and portfolio value remain open.
+
 ## 3. Groups and tiers
 
 | Group | Types | Role |

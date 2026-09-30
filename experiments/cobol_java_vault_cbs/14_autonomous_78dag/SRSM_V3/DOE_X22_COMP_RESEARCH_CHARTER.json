@@ -1,0 +1,53 @@
+{
+  "doe_id": "DOE-X22-COMP",
+  "title": "SoftmaxFree Failure-Region Complementarity Screening",
+  "status": "FORMAL_RESEARCH_CHARTER_STAGE1_COMPLETE_STAGES2_TO_4_OPEN",
+  "primary_objective": "Test whether X06-X12 have different reproducible rescue regions inside the set of cases where the X05 Softmax control fails.",
+  "non_objective": "Selecting one universally best SoftmaxFree variant by overall accuracy.",
+  "hypothesis": {
+    "id": "H-X22-COMP",
+    "statement": "At least some X06-X12 variants have reproducible incremental success regions over X05, and those rescue regions differ across variants.",
+    "predictive_status": "OPEN"
+  },
+  "comparison_group": {
+    "control": "X05",
+    "candidates": ["X06", "X07", "X08", "X09", "X10", "X11", "X12"]
+  },
+  "set_definitions": {
+    "F05": "{x | X05 fails on x}",
+    "Ri": "{x in F05 | Xi succeeds on x}",
+    "desired_relation": "Ri != Rj for multiple candidate pairs"
+  },
+  "predeclared_role_hypotheses": {
+    "X06": {"role": "Positive ReLU-L1", "target_failure_region": "positive relevance is sufficient but Softmax competition dilutes the signal"},
+    "X07": {"role": "Signed Evidence", "target_failure_region": "negative or contradictory evidence is decision-critical"},
+    "X08": {"role": "Dual-Channel", "target_failure_region": "supporting and contradictory evidence coexist"},
+    "X09": {"role": "Centered Position-Control", "target_failure_region": "absolute or relative position bias causes failure"},
+    "X10": {"role": "Near/Far Quota", "target_failure_region": "remote semantic evidence is drowned by local evidence"},
+    "X11": {"role": "Local-Global Length-Robust", "target_failure_region": "context growth dilutes the relevant signal"},
+    "X12": {"role": "Top-k Distractor-Resistant", "target_failure_region": "many irrelevant distractors cause failure"}
+  },
+  "primary_metrics": {
+    "M1": {"name": "X05 Failure Rescue Rate", "symbol": "FRR_i", "formula": "|{x: X05 fails and Xi succeeds}| / |{x: X05 fails}|"},
+    "M2": {"name": "Unique Rescue", "symbol": "UR_i", "formula": "|{x: X05 fails and Xi succeeds and every other Xj fails}|"},
+    "M3": {"name": "Pairwise Complementarity", "symbol": "C(i,j)", "formula": "P(Xi succeeds | Xj fails)", "required_output": "7x7 matrix"},
+    "M4": {"name": "Error Correlation", "symbol": "rho(i,j)", "formula": "correlation between candidate failure vectors"},
+    "M5": {"name": "Incremental Ensemble Gain", "outputs": ["delta_SafeCoverage", "delta_FALSE_ACCEPT_RATE", "delta_hard_case_recall"]}
+  },
+  "decision_principle": "Do not eliminate a candidate solely because its overall accuracy or average rank is lower. Retain stable non-redundant rescue value subject to critical safety and cost bounds.",
+  "outcome_patterns": {
+    "A": "Candidates succeed and fail on nearly identical cases; reduce redundant types.",
+    "B": "All candidate FRR values are approximately zero; the SoftmaxFree family has no measured incremental value over X05.",
+    "C": "One candidate rescues nearly all X05 failures and other candidates have zero unique rescue; prefer the dominant candidate over a complementary ensemble.",
+    "D": "Multiple candidates have reproducible, distinct rescue regions; build a complementary portfolio."
+  },
+  "stages": [
+    {"stage": 1, "name": "Static stress screening", "design": "X05 plus X06-X12 by 22 static stress families", "cells": 176, "status": "COMPLETE"},
+    {"stage": 2, "name": "Dynamic semantic benchmark", "design": "X05 plus every static survivor under matched controls", "status": "OPEN"},
+    {"stage": 3, "name": "Pairwise and subset ensemble evaluation", "design": "Measure incremental portfolio value and redundancy", "status": "OPEN"},
+    {"stage": 4, "name": "Router evaluation", "design": "Route each query to a complementary subset and integrate with the X22 Arbiter", "status": "OPEN"}
+  ],
+  "router_target": "Router(query) -> complementary subset, with X05 retained as the mandatory experimental control and the X22 Arbiter integrating admitted outputs.",
+  "success_condition": "Multiple non-redundant rescuers, not one winner.",
+  "interpretation_boundary": "Stage 1 supports formula-level mechanism diversity only. Reproducibility, semantic safety, dynamic rescue, and ensemble incremental value remain open until Stages 2-4."
+}

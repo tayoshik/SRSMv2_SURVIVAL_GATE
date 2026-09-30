@@ -1,6 +1,8 @@
 {
-  "experiment_family": "SRSM-X22-COMPLEMENTARITY",
-  "status": "DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
+  "experiment_family": "DOE-X22-COMP",
+  "title": "SoftmaxFree Failure-Region Complementarity Screening",
+  "research_charter": "DOE_X22_COMP_RESEARCH_CHARTER.json",
+  "status": "STAGE1_STATIC_COMPLETE_PREDICTIVE_RESULTS_OPEN",
   "unit_of_comparison": "logical specialist contribution on identical frozen cases",
   "softmax_comparison_group": {
     "control": "X05",
@@ -29,13 +31,19 @@
     "primary safety metric and acceptable regression bounds"
   ],
   "evaluation_stages": [
-    {"id":"X22-A","name":"individual performance","metrics":["FALSE_ACCEPT_RATE","SafeCoverage","OPEN_recall","balanced_accuracy","cost"]},
-    {"id":"X22-B","name":"pairwise complementarity","metrics":["raw_rescue_count","P_i_correct_given_j_wrong","error_phi","unique_coverage_count"]},
-    {"id":"X22-C","name":"incremental portfolio value","metrics":["delta_FALSE_ACCEPT_RATE","delta_SafeCoverage","delta_OPEN_recall","delta_cost"]},
-    {"id":"X22-D","name":"sparse routing","metrics":["selected_worker_count","router_recall_of_useful_specialists","portfolio_safety","wall_time"]},
-    {"id":"X22-E","name":"frozen independent test","metrics":["all_primary_metrics","contradiction_rate","unmanaged_failure_count"]}
+    {"id":"DOE-X22-COMP-S1","name":"static stress screening","metrics":["F05","Ri","FRR_i","UR_i","C_i_j","error_phi","cost"],"status":"COMPLETE"},
+    {"id":"DOE-X22-COMP-S2","name":"matched dynamic semantic benchmark","metrics":["FALSE_ACCEPT_RATE","SafeCoverage","OPEN_recall","hard_case_recall","FRR_i","UR_i","balanced_accuracy","cost"],"status":"OPEN"},
+    {"id":"DOE-X22-COMP-S3","name":"pairwise and subset ensemble value","metrics":["raw_rescue_count","P_i_correct_given_j_wrong","error_phi","delta_FALSE_ACCEPT_RATE","delta_SafeCoverage","delta_hard_case_recall","delta_cost"],"status":"OPEN"},
+    {"id":"DOE-X22-COMP-S4","name":"complementary-subset routing and frozen independent test","metrics":["selected_worker_count","router_recall_of_useful_specialists","portfolio_safety","all_primary_metrics","contradiction_rate","unmanaged_failure_count","wall_time"],"status":"OPEN"}
   ],
-  "admission_rule": "retain a specialist when it meets the individual floor OR supplies predeclared complementary rescue or unique safe coverage without violating a critical safety bound",
+  "primary_research_metrics": {
+    "M1": "FRR_i = count(X05 fails and Xi succeeds) / count(X05 fails)",
+    "M2": "UR_i = count(X05 fails, Xi succeeds, and every other candidate fails)",
+    "M3": "C(i,j) = P(Xi succeeds | Xj fails)",
+    "M4": "failure-vector correlation rho(i,j)",
+    "M5": "incremental ensemble changes in SafeCoverage, FAR, and hard-case recall"
+  },
+  "admission_rule": "retain a specialist when it meets the individual floor OR supplies predeclared complementary rescue or unique safe coverage without violating a critical safety bound; do not eliminate it from overall accuracy rank alone",
   "kill_rule": "exclude only when individual quality is below threshold AND max pairwise rescue is below threshold AND unique coverage is at or below threshold",
   "prohibitions": [
     "no majority-vote safety claim",
@@ -44,6 +52,7 @@
     "no claim that 22 logical roles require 22 checkpoints",
     "no claim that DOE-SF22 attention candidates are equivalent to SRSM-X22 specialists",
     "no claim that a formula name proves its intended position, length, or distractor property",
-    "no predictive claim from static screening alone"
+    "no predictive claim from static screening alone",
+    "no post-hoc top-k finalist selection from Stage 1 rank when the frozen Kill Rule excludes no candidate"
   ]
 }

@@ -97,6 +97,15 @@ does not justify choosing the remaining two finalists after inspecting these
 results without a separately frozen down-selection rule. X05 remains mandatory
 in every dynamic comparison.
 
+### D089 scope amendment
+
+The later user-approved `DOE-X22-COMP` charter supersedes the proposed
+four-finalist down-selection. Because the frozen Kill Rule excluded no
+candidate, Stage 2 carries X05 plus all seven X06-X12 survivors. The raw
+result, thresholds, and static interpretation above are unchanged. See
+`DOE_X22_COMP_RESEARCH_CHARTER.md` and
+`DOE_X22_COMP_STAGE1_DERIVED.json`.
+
 ## Reproducibility
 
 - Pre-registration SHA256:

@@ -4,8 +4,10 @@
   "status": "FORMAL_DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
   "static_doe": {
     "status": "COMPLETED_MECHANISM_DIAGNOSTIC",
+    "formal_research_charter": "DOE_X22_COMP_RESEARCH_CHARTER.json",
     "preregistration": "X22_06_STATIC_DOE_PREREG.json",
     "result": "X22_06_STATIC_DOE_RESULT.json",
+    "derived_failure_region_analysis": "DOE_X22_COMP_STAGE1_DERIVED.json",
     "report": "X22_06_STATIC_DOE_REPORT.md",
     "predictive_status": "OPEN"
   },
@@ -76,6 +78,11 @@
     "a SoftmaxFree type is retained for individual quality or measured complementary rescue, subject to critical safety bounds"
   ],
   "primary_metrics": [
+    "X05_FAILURE_RESCUE_RATE",
+    "UNIQUE_RESCUE",
+    "PAIRWISE_COMPLEMENTARITY",
+    "ERROR_CORRELATION",
+    "INCREMENTAL_ENSEMBLE_GAIN",
     "FALSE_ACCEPT_RATE",
     "SafeCoverage",
     "OPEN_recall",
@@ -85,5 +92,5 @@
     "wall_time",
     "peak_memory"
   ],
-  "evidence_boundary": "The seven mappings are formal hypotheses. No canonical static-screen result or predictive X06-X12 comparison is recorded by this artifact."
+  "evidence_boundary": "The seven mappings remain falsifiable role hypotheses. Stage 1 records formula-level static rescue and redundancy only; matched dynamic semantic performance, reproducibility, and ensemble incremental value remain OPEN."
 }

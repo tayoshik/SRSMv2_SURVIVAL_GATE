@@ -11,6 +11,8 @@
 - `X22_06_STATIC_DOE_PREREG.json`: frozen 8-variant by 22-condition static DOE contract.
 - `x22_06_static_doe.py`: reproducible 176-cell static runner, complementarity matrix, and Kill Rule.
 - `X22_06_STATIC_DOE_RESULT.json` / `X22_06_STATIC_DOE_REPORT.md`: raw static result and scoped interpretation.
+- `DOE_X22_COMP_RESEARCH_CHARTER.json` / `.md`: formal failure-region complementarity thesis, metrics, stages, and outcome patterns.
+- `derive_x22_comp_stage1.py` / `DOE_X22_COMP_STAGE1_DERIVED.json`: reproducible F05, Ri, FRR, UR, and rescue-region redundancy analysis.
 - `X22_ARCHITECTURE.md`: sparse complementary-portfolio and non-majority arbitration design.
 - `X22_EVALUATION_CONTRACT.json`: frozen stages, metrics, and prohibitions for future predictive DOE.
 - `x22_portfolio.py`: reference router, X22 arbiter, diversity matrix, and kill rule.
@@ -19,7 +21,7 @@
 Run the checks from this directory:
 
 ```powershell
-py -3 -m unittest -v test_context_controller.py test_x22_portfolio.py
+py -3 -m unittest -v test_context_controller.py test_x22_portfolio.py test_x22_06_static_doe.py test_doe_x22_comp_contract.py
 ```
 
 Run one query:

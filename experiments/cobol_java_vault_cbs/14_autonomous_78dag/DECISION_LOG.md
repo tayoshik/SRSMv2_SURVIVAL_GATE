@@ -7097,3 +7097,51 @@ rescue. Freeze a separate rule before choosing the other two finalists; do not
 select them post hoc from this result. X05 remains mandatory as the control.
 
 ---
+
+## D089 — 2026-10-01 — DOE-X22-COMP formalized around failure-region complementarity; all seven static survivors advance to Stage 2 (USER DIRECTION)
+
+**User direction:** the primary SRSM-X22 question is not which SoftmaxFree
+variant ranks first. It is whether X06-X12 have different reproducible rescue
+regions inside X05's failure set. The user fixed the formal name
+`DOE-X22-COMP — SoftmaxFree Failure-Region Complementarity Screening`, the
+central hypothesis `H-X22-COMP`, metrics FRR/UR/pairwise complementarity/error
+correlation/incremental ensemble gain, four outcome patterns, and a four-stage
+funnel ending in complementary-subset routing.
+
+**Standing-scope correction:** D088's closing suggestion to prioritize X07 and
+X09 and choose two more static finalists is superseded. The frozen Stage 1
+Kill Rule excluded no candidate, so Stage 2 carries X05 plus every static
+survivor, X06-X12. Overall static rank alone cannot remove a candidate. This
+change affects future scope only; it does not alter D088's preregistration,
+176 cell outputs, thresholds, or interpretation.
+
+**Derived Stage 1 result under the formal set definitions:**
+
+```text
+F05 = {S04,S06,S07,S08,S10,S11,S15,S19}
+R06 = R10 = R11 = R12 = {S06,S07,S08,S10,S19}      FRR=5/8
+R07 = {S04,S06,S07,S08,S10,S15}                    FRR=6/8, UR={S15}
+R08 = {S04,S06,S07,S08,S10}                        FRR=5/8
+R09 = {S06,S07,S08,S10,S11,S19}                    FRR=6/8, UR={S11}
+```
+
+This is classified as `PARTIAL_PATTERN_D_WITH_REDUNDANCY_CLUSTER`: X07 and
+X09 supply distinct strict static rescue, while X06/X10/X11/X12 are identical
+with respect to X05's eight failed static conditions. The X07/S15 result
+remains threshold-boundary-sensitive as disclosed in D088.
+
+**Artifacts:** added a machine-readable and human-readable research charter,
+a deterministic Stage 1 derivation script/result, and contract tests. Updated
+the evaluation contract, roadmap, family registry, architecture, and README.
+The derived artifact imports the immutable D088 raw result; it does not rerun
+or reinterpret individual cells.
+
+**Verification:** 21/21 combined SRSM-v3 tests pass. The new tests reproduce
+F05, FRR, strict UR, the X06/X10/X11/X12 equality class, and the all-survivor
+Stage 2 scope.
+
+**Evidence boundary:** Stage 1 provides static mechanism support for distinct
+rescue regions. Dynamic reproducibility, semantic safety, pairwise/subset
+ensemble gain, and router value remain OPEN until Stages 2-4.
+
+---
