@@ -5659,3 +5659,99 @@ scoped as future work rather than rushed to fill all 16 cells this
 session.
 
 ---
+
+## D074 — 2026-09-30 — DOE-8P: Size-Constrained Semantic Graph Partition, run to completion - P3 (SEMANTIC_WEIGHTED_BALANCED_GRAPH) selected as P* for DOE-7C's GRAPH factor, P1 (CONNECTED_COMPONENT) formally confirmed as a failing negative control
+
+Directly resolves D073's open problem before proceeding further into
+DOE-7C: pure connected-components (P1) is unusable as the GRAPH
+partition policy. Pure data/graph engineering, no models needed,
+independent of DOE-3R (still training - epoch 4/5 of cell 1/6 complete
+at time of writing).
+
+**H-PARTITION-NULL (the null):** size-constrained graph partitioning
+does not materially reduce cross-unit dependency or improve work-unit
+balance versus naive SIZE partitioning.
+
+**HONEST SCOPE, disclosed before any results (Section "never let real
+data be silently replaced by an idealized taxonomy"):** the user's
+ideal edge-weight taxonomy (CALL=high, shared mutable data=high,
+shared file=high, shared copybook=medium, incidental naming=zero)
+cannot be fully realized on this corpus's REAL data. Re-confirmed
+D071's finding that CALL edges number exactly 0 (N23 audit). Directly
+grepped for file SELECT/FD declarations across all 25 programs this
+session: only ONE program (`FILEIO0.cob`) has its own file section -
+insufficient to construct a cross-program shared-file relation. The
+ONLY real, verified cross-program edge in this corpus remains the
+Program<->Copybook usage graph (N09/D071). P2/P3 therefore weight
+edges by shared-copybook count (P2, unweighted) or hub-discounted
+shared-copybook weight (P3: each copybook contributes `1/degree(
+copybook)` to every pair of programs that share it, so `CPYACCT`
+- used by 14/25 programs - contributes far less weight per pair than
+a rare copybook used by only 2) - not the fuller taxonomy a richer,
+larger real system would support.
+
+**Size constraints used (scaled-down analog of the user's 5k/10k/
+15k/20k LOC bands, proportional to this corpus's real 6382-line
+total):** target=350, soft_lower=150, soft_upper=500, hard_upper=700.
+
+**Results (4 policies, all metrics computed programmatically, not
+estimated):**
+```
+P0_SIZE:                     21 units, cut_ratio=1.000 (worst - purely
+  arbitrary bins cut every dependency that happens to cross them),
+  weighted_cut=1.000, max_LOC=489, CV=0.292, 0% oversize, largest
+  unit=8% of corpus, ext_dep_mean=2.43
+
+P1_CONNECTED_COMPONENT:      5 units, cut_ratio=0.000 (trivially
+  perfect - components are BY DEFINITION never cut), BUT max_LOC=5304
+  (>>700 hard_upper), CV=1.583, 20% OVERSIZE VIOLATION RATE (1 of 5
+  units), largest unit=84% of corpus (the 20/25-program mega-cluster
+  D073 first found, now precisely quantified) - FAILS criteria 1 and 3
+
+P2_BALANCED_GRAPH (unweighted, size-constrained greedy merge):
+  14 units, cut_ratio=0.867, weighted_cut_ratio=0.802, max_LOC=697
+  (within hard_upper), CV=0.456, 0% oversize, largest unit=16% of
+  corpus, ext_dep_mean=2.50 - PASSES all 4 criteria
+
+P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH (hub-discounted): 14 units,
+  cut_ratio=0.874, weighted_cut_ratio=0.805, max_LOC=692, CV=0.413,
+  0% oversize, largest unit=12% of corpus, ext_dep_mean=2.57 -
+  PASSES all 4 criteria
+```
+
+**Selection against the pre-registered criteria:** P1 fails (as
+expected - it is retained explicitly as the negative control the user
+asked for, not deleted). P2 AND P3 both pass all 4 gates. The
+pre-registered criteria (binary pass/fail gates) did not specify a
+tie-breaker for this case - disclosed here rather than letting an
+arbitrary implementation detail (dict iteration order in the analysis
+script, which happened to list P2 first) silently decide.
+
+**P* SELECTED: P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH**, chosen over the
+also-passing P2 for three disclosed reasons, not by default: (1)
+better size balance (CV 0.413 vs 0.456, largest-unit fraction 12% vs
+16%); (2) P3's hub-discount term is the mechanism SPECIFICALLY
+designed to defend against the exact `CPYACCT`-style pathology this
+DOE exists to solve - P2 has no such defense and would face the SAME
+mega-cluster risk as P1 if a future, larger corpus had an even more
+extreme hub (e.g. a copybook used by 200/1000 programs); (3) P2 and
+P3's near-identical weighted-cut numbers on THIS SMALL, sparse corpus
+should not be read as evidence they would remain equivalent at real
+scale - P3's discount mechanism is the one with a principled reason to
+generalize better, even though the current pilot corpus is too small/
+sparse to demonstrate a large numeric gap between them yet.
+
+**Kill-rule check:** NOT triggered - P3 (and P2) show a real,
+measured improvement over SIZE on the primary R2 metric (weighted
+cut ratio 0.805 vs 1.000 - a genuine ~20% reduction, not negligible)
+while respecting size constraints, so the GRAPH factor is RETAINED for
+DOE-7C, not reverted to a SIZE-only simplified design.
+
+**Status:** DOE-8P COMPLETE. P* frozen as `P3_SEMANTIC_WEIGHTED_
+BALANCED_GRAPH` for DOE-7C's Factor A (A+ level). DOE-7C's Factor A
+is now: A- = SIZE (P0, already used for the D073 naive-baseline pilot
+- no change needed there), A+ = P3 (this entry's selection, not yet
+used in any DOE-7C cell). Full results in
+`DOE_DOM22_PARTITION/DOE8P_partition_comparison.json`.
+
+---

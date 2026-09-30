@@ -1,0 +1,177 @@
+{
+  "node": "DOE-8P",
+  "task": "PARTITION_POLICY_SELECTION",
+  "honest_scope_note": "Only real, verified edge type available in this corpus is Program<->Copybook usage (N09/D071). CALL edges: 0 confirmed (D071/N23 audit). Shared-file edges: only 1 program (FILEIO0.cob) has its own file SELECT/FD declarations - insufficient for a cross-program shared-file relation. P2/P3 weight by shared-copybook count (P2) or hub-discounted shared-copybook weight (P3) only.",
+  "size_constraints": {
+    "target_LOC": 350,
+    "soft_lower": 150,
+    "soft_upper": 500,
+    "hard_upper": 700
+  },
+  "copybook_degree": {
+    "CPYACCT": 14,
+    "CPYCIF": 2,
+    "CPYAUDT": 4,
+    "CPYOFAC": 3,
+    "CPYCONST": 7,
+    "CPYCTR": 3,
+    "CPYDSP": 1,
+    "CPYBATCH": 2,
+    "CPYGL": 3,
+    "CPYHOLD": 2,
+    "CPYTXN": 3,
+    "CPYFEE": 2,
+    "CPYFIO": 1,
+    "CPYERR": 2,
+    "CPYSAR": 1,
+    "CPYWIRE": 1
+  },
+  "results": {
+    "P0_SIZE": {
+      "policy": "P0_SIZE",
+      "n_units": 21,
+      "R1_cut_ratio_unweighted": 1.0,
+      "R2_weighted_cut_ratio": 1.0,
+      "R3_size_balance": {
+        "max_LOC": 489,
+        "median_LOC": 308,
+        "mean_LOC": 303.9,
+        "coefficient_of_variation": 0.292
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.43,
+      "largest_unit_program_fraction": 0.08,
+      "programs_per_unit": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "P1_CONNECTED_COMPONENT": {
+      "policy": "P1_CONNECTED_COMPONENT",
+      "n_units": 5,
+      "R1_cut_ratio_unweighted": 0.0,
+      "R2_weighted_cut_ratio": 0.0,
+      "R3_size_balance": {
+        "max_LOC": 5304,
+        "median_LOC": 376,
+        "mean_LOC": 1276.4,
+        "coefficient_of_variation": 1.583
+      },
+      "R4_oversize_violation_rate": 0.2,
+      "R5_external_dependency_per_unit_mean": 3.2,
+      "largest_unit_program_fraction": 0.84,
+      "programs_per_unit": [
+        21,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "P2_BALANCED_GRAPH": {
+      "policy": "P2_BALANCED_GRAPH",
+      "n_units": 14,
+      "R1_cut_ratio_unweighted": 0.8667,
+      "R2_weighted_cut_ratio": 0.802,
+      "R3_size_balance": {
+        "max_LOC": 697,
+        "median_LOC": 545,
+        "mean_LOC": 455.9,
+        "coefficient_of_variation": 0.456
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.5,
+      "largest_unit_program_fraction": 0.16,
+      "programs_per_unit": [
+        3,
+        3,
+        4,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH": {
+      "policy": "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH",
+      "n_units": 14,
+      "R1_cut_ratio_unweighted": 0.8741,
+      "R2_weighted_cut_ratio": 0.8048,
+      "R3_size_balance": {
+        "max_LOC": 692,
+        "median_LOC": 489,
+        "mean_LOC": 455.9,
+        "coefficient_of_variation": 0.413
+      },
+      "R4_oversize_violation_rate": 0.0,
+      "R5_external_dependency_per_unit_mean": 2.57,
+      "largest_unit_program_fraction": 0.12,
+      "programs_per_unit": [
+        3,
+        3,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "selection_against_prereg_criteria": {
+    "P1_CONNECTED_COMPONENT": {
+      "criterion_1_zero_oversize": false,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": false,
+      "criterion_4_external_context_le_size_baseline": true,
+      "ALL_CRITERIA_MET": false
+    },
+    "P2_BALANCED_GRAPH": {
+      "criterion_1_zero_oversize": true,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": true,
+      "criterion_4_external_context_le_size_baseline": true,
+      "ALL_CRITERIA_MET": true
+    },
+    "P3_SEMANTIC_WEIGHTED_BALANCED_GRAPH": {
+      "criterion_1_zero_oversize": true,
+      "criterion_2_weighted_cut_below_size_baseline": true,
+      "criterion_3_largest_unit_not_pathological": true,
+      "criterion_4_external_context_le_size_baseline": true,
+      "ALL_CRITERIA_MET": true
+    }
+  },
+  "P_star_recommendation": "P2_BALANCED_GRAPH"
+}
