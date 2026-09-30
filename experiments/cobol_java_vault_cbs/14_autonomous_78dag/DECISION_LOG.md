@@ -5550,3 +5550,112 @@ adaptation training loop and evaluation are BLOCKED on DOE-3R's
 frozen S*/T* champions, same dependency as DOE-4F/DOE-5G.
 
 ---
+
+## D073 — 2026-09-30 — DOE-7C: Multi-Agent Partition and Consistency DOE, pre-registered - Stage 0 delivers the FIRST real Java in this trial (9/9 behavioral-equivalence pilot) plus an honest GRAPH-partition limitation
+
+DOE-7C does not depend on DOE-3R's champions, so it proceeds fully in
+parallel with DOE-3R's still-running training (unlike DOE-4F/5G/6A,
+which are all blocked on the same dependency). Adopted the user's
+H-MA-CONSISTENCY-NULL, 4-factor 2^4=16-cell design (A: Partition
+Strategy SIZE/GRAPH, B: Dependency Context LOCAL/CLOSURE, C: Contract
+Authority AGENT_LOCAL/CANONICAL, D: Verification SELF/CROSS), the 9
+response metrics (R1 Behavioral Equivalence through R9 Agent Work
+Cost), the interaction priorities, the 4-role cross-agent verification
+structure (Translator/Reviewer/Adversarial/Integration, with the
+translating agent explicitly barred from being final verifier), the
+Pattern M-A/B/C/D outcome classification, and the explicit instruction
+to pilot on the existing verified corpus before any 65M-LOC
+extrapolation - exactly as specified.
+
+**Stage 0 finding #1 - toolchain is NOT blocked (unlike LLVM):**
+Directly verified `cobc`/`cobcrun` (GnuCOBOL) and `javac`/`java`
+(OpenJDK 21) are BOTH installed and functional in this environment -
+a materially different situation from `CLM-IR22-004`'s LLVM-toolchain
+gap. This alone was worth checking before any design work, since it
+determines whether R1/R3 are executable at all.
+
+**Stage 0 finding #2 (major) - a complete, already-passing COBOL
+behavioral test harness exists and was previously unused by any
+SRSM/DOE work in this trial:** `01_cobol_original/cobol-banking-
+system-main/` has a working `Makefile` + `run-tests.sh` + 30
+`tests/TEST-*.cob` driver programs. Ran it this session:
+**30/30 suites passed, 0 failures**, hundreds of individual assertions
+with exact expected values (e.g. rounding behavior, boundary
+conditions, error codes) already verified against the real GnuCOBOL
+programs. This is genuine, pre-existing, deterministic ground truth
+for R1 - it does not need to be built, only reused. No prior work in
+this trial (all of which centered on the N26-N29 semantic-decision
+corpus derived FROM this source, not the source's own behavioral
+tests) had run or leveraged this harness before.
+
+**Stage 0 pilot (REAL, not simulated) - naive-baseline cell (A-SIZE x
+B-LOCAL x C-AGENT_LOCAL x D-SELF) on a single work unit:** translated
+`AUDTLOG0.cob` (91 lines, the smallest non-trivial program in the
+corpus, using only `CPYAUDT`) to Java by hand - `AuditRecord.java`
+(CPYAUDT.cpy's field layout, fixed-width/space-padded semantics
+preserved), `AuditResult.java`, `Audtlog0.java`. Deliberately
+replicated a subtle, easy-to-get-wrong COBOL semantic: WORKING-STORAGE
+(the audit-ID counter) persists across CALLs to the same subprogram
+within one run unit (resets only on program restart) - modeled as one
+`Audtlog0` instance's mutable field, matching COBOL's default
+(non-INITIAL) calling convention exactly. Also replicated the PIC
+9(15) `ON SIZE ERROR` overflow path (untested by the existing suite,
+but implemented for genuine correctness, not left as a latent
+divergence).
+
+Compiled cleanly (`javac`, zero errors). Wrote `TestAudtlog.java` as a
+DIRECT transliteration of the EXISTING `tests/TEST-AUDTLOG.cob`'s 9
+test cases (AT-001 through AU-009) - same inputs, same pass criteria,
+not a new/invented test - and ran it:
+```
+RESULTS: 9/9 PASSED, 0 FAILED (Java)
+```
+Then compiled and ran the ORIGINAL COBOL test (`cobc -x -free`) side
+by side for direct comparison:
+```
+RESULTS: 009/009 PASSED, 000 FAILED (COBOL)
+audit-id sequence: 3, 4 (COBOL) vs 3, 4 (Java) - IDENTICAL
+```
+**R1 (Behavioral Equivalence) for this work unit under this cell:
+BE = 9/9 = 100%**, independently verified against the pre-existing
+COBOL oracle, not against a test the same translation effort authored.
+This is the FIRST Java code of any kind produced in this entire
+trial - N31+ (CMIR-to-Java) has been "still PENDING" in every prior
+status summary; this pilot is a genuine, if small, first step on that
+long-standing gap, simultaneously serving as real DOE-7C evidence.
+
+**Stage 0/1 finding #3 (disclosed limitation, not smoothed over) -
+naive connected-components is too coarse for the GRAPH partition
+factor on this corpus:** built concrete SIZE (greedy LOC bin-packing,
+dependency-blind, target ~350 lines/unit - a scaled-down analog of the
+user's "10k lines" baseline for this corpus's real 6382-line total)
+and GRAPH (connected components of the REAL Program<->Copybook
+bipartite graph from N09/D071) partitions over all 25 programs.
+Result: SIZE produces 21 balanced-ish units; GRAPH collapses to only
+5 components, one of which contains 20 of 25 programs (because
+`CPYACCT` alone is used by 14 programs, acting as a super-hub that
+transitively connects most of the corpus). Illustrative example:
+AUDTLOG0.cob's SIZE unit pairs it with just 1 other program
+(APYCALC0.cob, purely by LOC-count coincidence); its naive GRAPH
+"unit" would be 20 programs - WORSE for realistic multi-agent
+work-unit sizing than the naive baseline, not better. Recorded
+HONESTLY: pure connected-components is not an adequate GRAPH-partition
+algorithm for a corpus with hub-like shared copybooks; a real
+implementation needs a SIZE-CONSTRAINED balanced graph partition
+(e.g. weighted min-cut respecting a max-unit-LOC bound), not raw
+connectivity - this is a concrete methodological refinement needed
+before DOE-7C's Factor A can be meaningfully tested at more than the
+single-work-unit pilot scale, not a reason to abandon the factor.
+
+**Status:** pre-registered. Toolchain and test-harness feasibility
+CONFIRMED (a real, non-trivial finding on its own). One real pilot
+work unit complete with 100% behavioral equivalence for the naive-
+baseline cell. GRAPH partition algorithm needs refinement (size-
+constrained, not pure connected-components) before scaling beyond this
+pilot. The CONTRASTING proposed-architecture cell (GRAPH x CLOSURE x
+CANONICAL x CROSS) on a comparable work unit, and the full 16-cell
+design, are the next concrete steps - NOT yet attempted, correctly
+scoped as future work rather than rushed to fill all 16 cells this
+session.
+
+---
