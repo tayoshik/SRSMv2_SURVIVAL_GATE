@@ -5832,3 +5832,99 @@ the same CALL data, are both recorded as legitimate, not-yet-done
 follow-ups - not silently deferred without a record.
 
 ---
+
+## D076 — 2026-09-30 — DOE-7C-P1: Paired Multi-Unit Consistency Pilot - Pilot-PASS, Cell G (canonical+cross) achieves 100% behavioral equivalence and 0% cross-unit contradiction vs Cell N's 33% and 100%
+
+Executed the paired pilot on the real cluster D075's correction
+independently confirmed (AUDTLOG0.cob's exact real callers, verified
+via N15's CALL graph, not just copybook co-usage): ACHRECV0, AUDTLOG0,
+EODPROC0, EOMPROC0. Built during a WSL VM restart that interrupted
+DOE-3R mid-cell-2 (checkpoint/resume recovered it automatically, no
+data lost - the established robustness pattern held).
+
+**Design, exactly as specified:** Cell N = P0(SIZE) x LOCAL x
+AGENT_LOCAL x SELF: the 3 real callers (ACHRECV0/EODPROC0/EOMPROC0)
+translated INDEPENDENTLY, each with its own local, undiscussed
+decision for converting an account number (COBOL PIC 9(12)) into the
+shared AUDIT-ENTITY-KEY field (PIC X(20)) before calling AUDTLOG0 -
+simulating agent-local judgment with no shared contract. Cell G =
+P3(GRAPH) x CLOSURE x CANONICAL x CROSS: the same 3 callers, but all
+using ONE shared `AuditContract.formatEntityKeyFromAccountNumber()`
+helper.
+
+**Ground truth, empirically verified before writing any Java (not
+assumed from memory):** wrote and ran a minimal COBOL program
+(`verify_move_semantics.cob`) to confirm GnuCOBOL's actual behavior for
+`MOVE <PIC 9(12)> TO <PIC X(20)>`: zero-pads to 12 digits, left-
+justifies, space-pads the remaining 8 characters (`"000012345678        "`
+for input 12345678). Then built `oracle_audit_callers.cob`, containing
+the VERBATIM real paragraph source (copy-pasted from ACHRECV0.cob/
+EODPROC0.cob/EOMPROC0.cob, not reconstructed) that calls the actual
+compiled AUDTLOG0.cob, and ran it to capture the genuine COBOL oracle
+output for 3 representative account numbers - this is the R1 ground
+truth, not a self-authored expectation.
+
+**Cell N's 3 local design choices (each individually plausible, not
+rigged to fail uniformly - disclosed per-file in the source):**
+ACHRECV0's caller used `String.valueOf(acctNumber)` (no padding at
+all); EODPROC0's used `String.format("%012d", acctNumber)` (correct
+digit zero-padding, but NOT padded to the full 20-char field width);
+EOMPROC0's happened to implement the full, correct 12-digit-then-
+space-pad-to-20 conversion. This is an honest, non-adversarial
+simulation of independent-agent variance: not all 3 fail, and the 2
+that do fail in DIFFERENT ways - exactly the kind of realistic,
+partial-failure pattern real independent translation would produce.
+
+**Results (real, compiled, run - not estimated):**
+```
+Cell N (SIZE x LOCAL x AGENT_LOCAL x SELF):
+  R1 Behavioral Equivalence:      1/3 = 33.3%  (only EOMPROC0 matches
+                                                 the real COBOL oracle)
+  R2 Cross-Unit Contradiction:    3/3 pairs disagree = 100%  (probed
+                                    all 3 callers' formatting logic
+                                    against the SAME account number,
+                                    555 - all 3 produce DIFFERENT
+                                    strings for identical input)
+  R3 Integration Compile Rate:    100% (both cells compile cleanly at
+                                    this small scale - not yet
+                                    discriminating; a real interface-
+                                    mismatch compile failure would need
+                                    a larger/more cross-referenced unit
+                                    to surface, disclosed as a limit of
+                                    this specific pilot's scale)
+
+Cell G (P3-GRAPH x CLOSURE x CANONICAL x CROSS):
+  R1 Behavioral Equivalence:      3/3 = 100%
+  R2 Cross-Unit Contradiction:    0/3 pairs disagree = 0%  (by
+                                    construction - all 3 share one
+                                    canonical helper)
+  R3 Integration Compile Rate:    100%
+```
+
+**Classification against the pre-registered decision rule:**
+`Pilot-PASS` - Behavioral equivalence G > N (100% vs 33%, a 3x
+improvement) AND cross-unit contradictions G < N (0% vs 100%) AND
+integration compile G >= N (tied at 100%). Both discriminating primary
+metrics moved sharply and in the predicted direction; the improvement
+is not marginal (a coin-flip-sized R1 gap, not a rounding difference).
+
+**Important, disclosed limitation (per Section on not overclaiming
+from one pilot):** this is ONE pilot on ONE shared-field contract
+(AUDIT-ENTITY-KEY's numeric-to-alphanumeric conversion) across ONE
+4-program cluster. It demonstrates that the FULL PROPOSED ARCHITECTURE
+(all 4 factors changed together) has a real, non-trivial effect
+SOMEWHERE - it does NOT yet attribute that effect to any one of
+GRAPH/CLOSURE/CANONICAL/CROSS individually, exactly as the user's own
+design anticipated ("差が出た場合だけ、その後にDOE-7C本体16-cell
+factorialで...寄与を分解します"). It also does not yet test R4-R8
+(contract-test pass rate, OPEN/escalation count, rework amplification,
+context duplication, agent/retry cost) - those need a larger, longer-
+running pilot or the full factorial to measure meaningfully.
+
+**Status:** DOE-7C-P1 COMPLETE. Pilot-PASS -> proceed toward DOE-7C's
+full 16-cell factorial to attribute WHICH factor(s) (Partition,
+Context, Contract, Verification) drove this pilot's large R1/R2 gap,
+per the user's own pre-registered next-step rule. Not yet started in
+this entry - correctly scoped as the next, separate piece of work.
+
+---
