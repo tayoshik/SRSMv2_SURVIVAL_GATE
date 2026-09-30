@@ -13,6 +13,8 @@
 - `X22_06_STATIC_DOE_RESULT.json` / `X22_06_STATIC_DOE_REPORT.md`: raw static result and scoped interpretation.
 - `DOE_X22_COMP_RESEARCH_CHARTER.json` / `.md`: formal failure-region complementarity thesis, metrics, stages, and outcome patterns.
 - `derive_x22_comp_stage1.py` / `DOE_X22_COMP_STAGE1_DERIVED.json`: reproducible F05, Ri, FRR, UR, and rescue-region redundancy analysis.
+- `DOE_X22_COMP_STAGE2_PREREG.json` / `.md`: gated dynamic failure-region replication protocol; no dynamic result yet.
+- `check_x22_comp_stage2_readiness.py`: fail-closed gate and parameter-freeze audit for Stage 2 execution.
 - `X22_ARCHITECTURE.md`: sparse complementary-portfolio and non-majority arbitration design.
 - `X22_EVALUATION_CONTRACT.json`: frozen stages, metrics, and prohibitions for future predictive DOE.
 - `x22_portfolio.py`: reference router, X22 arbiter, diversity matrix, and kill rule.

@@ -32,7 +32,7 @@
   ],
   "evaluation_stages": [
     {"id":"DOE-X22-COMP-S1","name":"static stress screening","metrics":["F05","Ri","FRR_i","UR_i","C_i_j","error_phi","cost"],"status":"COMPLETE"},
-    {"id":"DOE-X22-COMP-S2","name":"matched dynamic semantic benchmark","metrics":["FALSE_ACCEPT_RATE","SafeCoverage","OPEN_recall","hard_case_recall","FRR_i","UR_i","balanced_accuracy","cost"],"status":"OPEN"},
+    {"id":"DOE-X22-COMP-S2","name":"Dynamic Failure-Region Replication","metrics":["FALSE_ACCEPT_RATE","SafeCoverage","OPEN_recall","hard_case_recall","FRR_i","UR_i","rescue_set_Jaccard","error_phi","balanced_accuracy","cost"],"status":"FRAMEWORK_PREREGISTERED_BLOCKED_ON_FREEZES","preregistration":"DOE_X22_COMP_STAGE2_PREREG.json"},
     {"id":"DOE-X22-COMP-S3","name":"pairwise and subset ensemble value","metrics":["raw_rescue_count","P_i_correct_given_j_wrong","error_phi","delta_FALSE_ACCEPT_RATE","delta_SafeCoverage","delta_hard_case_recall","delta_cost"],"status":"OPEN"},
     {"id":"DOE-X22-COMP-S4","name":"complementary-subset routing and frozen independent test","metrics":["selected_worker_count","router_recall_of_useful_specialists","portfolio_safety","all_primary_metrics","contradiction_rate","unmanaged_failure_count","wall_time"],"status":"OPEN"}
   ],

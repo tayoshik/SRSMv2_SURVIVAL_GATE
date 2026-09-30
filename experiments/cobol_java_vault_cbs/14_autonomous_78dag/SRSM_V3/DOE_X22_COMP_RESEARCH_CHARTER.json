@@ -7,7 +7,7 @@
   "hypothesis": {
     "id": "H-X22-COMP",
     "statement": "At least some X06-X12 variants have reproducible incremental success regions over X05, and those rescue regions differ across variants.",
-    "predictive_status": "OPEN"
+    "predictive_status": "STATICALLY_SUPPORTED_DYNAMICALLY_OPEN"
   },
   "comparison_group": {
     "control": "X05",
@@ -43,7 +43,7 @@
   },
   "stages": [
     {"stage": 1, "name": "Static stress screening", "design": "X05 plus X06-X12 by 22 static stress families", "cells": 176, "status": "COMPLETE"},
-    {"stage": 2, "name": "Dynamic semantic benchmark", "design": "X05 plus every static survivor under matched controls", "status": "OPEN"},
+    {"stage": 2, "name": "Dynamic semantic benchmark", "design": "X05 plus every static survivor under matched controls", "status": "FRAMEWORK_PREREGISTERED_BLOCKED_ON_FREEZES", "preregistration": "DOE_X22_COMP_STAGE2_PREREG.json"},
     {"stage": 3, "name": "Pairwise and subset ensemble evaluation", "design": "Measure incremental portfolio value and redundancy", "status": "OPEN"},
     {"stage": 4, "name": "Router evaluation", "design": "Route each query to a complementary subset and integrate with the X22 Arbiter", "status": "OPEN"}
   ],

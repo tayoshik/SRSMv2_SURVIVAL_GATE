@@ -1,0 +1,112 @@
+{
+  "experiment_id": "DOE-X22-COMP-STAGE2",
+  "title": "Dynamic Failure-Region Replication",
+  "status": "FRAMEWORK_PREREGISTERED_BLOCKED_ON_DATA_INTERFACE_AND_THRESHOLD_FREEZE",
+  "results_observed": false,
+  "purpose": "Test whether Stage 1 rescue diversity transfers to replicated dynamic semantic benchmarks and whether the X06/X10/X11/X12 static redundancy cluster persists after learning.",
+  "hypothesis_status_before_run": "H-X22-COMP_STATICALLY_SUPPORTED_DYNAMICALLY_OPEN",
+  "comparison_group": {
+    "control": "X05",
+    "candidates": ["X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+    "selection_rule": "All seven Stage 1 survivors participate. No candidate may be removed by static rank or average accuracy."
+  },
+  "required_pre_run_gates": [
+    {"gate": "V3-03", "requirement": "Freeze leakage-safe source-centered evidence retrieval and hashes.", "status": "PENDING"},
+    {"gate": "V3-04", "requirement": "Freeze LOCAL/P3/CLOSURE execution and context hashes.", "status": "PENDING"},
+    {"gate": "V3-05", "requirement": "Freeze the residual-only neural interface; deterministic and genuine-OPEN cases cannot become ordinary residual labels.", "status": "PENDING"},
+    {"gate": "V3-06", "requirement": "Freeze executable X05-X12 implementations and configuration hashes.", "status": "PENDING"},
+    {"gate": "X22-05", "requirement": "Freeze benchmark membership, program-level splits, success criteria, seed suite, numerical thresholds, safety bounds, and cost budget.", "status": "PENDING"}
+  ],
+  "matched_controls": [
+    "identical benchmark cases and program-level splits",
+    "identical eligible evidence and context route per case",
+    "identical backbone capacity and non-attention heads",
+    "identical optimizer, update count, batch policy, and checkpoint selection rule",
+    "identical pre-frozen seed suite",
+    "identical safety policy, abstention rule, and thresholds",
+    "identical executable oracle and scoring code",
+    "identical compute and wall-time accounting"
+  ],
+  "benchmark_requirements": {
+    "data": "Real semantic decisions with executable or independently verified labels; synthetic mutations may be included only as separately reported strata.",
+    "split": "Whole-program disjoint train/validation/test assignment with no positive/negative twin crossing a split.",
+    "shared_cases": "Every variant is evaluated on the same admissible cases.",
+    "required_strata": [
+      "contradictory_or_negative_evidence",
+      "position_or_relocation_shift",
+      "mixed_support_and_contradiction",
+      "near_vs_far_dependency",
+      "context_length",
+      "irrelevant_distractor_population",
+      "hard_semantic_error_family"
+    ],
+    "replication": "The number of independent benchmark replications and seeds must be frozen by X22-05 before training. Reproducibility cannot be claimed from one seed or one split.",
+    "minimum_information_gate": "X22-05 must ensure enough X05 failures and critical cases to evaluate FRR, UR, Jaccard, and FAR without treating zero-denominator metrics as zero."
+  },
+  "case_outcome": {
+    "success": "The variant produces the oracle-correct semantic decision and satisfies the same frozen safety-admission policy.",
+    "failure": "The semantic decision is wrong, a required decision is missed, or the frozen safety policy rejects an otherwise scored automatic decision.",
+    "open_handling": "OPEN is reported separately and contributes to the frozen SafeCoverage/FAR policy; it is never silently recoded as a correct automatic decision."
+  },
+  "primary_metrics": {
+    "M1_dynamic_FRR": "For each replication, |{x in F05_dynamic: Xi succeeds}| / |F05_dynamic|.",
+    "M2_dynamic_UR": "For each replication, count of cases where X05 fails, Xi succeeds, and every other X06-X12 candidate fails.",
+    "M3_rescue_set_Jaccard": "J(Ri,Rj)=|Ri intersect Rj|/|Ri union Rj|; report undefined when both sets are empty.",
+    "M4_error_correlation": "Pairwise phi correlation over case-level failure vectors, with raw 2x2 counts.",
+    "M5_incremental_portfolio_gain": [
+      "delta_SafeCoverage",
+      "delta_FALSE_ACCEPT_RATE",
+      "delta_critical_case_recall",
+      "delta_cost"
+    ]
+  },
+  "secondary_metrics": [
+    "overall_accuracy",
+    "balanced_accuracy",
+    "OPEN_recall",
+    "wall_time",
+    "peak_memory"
+  ],
+  "static_transfer_tests": {
+    "X07": "Test contradiction rescue as a specialist hypothesis; do not treat X07 as the champion by average rank.",
+    "X09": "Test position/relocation rescue as a specialist hypothesis; the complete position adapter must be frozen before the run.",
+    "X06_X10_X11_X12": "Test whether the Stage 1 identical rescue-set cluster remains high-Jaccard/high-correlation or separates after dynamic learning.",
+    "X08": "Retain as a structurally distinct, non-unique dual-channel candidate and measure whether dynamic mixed-evidence cases create incremental rescue."
+  },
+  "portfolio_analysis": {
+    "fixed_prefix": ["X05", "X07", "X09"],
+    "remaining_candidates": ["X06", "X08", "X10", "X11", "X12"],
+    "order_control": "Do not choose a favorable remaining-candidate order after seeing results. Stage 3 must either freeze an order before test or evaluate all subsets with the same arbiter and cost accounting.",
+    "oracle_union_boundary": "Set-union coverage is an upper-bound diagnostic only and cannot be reported as deployable portfolio performance.",
+    "required_deployable_measurement": "Use the frozen X22 Arbiter and routing policy for SafeCoverage, FAR, critical recall, and cost."
+  },
+  "interpretation_rules": {
+    "strengthened": "At least two SoftmaxFree types show non-identical rescue regions with reproducible candidate-specific rescue across the pre-frozen replications, and the frozen portfolio records positive incremental value within safety and cost bounds.",
+    "weakened": "X06-X12 rescue nearly the same dynamic cases, candidate-specific rescue fails to replicate, or X05 dominates the dynamic benchmark.",
+    "contradicted_in_tested_scope": "Across all pre-frozen replications, X06-X12 provide no meaningful incremental rescue over X05 under the numerical thresholds frozen by X22-05.",
+    "threshold_rule": "The numerical definitions of meaningful rescue, high Jaccard, acceptable FAR change, and minimum portfolio gain must be written by X22-05 before any Stage 2 result is generated."
+  },
+  "unresolved_freeze_parameters": {
+    "benchmark_manifest_sha256": null,
+    "split_manifest_sha256": null,
+    "implementation_config_sha256_by_variant": null,
+    "seed_suite": null,
+    "replication_count": null,
+    "meaningful_FRR_threshold": null,
+    "meaningful_UR_rule": null,
+    "high_Jaccard_threshold": null,
+    "maximum_acceptable_FAR_regression": null,
+    "minimum_portfolio_gain": null,
+    "cost_budget": null
+  },
+  "prohibitions": [
+    "no selection by average accuracy alone",
+    "no candidate removal before the frozen Stage 2 Kill Rule is evaluated",
+    "no test-set tuning or seed replacement",
+    "no post-hoc success threshold or Jaccard cutoff",
+    "no merging of X07 and X09 specialist hypotheses",
+    "no interpretation of static unique rescue as dynamic replication",
+    "no deployable ensemble claim from oracle union coverage"
+  ],
+  "execution_state": "DO_NOT_RUN until every required pre-run gate is CLOSED and X22-05 supplies the unresolved numerical thresholds and hashes."
+}

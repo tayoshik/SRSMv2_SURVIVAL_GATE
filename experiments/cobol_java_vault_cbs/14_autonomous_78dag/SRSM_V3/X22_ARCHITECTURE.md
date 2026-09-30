@@ -57,6 +57,13 @@ rescue regions. All seven candidates passed the frozen static Kill Rule, so
 Stage 2 must carry all seven into the matched dynamic screen. Dynamic rescue,
 semantic safety, and portfolio value remain open.
 
+`DOE_X22_COMP_STAGE2_PREREG.json` fixes the Stage 2 questions and metrics
+before model results exist. It treats X07 as a contradiction-rescue candidate,
+X09 as a position/relocation-rescue candidate, and X06/X10/X11/X12 as the
+primary redundancy stress test. Execution remains blocked until V3-03 through
+V3-06 and X22-05 freeze retrieval, residual inputs, implementations, data,
+seeds, thresholds, safety bounds, and cost limits.
+
 ## 3. Groups and tiers
 
 | Group | Types | Role |

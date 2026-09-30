@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from derive_x22_comp_stage1 import SOURCE, derive
+from check_x22_comp_stage2_readiness import readiness
 
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +14,9 @@ class DoeX22CompContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.charter = json.loads(
             (HERE / "DOE_X22_COMP_RESEARCH_CHARTER.json").read_text(encoding="utf-8")
+        )
+        cls.stage2 = json.loads(
+            (HERE / "DOE_X22_COMP_STAGE2_PREREG.json").read_text(encoding="utf-8")
         )
         cls.derived = derive(json.loads(SOURCE.read_text(encoding="utf-8")))
 
@@ -42,6 +46,40 @@ class DoeX22CompContractTests(unittest.TestCase):
         )
         classes = self.derived["identical_rescue_region_classes"]
         self.assertIn(["X06", "X10", "X11", "X12"], [item["candidates"] for item in classes])
+
+    def test_stage2_preregisters_dynamic_complementarity_without_results(self):
+        self.assertFalse(self.stage2["results_observed"])
+        self.assertEqual(self.stage2["comparison_group"]["control"], "X05")
+        self.assertEqual(
+            self.stage2["comparison_group"]["candidates"],
+            ["X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+        )
+        self.assertEqual(
+            set(self.stage2["primary_metrics"]),
+            {
+                "M1_dynamic_FRR",
+                "M2_dynamic_UR",
+                "M3_rescue_set_Jaccard",
+                "M4_error_correlation",
+                "M5_incremental_portfolio_gain",
+            },
+        )
+        self.assertEqual(
+            {gate["gate"] for gate in self.stage2["required_pre_run_gates"]},
+            {"V3-03", "V3-04", "V3-05", "V3-06", "X22-05"},
+        )
+        self.assertTrue(all(gate["status"] == "PENDING" for gate in self.stage2["required_pre_run_gates"]))
+
+    def test_stage2_readiness_fails_closed(self):
+        result = readiness()
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["execution_decision"], "BLOCK_RUN")
+        self.assertEqual(
+            {item["gate"] for item in result["gate_blockers"]},
+            {"V3-03", "V3-04", "V3-05", "V3-06", "X22-05"},
+        )
+        self.assertIn("meaningful_FRR_threshold", result["unfrozen_parameters"])
+        self.assertIn("benchmark_manifest_sha256", result["unfrozen_parameters"])
 
 
 if __name__ == "__main__":

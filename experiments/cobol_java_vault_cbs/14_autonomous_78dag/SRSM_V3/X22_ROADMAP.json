@@ -9,7 +9,7 @@
     {"id":"X22-04","title":"Complementarity matrix and kill rule","status":"CLOSED_REFERENCE_IMPLEMENTATION","artifacts":["x22_portfolio.py","X22_EVALUATION_CONTRACT.json"]},
     {"id":"X22-05","title":"Freeze specialist evaluation dataset and thresholds","status":"PENDING","deps":["V3-05","X22-04"]},
     {"id":"X22-06","title":"DOE-X22-COMP Stage 1: X05 plus X06-X12 static complementarity screening","status":"CLOSED_MECHANISM_DIAGNOSTIC","artifacts":["X22_06_STATIC_DOE_PREREG.json","X22_06_STATIC_DOE_RESULT.json","X22_06_STATIC_DOE_REPORT.md","DOE_X22_COMP_STAGE1_DERIVED.json"]},
-    {"id":"X22-06D","title":"DOE-X22-COMP Stage 2: matched dynamic semantic benchmark for X05 plus every static survivor","status":"PENDING","deps":["X22-05","V3-06","X22-06"],"frozen_scope":"X05 control plus X06-X12; Stage 1 killed no candidates, so no post-hoc top-four selection is permitted"},
+    {"id":"X22-06D","title":"DOE-X22-COMP Stage 2: Dynamic Failure-Region Replication","status":"FRAMEWORK_PREREGISTERED_BLOCKED_ON_FREEZES","deps":["X22-05","V3-03","V3-04","V3-05","V3-06","X22-06"],"artifacts":["DOE_X22_COMP_STAGE2_PREREG.json","DOE_X22_COMP_STAGE2_PREREG.md"],"frozen_scope":"X05 control plus X06-X12; Stage 1 killed no candidates, so no post-hoc top-four selection is permitted"},
     {"id":"X22-07","title":"Implement and evaluate semantic specialists X13-X16","status":"PENDING","deps":["X22-05","V3-05"]},
     {"id":"X22-08","title":"Implement and evaluate graph specialists X17-X20","status":"PENDING","deps":["X22-05","V3-03"]},
     {"id":"X22-09","title":"Prune by frozen complementarity kill rule","status":"PENDING","deps":["X22-06D","X22-07","X22-08"]},

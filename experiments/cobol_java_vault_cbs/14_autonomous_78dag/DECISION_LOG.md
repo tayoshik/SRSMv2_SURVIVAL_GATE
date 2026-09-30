@@ -7145,3 +7145,52 @@ rescue regions. Dynamic reproducibility, semantic safety, pairwise/subset
 ensemble gain, and router value remain OPEN until Stages 2-4.
 
 ---
+
+## D090 — 2026-10-01 — DOE-X22-COMP Stage 2 Dynamic Failure-Region Replication framework pre-registered; execution blocked on required freezes (USER DIRECTION)
+
+**User direction:** preserve the Stage 1 interpretation as
+`STATICALLY SUPPORTED / DYNAMICALLY OPEN`, retain every X06-X12 candidate,
+and make Stage 2 answer whether X07/X09's specialist rescue transfers and
+whether X06/X10/X11/X12's static redundancy cluster persists after learning.
+Average accuracy remains secondary.
+
+**Pre-registered observations:** Dynamic FRR, Dynamic UR, rescue-set Jaccard,
+failure-vector correlation, and incremental portfolio changes in SafeCoverage,
+FALSE_ACCEPT_RATE, critical-case recall, and cost. The protocol requires raw
+counts, per-stratum results, identical admissible cases, matched capacity and
+training controls, and multiple pre-frozen seeds/benchmark replications.
+
+**Specialist hypotheses retained:**
+
+- X07 is the contradiction-rescue candidate, not a champion selected by rank.
+- X09 is the position/relocation-rescue candidate; its complete position
+  adapter must be frozen before execution.
+- X06/X10/X11/X12 are the primary redundancy test. Persistently high dynamic
+  Jaccard/correlation supports consolidation; learned separation supports
+  specialization hidden by the static screen.
+- X08 remains a structurally distinct dual-channel candidate whose possible
+  mixed-evidence rescue is still open.
+
+**Interpretation fixed before results:** `H-X22-COMP` strengthens only if at
+least two candidates show non-identical, reproducible dynamic rescue regions
+and the frozen portfolio adds value within safety/cost bounds. It weakens if
+candidate rescues converge, fail to replicate, or X05 dominates. It is
+contradicted within the tested scope if all replicated benchmarks show no
+meaningful incremental rescue over X05 under thresholds frozen before the
+run.
+
+**Why execution did not start:** V3-03, V3-04, V3-05, V3-06, and X22-05 are
+still pending. In particular, dataset membership, program-level splits,
+executable X05-X12 configuration hashes, seed suite, definitions of meaningful
+rescue/high Jaccard, acceptable FAR change, minimum portfolio gain, and cost
+budget are not yet frozen. Starting neural training now would violate the
+existing SRSM-v3 stop rule and make the outcome thresholds post-hoc.
+
+**Action:** added `DOE_X22_COMP_STAGE2_PREREG.json` and `.md`, updated the
+charter, evaluation contract, roadmap, architecture, and contract tests. Added
+`check_x22_comp_stage2_readiness.py`, which returns `BLOCK_RUN` while any gate,
+hash, seed, replication count, threshold, safety bound, or cost limit is
+unfrozen. The registered status is
+`FRAMEWORK_PREREGISTERED_BLOCKED_ON_FREEZES`; no dynamic result exists.
+
+---
