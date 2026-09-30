@@ -1,0 +1,82 @@
+{
+  "family": "SRSM-X22 Softmax/SoftmaxFree comparison group",
+  "version": "1.0",
+  "status": "FORMAL_DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
+  "control": {
+    "logical_type": "X05",
+    "formula_id": "CTRL_Softmax",
+    "role": "matched Softmax baseline"
+  },
+  "softmaxfree_variants": [
+    {
+      "logical_type": "X06",
+      "role": "positive relevance",
+      "primary_formula_id": "SF01_ReLU_L1",
+      "formula": "relu(scores) / sum(relu(scores))",
+      "falsifiable_claim": "positive-only normalization improves semantic evidence selection over X05"
+    },
+    {
+      "logical_type": "X07",
+      "role": "signed supporting and contradictory evidence",
+      "primary_formula_id": "SF02_Signed_L1",
+      "formula": "scores / sum(abs(scores))",
+      "falsifiable_claim": "signed mass preserves useful contradiction evidence over X05 and X06"
+    },
+    {
+      "logical_type": "X08",
+      "role": "separate positive and signed channels",
+      "primary_formula_id": "SF22_Dual_Channel",
+      "formula": "0.5 * SF01 + 0.5 * SF02",
+      "falsifiable_claim": "separate evidence-polarity channels improve hard semantic decisions over either single channel"
+    },
+    {
+      "logical_type": "X09",
+      "role": "centered score with explicit position control",
+      "primary_formula_id": "SF12_Centered_ReLU",
+      "formula": "relu(scores - mean(scores)) / sum(relu(scores - mean(scores)))",
+      "required_adapter": "position-control mechanism; SF12 alone is not claimed to be position-neutral",
+      "falsifiable_claim": "the complete implementation reduces position sensitivity without violating safety bounds"
+    },
+    {
+      "logical_type": "X10",
+      "role": "near/far evidence quotas",
+      "primary_formula_id": "SF18_Near_Far_Quota",
+      "formula": "0.7 * normalized_near_relu + 0.3 * normalized_far_relu",
+      "falsifiable_claim": "reserved far-evidence mass improves long-range semantic decisions over X05"
+    },
+    {
+      "logical_type": "X11",
+      "role": "local/global length robustness",
+      "primary_formula_id": "SF17_Local_Global_Mix",
+      "formula": "0.5 * local_window_SF01 + 0.5 * global_SF01",
+      "falsifiable_claim": "local/global mixing degrades less as context length grows than X05"
+    },
+    {
+      "logical_type": "X12",
+      "role": "distractor resistance",
+      "primary_formula_id": "SF08_TopK_ReLU",
+      "formula": "L1-normalized positive mass over the top quarter of scores",
+      "falsifiable_claim": "sparse positive selection resists inserted distractors better than X05"
+    }
+  ],
+  "design_rules": [
+    "logical role and normalization formula are separate units",
+    "a primary formula is an implementation candidate, not proof that the role property holds",
+    "static screening can reject mechanically unsuitable formulas but cannot establish predictive value",
+    "all predictive comparisons use the same frozen data, splits, backbone capacity, heads, optimizer budget, seed suite, and safety policy",
+    "X05 is included in every X06-X12 predictive comparison",
+    "results are stratified by error family, context length, evidence distance, and distractor condition",
+    "a SoftmaxFree type is retained for individual quality or measured complementary rescue, subject to critical safety bounds"
+  ],
+  "primary_metrics": [
+    "FALSE_ACCEPT_RATE",
+    "SafeCoverage",
+    "OPEN_recall",
+    "balanced_accuracy",
+    "pairwise_rescue",
+    "unique_safe_coverage",
+    "wall_time",
+    "peak_memory"
+  ],
+  "evidence_boundary": "The seven mappings are formal hypotheses. No canonical static-screen result or predictive X06-X12 comparison is recorded by this artifact."
+}

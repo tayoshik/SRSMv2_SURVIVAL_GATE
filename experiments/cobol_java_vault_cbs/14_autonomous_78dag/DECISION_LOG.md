@@ -7003,3 +7003,49 @@ freeze -> X22-05 dataset/threshold freeze -> individual/pairwise/incremental
 evaluation -> pruning -> one frozen independent test.
 
 ---
+
+## D087 — 2026-10-01 — X05 fixed as the Softmax control and X06-X12 formalized as seven distinct SoftmaxFree logical types (USER DIRECTION)
+
+**User direction:** the X22 portfolio should contain several intentionally
+different SoftmaxFree derivatives, because the live question is which
+normalization and evidence policy fits semantic decisions. A single
+"SoftmaxFree" entry would hide that uncertainty. The user explicitly placed
+X05 as the Softmax baseline and X06-X08 as positive, signed, and dual-channel
+SoftmaxFree types, and allowed the position/length specialists to use
+SoftmaxFree internally.
+
+**Action taken:** kept all X01-X22 IDs and the six-group portfolio structure,
+but made the comparison group mechanically explicit:
+
+1. X05 is the sole `SOFTMAX_CONTROL`.
+2. X06-X12 are exactly seven `SOFTMAXFREE` logical types: Positive ReLU-L1,
+   Signed Evidence, Dual-Channel, Centered Position-Control, Near/Far Quota,
+   Local-Global Length-Robust, and Top-k Distractor-Resistant.
+3. Each type has one primary static formula candidate (SF01, SF02, SF22,
+   SF12, SF18, SF17, and SF08 respectively) and an independently stated,
+   falsifiable semantic role. `X22_SOFTMAXFREE_FAMILY.json` records the full
+   mapping and matched-comparison contract.
+4. The registry loader now rejects any definition that does not contain one
+   X05 control and exactly X06-X12 as the seven SoftmaxFree types. The
+   experiment router accepts any X06-X12 candidate only inside an explicitly
+   identified attention experiment and adds X05 as its control.
+5. X22-06 now requires a matched X05-versus-X06-X12 comparison under the same
+   data, splits, capacity, heads, optimizer budget, seed suite, and safety
+   policy, stratified by error family, context length, evidence distance, and
+   distractor condition.
+
+**Boundary preserved:** a logical role and a normalization formula remain
+different units. The names `Position-Control`, `Length-Robust`, and
+`Distractor-Resistant` state intended hypotheses, not measured properties.
+The existing static-screen source is not a canonical predictive result, and
+no X06-X12 model was trained or evaluated in this decision.
+
+**Verification:** registry/route tests now enforce the seven-type family,
+formula presence, admission of X06-X12, and rejection of non-family candidates.
+The combined SRSM-v3 suite passes 15/15 tests.
+
+**Decision:** KEEP the seven-variant SoftmaxFree family as the formal X22
+comparison group. Which variant, if any, improves semantic safety or adds
+complementary rescue over X05 remains OPEN pending X22-05/X22-06.
+
+---

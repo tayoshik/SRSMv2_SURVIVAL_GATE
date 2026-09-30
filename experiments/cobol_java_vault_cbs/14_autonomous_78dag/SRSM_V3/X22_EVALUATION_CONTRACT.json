@@ -2,6 +2,20 @@
   "experiment_family": "SRSM-X22-COMPLEMENTARITY",
   "status": "DESIGN_CONTRACT_NO_PREDICTIVE_RESULTS",
   "unit_of_comparison": "logical specialist contribution on identical frozen cases",
+  "softmax_comparison_group": {
+    "control": "X05",
+    "softmaxfree_variants": ["X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+    "mapping_artifact": "X22_SOFTMAXFREE_FAMILY.json",
+    "matched_controls": [
+      "dataset and program-level splits",
+      "backbone capacity and non-attention heads",
+      "optimizer and training-step budget",
+      "seed suite",
+      "safety policy and thresholds"
+    ],
+    "required_strata": ["error_family", "context_length", "evidence_distance", "distractor_condition"],
+    "predictive_status": "OPEN"
+  },
   "required_freezes_before_run": [
     "program-level train/validation/test assignment",
     "specialist implementation and checkpoint hashes",
@@ -29,6 +43,7 @@
     "no use of oracle portfolio coverage as deployable performance",
     "no claim that 22 logical roles require 22 checkpoints",
     "no claim that DOE-SF22 attention candidates are equivalent to SRSM-X22 specialists",
+    "no claim that a formula name proves its intended position, length, or distractor property",
     "no predictive claim from static screening alone"
   ]
 }

@@ -16,6 +16,8 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE / "X22_SPECIALIST_REGISTRY.json"
+SOFTMAX_CONTROL_ID = "X05"
+SOFTMAXFREE_IDS = {f"X{i:02d}" for i in range(6, 13)}
 DISPOSITIONS = {
     "ACCEPT", "REJECT", "OPEN", "NEEDS_CLOSURE", "NEEDS_CROSS_CHECK",
     "CONTRADICTION_BETWEEN_EXPERTS",
@@ -31,6 +33,16 @@ def load_registry() -> dict[str, dict[str, Any]]:
     expected = {f"X{i:02d}" for i in range(1, 23)}
     if set(by_id) != expected:
         raise ValueError("X22 registry IDs must be contiguous X01..X22")
+    if by_id[SOFTMAX_CONTROL_ID].get("mechanism_family") != "SOFTMAX_CONTROL":
+        raise ValueError("X05 must be the Softmax control")
+    registered_softmaxfree = {
+        specialist_id for specialist_id, item in by_id.items()
+        if item.get("mechanism_family") == "SOFTMAXFREE"
+    }
+    if registered_softmaxfree != SOFTMAXFREE_IDS:
+        raise ValueError("SoftmaxFree logical types must be exactly X06..X12")
+    if any(not by_id[specialist_id].get("primary_formula_id") for specialist_id in SOFTMAXFREE_IDS):
+        raise ValueError("every SoftmaxFree logical type requires a primary_formula_id")
     return by_id
 
 
@@ -85,10 +97,10 @@ def route_specialists(features: dict[str, Any], max_workers: int = 4) -> dict[st
 
     # Attention variants are admitted only inside an explicitly identified DOE.
     if features.get("attention_experiment"):
-        add(70, "X05", "Softmax control requested")
+        add(70, SOFTMAX_CONTROL_ID, "Softmax control requested")
         candidate = str(features.get("attention_candidate", "X08"))
-        if candidate not in {"X06", "X07", "X08"}:
-            raise ValueError("attention_candidate must be X06, X07, or X08")
+        if candidate not in SOFTMAXFREE_IDS:
+            raise ValueError("attention_candidate must be a SoftmaxFree logical type X06..X12")
         add(71, candidate, "pre-registered attention candidate requested")
 
     workers = sorted(ranked, key=lambda item: (-item[0], item[1]))[:max_workers]

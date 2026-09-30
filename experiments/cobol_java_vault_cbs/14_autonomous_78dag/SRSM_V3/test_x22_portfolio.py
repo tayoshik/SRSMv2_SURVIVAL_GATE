@@ -16,6 +16,16 @@ class X22PortfolioTest(unittest.TestCase):
         self.assertEqual(22, len(registry))
         self.assertEqual({f"X{i:02d}" for i in range(1, 23)}, set(registry))
 
+    def test_registry_has_one_softmax_control_and_seven_softmaxfree_types(self) -> None:
+        registry = load_registry()
+        self.assertEqual("SOFTMAX_CONTROL", registry["X05"]["mechanism_family"])
+        softmaxfree = {
+            specialist_id for specialist_id, item in registry.items()
+            if item.get("mechanism_family") == "SOFTMAXFREE"
+        }
+        self.assertEqual({f"X{i:02d}" for i in range(6, 13)}, softmaxfree)
+        self.assertTrue(all(registry[item]["primary_formula_id"] for item in softmaxfree))
+
     def test_route_is_sparse_and_condition_aware(self) -> None:
         result = route_specialists({
             "context_mode": "CLOSURE",
@@ -30,14 +40,19 @@ class X22PortfolioTest(unittest.TestCase):
 
     def test_attention_candidate_requires_explicit_experiment(self) -> None:
         ordinary = route_specialists({"context_mode": "LOCAL"})
-        self.assertNotIn("X08", [item["id"] for item in ordinary["selected"]])
+        self.assertNotIn("X11", [item["id"] for item in ordinary["selected"]])
         experiment = route_specialists({
             "context_mode": "LOCAL", "attention_experiment": True,
-            "attention_candidate": "X08",
+            "attention_candidate": "X11",
         }, max_workers=4)
         ids = [item["id"] for item in experiment["selected"]]
         self.assertIn("X05", ids)
-        self.assertIn("X08", ids)
+        self.assertIn("X11", ids)
+        with self.assertRaisesRegex(ValueError, "X06..X12"):
+            route_specialists({
+                "context_mode": "LOCAL", "attention_experiment": True,
+                "attention_candidate": "X13",
+            })
 
     def test_arbiter_accepts_only_verified_agreement(self) -> None:
         outputs = [

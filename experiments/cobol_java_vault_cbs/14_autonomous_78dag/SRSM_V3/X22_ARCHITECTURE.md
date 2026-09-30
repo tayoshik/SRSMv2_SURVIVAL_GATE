@@ -25,15 +25,36 @@ A Transformer may be a backbone or portfolio member. The research question is wh
 | DOE-SF22 | 22 attention-normalization formulas | static mechanism screening | script exists as an untracked experimental artifact; no canonical result directory exists at D086 |
 | SRSM-X22 | 22 semantic specialist roles | route failure modes to complementary evidence and reasoning | registry and reference router/arbiter implemented |
 
-An attention candidate can implement part of X06-X10. It does not become a semantic specialist merely by having a different normalization formula.
+An attention candidate can implement part of X06-X12. It does not become a semantic specialist merely by having a different normalization formula.
+
+## 2.1 Formal Softmax comparison group
+
+X05 is the matched Softmax control. X06-X12 are seven deliberately different
+SoftmaxFree logical types:
+
+| Type | Intended specialist role | Primary formula candidate | Unverified property |
+|---|---|---|---|
+| X06 | positive relevance | SF01 ReLU-L1 | semantic positive-evidence value |
+| X07 | signed evidence | SF02 Signed-L1 | contradiction retention |
+| X08 | positive/signed dual channel | SF22 Dual-Channel | channel complementarity |
+| X09 | centered position control | SF12 Centered-ReLU plus a position adapter | position neutrality |
+| X10 | near/far quota | SF18 Near/Far Quota | long-range robustness |
+| X11 | local/global mixture | SF17 Local-Global Mix | length robustness |
+| X12 | sparse distractor filtering | SF08 Top-k ReLU | distractor resistance |
+
+The mapping is machine-readable in `X22_SOFTMAXFREE_FAMILY.json`. The role
+names state the hypothesis each type is designed to test. They do not assert
+that the formula already has that property. In particular, SF12 alone is not
+position-neutral, and a local/global mixture is not evidence of length
+robustness until the matched predictive DOE measures it.
 
 ## 3. Groups and tiers
 
 | Group | Types | Role |
 |---|---|---|
 | A Context | X01-X04 | LOCAL, closure, bundling, long-range retrieval |
-| B Attention | X05-X08 | baseline, positive, signed, dual-channel evidence |
-| C Robustness | X09-X12 | position, near/far, length, distractors |
+| B Attention | X05-X08 | Softmax control; positive, signed, and dual-channel SoftmaxFree |
+| C Robustness | X09-X12 | position, near/far, length, and distractor SoftmaxFree variants |
 | D Semantic error | X13-X16 | condition, target, source/data, arithmetic |
 | E Graph/system | X17-X20 | cross-file, missing relations, migration divergence, runtime evidence |
 | F Safety/meta | X21-X22 | OPEN and portfolio arbitration |
@@ -53,7 +74,11 @@ The reference router consumes static features already available or planned in SR
 - migration divergence and runtime-evidence flags;
 - risk level through the existing controller.
 
-It selects 2-4 workers plus X22. Attention variants enter only when an explicitly identified attention experiment requests them. This prevents a proposed X08 implementation from entering production routing before its DOE.
+It selects 2-4 workers plus X22. X06-X12 enter a direct attention comparison
+only when an explicitly identified experiment requests one of them, alongside
+X05. Ordinary risk routing may still identify X09-X12 as proposed logical
+roles; their registry status prevents that route from being mistaken for an
+implemented predictive system.
 
 ## 5. X22 reference arbitration
 
