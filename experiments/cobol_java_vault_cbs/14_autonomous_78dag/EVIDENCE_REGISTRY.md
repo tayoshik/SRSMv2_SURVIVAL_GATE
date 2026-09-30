@@ -59,6 +59,12 @@ its result here.
 
 ## Update discipline
 
+### SRSM-v3 architecture update (D085)
+
+| Claim ID | Claim | Status | Scope |
+|---|---|---|---|
+| CLM-SRSMV3-D085-001 | The context-controller prototype reproduces the frozen D079/D080/D082/D084 policy routes | **VERIFIED** | 6 unit tests and four hand-audited fixtures; automated dependency discovery and new-system performance remain open |
+
 - Every new claim gets a unique `CLM-<AREA>-<NNN>` ID, appended to the
   `.jsonl` file (never edited in place once VERIFIED/CONTRADICTED - a
   status change is a NEW line referencing the same claim_id with an

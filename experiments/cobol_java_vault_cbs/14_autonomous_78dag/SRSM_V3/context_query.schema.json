@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SRSM-v3 Context Query",
+  "type": "object",
+  "required": ["query_id", "dependency_evidence_complete", "decision_critical_dependencies", "local_context_nodes", "p3_context_nodes"],
+  "properties": {
+    "query_id": {"type": "string", "minLength": 1},
+    "deterministic_semantics_closed": {"type": "boolean", "default": false},
+    "dependency_evidence_complete": {"type": "boolean"},
+    "decision_critical_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node", "relation", "available_for_closure"],
+        "properties": {
+          "node": {"type": "string", "minLength": 1},
+          "relation": {"type": "string", "minLength": 1},
+          "available_for_closure": {"type": "boolean"},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "local_context_nodes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "p3_context_nodes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "local_closure_context_bytes": {"type": "integer", "minimum": 0},
+    "p3_closure_context_bytes": {"type": "integer", "minimum": 0},
+    "risk_level": {"enum": ["LOW", "MEDIUM", "HIGH", "MIGRATION_BOUNDARY"]}
+  },
+  "additionalProperties": true
+}

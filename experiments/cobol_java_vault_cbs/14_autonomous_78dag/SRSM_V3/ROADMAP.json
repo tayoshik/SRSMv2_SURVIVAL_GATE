@@ -1,0 +1,73 @@
+{
+  "program": "SRSM-v3 Context-Adaptive Graph Semantic Model",
+  "relationship_to_top_level_dag": "overlay only; DAG.yaml node IDs and dependencies are unchanged",
+  "tasks": [
+    {
+      "id": "V3-01",
+      "title": "Context query and routing contract",
+      "status": "IMPLEMENTED_PROTOTYPE",
+      "artifacts": ["context_query.schema.json", "context_controller.py", "validation_scenarios.jsonl"]
+    },
+    {
+      "id": "V3-02",
+      "title": "Bundling-completeness and coupling estimator",
+      "status": "IMPLEMENTED_FOR_DECLARED_DECISION_CRITICAL_DEPENDENCIES",
+      "gate": "independently derive required-node denominators from static/oracle evidence"
+    },
+    {
+      "id": "V3-03",
+      "title": "IR22 source-centered graph retrieval",
+      "status": "PENDING",
+      "deps": ["V3-01", "V3-02"],
+      "gate": "retrieve cited CALL/COPYBOOK/test/runtime evidence without result leakage"
+    },
+    {
+      "id": "V3-04",
+      "title": "Dynamic LOCAL/P3/CLOSURE execution",
+      "status": "PENDING",
+      "deps": ["V3-03"],
+      "gate": "reproduce D079/D080/D082/D084 routing and context hashes from graph inputs"
+    },
+    {
+      "id": "V3-05",
+      "title": "Residual-only neural interface",
+      "status": "PENDING",
+      "deps": ["V3-04"],
+      "gate": "deterministic and genuine-OPEN cases cannot enter residual training as ordinary labels"
+    },
+    {
+      "id": "V3-06",
+      "title": "SoftmaxFree 22-candidate static screen",
+      "status": "PENDING_EXISTING_ARTIFACT",
+      "deps": ["V3-05"],
+      "gate": "static screen narrows candidates but cannot establish predictive superiority"
+    },
+    {
+      "id": "V3-07",
+      "title": "Positive/signed dual-channel DOE",
+      "status": "PROPOSED_UNVERIFIED",
+      "deps": ["V3-06"],
+      "gate": "pre-register same-data same-budget comparison against single-channel controls"
+    },
+    {
+      "id": "V3-08",
+      "title": "Risk-adaptive contract and verification policy",
+      "status": "POLICY_PROTOTYPE_IN_CONTROLLER",
+      "deps": ["V3-04"],
+      "gate": "independent defect families must validate each risk tier"
+    },
+    {
+      "id": "V3-09",
+      "title": "Continuous determinization loop",
+      "status": "PENDING",
+      "deps": ["V3-05", "V3-08"],
+      "gate": "every promoted rule needs provenance, regression tests, and retained out-of-scope OPEN cases"
+    }
+  ],
+  "stop_rules": [
+    "Do not run a neural DOE until V3-03 through V3-05 freeze the retrieval and residual interfaces.",
+    "Do not claim SoftmaxFree or dual-channel superiority from a static screen.",
+    "Do not infer decision-critical dependencies from generated-result success.",
+    "Do not fill the remaining DOE-7C cells unless a new falsifiable question requires them."
+  ]
+}

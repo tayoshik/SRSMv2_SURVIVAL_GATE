@@ -6873,3 +6873,69 @@ DOE-7C cells were not run. Full artifacts are under
 `JAVA/DOE7C_PILOT/NonCeiling_LowBC/`.
 
 ---
+
+## D085 — 2026-10-01 — SRSM-v3 adopted as a context-adaptive system architecture; first deterministic controller implemented (USER DIRECTION)
+
+**User direction:** redesign the next generation as **SRSM-v3 / Context-
+Adaptive Graph Semantic Model**. The requested change moves the center of
+gravity from renewal-based token selection to evidence-graph retrieval,
+adaptive LOCAL/P3/CLOSURE routing, residual-only learned inference,
+risk-adaptive verification, and continuous determinization. The user also
+proposed positive-relevance and signed-contradiction attention channels, while
+explicitly marking that mechanism as unverified.
+
+**Evidence reconciliation:** the design was checked against the canonical
+D079-D084 record before implementation. D084 materially strengthens the design
+beyond the proposal's D082 ceiling case: at BC=0 below ceiling, P3 added zero
+behavioral value while explicit DATEUTIL closure restored all four missing
+relations. The existing negative evidence also constrains the design: D058-D066
+show that the current renewal gate is saturated or positional and has no
+measured semantic-relevance selection advantage, so it is not reused as the
+new controller.
+
+**Boundary decision:** `BundlingCompleteness` is defined over **cited,
+decision-critical dependency nodes**, not every adjacent graph node. This is
+necessary to distinguish D082 (structural COPYBOOK links exist, but the tested
+behavior is source-sufficient) from D084 (DATEUTIL is required for the tested
+deadline relation). Required-node denominators must be established before
+generated-result inspection. If that evidence is incomplete, the controller
+returns `OPEN` instead of estimating certainty.
+
+**Implemented:** created the isolated `SRSM_V3/` overlay without changing the
+79-node top-level `DAG.yaml`:
+
+1. `SRSM_V3_ARCHITECTURE.md` records the evidence-bounded architecture,
+   D/A/O responsibility split, source-centered graph, risk policy, neural
+   hypotheses, and 65M-LOC operating policy.
+2. `context_query.schema.json` and `context_controller.py` implement the first
+   deterministic routing contract: deterministic bypass, `LOCAL`,
+   `P3_BUNDLED`, `CLOSURE`, or `OPEN`; BC and cross-partition counts; cheaper
+   measured closure-base selection; risk-adaptive safety; and the required
+   candidate/evidence/confidence output contract.
+3. `validation_scenarios.jsonl` freezes D079, D080, D082, and D084-derived
+   routes. Six unit tests pass, covering those scenarios, deterministic bypass,
+   incomplete evidence, unavailable dependencies, closure-base feasibility,
+   risk routing, and invalid duplicate denominators.
+4. `ROADMAP.json` defines V3-01..V3-09 as an overlay. It preserves the requested
+   priority order and blocks neural DOE work until graph retrieval and the
+   residual-only interface are frozen.
+
+**Verified controller behavior:** D079 partial BC routes conservatively to
+`CLOSURE`; D080 complete BC routes to `P3_BUNDLED`; D082 source-sufficient work
+routes to `LOCAL`; D084 BC=0 routes to `CLOSURE`. This verifies implementation
+against the current policy fixtures. It does not prove that an automated
+dependency analyzer can identify the correct denominator on new systems.
+
+**Explicitly unverified:** the positive/signed dual-channel attention design,
+dynamic local/global neural budgets, predictive superiority of SoftmaxFree, and
+65M-LOC cost or accuracy. These remain hypotheses. The existing 22-candidate
+static screen may narrow implementations but cannot establish predictive
+superiority; any surviving design requires a separately pre-registered,
+same-data/same-budget DOE.
+
+**Decision:** KEEP the controller and architecture as the next-generation
+overlay. Do not run the remaining 32 DOE-7C cells. The next implementation gate
+is V3-03: derive query-specific required nodes from the existing IR22/N15 graph
+with provenance and without output leakage.
+
+---
