@@ -1,0 +1,113 @@
+{
+  "artifact": "DOE3R_FROZEN_CHAMPIONS",
+  "selection_rule": "DOE3R_CHAMPION_SELECTION_FREEZE.json",
+  "selection_rule_sha256": "6eb1c383de922bdeaf93be31a04e88060992209c32bc3cf63e352b79d383d7ad",
+  "selection_provenance": {
+    "with_respect_to_SRSM_validation": "PARTIALLY_POST_HOC_WITH_RESPECT_TO_SRSM_VALIDATION",
+    "detail_srsm": "validation metrics of SRSM_FIXED_SOFTMAX_k16, SRSM_FIXED_SOFTMAX_k32 and SRSM_FIXED_SOFTMAXFREE_k16 were visible when the rule was first written (H-DOM22 A); SRSM_FIXED_SOFTMAXFREE_k32 has no result at freeze time",
+    "with_respect_to_Transformer": "PRE_RESULT_WITH_RESPECT_TO_TRANSFORMER",
+    "detail_transformer": "no TRANSFORMER_CONTROL cell has been trained or evaluated at freeze time",
+    "not_claimed": "this rule is NOT described as fully preregistered"
+  },
+  "S_star": {
+    "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+    "engine": "SRSM_FIXED_SOFTMAXFREE",
+    "renewal_k": 16,
+    "checkpoint_relpath": "12_checkpoints/doe3r/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt",
+    "checkpoint_sha256": "56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3",
+    "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+    "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+    "parameter_count": 3914038,
+    "training_corpus_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+    "dataset_attestation": "TIMING_ATTESTED + VALIDATION_REPRODUCED",
+    "validation_metrics_used": {
+      "false_accept_rate": 0.8064516129032258,
+      "accept_precision": 0.8641304347826086,
+      "balanced_accuracy": 0.48839980931193394,
+      "n_evaluated": 234
+    }
+  },
+  "T_star": {
+    "cell_id": "TRANSFORMER_CONTROL_k16",
+    "engine": "TRANSFORMER_CONTROL",
+    "renewal_k": 16,
+    "checkpoint_relpath": "12_checkpoints/doe3r/TRANSFORMER_CONTROL_k16/checkpoint.pt",
+    "checkpoint_sha256": "efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f",
+    "config_sha256": "652829c16c26018d396076fbdec0867c73a384ddd7ba7885aa9ba96f7f6488cc",
+    "architecture_sha256": "857a1d42a60e57e9ca9689b919b4bb2782a234ec30192ab2b973c458fbeddfbd",
+    "parameter_count": 3914030,
+    "training_corpus_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+    "dataset_attestation": "HASH_BOUND (provenance embedded in checkpoint)",
+    "validation_metrics_used": {
+      "false_accept_rate": 0.5806451612903226,
+      "accept_precision": 0.9142857142857143,
+      "balanced_accuracy": 0.6825838232957254,
+      "n_evaluated": 234
+    }
+  },
+  "disqualified": {},
+  "ranking_validation_only": {
+    "S_star": [
+      {
+        "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+        "key": [
+          0.8064516129032258,
+          -0.8641304347826086,
+          -0.48839980931193394,
+          16
+        ]
+      },
+      {
+        "cell_id": "SRSM_FIXED_SOFTMAXFREE_k32",
+        "key": [
+          0.967741935483871,
+          -0.8701298701298701,
+          -0.5112029238836803,
+          32
+        ]
+      },
+      {
+        "cell_id": "SRSM_FIXED_SOFTMAX_k16",
+        "key": [
+          1.0,
+          -0.8675213675213675,
+          -0.5,
+          16
+        ]
+      },
+      {
+        "cell_id": "SRSM_FIXED_SOFTMAX_k32",
+        "key": [
+          1.0,
+          -0.8675213675213675,
+          -0.5,
+          32
+        ]
+      }
+    ],
+    "T_star": [
+      {
+        "cell_id": "TRANSFORMER_CONTROL_k16",
+        "key": [
+          0.5806451612903226,
+          -0.9142857142857143,
+          -0.6825838232957254,
+          16
+        ]
+      },
+      {
+        "cell_id": "TRANSFORMER_CONTROL_k32",
+        "key": [
+          0.6451612903225806,
+          -0.9103139013452914,
+          -0.6774193548387097,
+          32
+        ]
+      }
+    ]
+  },
+  "rationale": "lexicographic validation (FAR asc, accept_precision desc, balanced_accuracy desc, k asc) within each family; no test-split field consulted",
+  "immutability": "S* and T* are immutable for H-DOM22 once this file is committed"
+}

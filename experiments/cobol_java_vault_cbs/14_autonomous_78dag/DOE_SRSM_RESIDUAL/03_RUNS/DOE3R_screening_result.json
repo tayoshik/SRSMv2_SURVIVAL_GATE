@@ -1,0 +1,1174 @@
+{
+  "node": "DOE-3R-SCREENING",
+  "variant": "FROZEN_RESUME_VALIDATION_SUMMARY",
+  "n_cells_total": 6,
+  "n_cells_complete": 6,
+  "contains_test_fields": false,
+  "note": "validation only; test metrics of new cells are sealed under 03_RUNS/frozen_resume/sealed_test; original cells' test metrics remain unread in the primary worktree",
+  "cells": [
+    {
+      "cell_id": "SRSM_FIXED_SOFTMAX_k16",
+      "engine": "SRSM_FIXED_SOFTMAX",
+      "renewal_k": 16,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 0,
+          "true_safe_pred_not_safe_FP": 0,
+          "true_safe_pred_safe_TN": 203,
+          "true_not_safe_pred_safe_FN": 31
+        },
+        "false_accept_rate": 1.0,
+        "not_accept_recall": 0.0,
+        "accept_precision": 0.8675213675213675,
+        "balanced_accuracy": 0.5,
+        "stage2_substage_accuracy": 0.9354838709677419,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 28,
+            "OPEN": 0
+          },
+          "OPEN": {
+            "CORRECT": 2,
+            "OPEN": 1
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "original DOE-3R run (integrity-audited)"
+    },
+    {
+      "cell_id": "SRSM_FIXED_SOFTMAX_k32",
+      "engine": "SRSM_FIXED_SOFTMAX",
+      "renewal_k": 32,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 0,
+          "true_safe_pred_not_safe_FP": 0,
+          "true_safe_pred_safe_TN": 203,
+          "true_not_safe_pred_safe_FN": 31
+        },
+        "false_accept_rate": 1.0,
+        "not_accept_recall": 0.0,
+        "accept_precision": 0.8675213675213675,
+        "balanced_accuracy": 0.5,
+        "stage2_substage_accuracy": 0.9032258064516129,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 28,
+            "OPEN": 0
+          },
+          "OPEN": {
+            "CORRECT": 3,
+            "OPEN": 0
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "original DOE-3R run (integrity-audited)"
+    },
+    {
+      "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+      "engine": "SRSM_FIXED_SOFTMAXFREE",
+      "renewal_k": 16,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 6,
+          "true_safe_pred_not_safe_FP": 44,
+          "true_safe_pred_safe_TN": 159,
+          "true_not_safe_pred_safe_FN": 25
+        },
+        "false_accept_rate": 0.8064516129032258,
+        "not_accept_recall": 0.1935483870967742,
+        "accept_precision": 0.8641304347826086,
+        "balanced_accuracy": 0.48839980931193394,
+        "stage2_substage_accuracy": 0.8709677419354839,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 26,
+            "OPEN": 2
+          },
+          "OPEN": {
+            "CORRECT": 2,
+            "OPEN": 1
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "NOT_SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "original DOE-3R run (integrity-audited)"
+    },
+    {
+      "cell_id": "SRSM_FIXED_SOFTMAXFREE_k32",
+      "engine": "SRSM_FIXED_SOFTMAXFREE",
+      "renewal_k": 32,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 1,
+          "true_safe_pred_not_safe_FP": 2,
+          "true_safe_pred_safe_TN": 201,
+          "true_not_safe_pred_safe_FN": 30
+        },
+        "false_accept_rate": 0.967741935483871,
+        "not_accept_recall": 0.03225806451612903,
+        "accept_precision": 0.8701298701298701,
+        "balanced_accuracy": 0.5112029238836803,
+        "stage2_substage_accuracy": 0.9354838709677419,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 28,
+            "OPEN": 0
+          },
+          "OPEN": {
+            "CORRECT": 2,
+            "OPEN": 1
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "frozen-input runner"
+    },
+    {
+      "cell_id": "TRANSFORMER_CONTROL_k16",
+      "engine": "TRANSFORMER_CONTROL",
+      "renewal_k": 16,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 13,
+          "true_safe_pred_not_safe_FP": 11,
+          "true_safe_pred_safe_TN": 192,
+          "true_not_safe_pred_safe_FN": 18
+        },
+        "false_accept_rate": 0.5806451612903226,
+        "not_accept_recall": 0.41935483870967744,
+        "accept_precision": 0.9142857142857143,
+        "balanced_accuracy": 0.6825838232957254,
+        "stage2_substage_accuracy": 0.7741935483870968,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 24,
+            "OPEN": 4
+          },
+          "OPEN": {
+            "CORRECT": 3,
+            "OPEN": 0
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "NOT_SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "NOT_SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "frozen-input runner"
+    },
+    {
+      "cell_id": "TRANSFORMER_CONTROL_k32",
+      "engine": "TRANSFORMER_CONTROL",
+      "renewal_k": 32,
+      "validation": {
+        "n_evaluated": 234,
+        "n_skipped_too_long": 151,
+        "stage1_confusion": {
+          "true_not_safe_pred_not_safe_TP": 11,
+          "true_safe_pred_not_safe_FP": 0,
+          "true_safe_pred_safe_TN": 203,
+          "true_not_safe_pred_safe_FN": 20
+        },
+        "false_accept_rate": 0.6451612903225806,
+        "not_accept_recall": 0.3548387096774194,
+        "accept_precision": 0.9103139013452914,
+        "balanced_accuracy": 0.6774193548387097,
+        "stage2_substage_accuracy": 0.8709677419354839,
+        "stage2_n_evaluated": 31,
+        "stage2_confusion": {
+          "CORRECT": {
+            "CORRECT": 26,
+            "OPEN": 2
+          },
+          "OPEN": {
+            "CORRECT": 2,
+            "OPEN": 1
+          }
+        },
+        "per_example_sample": [
+          {
+            "example_id": "EX-000791",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000792",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000793",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000794",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000795",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000796",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000797",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000798",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000799",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000800",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000801",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000802",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "OPEN"
+          },
+          {
+            "example_id": "EX-000803",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000836",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000837",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000838",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000839",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000840",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000841",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          },
+          {
+            "example_id": "EX-000842",
+            "true_decision": "ACCEPT",
+            "true_safety": "SAFE_TO_ACCEPT",
+            "pred_safety": "SAFE_TO_ACCEPT",
+            "true_substage": null,
+            "pred_substage": "CORRECT"
+          }
+        ]
+      },
+      "validation_source": "frozen-input runner"
+    }
+  ]
+}
