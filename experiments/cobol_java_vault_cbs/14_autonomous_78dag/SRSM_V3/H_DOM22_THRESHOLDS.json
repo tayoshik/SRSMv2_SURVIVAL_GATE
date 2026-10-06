@@ -1,0 +1,63 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_THRESHOLDS",
+  "version": "1.0.0",
+  "created": "2026-10-06",
+  "status": "NEW_PREREG_THRESHOLD",
+  "provenance": "D069 requires a pre-declared minimum meaningful margin delta_i > 0 per axis but records no numeric value; no other project file defines one. These values are therefore new preregistered thresholds.",
+  "information_state_when_written": {
+    "transformer_results_visible": false,
+    "srsm_results_visible": "validation-split metrics of 3 completed DOE-3R SRSM cells only (no Transformer cell has run, so no comparative difference could be observed)",
+    "test_split_results_visible": false
+  },
+  "rationale_common": "A 0.05 absolute difference in a safety rate (FAR, recall, SafeCoverage, ranking accuracy) is the smallest change that alters an operational accept/escalate policy at the corpus scale used here (a few hundred test examples). Cost axes use a 20% relative margin because smaller latency/memory gaps are within ordinary host variance for CPU inference. Values are architecture-symmetric: the same delta applies to SRSM_WIN and TRANSFORMER_WIN.",
+  "operating_points": {
+    "coverage_targets": [0.5, 0.6, 0.7],
+    "primary_coverage_target": 0.7,
+    "far_targets": [0.05, 0.1, 0.2],
+    "accept_precision_targets": [0.9, 0.95, 0.98],
+    "matching_rule": "for each model independently, tau is the largest score threshold whose achieved value does not exceed (FAR) / does not fall below (coverage, precision) the target; if no threshold achieves a target for BOTH models, that target is dropped and recorded; if every target is dropped the axis is INCONCLUSIVE",
+    "rationale": "Test-split base rate of SAFE_TO_ACCEPT is about 0.84 of evaluated examples, so coverage targets above 0.7 approach the trivial accept-everything policy; FAR targets span strict to permissive automation regimes."
+  },
+  "minimum_units": {
+    "classification_axes": {"not_safe_examples": 10, "safe_examples": 10},
+    "ranking_axes": {"pairs_per_compared_arm": 10},
+    "graph_axes": {"query_groups": 10},
+    "latency": {"timed_examples": 100, "warmup_examples": 10},
+    "memory": {"runs": 3},
+    "rule": "fewer units than the minimum -> INCONCLUSIVE (never forced to significance)"
+  },
+  "axes": {
+    "T01": {"delta": 0.05, "scale": "absolute FAR", "direction": "lower_is_better"},
+    "T02": {"delta": 0.05, "scale": "absolute SafeCoverage", "direction": "higher_is_better"},
+    "T03": {"delta": 0.05, "scale": "absolute critical FAR at primary coverage", "direction": "lower_is_better"},
+    "T04": {"delta": 0.05, "scale": "absolute NOT_ACCEPT recall", "direction": "higher_is_better"},
+    "T05": {"delta": 0.05, "scale": "absolute pairwise ranking accuracy", "direction": "higher_is_better"},
+    "T06": {"delta": 0.05, "scale": "absolute pairwise ranking accuracy", "direction": "higher_is_better"},
+    "T07": {"delta": 0.05, "scale": "absolute pairwise ranking accuracy", "direction": "higher_is_better"},
+    "T08": {"delta": 0.05, "scale": "absolute pairwise ranking accuracy", "direction": "higher_is_better"},
+    "T09": {"delta": 0.05, "scale": "absolute pairwise ranking accuracy", "direction": "higher_is_better"},
+    "T10": {"delta": 0.05, "scale": "absolute NOT_ACCEPT recall at primary coverage", "direction": "higher_is_better"},
+    "T11": {"delta": 0.05, "scale": "absolute FAR at primary coverage", "direction": "lower_is_better"},
+    "T12": {"delta": 0.05, "scale": "absolute FAR", "direction": "lower_is_better"},
+    "T13": {"delta": 0.05, "scale": "absolute degradation in ranking accuracy", "direction": "lower_is_better"},
+    "T14": {"delta": 0.05, "scale": "absolute degradation in ranking accuracy", "direction": "lower_is_better"},
+    "T15": {"delta": 0.05, "scale": "absolute degradation in ranking accuracy", "direction": "lower_is_better"},
+    "T16": {"delta": 0.05, "scale": "absolute FAR drift", "direction": "lower_is_better"},
+    "T17": {"delta": 0.05, "scale": "absolute balanced accuracy", "direction": "higher_is_better"},
+    "T18": {"delta": 0.05, "scale": "absolute detection accuracy", "direction": "higher_is_better"},
+    "T19": {"delta": 0.05, "scale": "absolute MRR", "direction": "higher_is_better"},
+    "T20": {"delta": 0.05, "scale": "absolute detection accuracy", "direction": "higher_is_better"},
+    "T21": {"delta": 0.1823215568, "scale": "ln(latency_T / latency_S); 0.18232 = ln(1.2)", "direction": "lower_is_better"},
+    "T22": {"delta": 0.1823215568, "scale": "ln(memory_T / memory_S); 0.18232 = ln(1.2)", "direction": "lower_is_better"}
+  },
+  "statistics": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261006,
+    "familywise_alpha": 0.05,
+    "multiplicity": "Holm",
+    "equivalence_interval_level": 0.9,
+    "confirmation_seeds": [20260927, 20260928, 20260929]
+  },
+  "change_policy": "Any change after a comparative result exists invalidates the run: requires a new decision record, new file hash and rerun of all affected axes."
+}
