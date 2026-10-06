@@ -1,6 +1,6 @@
 {
   "artifact": "DOE3R_FROZEN_RESUME_AUDIT",
-  "stage": "G2 (pre-training)",
+  "stage": "G4 (training complete)",
   "worktree": {
     "source_repository": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL",
     "new_worktree": "C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
@@ -106,5 +106,28 @@
   "completed_cell_reuse": "checkpoints copied read-only from the primary worktree (untracked) into the isolated worktree 12_checkpoints/doe3r/<cell>/ with sha256 verified before and after copy; the primary copies were not modified",
   "partial_cell": "SRSM_FIXED_SOFTMAXFREE_k32: DO_NOT_RESUME (no recorded provenance), trained fresh",
   "test_hygiene": "no tool in this operation reads test-split metrics: the stored original screening result is parsed with an object_pairs_hook that discards every 'test' subtree; new cells write test metrics to sealed files that are hashed but never printed or parsed by selection",
-  "h_dom22_status": "NOT_EVALUATED / BLOCK_RUN / CHAMPIONS_NOT_FROZEN (unchanged)"
+  "h_dom22_status": "NOT_EVALUATED / BLOCK_RUN / CHAMPIONS_NOT_FROZEN (unchanged)",
+  "execution_incidents": [
+    {
+      "time_utc": "2026-10-06T15:46-15:47",
+      "event": "SRSM_FIXED_SOFTMAXFREE_k32 (fresh) and TRANSFORMER_CONTROL_k32 ran in parallel; the kernel OOM killer killed the SOFTMAXFREE process (anon-rss 6.2 GB of a 7.8 GB WSL VM; exit 137) and the sibling job ended (exit 15)",
+      "consequence": "parallel execution abandoned; all further training sequential"
+    },
+    {
+      "time_utc": "2026-10-06T15:49-15:53",
+      "event": "two sequential attempts exited with code 1 shortly after RESUMED without any Python traceback while stdout was piped to the tool; checkpoints had advanced (TRANSFORMER_CONTROL_k32 next_i 100 -> 350 -> 550)",
+      "assessment": "consistent with the output pipe closing (BrokenPipe on print, traceback unwritable); not a dataset/model failure"
+    },
+    {
+      "time_utc": "2026-10-06T15:53",
+      "event": "a nohup/setsid detached launch inside WSL was terminated when its launching wsl.exe session ended (empty log); about six hours elapsed with no training",
+      "consequence": "final run kept the wsl.exe session attached with python stdout/stderr redirected to a file inside WSL"
+    },
+    {
+      "time_utc": "2026-10-06T22:00-23:56",
+      "event": "final sequential run: TRANSFORMER_CONTROL_k32 RESUMED epoch=0 next_i=550 and SRSM_FIXED_SOFTMAXFREE_k32 RESUMED epoch=0 next_i=650, both with exact provenance equality; both completed 5 epochs, zero non-finite losses"
+    }
+  ],
+  "resume_caveat": "checkpoints (like the original DOE-3R runner's) do not store the torch RNG state, so a resumed trajectory is not bit-identical to an uninterrupted run; data order, dataset, split, tokenizer, config, optimizer state and budget are identical and provenance-verified",
+  "parallelism_note": "TRANSFORMER_CONTROL_k16 trained concurrently with the (later OOM-killed) SOFTMAXFREE_k32 attempt; both used torch default 12 threads"
 }

@@ -1,0 +1,186 @@
+{
+  "artifact": "DOE3R_CELL_STATUS_AFTER_RESUME",
+  "cells": {
+    "SRSM_FIXED_SOFTMAX_k16": {
+      "status": "COMPLETE",
+      "source": "original DOE-3R run, reused after integrity audit",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/SRSM_FIXED_SOFTMAX_k16/checkpoint.pt",
+        "sha256": "225b7c3623270171d2d41caaba154e861c532cc0f627820c94439ffb0be6e018"
+      },
+      "checkpoint_sha256_now": "225b7c3623270171d2d41caaba154e861c532cc0f627820c94439ffb0be6e018",
+      "config_sha256": "7ac10977716d8c9b130e0777845b65855406f60e766d25035db16edef0350ac9",
+      "dataset_attestation": "TIMING_ATTESTED + VALIDATION_REPRODUCED"
+    },
+    "SRSM_FIXED_SOFTMAX_k32": {
+      "status": "COMPLETE",
+      "source": "original DOE-3R run, reused after integrity audit",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/SRSM_FIXED_SOFTMAX_k32/checkpoint.pt",
+        "sha256": "18f16022f9a02d70e7fb08c181ee76f66308f4c7d8594c364cc6ffcac9a1200b"
+      },
+      "checkpoint_sha256_now": "18f16022f9a02d70e7fb08c181ee76f66308f4c7d8594c364cc6ffcac9a1200b",
+      "config_sha256": "99e7ae2496568056199a494a42b7bf18ae8dc4f6ab6d21c965517300e3f3be76",
+      "dataset_attestation": "TIMING_ATTESTED + VALIDATION_REPRODUCED"
+    },
+    "SRSM_FIXED_SOFTMAXFREE_k16": {
+      "status": "COMPLETE",
+      "source": "original DOE-3R run, reused after integrity audit",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt",
+        "sha256": "56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3"
+      },
+      "checkpoint_sha256_now": "56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3",
+      "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+      "dataset_attestation": "TIMING_ATTESTED + VALIDATION_REPRODUCED"
+    },
+    "SRSM_FIXED_SOFTMAXFREE_k32": {
+      "status": "COMPLETE",
+      "source": "frozen-input runner (fresh)",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/SRSM_FIXED_SOFTMAXFREE_k32/checkpoint.pt",
+        "sha256": "b8da051655f32a88e931f758bab64495a3f178741b3e0c99b374dee7cf86c9d1"
+      },
+      "checkpoint_sha256_now": "b8da051655f32a88e931f758bab64495a3f178741b3e0c99b374dee7cf86c9d1",
+      "provenance": {
+        "cell_id": "SRSM_FIXED_SOFTMAXFREE_k32",
+        "dataset_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+        "tokenizer_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+        "config_sha256": "6f1a42885eb98baf668f77165126161a873ac1b9bdcc34a56fb28dcd2bb0f02d",
+        "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+        "seed": 20260927,
+        "training_budget": {
+          "epochs": 5,
+          "smoke_set_size": 686,
+          "max_len": 1500
+        },
+        "optimizer": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "factory": "optimizer.configure_optimizers"
+        }
+      },
+      "nonfinite_losses": 0,
+      "resumed_from_checkpoint": true,
+      "epoch_mean_losses": [
+        0.4705432659910575,
+        0.43957371750772517,
+        0.3872330544423787,
+        0.37856916899612286,
+        0.34227286837082904
+      ],
+      "test_sealed": {
+        "path": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/sealed_test/SRSM_FIXED_SOFTMAXFREE_k32.json",
+        "sha256": "c6b6eafabdecd8d4e5e83af4ade79edcaaa0e6d087876a63214919fcbf623627"
+      },
+      "parameter_count": 3914038,
+      "elapsed_seconds": 6014.726180791855,
+      "torch_threads": 12
+    },
+    "TRANSFORMER_CONTROL_k16": {
+      "status": "COMPLETE",
+      "source": "frozen-input runner (fresh)",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/TRANSFORMER_CONTROL_k16/checkpoint.pt",
+        "sha256": "efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f"
+      },
+      "checkpoint_sha256_now": "efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f",
+      "provenance": {
+        "cell_id": "TRANSFORMER_CONTROL_k16",
+        "dataset_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+        "tokenizer_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+        "config_sha256": "652829c16c26018d396076fbdec0867c73a384ddd7ba7885aa9ba96f7f6488cc",
+        "architecture_sha256": "857a1d42a60e57e9ca9689b919b4bb2782a234ec30192ab2b973c458fbeddfbd",
+        "seed": 20260927,
+        "training_budget": {
+          "epochs": 5,
+          "smoke_set_size": 686,
+          "max_len": 1500
+        },
+        "optimizer": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "factory": "optimizer.configure_optimizers"
+        }
+      },
+      "nonfinite_losses": 0,
+      "resumed_from_checkpoint": false,
+      "epoch_mean_losses": [
+        0.728973483277185,
+        0.3508726049718361,
+        0.29539477665136155,
+        0.2749281597993231,
+        0.2601789645807491
+      ],
+      "test_sealed": {
+        "path": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/sealed_test/TRANSFORMER_CONTROL_k16.json",
+        "sha256": "bc30af4421a0616fe1ab5c72e329caa1c2e4500c160c354032eb7fab934e01c5"
+      },
+      "parameter_count": 3914030,
+      "elapsed_seconds": 2103.2579004764557,
+      "torch_threads": 12
+    },
+    "TRANSFORMER_CONTROL_k32": {
+      "status": "COMPLETE",
+      "source": "frozen-input runner (fresh)",
+      "checkpoint": {
+        "path": "12_checkpoints/doe3r/TRANSFORMER_CONTROL_k32/checkpoint.pt",
+        "sha256": "5190b01a096d36c4ac499a54cc2d534819f986bd6201c7e78b1e0c75b33a4a24"
+      },
+      "checkpoint_sha256_now": "5190b01a096d36c4ac499a54cc2d534819f986bd6201c7e78b1e0c75b33a4a24",
+      "provenance": {
+        "cell_id": "TRANSFORMER_CONTROL_k32",
+        "dataset_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+        "tokenizer_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+        "config_sha256": "9fc1407a9238cf9bdfa313ad25f59ef33726c8b23ee7471622e9db104b7095f1",
+        "architecture_sha256": "857a1d42a60e57e9ca9689b919b4bb2782a234ec30192ab2b973c458fbeddfbd",
+        "seed": 20260927,
+        "training_budget": {
+          "epochs": 5,
+          "smoke_set_size": 686,
+          "max_len": 1500
+        },
+        "optimizer": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "factory": "optimizer.configure_optimizers"
+        }
+      },
+      "nonfinite_losses": 0,
+      "resumed_from_checkpoint": true,
+      "epoch_mean_losses": [
+        0.5118440356379295,
+        0.39907818344024076,
+        0.3402680903852631,
+        0.45192257364108446,
+        0.39294956360967626
+      ],
+      "test_sealed": {
+        "path": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/sealed_test/TRANSFORMER_CONTROL_k32.json",
+        "sha256": "501bf4f70ffa60f8094f763392d1a07ac9dd2e23124e74808b59d5f5b3df1785"
+      },
+      "parameter_count": 3914030,
+      "elapsed_seconds": 978.1053154468536,
+      "torch_threads": 12
+    }
+  },
+  "n_complete": 6,
+  "n_total": 6,
+  "all_complete": true,
+  "test_fields_read": false
+}
