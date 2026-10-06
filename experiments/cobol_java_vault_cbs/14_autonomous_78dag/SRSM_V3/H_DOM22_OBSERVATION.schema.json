@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "H_DOM22_OBSERVATION.schema.json",
+  "title": "H-DOM22 per-unit observation records (identical for S* and T*)",
+  "description": "Written by h_dom22_export_observations.py into H_DOM22/observations/<role>/seed_<seed>/<kind>.jsonl. Every file starts with one header record (kind = header). score_not_safe = softmax(safety_logits)[NOT_SAFE_TO_ACCEPT]. edge_score for graph records = 1 - score_not_safe (the model's P(SAFE_TO_ACCEPT), i.e. 'the candidate relation holds'). No field may be filled by inference from a reference answer; unavailable truth is OPEN.",
+  "$defs": {
+    "header": {
+      "type": "object",
+      "required": ["kind", "role", "cell_id", "engine", "renewal_k", "seed", "checkpoint_sha256", "frozen_corpus_sha256", "vocab_sha256", "exporter_sha256", "causal_check", "nan_inf_count"],
+      "properties": {
+        "kind": {"const": "header"},
+        "role": {"enum": ["S_star", "T_star"]},
+        "cell_id": {"type": "string"},
+        "engine": {"enum": ["SRSM_FIXED_SOFTMAX", "SRSM_FIXED_SOFTMAXFREE", "TRANSFORMER_CONTROL"]},
+        "renewal_k": {"type": "integer"},
+        "seed": {"type": "integer"},
+        "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "frozen_corpus_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "vocab_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "exporter_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "parameter_count": {"type": "integer"},
+        "causal_check": {"type": "object", "required": ["pass", "max_abs_diff"]},
+        "nan_inf_count": {"const": 0},
+        "device": {"type": "string"},
+        "dtype": {"type": "string"},
+        "batch_size": {"const": 1}
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": ["kind", "split", "example_id", "source_path", "family", "true_safety", "score_not_safe", "latency_ms_model", "latency_ms_end_to_end", "n_chars"],
+      "properties": {
+        "kind": {"const": "classification"},
+        "split": {"enum": ["validation", "test"]},
+        "example_id": {"type": "string"},
+        "source_path": {"type": "string"},
+        "family": {"type": "string"},
+        "true_safety": {"enum": ["SAFE_TO_ACCEPT", "NOT_SAFE_TO_ACCEPT"]},
+        "score_not_safe": {"type": "number", "minimum": 0, "maximum": 1},
+        "latency_ms_model": {"type": "number", "minimum": 0},
+        "latency_ms_end_to_end": {"type": "number", "minimum": 0},
+        "n_chars": {"type": "integer", "maximum": 1500}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "required": ["kind", "pair_key", "family", "position", "length", "interference", "score_pos", "score_neg"],
+      "properties": {
+        "kind": {"const": "pair"},
+        "pair_key": {"type": "string", "description": "positive_id|negative_id|position|length|interference"},
+        "family": {"type": "string"},
+        "position": {"enum": ["NEAR", "FAR"]},
+        "length": {"enum": ["SHORT", "LONG"]},
+        "interference": {"enum": ["CLEAN", "INTERFERENCE"]},
+        "score_pos": {"type": "number", "minimum": 0, "maximum": 1},
+        "score_neg": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["kind", "query_group_id", "program", "candidate_copybook", "label_true_edge", "score_not_safe", "edge_score"],
+      "properties": {
+        "kind": {"const": "graph"},
+        "query_group_id": {"type": "string"},
+        "program": {"type": "string"},
+        "candidate_copybook": {"type": "string"},
+        "label_true_edge": {"type": "boolean"},
+        "score_not_safe": {"type": "number", "minimum": 0, "maximum": 1},
+        "edge_score": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "required": ["kind", "run_index", "peak_rss_bytes", "peak_vram_bytes", "workload"],
+      "properties": {
+        "kind": {"const": "memory"},
+        "run_index": {"type": "integer"},
+        "peak_rss_bytes": {"type": "integer", "minimum": 0},
+        "peak_vram_bytes": {"type": ["integer", "null"]},
+        "workload": {"type": "string", "description": "matched workload id; both models must use the identical workload"}
+      }
+    }
+  }
+}
