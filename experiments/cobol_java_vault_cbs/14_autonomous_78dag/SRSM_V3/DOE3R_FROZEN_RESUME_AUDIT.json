@@ -1,0 +1,110 @@
+{
+  "artifact": "DOE3R_FROZEN_RESUME_AUDIT",
+  "stage": "G2 (pre-training)",
+  "worktree": {
+    "source_repository": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL",
+    "new_worktree": "C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+    "branch": "experiment/doe3r-frozen-resume",
+    "base_commit": "da6a8ef673c6650c9a19a480e07b6bea8b492f60",
+    "head_at_audit": "88e85b3b3bb1c6e948f8316d42073bfe23680dc5",
+    "checkout": "git -c core.autocrlf=false worktree add (LF files; no repository config changed)"
+  },
+  "primary_worktree_baseline": {
+    "status_entries": 42,
+    "diffstat": "17 files changed, 1762 insertions(+), 1315 deletions(-)",
+    "diff_sha256": "db5fc132d6e58bd55756386e62c987ceba32a8440147821be873db9647ee4d87",
+    "operations_forbidden_and_not_used": [
+      "git stash",
+      "git checkout -- N26/N28",
+      "git restore",
+      "git reset",
+      "file writes"
+    ]
+  },
+  "frozen_input": {
+    "artifact": "DOE3R_FROZEN_INPUT_MANIFEST",
+    "registered_by": "DOE_SRSM_RESIDUAL/01_DATASET_FREEZE/DOE3R_dataset_freeze_manifest.json",
+    "registered_manifest_sha256": "c4bd71d0d8c6b11b1cfe4eabe188c8407a9196b9b48fd23382c6b4059bab5a8a",
+    "corpus": {
+      "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/N28_rendered_corpus.jsonl",
+      "sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+      "lines": 2688,
+      "git_blob": "2141d671da27ecfa4823a069e093c292dcca05c0"
+    },
+    "teacher_corpus": {
+      "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/N26_teacher_corpus.jsonl",
+      "sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+      "lines": 2688,
+      "git_blob": "9a96d46a4fd3c0fe3ec8e109950eab36659008cd"
+    },
+    "split_manifest": {
+      "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/DOE3R_FROZEN_SPLIT.json",
+      "sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+      "counts": {
+        "test": 398,
+        "train": 1905,
+        "validation": 385
+      }
+    },
+    "expected_row_count": 2688,
+    "tokenizer": {
+      "vocab_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+      "smoke_ids_sha256": "fb2c28791c698d59a6f4f9fcdf95752658b486dd68c9c8a45d7384843b33c72e",
+      "n_smoke": 686,
+      "split_seed": 20260927,
+      "max_len": 1500
+    },
+    "immutability": "files are byte copies of git blobs; the runner re-verifies sha256 on every start"
+  },
+  "runner": {
+    "path": "SRSM_V3/doe3r_frozen_runner.py",
+    "sha256": "ad4eb932a5e59d5a69d3c5d44b9b28d6ba20b2f02783385ceabdbdd3a7fbb26e",
+    "wraps": "11_tools/n29_doe3r_screening.py (build_model) + n29_safe01_train.training_step + n29_safe01_eval.evaluate_safety, unmodified",
+    "input_binding": "--corpus and --split-manifest required; sha256 + row count + per-example split verified; no discovery",
+    "isolation": "sys.path inserts of the primary root are rewritten to the isolated worktree; every loaded project module asserted to come from the isolated worktree (DOE3R_ISOLATION_VIOLATION otherwise). The WSL interpreter environment (primary worktree's gitignored venv_bootstrap) is used read-only as the Python runtime and is excluded from rewriting/assertion.",
+    "checkpoint_provenance": "new checkpoints embed dataset/split/tokenizer/config/architecture/seed/budget/optimizer/cell provenance; resume only on exact provenance equality, else DO_NOT_RESUME",
+    "checkpoint_write_verification": "each save written to .tmp, reloaded and compared, then atomically renamed"
+  },
+  "guard_tests": [
+    {
+      "case": "corpus with one character changed",
+      "result": "DOE3R_DATASET_FREEZE_VIOLATION (sha256 6df8568e... != a8e6adfe...)"
+    },
+    {
+      "case": "primary working-tree corpus (2709 rows)",
+      "result": "DOE3R_DATASET_FREEZE_VIOLATION (sha256 72b9cf4e... != a8e6adfe...)"
+    },
+    {
+      "case": "split manifest with two example ids swapped",
+      "result": "DOE3R_DATASET_FREEZE_VIOLATION (sha256 2282ed9b... != 29d69b17...)"
+    },
+    {
+      "case": "note",
+      "result": "a first tamper attempt produced byte-identical content and correctly passed; it was replaced by a genuine one-character change"
+    }
+  ],
+  "completed_cell_integrity_audit": {
+    "SRSM_FIXED_SOFTMAX_k16": {
+      "stored_validation_matches": true,
+      "config_sha256": "7ac10977716d8c9b130e0777845b65855406f60e766d25035db16edef0350ac9",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038
+    },
+    "SRSM_FIXED_SOFTMAX_k32": {
+      "stored_validation_matches": true,
+      "config_sha256": "99e7ae2496568056199a494a42b7bf18ae8dc4f6ab6d21c965517300e3f3be76",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038
+    },
+    "SRSM_FIXED_SOFTMAXFREE_k16": {
+      "stored_validation_matches": true,
+      "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038
+    }
+  },
+  "completed_cell_reuse": "checkpoints copied read-only from the primary worktree (untracked) into the isolated worktree 12_checkpoints/doe3r/<cell>/ with sha256 verified before and after copy; the primary copies were not modified",
+  "partial_cell": "SRSM_FIXED_SOFTMAXFREE_k32: DO_NOT_RESUME (no recorded provenance), trained fresh",
+  "test_hygiene": "no tool in this operation reads test-split metrics: the stored original screening result is parsed with an object_pairs_hook that discards every 'test' subtree; new cells write test metrics to sealed files that are hashed but never printed or parsed by selection",
+  "h_dom22_status": "NOT_EVALUATED / BLOCK_RUN / CHAMPIONS_NOT_FROZEN (unchanged)"
+}

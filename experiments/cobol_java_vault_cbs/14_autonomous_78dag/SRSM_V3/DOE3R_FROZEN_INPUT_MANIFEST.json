@@ -1,0 +1,35 @@
+{
+  "artifact": "DOE3R_FROZEN_INPUT_MANIFEST",
+  "registered_by": "DOE_SRSM_RESIDUAL/01_DATASET_FREEZE/DOE3R_dataset_freeze_manifest.json",
+  "registered_manifest_sha256": "c4bd71d0d8c6b11b1cfe4eabe188c8407a9196b9b48fd23382c6b4059bab5a8a",
+  "corpus": {
+    "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/N28_rendered_corpus.jsonl",
+    "sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "lines": 2688,
+    "git_blob": "2141d671da27ecfa4823a069e093c292dcca05c0"
+  },
+  "teacher_corpus": {
+    "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/N26_teacher_corpus.jsonl",
+    "sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+    "lines": 2688,
+    "git_blob": "9a96d46a4fd3c0fe3ec8e109950eab36659008cd"
+  },
+  "split_manifest": {
+    "path": "frozen_inputs/DOE3R/a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb/DOE3R_FROZEN_SPLIT.json",
+    "sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+    "counts": {
+      "test": 398,
+      "train": 1905,
+      "validation": 385
+    }
+  },
+  "expected_row_count": 2688,
+  "tokenizer": {
+    "vocab_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+    "smoke_ids_sha256": "fb2c28791c698d59a6f4f9fcdf95752658b486dd68c9c8a45d7384843b33c72e",
+    "n_smoke": 686,
+    "split_seed": 20260927,
+    "max_len": 1500
+  },
+  "immutability": "files are byte copies of git blobs; the runner re-verifies sha256 on every start"
+}

@@ -1,0 +1,121 @@
+{
+  "artifact": "DOE3R_CELL_STATUS_BEFORE_RESUME",
+  "cells": {
+    "SRSM_FIXED_SOFTMAX_k16": {
+      "status": "COMPLETE",
+      "checkpoint": {
+        "primary_worktree_path": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\12_checkpoints\\doe3r\\SRSM_FIXED_SOFTMAX_k16\\checkpoint.pt",
+        "sha256": "225b7c3623270171d2d41caaba154e861c532cc0f627820c94439ffb0be6e018",
+        "epoch": 5,
+        "next_i": 0
+      },
+      "config_sha256": "7ac10977716d8c9b130e0777845b65855406f60e766d25035db16edef0350ac9",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038,
+      "dataset_sha256": {
+        "value": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "attestation": "TIMING_ATTESTED (checkpoint records no dataset hash; last write precedes the 2026-10-01 07:30 working-tree drift) + VALIDATION_REPRODUCED under the frozen input"
+      },
+      "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+      "seed": 20260927,
+      "validation_metrics_location": {
+        "original": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].validation",
+        "frozen_reevaluation": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/SRSM_FIXED_SOFTMAX_k16.reeval.json"
+      },
+      "test_metrics_location": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].test (SEALED: not read)",
+      "integrity_audit": {
+        "stored_validation_matches": true,
+        "compared_fields": [
+          "stage1_confusion",
+          "stage2_confusion",
+          "n_evaluated",
+          "n_skipped_too_long"
+        ]
+      }
+    },
+    "SRSM_FIXED_SOFTMAX_k32": {
+      "status": "COMPLETE",
+      "checkpoint": {
+        "primary_worktree_path": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\12_checkpoints\\doe3r\\SRSM_FIXED_SOFTMAX_k32\\checkpoint.pt",
+        "sha256": "18f16022f9a02d70e7fb08c181ee76f66308f4c7d8594c364cc6ffcac9a1200b",
+        "epoch": 5,
+        "next_i": 0
+      },
+      "config_sha256": "99e7ae2496568056199a494a42b7bf18ae8dc4f6ab6d21c965517300e3f3be76",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038,
+      "dataset_sha256": {
+        "value": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "attestation": "TIMING_ATTESTED (checkpoint records no dataset hash; last write precedes the 2026-10-01 07:30 working-tree drift) + VALIDATION_REPRODUCED under the frozen input"
+      },
+      "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+      "seed": 20260927,
+      "validation_metrics_location": {
+        "original": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].validation",
+        "frozen_reevaluation": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/SRSM_FIXED_SOFTMAX_k32.reeval.json"
+      },
+      "test_metrics_location": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].test (SEALED: not read)",
+      "integrity_audit": {
+        "stored_validation_matches": true,
+        "compared_fields": [
+          "stage1_confusion",
+          "stage2_confusion",
+          "n_evaluated",
+          "n_skipped_too_long"
+        ]
+      }
+    },
+    "SRSM_FIXED_SOFTMAXFREE_k16": {
+      "status": "COMPLETE",
+      "checkpoint": {
+        "primary_worktree_path": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\12_checkpoints\\doe3r\\SRSM_FIXED_SOFTMAXFREE_k16\\checkpoint.pt",
+        "sha256": "56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3",
+        "epoch": 5,
+        "next_i": 0
+      },
+      "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+      "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+      "parameter_count": 3914038,
+      "dataset_sha256": {
+        "value": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "attestation": "TIMING_ATTESTED (checkpoint records no dataset hash; last write precedes the 2026-10-01 07:30 working-tree drift) + VALIDATION_REPRODUCED under the frozen input"
+      },
+      "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+      "seed": 20260927,
+      "validation_metrics_location": {
+        "original": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].validation",
+        "frozen_reevaluation": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/SRSM_FIXED_SOFTMAXFREE_k16.reeval.json"
+      },
+      "test_metrics_location": "primary worktree DOE_SRSM_RESIDUAL/03_RUNS/DOE3R_screening_result.json -> cells[cell_id].test (SEALED: not read)",
+      "integrity_audit": {
+        "stored_validation_matches": true,
+        "compared_fields": [
+          "stage1_confusion",
+          "stage2_confusion",
+          "n_evaluated",
+          "n_skipped_too_long"
+        ]
+      }
+    },
+    "SRSM_FIXED_SOFTMAXFREE_k32": {
+      "status": "CHECKPOINT_PARTIAL",
+      "checkpoint": {
+        "primary_worktree_path": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL\\experiments\\cobol_java_vault_cbs\\12_checkpoints\\doe3r\\SRSM_FIXED_SOFTMAXFREE_k32\\checkpoint.pt",
+        "sha256": "6770a66f61520ecbd3f9da3e3929c1642bc2eda87b8358c9b27b0a741cba70c1",
+        "epoch": 2,
+        "next_i": 0
+      },
+      "resume_decision": "DO_NOT_RESUME: checkpoint records no dataset/split/tokenizer/config hash, so the resume rule's all-fields-match condition cannot be established; start fresh",
+      "test_metrics_location": "none"
+    },
+    "TRANSFORMER_CONTROL_k16": {
+      "status": "NEVER_RUN",
+      "resume_decision": "run fresh under the frozen-input runner"
+    },
+    "TRANSFORMER_CONTROL_k32": {
+      "status": "NEVER_RUN",
+      "resume_decision": "run fresh under the frozen-input runner"
+    }
+  },
+  "test_fields_read": false
+}
