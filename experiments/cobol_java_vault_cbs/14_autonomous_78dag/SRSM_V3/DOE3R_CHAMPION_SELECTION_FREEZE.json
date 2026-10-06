@@ -1,0 +1,46 @@
+{
+  "artifact": "DOE3R_CHAMPION_SELECTION_FREEZE",
+  "program": "DOE-3R -> H-DOM22 champion admission",
+  "frozen": "2026-10-06",
+  "source_rule": "H_DOM22_PREREG.json -> champions.selection_rule (commit c436f63); reproduced here verbatim in algorithmic form; check_h_dom22_readiness.select_champion implements the same rule",
+  "provenance_classification": {
+    "with_respect_to_SRSM_validation": "PARTIALLY_POST_HOC_WITH_RESPECT_TO_SRSM_VALIDATION",
+    "detail_srsm": "validation metrics of SRSM_FIXED_SOFTMAX_k16, SRSM_FIXED_SOFTMAX_k32 and SRSM_FIXED_SOFTMAXFREE_k16 were visible when the rule was first written (H-DOM22 A); SRSM_FIXED_SOFTMAXFREE_k32 has no result at freeze time",
+    "with_respect_to_Transformer": "PRE_RESULT_WITH_RESPECT_TO_TRANSFORMER",
+    "detail_transformer": "no TRANSFORMER_CONTROL cell has been trained or evaluated at freeze time",
+    "not_claimed": "this rule is NOT described as fully preregistered"
+  },
+  "information_state_at_freeze": {
+    "transformer_validation_visible": false,
+    "srsm_softmaxfree_k32_validation_visible": false,
+    "any_test_split_metric_visible": false
+  },
+  "eligible_cells": {
+    "S_star": ["SRSM_FIXED_SOFTMAX_k16", "SRSM_FIXED_SOFTMAX_k32", "SRSM_FIXED_SOFTMAXFREE_k16", "SRSM_FIXED_SOFTMAXFREE_k32"],
+    "T_star": ["TRANSFORMER_CONTROL_k16", "TRANSFORMER_CONTROL_k32"]
+  },
+  "evidence": {
+    "split": "validation only (385 rows; 234 within MAX_LEN, identical for all cells)",
+    "metric_source": "for every cell, the validation output of evaluate_safety produced on the frozen input (completed cells: frozen-input re-evaluation that must equal the stored original; new cells: frozen-input runner)",
+    "forbidden": "any test-split field; any H-DOM22 axis metric; any training-loss-based preference"
+  },
+  "primary_metric": {"name": "validation false_accept_rate", "direction": "minimize"},
+  "secondary_metrics": [
+    {"order": 2, "name": "validation accept_precision", "direction": "maximize"},
+    {"order": 3, "name": "validation balanced_accuracy", "direction": "maximize"}
+  ],
+  "tie_break": {"order": 4, "rule": "prefer the smaller context budget k (16 before 32)"},
+  "safety_constraints": "none beyond the ordering; FAR is itself the primary safety metric. No cell is excluded for a high FAR, because excluding cells could leave a family without a champion and would be a new, result-dependent rule.",
+  "disqualification_criteria": [
+    "training not complete (epoch != 5 or next_i != 0)",
+    "any non-finite training loss",
+    "DOE3R_DATASET_FREEZE_VIOLATION or DOE3R_ISOLATION_VIOLATION during its run",
+    "completed-cell integrity audit fails (re-evaluated validation confusion != stored) and the cell was not retrained fresh under the frozen runner",
+    "validation n_evaluated != 234 (different evaluated set)",
+    "checkpoint sha256 at selection time differs from the sha256 recorded at completion"
+  ],
+  "missing_metric_handling": "a None metric ranks worst for that criterion (FAR None -> +inf; precision/balanced None -> -inf); if every eligible cell of a family is disqualified, that family has no champion and H-DOM22 stays BLOCK_RUN",
+  "selection_algorithm": "for each family F in {S_star, T_star}: candidates = eligible_cells[F] minus disqualified; champion = argmin over candidates of the tuple (FAR, -accept_precision, -balanced_accuracy, k) with None handled as above; the result is deterministic because k is unique within an engine and the 4-tuple orders cells across engines",
+  "precondition": "6/6 DOE-3R cells COMPLETE (or disqualified with a recorded reason) before selection is executed",
+  "change_policy": "After this file is committed, no rule, metric, tie-break, disqualification or missing-value change is permitted on the basis of any Transformer or SOFTMAXFREE_k32 result. Any change requires a new decision record and invalidates this champion admission."
+}
