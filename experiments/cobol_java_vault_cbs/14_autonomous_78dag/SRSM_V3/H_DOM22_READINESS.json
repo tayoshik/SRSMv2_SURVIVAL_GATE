@@ -2,35 +2,67 @@
   "program_id": "H-DOM22",
   "artifact": "H_DOM22_READINESS",
   "verdict": "BLOCK_RUN",
-  "primary_reason": "CHAMPIONS_NOT_FROZEN",
-  "n_checks": 28,
-  "n_blockers": 4,
+  "primary_reason": null,
+  "n_checks": 35,
+  "n_blockers": 1,
   "blockers": [
-    "doe3r_screening_complete: 3/6 cells complete; missing ['SRSM_FIXED_SOFTMAXFREE_k32', 'TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
-    "doe3r_checkpoints_present: missing checkpoints ['TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
-    "champion_manifest_present: H_DOM22_CHAMPIONS.json absent: CHAMPIONS_NOT_FROZEN (S* and T* cannot be frozen before DOE-3R completes)",
-    "doe3r_runner_corpus_not_drifted: working-tree corpus drifted (['N26_teacher_corpus.jsonl', 'N28_rendered_corpus.jsonl']); DOE-3R runner reads the working tree, so the 3 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
+    "repository_scope: repo root = C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN"
   ],
   "checks": [
     {
       "check": "repository_scope",
-      "pass": true,
-      "detail": "repo root = C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL"
+      "pass": false,
+      "detail": "repo root = C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN"
     },
     {
       "check": "doe3r_screening_complete",
-      "pass": false,
-      "detail": "3/6 cells complete; missing ['SRSM_FIXED_SOFTMAXFREE_k32', 'TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']"
+      "pass": true,
+      "detail": "6/6 cells complete; missing []"
     },
     {
       "check": "doe3r_checkpoints_present",
-      "pass": false,
-      "detail": "missing checkpoints ['TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']"
+      "pass": true,
+      "detail": "missing checkpoints []"
     },
     {
-      "check": "champion_manifest_present",
-      "pass": false,
-      "detail": "H_DOM22_CHAMPIONS.json absent: CHAMPIONS_NOT_FROZEN (S* and T* cannot be frozen before DOE-3R completes)"
+      "check": "S_star_checkpoint_hash",
+      "pass": true,
+      "detail": "SRSM_FIXED_SOFTMAXFREE_k16 56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3"
+    },
+    {
+      "check": "S_star_matches_validation_selection",
+      "pass": true,
+      "detail": "manifest=SRSM_FIXED_SOFTMAXFREE_k16 recomputed=SRSM_FIXED_SOFTMAXFREE_k16"
+    },
+    {
+      "check": "S_star_config_hash_recorded",
+      "pass": true,
+      "detail": "config_sha256"
+    },
+    {
+      "check": "S_star_trained_on_frozen_corpus",
+      "pass": true,
+      "detail": "training_corpus_sha256=a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+    },
+    {
+      "check": "T_star_checkpoint_hash",
+      "pass": true,
+      "detail": "TRANSFORMER_CONTROL_k16 efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f"
+    },
+    {
+      "check": "T_star_matches_validation_selection",
+      "pass": true,
+      "detail": "manifest=TRANSFORMER_CONTROL_k16 recomputed=TRANSFORMER_CONTROL_k16"
+    },
+    {
+      "check": "T_star_config_hash_recorded",
+      "pass": true,
+      "detail": "config_sha256"
+    },
+    {
+      "check": "T_star_trained_on_frozen_corpus",
+      "pass": true,
+      "detail": "training_corpus_sha256=a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
     },
     {
       "check": "dataset_frozen",
@@ -54,8 +86,8 @@
     },
     {
       "check": "doe3r_runner_corpus_not_drifted",
-      "pass": false,
-      "detail": "working-tree corpus drifted (['N26_teacher_corpus.jsonl', 'N28_rendered_corpus.jsonl']); DOE-3R runner reads the working tree, so the 3 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
+      "pass": true,
+      "detail": "working-tree corpus drifted ([]); DOE-3R runner reads the working tree, so the 0 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
     },
     {
       "check": "no_program_overlap",
@@ -154,10 +186,10 @@
     }
   ],
   "doe3r_validation_only_selection_preview": {
-    "available": false,
+    "available": true,
     "note": "computed only when all 6 cells are complete; test-split numbers are never read",
-    "S_star": null,
-    "T_star": null
+    "S_star": "SRSM_FIXED_SOFTMAXFREE_k16",
+    "T_star": "TRANSFORMER_CONTROL_k16"
   },
   "axis_gates": {
     "T01": [],

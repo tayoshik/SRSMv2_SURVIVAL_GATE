@@ -46,14 +46,14 @@
   },
   "worktree_drift": {
     "N26_teacher_corpus.jsonl": {
-      "worktree_sha256": "9fef802ed23d5bfacc42017035e41ae12de3c8586a902a3c930d94d978a2bf75",
+      "worktree_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
       "frozen_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
-      "drifted": true
+      "drifted": false
     },
     "N28_rendered_corpus.jsonl": {
-      "worktree_sha256": "72b9cf4e01ee61420ace818c2bdddf322e0f19a3abe25ba24321ab06785a0274",
+      "worktree_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
       "frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
-      "drifted": true
+      "drifted": false
     },
     "note": "11_tools/n29_doe3r_screening.py loads the WORKING-TREE corpus via n28_train_structured.load_corpus; resuming DOE-3R while the working tree has drifted would train on a different dataset than the frozen one."
   },
