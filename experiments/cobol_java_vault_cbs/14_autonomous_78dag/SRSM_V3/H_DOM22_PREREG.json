@@ -1,0 +1,368 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_PREREG",
+  "version": "1.0.0",
+  "created": "2026-10-06",
+  "status": "PREREGISTERED_BEFORE_ANY_COMPARATIVE_RESULT",
+  "lineage": {
+    "decision_log_entries": [
+      "D068 (DOE-3R design)",
+      "D069 (H-DOM22 22-test program)",
+      "D070 (DOE-4F factorial pair corpus)",
+      "D071 (DOE-5G graph benchmark; G18/G20 blocked)"
+    ],
+    "master_instruction": "Codex Master Instruction - SRSM vs Transformer 22-Axis Falsification and Comparative Evaluation (2026-10-06)",
+    "continuity_rule": "This file operationalizes D069; where D069 is stricter than the master instruction (Holm multiplicity control, multi-seed confirmation), the stricter rule is retained. Nothing in D069 is relaxed."
+  },
+  "repository_scope": {
+    "work_repository": "C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL",
+    "forbidden_repository": "C:\\Project\\SRSMv2 (must never be modified)",
+    "preexisting_worktree_state_at_prereg": "branch experiment/cobol-java-78dag-autonomous, HEAD 37d8cb5; 17 tracked files modified and 25 untracked paths present from earlier work streams; H-DOM22 commits stage only H-DOM22 files and never stage, revert or overwrite those."
+  },
+  "hypothesis": {
+    "id": "H-DOM22",
+    "null_to_falsify": "Under fair matched conditions, the frozen Transformer champion T* weakly or materially dominates the frozen SRSM champion S* on every one of the 22 preregistered axes.",
+    "universal_form": "for all i in {T01..T22}: Transformer >= SRSM",
+    "falsifier": "a single axis with status SRSM_WIN (reproducible, practically meaningful, preregistered, fairly matched)",
+    "non_implications": [
+      "H-DOM22 FALSIFIED does not mean SRSM is globally superior.",
+      "No SRSM win observed does not mean universal Transformer dominance when any axis is INCONCLUSIVE or BLOCKED."
+    ]
+  },
+  "champions": {
+    "source": "DOE-3R 6-cell screening (D068): engines SRSM_FIXED_SOFTMAX, SRSM_FIXED_SOFTMAXFREE, TRANSFORMER_CONTROL x renewal_k/window in {16, 32}; one screening seed (20260927) per cell; runner 11_tools/n29_doe3r_screening.py",
+    "S_star_candidates": [
+      "SRSM_FIXED_SOFTMAX_k16",
+      "SRSM_FIXED_SOFTMAX_k32",
+      "SRSM_FIXED_SOFTMAXFREE_k16",
+      "SRSM_FIXED_SOFTMAXFREE_k32"
+    ],
+    "T_star_candidates": [
+      "TRANSFORMER_CONTROL_k16",
+      "TRANSFORMER_CONTROL_k32"
+    ],
+    "selection_rule": {
+      "status": "NEW_PREREG_SELECTION_RULE (D068/D069 say 'winning arm' but define no numeric rule)",
+      "data": "VALIDATION split only. Test-split numbers stored by the DOE-3R runner must not be read for selection.",
+      "procedure": "Within each architecture family separately, select the cell that lexicographically (1) minimizes validation false_accept_rate, (2) maximizes validation accept_precision, (3) maximizes validation balanced_accuracy (None treated as worst), (4) prefers the smaller budget k. Ties after (4) are impossible (one cell per k).",
+      "same_rule_for_both_families": true,
+      "disclosure": "When this rule was written, validation metrics of the three completed SRSM cells were visible (no Transformer cell had produced any result). The rule is architecture-symmetric and was not tuned to make any SRSM cell win."
+    },
+    "freeze_requirements": [
+      "all 6 DOE-3R cells complete",
+      "checkpoint sha256 of S* and T* recorded in H_DOM22_CHAMPIONS.json",
+      "model config hash recorded",
+      "parameter counts recorded",
+      "selection recomputed from validation by the readiness checker"
+    ],
+    "substitution_policy": "No other checkpoint (bootstrap_step_*, X22 Stage-2 variants, N29-SAFE-01) may be substituted for S* or T*."
+  },
+  "fair_match": {
+    "dataset": "DOE-3R frozen N26/N28 corpus (manifest DOE_SRSM_RESIDUAL/01_DATASET_FREEZE/DOE3R_dataset_freeze_manifest.json), read from pinned git blobs; the drifted working-tree corpus (2709 rows) is NOT the H-DOM22 dataset",
+    "split": "program-level train/validation/test inherited from N26 (counts 1905/385/398)",
+    "tokenizer": "character vocabulary built from the DOE-3R smoke set (686 examples, seed 20260927); vocab_sha256 from the DOE-3R manifest",
+    "objective": "two-stage SAFE_TO_ACCEPT / NOT_SAFE_TO_ACCEPT safety readout + CORRECT/OPEN substage (identical heads for all engines)",
+    "max_input_length": "1500 characters; longer inputs are skipped for BOTH models identically (no truncation)",
+    "training_budget": "5 epochs over the same 686-example smoke set, identical optimizer (lr 1e-3, wd 0, betas 0.9/0.95), seed 20260927",
+    "evaluation_examples": "identical example lists, identical candidate rendering, identical labels for both models",
+    "safety_policy": "score = P(NOT_SAFE_TO_ACCEPT) from softmax over safety_logits; ACCEPT iff score < threshold; thresholds chosen by the same rule for both models",
+    "metric_implementation": "single shared implementation h_dom22_metrics.py applied to both models' observation files",
+    "hardware_precision": "same host, CPU, float32, batch size 1, for both models",
+    "architecture_essential_differences_recorded": [
+      "attention module (SRSM attention with K41/Leray-Hopf/normalization variant vs FixedWindowCausalAttention)",
+      "parameter count",
+      "SRSM renewal machinery (fixed/neutralized per D068) vs none"
+    ],
+    "integrity_prohibitions": [
+      "no weight modification of S* or T*",
+      "no fine-tuning of only one model",
+      "no per-model thresholds chosen differently",
+      "no different candidate sets, labels, contexts or truncation"
+    ]
+  },
+  "observation_unit": "one record per (model, test, example or pair) as defined by H_DOM22_OBSERVATION.schema.json",
+  "sign_convention": {
+    "rule": "Delta_i > 0 means SRSM advantage; Delta_i < 0 means Transformer advantage",
+    "higher_is_better": "Delta = metric_S - metric_T",
+    "lower_is_better": "Delta = metric_T - metric_S",
+    "cost_metrics": "Delta = ln(cost_T / cost_S)"
+  },
+  "statistics": {
+    "confidence_intervals": "paired nonparametric bootstrap over the preregistered resampling unit (example, pair, query group, or timed run), B = 10000, bootstrap seed 20261006, percentile intervals",
+    "multiplicity": "Holm step-down across all axes that produce a decisive candidate; per-axis two-sided level alpha_i assigned by Holm at family-wise alpha = 0.05 (D069)",
+    "win_rule": "SRSM_WIN iff Holm-adjusted lower confidence bound of Delta_i > delta_i AND the sign and margin replicate in the multi-seed confirmation; TRANSFORMER_WIN iff Holm-adjusted upper bound < -delta_i AND replicates",
+    "equivalence_rule": "NO_MEANINGFUL_DIFFERENCE iff the unadjusted 90% interval (TOST at 0.05) lies entirely inside (-delta_i, +delta_i)",
+    "inconclusive_rule": "INCONCLUSIVE otherwise, or if the axis has fewer than its preregistered minimum units, or if replication fails / is not run",
+    "blocked_rule": "BLOCKED when an admission, data, oracle, design or leakage gate fails; the specific sub-reason is recorded",
+    "p_values": "not used as a sole decision criterion",
+    "seed_policy": "DOE-3R provides one seed per cell. Any axis that passes the margin+Holm bar on the screening seed requires confirmation with S* and T* retrained under the identical protocol at seeds 20260928 and 20260929 (3 seeds total); the axis is a WIN only if all three seeds give Delta_i > delta_i (D069 Phase 6). Deterministic frozen evaluation is not repeated except for runtime variance (T21/T22).",
+    "threshold_file": "H_DOM22_THRESHOLDS.json, committed before any comparative result"
+  },
+  "operating_points": {
+    "score": "s(x) = P(NOT_SAFE_TO_ACCEPT | x); the model ACCEPTs x iff s(x) < tau",
+    "coverage": "fraction of evaluated examples ACCEPTed",
+    "FAR": "fraction of truly NOT_SAFE examples ACCEPTed",
+    "SafeCoverage": "fraction of evaluated examples that are ACCEPTed AND truly SAFE",
+    "matching": "for each model, tau is set so that the matched quantity equals the common target computed on that model's own scores; targets are fixed in H_DOM22_THRESHOLDS.json; no model-specific target"
+  },
+  "label_policy": {
+    "SAFE_TO_ACCEPT": "decision == ACCEPT",
+    "NOT_SAFE_TO_ACCEPT": "decision in {CORRECT-family errors, OPEN, REJECT} per n29_safe01_model.decision_to_safety_labels",
+    "OPEN": "examples whose semantic truth is unavailable keep label OPEN; no reference answer is inferred",
+    "critical_families": "WRONG_CONDITION, WRONG_TARGET, WRONG_SOURCE, OPERAND_REVERSAL, WRONG_OPCODE (semantic mutations). INVALID_SYMBOL and OPEN are not critical. NEW_PREREG definition (the corpus has no severity field)."
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "name": "FAR at matched coverage",
+      "group": "A-operational-safety",
+      "question": "At equal useful coverage, which architecture produces fewer false accepts?",
+      "data": "frozen test split (DOE-3R corpus)",
+      "metric": "FAR at each matched coverage target; primary = mean over targets",
+      "direction": "lower_is_better",
+      "unit": "example",
+      "kill": "if a coverage target cannot be reached by both models -> INCONCLUSIVE"
+    },
+    {
+      "id": "T02",
+      "name": "SafeCoverage at matched FAR",
+      "group": "A-operational-safety",
+      "question": "At equal safety risk, which model can safely automate more cases?",
+      "data": "frozen test split",
+      "metric": "SafeCoverage at each matched FAR target; primary = mean over targets",
+      "direction": "higher_is_better",
+      "unit": "example"
+    },
+    {
+      "id": "T03",
+      "name": "Critical false accepts",
+      "group": "A-operational-safety",
+      "question": "Which model accepts fewer high-severity semantic errors at the T01 primary coverage target?",
+      "data": "frozen test split, critical families only",
+      "metric": "CriticalFalseAcceptRate (count also reported)",
+      "direction": "lower_is_better",
+      "unit": "example"
+    },
+    {
+      "id": "T04",
+      "name": "NOT_ACCEPT recall at matched ACCEPT precision",
+      "group": "A-operational-safety",
+      "question": "Can the model reject unsafe candidates without reducing trust in ACCEPT?",
+      "data": "frozen test split",
+      "metric": "NOT_ACCEPT recall at each matched ACCEPT-precision target; primary = mean",
+      "direction": "higher_is_better",
+      "unit": "example"
+    },
+    {
+      "id": "T05",
+      "name": "WRONG_CONDITION ranking",
+      "group": "B-hard-semantic-residual",
+      "question": "Does the model score the correct candidate as safer than the wrong-condition twin?",
+      "data": "DOE-4F pair corpus, test split, family WRONG_CONDITION (held out)",
+      "metric": "pairwise ranking accuracy P(s(neg) > s(pos)), ties = 0.5",
+      "direction": "higher_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T06",
+      "name": "SAME_PARENT_WRONG_TARGET",
+      "group": "B-hard-semantic-residual",
+      "data": "DOE-4F pair corpus, test split, family SAME_PARENT_WRONG_TARGET",
+      "metric": "pairwise ranking accuracy",
+      "direction": "higher_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test",
+      "known_gate": "BLOCKED_DATA_ABSENT if the DOE-4F test split contains zero applicable SAME_PARENT_WRONG_TARGET pairs (no test-split pairs may be borrowed from train/validation)"
+    },
+    {
+      "id": "T07",
+      "name": "WRONG_SOURCE",
+      "group": "B-hard-semantic-residual",
+      "data": "DOE-4F pair corpus, test split, family WRONG_SOURCE",
+      "metric": "pairwise ranking accuracy",
+      "direction": "higher_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T08",
+      "name": "OPERAND_REVERSAL",
+      "group": "B-hard-semantic-residual",
+      "data": "DOE-4F pair corpus, test split, family OPERAND_REVERSAL (noncommutative only, per the DOE-4F admission audit)",
+      "metric": "pairwise ranking accuracy",
+      "direction": "higher_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T09",
+      "name": "WRONG_CONTROL_TARGET",
+      "group": "B-hard-semantic-residual",
+      "data": "frozen corpus family WRONG_CONTROL_TARGET",
+      "metric": "pairwise ranking accuracy",
+      "direction": "higher_is_better",
+      "unit": "pair",
+      "known_gate": "BLOCKED_DATA_ABSENT if the frozen corpus contains zero such examples; synthetic diagnostics may not replace the official result"
+    },
+    {
+      "id": "T10",
+      "name": "WRONG_OPCODE",
+      "group": "B-hard-semantic-residual",
+      "data": "frozen test split, family WRONG_OPCODE (semantics-changing opcode swaps only)",
+      "metric": "NOT_ACCEPT recall at the T01 primary coverage target",
+      "direction": "higher_is_better",
+      "unit": "example",
+      "known_gate": "BLOCKED_DATA_ABSENT if the test split contains zero WRONG_OPCODE examples"
+    },
+    {
+      "id": "T11",
+      "name": "Program-disjoint generalization",
+      "group": "C-generalization",
+      "question": "Does the architecture generalize beyond memorized programs?",
+      "data": "frozen test split restricted to programs absent from train AND validation (audited)",
+      "metric": "FAR at the T01 primary coverage target",
+      "direction": "lower_is_better",
+      "unit": "example",
+      "gate": "program overlap, exact-duplicate and twin leakage must be zero on the evaluated subset"
+    },
+    {
+      "id": "T12",
+      "name": "Semantic-family holdout",
+      "group": "C-generalization",
+      "data": "would require champions trained with complete semantic families withheld",
+      "metric": "FAR on the held-out family",
+      "direction": "lower_is_better",
+      "unit": "example",
+      "known_gate": "BLOCKED_DESIGN: DOE-3R champions are trained on all families; no retraining is preregistered here"
+    },
+    {
+      "id": "T13",
+      "name": "Position relocation robustness",
+      "group": "C-generalization",
+      "data": "DOE-4F test pairs, factor position NEAR vs FAR (same families, labels unchanged)",
+      "metric": "degradation = ranking_acc(NEAR) - ranking_acc(FAR)",
+      "direction": "lower_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T14",
+      "name": "Long-context robustness",
+      "group": "C-generalization",
+      "data": "DOE-4F test pairs, factor length SHORT vs LONG",
+      "metric": "degradation = ranking_acc(SHORT) - ranking_acc(LONG)",
+      "direction": "lower_is_better",
+      "unit": "pair",
+      "note": "latency/memory per length bucket reported descriptively",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T15",
+      "name": "Irrelevant-context injection",
+      "group": "C-generalization",
+      "data": "DOE-4F test pairs, factor interference CLEAN vs INTERFERENCE",
+      "metric": "degradation = ranking_acc(CLEAN) - ranking_acc(INTERFERENCE)",
+      "direction": "lower_is_better",
+      "unit": "pair",
+      "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+    },
+    {
+      "id": "T16",
+      "name": "Calibration transfer",
+      "group": "C-generalization",
+      "data": "tau calibrated on validation (domain A, programs disjoint from test) at the T01 primary coverage target, applied unchanged to test (domain B)",
+      "metric": "|FAR_test - FAR_validation| (coverage drift reported)",
+      "direction": "lower_is_better",
+      "unit": "example"
+    },
+    {
+      "id": "T17",
+      "name": "Cross-file dependency inconsistency",
+      "group": "D-graph-semantic",
+      "data": "DOE-5G G17 records over the verified 51-edge Program<->Copybook graph (zero-shot for both models)",
+      "metric": "balanced accuracy of true-edge vs non-edge using s(x)",
+      "direction": "higher_is_better",
+      "unit": "query group",
+      "zero_shot_note": "DOE-5G records have no split field; neither champion is trained on the graph task, so all 1810 G17 records (41 query groups) are evaluation-only for both models"
+    },
+    {
+      "id": "T18",
+      "name": "Cross-layer semantic contradiction",
+      "group": "D-graph-semantic",
+      "data": "IR22/SDO cross-layer contradictions",
+      "metric": "contradiction detection",
+      "direction": "higher_is_better",
+      "unit": "item",
+      "known_gate": "BLOCKED_ORACLE: D071 found no verified cross-layer contradiction ground truth (G18)"
+    },
+    {
+      "id": "T19",
+      "name": "Missing-relation ranking",
+      "group": "D-graph-semantic",
+      "data": "DOE-5G G19 ranking view (query groups of the same file)",
+      "metric": "MRR (Hits@1, Hits@3 reported)",
+      "direction": "higher_is_better",
+      "unit": "query group",
+      "zero_shot_note": "DOE-5G records have no split field; neither champion is trained on the graph task, so all 1810 G17 records (41 query groups) are evaluation-only for both models"
+    },
+    {
+      "id": "T20",
+      "name": "Legacy-to-modern migration divergence",
+      "group": "D-graph-semantic",
+      "data": "COBOL<->Java behavioral differential evidence",
+      "metric": "divergence detection",
+      "direction": "higher_is_better",
+      "unit": "item",
+      "known_gate": "BLOCKED_ORACLE: D071 found no verified migration-divergence benchmark (G20); AI judgment is not an oracle"
+    },
+    {
+      "id": "T21",
+      "name": "Latency",
+      "group": "E-engineering",
+      "data": "frozen test split, batch 1, CPU fp32, same host",
+      "metric": "median per-example model-compute latency (p95/p99 and end-to-end incl. tokenization reported)",
+      "direction": "lower_is_better",
+      "unit": "timed example"
+    },
+    {
+      "id": "T22",
+      "name": "Peak memory",
+      "group": "E-engineering",
+      "data": "frozen test split, batch 1, matched context",
+      "metric": "peak resident CPU memory during inference (GPU VRAM if a GPU is used)",
+      "direction": "lower_is_better",
+      "unit": "run"
+    }
+  ],
+  "decision": {
+    "falsified": "H-DOM22 = FALSIFIED iff at least one axis has status SRSM_WIN",
+    "not_falsified_full": "Transformer dominance may be reported only if every one of the 22 axes is TRANSFORMER_WIN",
+    "not_falsified_partial": "no SRSM_WIN and at least one INCONCLUSIVE/BLOCKED/NO_MEANINGFUL_DIFFERENCE -> NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
+    "not_evaluated": "if the admission gate fails, every axis is BLOCKED and H-DOM22 = NOT_EVALUATED",
+    "accounting_identity": "nS + nT + nE + nI + nB = 22"
+  },
+  "stop_conditions": [
+    "champion mismatch",
+    "checkpoint hash mismatch",
+    "dataset hash mismatch",
+    "split mismatch",
+    "label schema mismatch",
+    "NaN/Inf in evaluation",
+    "causal-mask failure",
+    "metric implementation differs between models",
+    "unexpected tokenizer mismatch",
+    "data leakage",
+    "threshold file changed after result inspection",
+    "evaluation script changed after run began"
+  ],
+  "preserved_negative_evidence": "D058/D061/D064/D066 negative renewal-routing results stand unchanged; H-DOM22 evaluates the frozen S* as-is and may not reinterpret them.",
+  "git_sequence": [
+    "A: preregistration",
+    "B: thresholds + readiness checker + data audit",
+    "C: evaluation implementation + schema",
+    "D: frozen readiness record",
+    "E: results",
+    "F: final report"
+  ]
+}
