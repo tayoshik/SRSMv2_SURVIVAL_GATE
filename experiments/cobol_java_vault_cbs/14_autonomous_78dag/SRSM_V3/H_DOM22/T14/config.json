@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "T14",
+    "name": "Long-context robustness",
+    "group": "C-generalization",
+    "data": "DOE-4F test pairs, factor length SHORT vs LONG",
+    "metric": "degradation = ranking_acc(SHORT) - ranking_acc(LONG)",
+    "direction": "lower_is_better",
+    "unit": "pair",
+    "note": "latency/memory per length bucket reported descriptively",
+    "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "T11",
+    "name": "Program-disjoint generalization",
+    "group": "C-generalization",
+    "question": "Does the architecture generalize beyond memorized programs?",
+    "data": "frozen test split restricted to programs absent from train AND validation (audited)",
+    "metric": "FAR at the T01 primary coverage target",
+    "direction": "lower_is_better",
+    "unit": "example",
+    "gate": "program overlap, exact-duplicate and twin leakage must be zero on the evaluated subset"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

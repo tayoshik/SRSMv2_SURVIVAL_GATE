@@ -1,0 +1,13 @@
+{
+  "test": {
+    "id": "T21",
+    "name": "Latency",
+    "group": "E-engineering",
+    "data": "frozen test split, batch 1, CPU fp32, same host",
+    "metric": "median per-example model-compute latency (p95/p99 and end-to-end incl. tokenization reported)",
+    "direction": "lower_is_better",
+    "unit": "timed example"
+  },
+  "margin": 0.1823215568,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

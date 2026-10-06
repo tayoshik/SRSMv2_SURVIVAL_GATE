@@ -1,0 +1,13 @@
+{
+  "test": {
+    "id": "T16",
+    "name": "Calibration transfer",
+    "group": "C-generalization",
+    "data": "tau calibrated on validation (domain A, programs disjoint from test) at the T01 primary coverage target, applied unchanged to test (domain B)",
+    "metric": "|FAR_test - FAR_validation| (coverage drift reported)",
+    "direction": "lower_is_better",
+    "unit": "example"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

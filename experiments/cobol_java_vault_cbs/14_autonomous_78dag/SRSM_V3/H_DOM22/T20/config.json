@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T20",
+    "name": "Legacy-to-modern migration divergence",
+    "group": "D-graph-semantic",
+    "data": "COBOL<->Java behavioral differential evidence",
+    "metric": "divergence detection",
+    "direction": "higher_is_better",
+    "unit": "item",
+    "known_gate": "BLOCKED_ORACLE: D071 found no verified migration-divergence benchmark (G20); AI judgment is not an oracle"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

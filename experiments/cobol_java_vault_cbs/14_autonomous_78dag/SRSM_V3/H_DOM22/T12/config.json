@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T12",
+    "name": "Semantic-family holdout",
+    "group": "C-generalization",
+    "data": "would require champions trained with complete semantic families withheld",
+    "metric": "FAR on the held-out family",
+    "direction": "lower_is_better",
+    "unit": "example",
+    "known_gate": "BLOCKED_DESIGN: DOE-3R champions are trained on all families; no retraining is preregistered here"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

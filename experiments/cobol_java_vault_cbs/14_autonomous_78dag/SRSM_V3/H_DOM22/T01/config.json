@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "T01",
+    "name": "FAR at matched coverage",
+    "group": "A-operational-safety",
+    "question": "At equal useful coverage, which architecture produces fewer false accepts?",
+    "data": "frozen test split (DOE-3R corpus)",
+    "metric": "FAR at each matched coverage target; primary = mean over targets",
+    "direction": "lower_is_better",
+    "unit": "example",
+    "kill": "if a coverage target cannot be reached by both models -> INCONCLUSIVE"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

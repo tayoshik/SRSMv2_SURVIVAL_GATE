@@ -1,0 +1,4 @@
+readiness verdict: BLOCK_RUN (4 blockers)
+thresholds sha256: dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0
+prereg sha256: 35dec3c8ff47a1643d18c8f673e138abdadafebf15470ffceb911a2e07e606a2
+T16: BLOCKED :: CHAMPIONS_NOT_FROZEN

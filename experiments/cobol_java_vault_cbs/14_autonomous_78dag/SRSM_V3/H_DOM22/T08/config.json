@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T08",
+    "name": "OPERAND_REVERSAL",
+    "group": "B-hard-semantic-residual",
+    "data": "DOE-4F pair corpus, test split, family OPERAND_REVERSAL (noncommutative only, per the DOE-4F admission audit)",
+    "metric": "pairwise ranking accuracy",
+    "direction": "higher_is_better",
+    "unit": "pair",
+    "pair_filter": "only DOE-4F pairs with applicable == true and split == test"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T03",
+    "name": "Critical false accepts",
+    "group": "A-operational-safety",
+    "question": "Which model accepts fewer high-severity semantic errors at the T01 primary coverage target?",
+    "data": "frozen test split, critical families only",
+    "metric": "CriticalFalseAcceptRate (count also reported)",
+    "direction": "lower_is_better",
+    "unit": "example"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}
