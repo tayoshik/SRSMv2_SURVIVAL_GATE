@@ -1,0 +1,238 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_READINESS",
+  "verdict": "BLOCK_RUN",
+  "primary_reason": "CHAMPIONS_NOT_FROZEN",
+  "n_checks": 28,
+  "n_blockers": 4,
+  "blockers": [
+    "doe3r_screening_complete: 3/6 cells complete; missing ['SRSM_FIXED_SOFTMAXFREE_k32', 'TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
+    "doe3r_checkpoints_present: missing checkpoints ['TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
+    "champion_manifest_present: H_DOM22_CHAMPIONS.json absent: CHAMPIONS_NOT_FROZEN (S* and T* cannot be frozen before DOE-3R completes)",
+    "doe3r_runner_corpus_not_drifted: working-tree corpus drifted (['N26_teacher_corpus.jsonl', 'N28_rendered_corpus.jsonl']); DOE-3R runner reads the working tree, so the 3 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
+  ],
+  "checks": [
+    {
+      "check": "repository_scope",
+      "pass": true,
+      "detail": "repo root = C:\\Project\\SRSMv2_COBOL_JAVA_TRIAL"
+    },
+    {
+      "check": "doe3r_screening_complete",
+      "pass": false,
+      "detail": "3/6 cells complete; missing ['SRSM_FIXED_SOFTMAXFREE_k32', 'TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']"
+    },
+    {
+      "check": "doe3r_checkpoints_present",
+      "pass": false,
+      "detail": "missing checkpoints ['TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']"
+    },
+    {
+      "check": "champion_manifest_present",
+      "pass": false,
+      "detail": "H_DOM22_CHAMPIONS.json absent: CHAMPIONS_NOT_FROZEN (S* and T* cannot be frozen before DOE-3R completes)"
+    },
+    {
+      "check": "dataset_frozen",
+      "pass": true,
+      "detail": "n28 sha256 a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+    },
+    {
+      "check": "split_frozen",
+      "pass": true,
+      "detail": "{'train': 1905, 'test': 398, 'validation': 385}"
+    },
+    {
+      "check": "tokenizer_frozen",
+      "pass": true,
+      "detail": "vocab 36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2"
+    },
+    {
+      "check": "label_schema_frozen",
+      "pass": true,
+      "detail": "{'ACCEPT': 2216, 'OPEN': 48, 'OPERAND_REVERSAL': 31, 'WRONG_OPCODE': 11, 'WRONG_TARGET': 163, 'WRONG_SOURCE': 31, 'WRONG_CONDITION': 25, 'INVALID_SYMBOL': 163}"
+    },
+    {
+      "check": "doe3r_runner_corpus_not_drifted",
+      "pass": false,
+      "detail": "working-tree corpus drifted (['N26_teacher_corpus.jsonl', 'N28_rendered_corpus.jsonl']); DOE-3R runner reads the working tree, so the 3 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
+    },
+    {
+      "check": "no_program_overlap",
+      "pass": true,
+      "detail": "{'train&validation': 0, 'train&test': 0, 'validation&test': 0}"
+    },
+    {
+      "check": "no_cross_split_exact_duplicates",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "no_source_anchor_overlap",
+      "pass": true,
+      "detail": "{'train&validation': 0, 'train&test': 0, 'validation&test': 0}"
+    },
+    {
+      "check": "no_evaluated_pair_twin_leakage",
+      "pass": true,
+      "detail": "{'evaluated_pair_texts_in_training_smoke_set': 0, 'evaluated_pair_texts_in_train_split': 0, 'evaluated_pair_texts_in_validation_split': 0, 'evaluated_pair_texts_in_other_split_applicable_pairs': 0}"
+    },
+    {
+      "check": "no_label_conflict_in_test",
+      "pass": true,
+      "detail": "{'train': 76, 'validation': 7}"
+    },
+    {
+      "check": "prereg_committed_and_unchanged",
+      "pass": true,
+      "detail": "H_DOM22_PREREG.json tracked=True clean=True"
+    },
+    {
+      "check": "thresholds_committed_and_unchanged",
+      "pass": true,
+      "detail": "H_DOM22_THRESHOLDS.json tracked=True clean=True"
+    },
+    {
+      "check": "code_manifest_committed_and_unchanged",
+      "pass": true,
+      "detail": "H_DOM22_CODE_MANIFEST.json"
+    },
+    {
+      "check": "frozen_file:h_dom22_common.py",
+      "pass": true,
+      "detail": "sha256 ef6d6e3346c4668c5c02c1b36b86cae268d285eaddf0b47df8b0f76883d22bf4"
+    },
+    {
+      "check": "frozen_file:h_dom22_data_audit.py",
+      "pass": true,
+      "detail": "sha256 973ab017bbbe0f4a69022ed5a35b3f72102f58111d91f1a6a6ba84fa9724aa25"
+    },
+    {
+      "check": "frozen_file:check_h_dom22_readiness.py",
+      "pass": true,
+      "detail": "sha256 fbb6605eea7c710e9dc15c74395f1d92dd90af3df226952a7ed0b0e332a2b90c"
+    },
+    {
+      "check": "frozen_file:h_dom22_metrics.py",
+      "pass": true,
+      "detail": "sha256 33dd3f926363d09dbb818a2eda4bd6c4ff9b281a7ce1b9211806c834b0c0a192"
+    },
+    {
+      "check": "frozen_file:h_dom22_export_observations.py",
+      "pass": true,
+      "detail": "sha256 a03d4292057efe0d2b2eaa59ade6d245e9d88aafdf25633e8314196828d64004"
+    },
+    {
+      "check": "frozen_file:run_h_dom22.py",
+      "pass": true,
+      "detail": "sha256 1de07d6a15f60ba53894b93495c0a85138c42741726a2894add4bfdf80f607e3"
+    },
+    {
+      "check": "frozen_file:test_h_dom22_metrics.py",
+      "pass": true,
+      "detail": "sha256 7f97cbcd2898a0b5b8ac8c4945c1d671cc23d79a5b7aa03337d8459af9e95593"
+    },
+    {
+      "check": "frozen_file:H_DOM22_OBSERVATION.schema.json",
+      "pass": true,
+      "detail": "sha256 b24a2aa092ec6c292821479b103382c7bfd42c77a18cca1f1955e800a89c3638"
+    },
+    {
+      "check": "observation_schema_frozen",
+      "pass": true,
+      "detail": "schema in code manifest"
+    },
+    {
+      "check": "thresholds_hash_frozen",
+      "pass": true,
+      "detail": "thresholds sha256 matches code manifest"
+    },
+    {
+      "check": "required_hashes_recorded",
+      "pass": true,
+      "detail": "dataset/benchmark hashes"
+    }
+  ],
+  "doe3r_validation_only_selection_preview": {
+    "available": false,
+    "note": "computed only when all 6 cells are complete; test-split numbers are never read",
+    "S_star": null,
+    "T_star": null
+  },
+  "axis_gates": {
+    "T01": [],
+    "T02": [],
+    "T03": [],
+    "T04": [],
+    "T05": [],
+    "T06": [
+      "BLOCKED_DATA_ABSENT: DOE-4F test split has zero applicable SAME_PARENT_WRONG_TARGET pairs"
+    ],
+    "T07": [],
+    "T08": [],
+    "T09": [
+      "BLOCKED_DATA_ABSENT: frozen corpus contains zero WRONG_CONTROL_TARGET examples"
+    ],
+    "T10": [
+      "BLOCKED_DATA_ABSENT: frozen test split contains zero WRONG_OPCODE examples within MAX_LEN"
+    ],
+    "T11": [],
+    "T12": [
+      "BLOCKED_DESIGN: DOE-3R champions are trained on all semantic families; no family-holdout training is preregistered"
+    ],
+    "T13": [],
+    "T14": [],
+    "T15": [],
+    "T16": [],
+    "T17": [],
+    "T18": [
+      "BLOCKED_ORACLE: no business-rule/design documents exist in this trial (D071)"
+    ],
+    "T19": [],
+    "T20": [
+      "BLOCKED_ORACLE: JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)"
+    ],
+    "T21": [],
+    "T22": []
+  },
+  "axis_notes": {
+    "T01": [],
+    "T02": [],
+    "T03": [],
+    "T04": [],
+    "T05": [
+      "LOW_N: 8 usable test pairs < preregistered minimum -> will be INCONCLUSIVE"
+    ],
+    "T06": [],
+    "T07": [],
+    "T08": [],
+    "T09": [],
+    "T10": [],
+    "T11": [
+      "program overlap between test and train/validation is already zero, so the program-disjoint subset equals the full evaluated test split; T11 is therefore not independent of T01"
+    ],
+    "T12": [],
+    "T13": [],
+    "T14": [],
+    "T15": [],
+    "T16": [],
+    "T17": [],
+    "T18": [],
+    "T19": [],
+    "T20": [],
+    "T21": [],
+    "T22": []
+  },
+  "hashes": {
+    "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "doe3r_manifest_sha256": "c4bd71d0d8c6b11b1cfe4eabe188c8407a9196b9b48fd23382c6b4059bab5a8a",
+    "frozen_blobs": {
+      "N26_teacher_corpus.jsonl": "9a96d46a4fd3c0fe3ec8e109950eab36659008cd",
+      "N28_rendered_corpus.jsonl": "2141d671da27ecfa4823a069e093c292dcca05c0"
+    },
+    "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83",
+    "doe5g_dataset_sha256": "2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39",
+    "doe5g_schema_sha256": "6ccba2922b20ea1763f7d629639416eb945d5274fcefb4691aa94a4c74fcce59",
+    "doe5g_graph_sha256": "36df763e65cd371e968c6cbc6fef42bcaaef936a395d8498093717d6463c13d7"
+  }
+}

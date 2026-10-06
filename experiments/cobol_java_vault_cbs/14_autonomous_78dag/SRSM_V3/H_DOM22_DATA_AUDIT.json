@@ -1,0 +1,195 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_DATA_AUDIT",
+  "reads_model_outputs": false,
+  "inputs": {
+    "doe3r_manifest_sha256": "c4bd71d0d8c6b11b1cfe4eabe188c8407a9196b9b48fd23382c6b4059bab5a8a",
+    "frozen_blobs": {
+      "N26_teacher_corpus.jsonl": "9a96d46a4fd3c0fe3ec8e109950eab36659008cd",
+      "N28_rendered_corpus.jsonl": "2141d671da27ecfa4823a069e093c292dcca05c0"
+    },
+    "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83",
+    "doe5g_dataset_sha256": "2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39",
+    "doe5g_schema_sha256": "6ccba2922b20ea1763f7d629639416eb945d5274fcefb4691aa94a4c74fcce59",
+    "doe5g_graph_sha256": "36df763e65cd371e968c6cbc6fef42bcaaef936a395d8498093717d6463c13d7"
+  },
+  "frozen_dataset": {
+    "checks": {
+      "n28_sha256_matches_manifest": true,
+      "line_count_matches_manifest": true,
+      "split_counts_match_manifest": true,
+      "family_counts_match_manifest": true,
+      "smoke_set_size_matches": true,
+      "smoke_ids_sha256_matches": true,
+      "vocab_size_matches": true,
+      "vocab_sha256_matches": true
+    },
+    "all_pass": true,
+    "n28_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "split_counts": {
+      "train": 1905,
+      "test": 398,
+      "validation": 385
+    },
+    "family_counts": {
+      "ACCEPT": 2216,
+      "OPEN": 48,
+      "OPERAND_REVERSAL": 31,
+      "WRONG_OPCODE": 11,
+      "WRONG_TARGET": 163,
+      "WRONG_SOURCE": 31,
+      "WRONG_CONDITION": 25,
+      "INVALID_SYMBOL": 163
+    },
+    "vocab_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+    "smoke_ids_sha256": "fb2c28791c698d59a6f4f9fcdf95752658b486dd68c9c8a45d7384843b33c72e"
+  },
+  "worktree_drift": {
+    "N26_teacher_corpus.jsonl": {
+      "worktree_sha256": "9fef802ed23d5bfacc42017035e41ae12de3c8586a902a3c930d94d978a2bf75",
+      "frozen_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+      "drifted": true
+    },
+    "N28_rendered_corpus.jsonl": {
+      "worktree_sha256": "72b9cf4e01ee61420ace818c2bdddf322e0f19a3abe25ba24321ab06785a0274",
+      "frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+      "drifted": true
+    },
+    "note": "11_tools/n29_doe3r_screening.py loads the WORKING-TREE corpus via n28_train_structured.load_corpus; resuming DOE-3R while the working tree has drifted would train on a different dataset than the frozen one."
+  },
+  "split_leakage": {
+    "program_overlap": {
+      "train&validation": {
+        "count": 0,
+        "programs": []
+      },
+      "train&test": {
+        "count": 0,
+        "programs": []
+      },
+      "validation&test": {
+        "count": 0,
+        "programs": []
+      }
+    },
+    "source_anchor_overlap_counts": {
+      "train&validation": 0,
+      "train&test": 0,
+      "validation&test": 0
+    },
+    "exact_rendered_text_shared_across_splits": 0,
+    "exact_rendered_text_with_conflicting_labels": 10,
+    "label_conflict_rows_by_split": {
+      "train": 76,
+      "validation": 7
+    },
+    "label_conflict_note": "identical rendered text carrying different decisions (oracle noise, not leakage); retained unmodified because no preregistered remediation exists; affects training and validation only if absent from test",
+    "programs_per_split": {
+      "train": 14,
+      "validation": 5,
+      "test": 5
+    }
+  },
+  "classification_availability": {
+    "validation": {
+      "total": 385,
+      "within_max_len": 234,
+      "skipped_too_long": 151,
+      "safe": 203,
+      "not_safe": 31,
+      "family_counts_within_max_len": {
+        "ACCEPT": 203,
+        "OPEN": 3,
+        "OPERAND_REVERSAL": 2,
+        "WRONG_OPCODE": 1,
+        "WRONG_TARGET": 8,
+        "WRONG_SOURCE": 4,
+        "WRONG_CONDITION": 1,
+        "INVALID_SYMBOL": 12
+      },
+      "critical_within_max_len": 16
+    },
+    "test": {
+      "total": 398,
+      "within_max_len": 231,
+      "skipped_too_long": 167,
+      "safe": 192,
+      "not_safe": 39,
+      "family_counts_within_max_len": {
+        "ACCEPT": 192,
+        "OPEN": 2,
+        "OPERAND_REVERSAL": 5,
+        "WRONG_TARGET": 17,
+        "WRONG_SOURCE": 3,
+        "WRONG_CONDITION": 1,
+        "INVALID_SYMBOL": 11
+      },
+      "critical_within_max_len": 26
+    }
+  },
+  "program_disjoint_subset": {
+    "test_within_max_len": 231,
+    "program_disjoint": 231,
+    "safe": 192,
+    "not_safe": 39,
+    "test_programs_seen_in_train_or_validation": []
+  },
+  "wrong_control_target": {
+    "examples_labelled_wrong_control_target": 0,
+    "example_ids": []
+  },
+  "pairs": {
+    "pairs_total": 752,
+    "test_pairs": 88,
+    "test_pairs_applicable": 63,
+    "test_pairs_applicable_within_max_len": 63,
+    "usable_by_family": {
+      "OPERAND_REVERSAL": 32,
+      "WRONG_SOURCE": 23,
+      "WRONG_CONDITION": 8
+    },
+    "usable_by_factor": {
+      "position": {
+        "NEAR": 32,
+        "FAR": 31
+      },
+      "length": {
+        "SHORT": 34,
+        "LONG": 29
+      },
+      "interference": {
+        "CLEAN": 34,
+        "INTERFERENCE": 29
+      }
+    },
+    "id_issues": {},
+    "twin_leakage": {
+      "evaluated_pairs": {
+        "evaluated_pair_texts_in_training_smoke_set": 0,
+        "evaluated_pair_texts_in_train_split": 0,
+        "evaluated_pair_texts_in_validation_split": 0,
+        "evaluated_pair_texts_in_other_split_applicable_pairs": 0
+      },
+      "non_applicable_pairs_text_shared_across_splits": 1,
+      "note": "non-applicable pairs are excluded from every axis by the preregistered pair filter"
+    },
+    "test_pair_family_counts_all": {
+      "OPERAND_REVERSAL": 48,
+      "WRONG_SOURCE": 24,
+      "WRONG_CONDITION": 16
+    }
+  },
+  "graph": {
+    "records": 1810,
+    "within_max_len": 916,
+    "query_groups_within_max_len": 20,
+    "true_edges_within_max_len": 72,
+    "blocked_task_record": {
+      "blocked_tasks": {
+        "G18": "no business-rule/design documents exist in this trial (D071)",
+        "G20": "JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)"
+      }
+    },
+    "edge_leakage": "not applicable: neither champion is trained on graph records (zero-shot evaluation)"
+  }
+}
