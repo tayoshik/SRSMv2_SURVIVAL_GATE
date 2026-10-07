@@ -34,6 +34,75 @@ def _git_tracked_clean(path):
     return tracked, (tracked and dirty == "")
 
 
+# ---------------------------------------------------------------- repository scope (D093)
+FORBIDDEN_REPO_PATH = r"C:\Project\SRSMv2"
+LINEAGE_COMMITS = ("5e79ff948487d20210238fbcc37c0c07a964f4d2",   # trial repository root commit
+                   "c436f631ec5ec31be23cc6097439c4720ad618e6")   # H-DOM22 commit A (preregistration)
+PROJECT_MARKERS = ("tokenizer_utils.py",
+                   "experiments/cobol_java_vault_cbs/11_tools/n29_doe3r_screening.py",
+                   "experiments/cobol_java_vault_cbs/14_autonomous_78dag/DOE_SRSM_RESIDUAL/01_DATASET_FREEZE/"
+                   "DOE3R_dataset_freeze_manifest.json")
+SRSM_V3_REL = "experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3"
+
+
+def _norm_path(p) -> str:
+    """Case-insensitive, slash-normalized absolute path; maps /mnt/<d>/ to <d>:/ (WSL)."""
+    import os
+    import re
+    s = str(p).replace("\\", "/")
+    m = re.match(r"^/mnt/([a-zA-Z])/(.*)$", s)
+    if m:
+        s = f"{m.group(1)}:/{m.group(2)}"
+    if not re.match(r"^[a-zA-Z]:/", s):
+        s = os.path.abspath(s).replace("\\", "/")
+    return s.rstrip("/").lower()
+
+
+def _within(path, base) -> bool:
+    p, b = _norm_path(path), _norm_path(base)
+    return p == b or p.startswith(b + "/")
+
+
+def _git_out(root, *args):
+    r = subprocess.run(["git", "-C", str(root), *args], capture_output=True)
+    return r.returncode, r.stdout.decode("utf-8", "replace").strip()
+
+
+def repository_scope(root, srsm_v3=None):
+    """D093 identity/provenance check. Returns (ok, detail)."""
+    from pathlib import Path
+    root = Path(root)
+    detail = {"root": str(root), "reasons": []}
+    rc, top = _git_out(root, "rev-parse", "--show-toplevel")
+    if rc != 0:
+        detail["reasons"].append("not inside a git work tree")
+        return False, detail
+    detail["toplevel"] = top
+    if _norm_path(top) != _norm_path(root):
+        detail["reasons"].append(f"git top-level {top} is not the evaluation root")
+    rc, common = _git_out(root, "rev-parse", "--git-common-dir")
+    common_abs = common if rc == 0 and (common[:2].endswith(":") or common.startswith("/")) else str(root / common)
+    detail["git_common_dir"] = common_abs
+    for label, p in (("work-tree root", top), ("common git dir", common_abs)):
+        if _within(p, FORBIDDEN_REPO_PATH):
+            detail["reasons"].append(f"{label} is inside the forbidden original repository {FORBIDDEN_REPO_PATH}")
+    for commit in LINEAGE_COMMITS:
+        rc, _ = _git_out(root, "merge-base", "--is-ancestor", commit, "HEAD")
+        if rc != 0:
+            detail["reasons"].append(f"HEAD does not descend from lineage anchor {commit}")
+    missing = [m for m in PROJECT_MARKERS if not (root / m).exists()]
+    if missing:
+        detail["reasons"].append(f"missing project markers {missing}")
+    tree = root / SRSM_V3_REL
+    if not (tree / "H_DOM22_PREREG.json").exists():
+        detail["reasons"].append("expected SRSM_V3 tree with H_DOM22_PREREG.json absent")
+    if srsm_v3 is not None and _norm_path(tree) != _norm_path(srsm_v3):
+        detail["reasons"].append("running checker is not located in this root's SRSM_V3 tree")
+    _, detail["head"] = _git_out(root, "rev-parse", "HEAD")
+    _, detail["branch"] = _git_out(root, "rev-parse", "--abbrev-ref", "HEAD")
+    return not detail["reasons"], detail
+
+
 def select_champion(cells, family_engines):
     """Preregistered validation-only lexicographic selection (H_DOM22_PREREG.champions.selection_rule)."""
     cands = [cl for cl in cells if cl.get("engine") in family_engines]
@@ -90,8 +159,8 @@ def main():
     checks, blockers = [], []
     thresholds = c.load_json(c.THRESHOLDS_PATH) if c.THRESHOLDS_PATH.exists() else None
 
-    check("repository_scope", c.REPO_ROOT.name == "SRSMv2_COBOL_JAVA_TRIAL" and c.REPO_ROOT.name != c.FORBIDDEN_REPO_NAME,
-          f"repo root = {c.REPO_ROOT}", blockers, checks)
+    scope_ok, scope_detail = repository_scope(c.REPO_ROOT, c.SRSM_V3)
+    check("repository_scope", scope_ok, scope_detail, blockers, checks)
 
     # DOE-3R completeness and champions
     screening = c.load_json(c.DOE3R_SCREENING) if c.DOE3R_SCREENING.exists() else {"cells": []}
@@ -191,6 +260,7 @@ def main():
         "program_id": "H-DOM22", "artifact": "H_DOM22_READINESS",
         "verdict": verdict, "primary_reason": primary,
         "n_checks": len(checks), "n_blockers": len(blockers),
+        "repository_provenance": scope_detail,
         "blockers": blockers, "checks": checks,
         "doe3r_validation_only_selection_preview": {
             "available": not missing,
