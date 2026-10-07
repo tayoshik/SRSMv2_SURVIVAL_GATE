@@ -1,207 +1,265 @@
 # H-DOM22 Final Report — SRSM vs Transformer, 22-Axis Falsification
 
-Program: H-DOM22 (D069) · Report date: 2026-10-06 · Branch: `experiment/cobol-java-78dag-autonomous`
-Commits: A `c436f63` prereg · B `b5c7af5` thresholds+readiness · C `432c2b5` evaluation code · D `bf42e46` readiness record · E `71a04ab` results · F (this report)
+Program: H-DOM22 (D069) · Report date: 2026-10-07 · Branch: `experiment/doe3r-frozen-resume` (isolated worktree `C:\Project\SRSMv2_COBOL_JAVA_DOE3R_FROZEN`)
+
+**Evaluation commits:**
+- H1 `a3d1beb`: D094 launcher.
+- `a34361c`: D095 exporter v2 and D096.
+- `97e7829`: readiness 40/40. This is **H_observation**.
+- `5b1c063`: D097 gate. This is **H_gate**.
+- H4 `9e8bba8`: observations and gate PASS.
+- H5 `152692f`: scoring results.
+- H6: this report.
 
 ---
 
 ## 1. Executive Result
 
-**STATUS = BLOCK_RUN · reason = CHAMPIONS_NOT_FROZEN · H-DOM22 = NOT_EVALUATED**
+**H-DOM22 = NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS.** The decision is derived mechanically by the frozen `run_h_dom22.py` / `h_dom22_metrics.decide`.
 
-No axis was scored. The admission gate (master instruction §2) failed: DOE-3R, the preregistered source of the frozen champions S\* and T\*, has completed only 3 of its 6 cells, and **no Transformer cell has ever run**. No other checkpoint was substituted.
-
-| SRSM wins | Transformer wins | No difference | Inconclusive | Blocked | Sum |
+| SRSM wins (nS) | Transformer wins (nT) | No meaningful difference (nE) | Inconclusive (nI) | Blocked (nB) | Sum |
 |---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 22 | 22 |
+| 0 | 0 | 0 | 16 | 6 | **22** |
 
-Everything that does not depend on trained champions is complete, committed and frozen: preregistration, thresholds, a fail-closed readiness checker, a model-free data/leakage audit, one shared metric engine, an observation exporter, an evaluation driver and unit tests. Once DOE-3R finishes on the frozen corpus and a champion manifest is written, the run needs no further design decisions (§12).
+The 16 executable axes were scored, and all 16 are INCONCLUSIVE:
+- **14 axes:** the Holm-adjusted confidence interval spans the margin, so neither model is shown better. Equivalence was not shown either: no interval lies inside ±δ.
+- **T05** (8 pairs): insufficient units.
+- **T21 latency and T22 peak memory:** both clear the preregistered screening bar **in favour of the Transformer**. Holm rejects at rank 1 and 2, and the whole confidence interval is far beyond −ln 1.2. Under the frozen win rule, a WIN in either direction also requires replication with both champions retrained at seeds 20260928 and 20260929. That confirmation was not run in this pass, so both axes are recorded INCONCLUSIVE, not TRANSFORMER_WIN.
 
-Nothing in this report is evidence for or against SRSM or the Transformer.
+The six preregistered blocked axes stay BLOCKED: T06, T09, T10 (data absent), T12 (design), T18, T20 (oracle absent).
+
+**The three required questions:**
+1. **Does a candidate SRSM counterexample exist?** **No.** No axis cleared the SRSM screening bar (Holm-adjusted bound of Δ > δ).
+2. **Is confirmation required?** **Yes, but only for two Transformer candidates** (T21, T22). They need the 3-seed protocol before they can become TRANSFORMER_WIN. No SRSM axis requires confirmation.
+3. **Was H-DOM22 actually falsified?** **No.** There is no SRSM_WIN.
 
 ## 2. Frozen Models
 
-| Role | Required source | State on 2026-10-06 |
-|---|---|---|
-| S\* | best DOE-3R SRSM cell by the preregistered validation-only rule | **not frozen**: candidates `SRSM_FIXED_SOFTMAX_k16`, `_k32`, `SRSM_FIXED_SOFTMAXFREE_k16` complete; `SRSM_FIXED_SOFTMAXFREE_k32` has a checkpoint but no recorded result (training state incomplete) |
-| T\* | best DOE-3R `TRANSFORMER_CONTROL` cell by the same rule | **not frozen**: neither `TRANSFORMER_CONTROL_k16` nor `_k32` has a checkpoint or a result |
+Both champions were selected by the preregistered validation-only rule (`DOE3R_CHAMPION_SELECTION_FREEZE.json`, D092) before any H-DOM22 observation existed.
 
-- **Selection rule** (`H_DOM22_PREREG.json → champions.selection_rule`, status NEW_PREREG_SELECTION_RULE): within each architecture family, on the **validation split only**, minimize FAR, then maximize ACCEPT precision, then balanced accuracy, then prefer the smaller k. The rule is identical for both families.
-- **Disclosure**: validation metrics of the three completed SRSM cells were visible when the rule was written. No Transformer result existed, so no comparative difference could be seen.
-- **Not substituted**: `bootstrap_step_*` Transformer checkpoints, X22 Stage-2 variants (X05–X12) and N29-SAFE-01 are not S\*/T\* and were not used.
+| Role | Cell | Checkpoint sha256 | Parameters | Training |
+|---|---|---|---|---|
+| S\* | `SRSM_FIXED_SOFTMAXFREE_k16` | `56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3` | 3,914,038 | DOE-3R, 5 epochs × 686 smoke examples, seed 20260927, frozen corpus N28 `a8e6adfe…` |
+| T\* | `TRANSFORMER_CONTROL_k16` | `efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f` | 3,914,030 | identical protocol |
+
+- **Parameter counts** are recorded in every observation header. They differ by 8 parameters.
+- **Selection disclosure** (D092): the selection is PARTIALLY_POST_HOC with respect to SRSM validation numbers, which were visible when the rule was written, and PRE_RESULT with respect to the Transformer.
+- **Resume caveat:** DOE-3R checkpoint resumes did not preserve RNG state, so no bitwise-replay claim is made for champion training.
 
 ## 3. Fairness Audit
 
-The fair-match contract is preregistered in `H_DOM22_PREREG.json → fair_match`:
-- **Same for both models**: dataset, split, character tokenizer, two-stage objective, 1500-character input limit (skip for both, no truncation), 5-epoch × 686-example training budget, seed 20260927, identical evaluation examples, candidates and labels, one score definition s(x) = P(NOT_SAFE), CPU fp32 batch 1, and one metric implementation.
-- **Architecture-essential differences** (recorded, not removed): the attention module (SRSM attention with K41/Leray-Hopf and a normalization variant vs `FixedWindowCausalAttention`), the parameter count, and the SRSM renewal machinery (fixed/neutralized per D068).
-- The Transformer control stays a plain fixed-window causal attention with no SRSM machinery. S\* stays the frozen SRSM.
+Both models used the same:
+- frozen dataset and split, character tokenizer (vocab sha `36b9665b…`) and 1500-character limit (skip, no truncation);
+- evaluation examples, order and labels. The D097 gate verified this field by field for classification, pairs and graph;
+- score definition s(x) = P(NOT_SAFE) and metric engine;
+- runtime: CPU fp32, batch 1, `torch.set_num_threads(1)`, host and runtime (Python 3.12.3, torch 2.14.0+cpu, WSL2 6.6.87.2, 24 logical CPUs);
+- sequential execution. No run overlapped another.
 
-The exporter enforces the following and stops on any failure:
-- checkpoint sha256
-- frozen-corpus sha256
-- vocab sha256
-- completed 5-epoch state
-- NaN/Inf
-- a causal-mask check (appending a suffix must leave the decision logits unchanged)
-
-The driver also stops if the two models' unit sets, labels or exporter headers differ.
-
-**Not verified yet** (requires champions): parameter counts, the causal check on the actual T\*/S\*, and hardware parity on the run host.
+Architecture-essential differences (attention module, SRSM renewal machinery) are retained by design, as in the preregistration.
 
 ## 4. Dataset/Split Audit
 
-Source: `H_DOM22_DATA_AUDIT.json` (model-free).
+Unchanged from the model-free audit (`H_DOM22_DATA_AUDIT.json`):
+- **Corpus provenance:** the corpus is read only from the pinned git blobs (N28 `2141d671…`, N26 `9a96d46a…`), never from the drifted working tree.
+- **Leakage:** 0 program, anchor and exact-text overlaps across splits. 10 conflicting-label groups exist, but none in test.
+- **Evaluable units within MAX_LEN:**
+  - classification: 231 test + 234 validation;
+  - critical test families: 26;
+  - DOE-4F applicable test pairs: 63 (8 / 23 / 32 / 0 by family);
+  - DOE-5G: 916 records in 20 query groups.
 
-**The DOE-3R-frozen corpus is intact, but the working tree has drifted.**
-- The committed N26/N28 blobs (`9a96d46…`, `2141d67…`) reproduce the DOE-3R manifest exactly: sha256, 2688 lines, split counts 1905/385/398, family counts, smoke-set ids, and the 97-character vocabulary hash.
-- The working-tree `FACT_GRAPH/N26`/`N28` (2709 lines, from the later X22 work stream) do **not** match the freeze.
-- H-DOM22 therefore reads the corpus only from the pinned git blobs.
-- **Hazard**: `n29_doe3r_screening.py` reads the working tree, so resuming DOE-3R now would train the missing cells on a different dataset. This is readiness blocker 4.
+## 5. Observation Integrity Gate (D097)
 
-| Leakage check | Count |
+The committed gate (`h_dom22_observation_gate.py` at H_gate `5b1c063`, 24/24 tests) was executed once, after its commit and before scoring. All values below are taken from `H_DOM22_OBSERVATION_GATE.json`.
+
+| Item | Observed |
 |---|---|
-| Program overlap train/val/test | 0 / 0 / 0 |
-| Source-anchor (program, paragraph) overlap | 0 |
-| Exact rendered text shared across splits | 0 |
-| Evaluated DOE-4F pair texts in training smoke set / train / validation / other-split pairs | 0 / 0 / 0 / 0 |
-| Non-applicable DOE-4F pair texts shared across splits | 1 (excluded by the preregistered pair filter) |
-| Identical text with conflicting labels | 10 groups (76 train rows, 7 validation rows, **0 test rows**); retained, since no remediation is preregistered |
-| Graph (DOE-5G) records in training data | 0 (zero-shot for both models) |
+| Runs complete | **8 / 8** (S\*/T\* main; memory runs 0, 1, 2 per model) |
+| Main exports valid | **2 / 2** |
+| Memory exports valid | **6 / 6** |
+| Provenance violations | **0** (27 project modules per run, all from the isolated worktree) |
+| Causal failures (D095) | **0**. Every run passes float64 and float32, 0 failed pairs, 40/40 audit records; header equals audit |
+| Non-finite outputs | **0** (`nan_inf_count` 0; all scores finite and in [0, 1]) |
+| Main/memory separation | PASS (0 memory rows in main files; exactly 1 memory row per memory file) |
+| Alignment failures | **0** (classification 465 = 465, pairs 63 = 63, graph 916 = 916; same ids, order, labels, schema) |
+| Single HEAD / branch / exporter / launcher | `97e7829` / `experiment/doe3r-frozen-resume` / `c3995c2a…` / `e191b132…` |
+| H_gate descends from H_observation; changed paths | yes; exactly the 4 allowlisted D097 paths |
+| Runtime-ledger script hash, during runs = at gate | `d8c32fce…` = `d8c32fce…` |
+| Unexpected artifacts | **0** |
+| **Gate verdict** | **OBSERVATIONS_READY_FOR_SCORING (60 / 60 checks)** |
 
-**Evaluable units within MAX_LEN 1500**:
-- Classification: test 231 of 398 (192 SAFE, 39 NOT_SAFE) and validation 234 of 385.
-- Critical semantic families in test: 26.
-- DOE-4F applicable test pairs: 63 (WRONG_CONDITION 8, WRONG_SOURCE 23, OPERAND_REVERSAL 32, SAME_PARENT_WRONG_TARGET 0).
-- DOE-5G: 916 of 1810 records, 20 query groups.
+Before scoring, the scorer, metric engine, common module, readiness checker, thresholds and preregistration were re-verified against the code manifest. Readiness at scoring time was READY_TO_RUN (40/40).
 
-## 5. 22-Axis Result Matrix
+## 6. 22-Axis Result Matrix
 
-Full table: `H_DOM22_RESULTS.csv` / `.json`. Per-axis files: `H_DOM22/Txx/{config,evidence}.json`, `run.log`. Every axis below is **BLOCKED** by the global gate (CHAMPIONS_NOT_FROZEN). The last column lists any additional gate that would still apply after the champions are frozen.
+**Sign convention:** Δ > 0 favours SRSM, for every axis direction. The confidence interval (CI) is the Holm-adjusted paired bootstrap interval (B = 10000, seed 20261006). The Holm family has m = 15 axes; T05 is excluded because its metric is undefined at n = 8. δ is 0.05 absolute, or ln 1.2 = 0.1823 for the cost axes (log ratio).
 
-| Test | Name | Units available | δ | Status | Additional gate after champions exist |
-|---|---|---|---|---|---|
-| T01 | FAR at matched coverage | 231 | 0.05 | BLOCKED | — |
-| T02 | SafeCoverage at matched FAR | 231 | 0.05 | BLOCKED | — |
-| T03 | Critical false accepts | 26 | 0.05 | BLOCKED | — |
-| T04 | NOT_ACCEPT recall at matched precision | 231 | 0.05 | BLOCKED | — |
-| T05 | WRONG_CONDITION ranking | 8 pairs | 0.05 | BLOCKED | LOW_N (< 10): would be INCONCLUSIVE |
-| T06 | SAME_PARENT_WRONG_TARGET | 0 | 0.05 | BLOCKED | BLOCKED_DATA_ABSENT (no applicable test pairs) |
-| T07 | WRONG_SOURCE | 23 pairs | 0.05 | BLOCKED | — |
-| T08 | OPERAND_REVERSAL | 32 pairs | 0.05 | BLOCKED | — |
-| T09 | WRONG_CONTROL_TARGET | 0 | 0.05 | BLOCKED | BLOCKED_DATA_ABSENT (none in the corpus) |
-| T10 | WRONG_OPCODE | 0 | 0.05 | BLOCKED | BLOCKED_DATA_ABSENT (none in test within MAX_LEN) |
-| T11 | Program-disjoint generalization | 231 | 0.05 | BLOCKED | not independent of T01 (split already program-disjoint) |
-| T12 | Semantic-family holdout | 0 | 0.05 | BLOCKED | BLOCKED_DESIGN (champions trained on all families) |
-| T13 | Position relocation | 63 pairs | 0.05 | BLOCKED | — |
-| T14 | Long-context robustness | 63 pairs | 0.05 | BLOCKED | — |
-| T15 | Irrelevant-context injection | 63 pairs | 0.05 | BLOCKED | — |
-| T16 | Calibration transfer | 234 + 231 | 0.05 | BLOCKED | — |
-| T17 | Cross-file dependency | 20 groups | 0.05 | BLOCKED | — |
-| T18 | Cross-layer contradiction | 0 | 0.05 | BLOCKED | BLOCKED_ORACLE (no business-rule/design documents, D071) |
-| T19 | Missing-relation ranking | 20 groups | 0.05 | BLOCKED | — |
-| T20 | Migration divergence | 0 | 0.05 | BLOCKED | BLOCKED_ORACLE (no Java output / CMIR-to-Java run, D071) |
-| T21 | Latency | 231 | ln 1.2 | BLOCKED | — |
-| T22 | Peak memory | 3 runs | ln 1.2 | BLOCKED | — |
+**Status keys:** "spans" means the interval spans the margin. "screen-T" means the screening bar was passed for the Transformer but the 3-seed confirmation was not run.
 
-No Δ, confidence interval or effect size exists for any axis. Figures (§44: Δ chart and FAR/SafeCoverage frontier) were **not generated**, because there is no data to plot. An empty chart would imply a measured parity that does not exist.
+| Test | Name | N | SRSM | Transformer | Δ | CI | δ | Holm p (level) | Holm | Confirmation | Final | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T01 | FAR at matched coverage ↓ | 231 | 0.6667 | 0.4274 | −0.2393 | [−0.549, 0.067] | 0.05 | 0.072 (0.0038) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T01/` |
+| T02 | SafeCoverage at matched FAR ↑ | 231 | 0.1284 | 0.2785 | −0.1501 | [−0.333, 0.033] | 0.05 | 0.132 (0.0050) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T02/` |
+| T03 | Critical false accepts ↓ | 26 | 0.7308 | 0.7692 | +0.0385 | [−0.346, 0.409] | 0.05 | 1.000 (0.0071) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T03/` |
+| T04 | NOT_ACCEPT recall at matched precision ↑ | 231 | 0.9658 | 0.8889 | +0.0769 | [−0.021, 0.298] | 0.05 | 0.274 (0.0056) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T04/` |
+| T05 | WRONG_CONDITION ranking ↑ | 8 | 0.625 | 0.625 | 0 | — | 0.05 | — | — | not required | INCONCLUSIVE (insufficient units) | `H_DOM22/T05/` |
+| T06 | SAME_PARENT_WRONG_TARGET | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_DATA_ABSENT** | `H_DOM22/T06/` |
+| T07 | WRONG_SOURCE ranking ↑ | 23 | 0.6522 | 0.3478 | +0.3043 | [−0.087, 0.652] | 0.05 | 0.098 (0.0042) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T07/` |
+| T08 | OPERAND_REVERSAL ranking ↑ | 32 | 0.5938 | 0.5469 | +0.0469 | [−0.250, 0.344] | 0.05 | 1.000 (0.0083) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T08/` |
+| T09 | WRONG_CONTROL_TARGET | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_DATA_ABSENT** | `H_DOM22/T09/` |
+| T10 | WRONG_OPCODE | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_DATA_ABSENT** | `H_DOM22/T10/` |
+| T11 | Program-disjoint generalization (FAR) ↓ | 231 | 0.7436 | 0.5385 | −0.2051 | [−0.521, 0.094] | 0.05 | 0.124 (0.0045) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T11/` |
+| T12 | Semantic-family holdout | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_DESIGN** | `H_DOM22/T12/` |
+| T13 | Position relocation (degradation) ↓ | 63 | −0.0514 | −0.0313 | +0.0202 | [−0.398, 0.449] | 0.05 | 1.000 (0.0100) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T13/` |
+| T14 | Long-context robustness (degradation) ↓ | 63 | −0.0989 | −0.0294 | +0.0695 | [−0.386, 0.520] | 0.05 | 0.910 (0.0063) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T14/` |
+| T15 | Irrelevant-context injection (degradation) ↓ | 63 | −0.0350 | −0.0294 | +0.0056 | [−0.412, 0.432] | 0.05 | 1.000 (0.0125) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T15/` |
+| T16 | Calibration transfer (FAR drift) ↓ | 465 | 0.0306 | 0.0422 | +0.0116 | [−0.209, 0.274] | 0.05 | 1.000 (0.0167) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T16/` |
+| T17 | Cross-file dependency (balanced acc.) ↑ | 20 | 0.5028 | 0.5190 | −0.0161 | [−0.079, 0.032] | 0.05 | 1.000 (0.0250) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T17/` |
+| T18 | Cross-layer contradiction | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_ORACLE** | `H_DOM22/T18/` |
+| T19 | Missing-relation ranking (MRR) ↑ | 20 | 0.1053 | 0.1542 | −0.0489 | [−0.154, 0.053] | 0.05 | 1.000 (0.0500) | not rej. | not required | INCONCLUSIVE (spans) | `H_DOM22/T19/` |
+| T20 | Migration divergence | 0 | — | — | — | — | 0.05 | — | — | — | **BLOCKED_ORACLE** | `H_DOM22/T20/` |
+| T21 | Latency, ms/example ↓ | 231 | 2315.6 | 102.2 | −3.120 | [−3.260, −3.042] | ln 1.2 | 0.000 (0.0033) | **rejected** | **required, not run** | INCONCLUSIVE (screen-T) | `H_DOM22/T21/` |
+| T22 | Peak RSS memory, bytes ↓ | 3 runs | 3.007e9 | 4.761e8 | −1.843 | [−1.847, −1.843] | ln 1.2 | 0.000 (0.0036) | **rejected** | **required, not run** | INCONCLUSIVE (screen-T) | `H_DOM22/T22/` |
 
-## 6. SRSM Wins
+**T21 and T22 detail:**
+- **T21 latency:** S\* is about 22.7× slower per example. Δ = ln(latency_T / latency_S) = −3.12.
+- **T22 peak memory:** S\* uses about 6.3× the peak RSS, from the three frozen memory-run records per model. The D095 float64 check ran in a forked child process and is not included.
 
-None. No axis was evaluated.
+**Directional point estimates are not findings.** Point estimates lean toward SRSM on T03, T04, T07, T08, T13–T16, and toward the Transformer on T01, T02, T11, T17, T19, T21, T22. Apart from T21/T22, every one of these intervals includes both 0 and the margin, so none of these directions is a result.
 
-## 7. Transformer Wins
+## 7. SRSM Wins
 
-None. No axis was evaluated.
+None. No axis cleared the SRSM screening bar.
 
-## 8. No-Meaningful-Difference Axes
+## 8. Transformer Wins
 
-None. No axis was evaluated.
+None confirmed. T21 (latency) and T22 (peak memory) are **unconfirmed Transformer candidates**. Their screening evidence is strong (Holm-rejected, CI entirely beyond −δ), but under the frozen win rule they are not TRANSFORMER_WIN until the 3-seed confirmation replicates them.
 
-## 9. Inconclusive/Blocked Axes
+## 9. No-Meaningful-Difference Axes
 
-All 22 are BLOCKED (CHAMPIONS_NOT_FROZEN). Global blockers from `H_DOM22_READINESS.json` (28 checks, 24 passing):
-1. `doe3r_screening_complete`: 3/6 cells. Missing `SRSM_FIXED_SOFTMAXFREE_k32`, `TRANSFORMER_CONTROL_k16`, `TRANSFORMER_CONTROL_k32`.
-2. `doe3r_checkpoints_present`: no checkpoint for either Transformer cell.
-3. `champion_manifest_present`: `H_DOM22_CHAMPIONS.json` cannot be written before DOE-3R completes.
-4. `doe3r_runner_corpus_not_drifted`: the DOE-3R runner would train the missing cells on the drifted working-tree corpus.
+None. No CI lies within ±δ, so equivalence is not established on any axis. Absence of a detected difference is not evidence of parity here.
 
-Even with champions, six axes stay blocked (T06, T09, T10 data absent; T12 design; T18, T20 oracle absent) and T05 is expected to be INCONCLUSIVE (8 pairs). **At most 15 axes can ever be scored under the current frozen data.** That ceiling was fixed before any result existed.
+## 10. Inconclusive and Blocked Axes
 
-## 10. H-DOM22 Decision
+**INCONCLUSIVE (16):**
+- spans: T01–T04, T07, T08, T11, T13–T17, T19;
+- insufficient units: T05 (8 pairs);
+- screen-T, confirmation not run: T21, T22.
 
-Derived mechanically by `h_dom22_metrics.decide`: **NOT_EVALUATED** (nB = 22).
+**BLOCKED (6), unchanged from the preregistration:**
 
-H-DOM22 is neither falsified nor supported. In the hypothesis ledger it stays ACTIVE (status unchanged since D069).
+| Axis | Status | Exact blocker | Why no score was produced |
+|---|---|---|---|
+| T06 | BLOCKED_DATA_ABSENT | DOE-4F test split has zero applicable SAME_PARENT_WRONG_TARGET pairs | no evaluation unit exists |
+| T09 | BLOCKED_DATA_ABSENT | frozen corpus contains zero WRONG_CONTROL_TARGET examples | no evaluation unit exists |
+| T10 | BLOCKED_DATA_ABSENT | frozen test split contains zero WRONG_OPCODE examples within MAX_LEN | no evaluation unit exists |
+| T12 | BLOCKED_DESIGN | DOE-3R champions are trained on all semantic families | no held-out family exists |
+| T18 | BLOCKED_ORACLE | no business-rule/design documents exist in this trial (D071) | no ground truth exists |
+| T20 | BLOCKED_ORACLE | JAVA/ output directory empty; CMIR-to-Java pipeline never run (D071) | no ground truth exists |
 
-Under the preregistered rules, the strongest result available even after a complete run is either FALSIFIED (any SRSM_WIN) or NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS. "Transformer dominates all 22" is unreachable, because ≥ 6 axes are blocked by data/oracle/design.
+No replacement data or oracle labels were synthesized.
 
-## 11. Threats to Validity
+## 11. H-DOM22 Decision
 
-1. **Test numbers already exist on disk.** The DOE-3R runner computes and stores test-split metrics for every completed cell (`DOE3R_screening_result.json`, untracked). They were not read for this work. The readiness checker selects champions from validation only, but anyone inspecting that file could see SRSM test numbers before T\* exists.
-2. **The completed cells' training data is attested only by timing.** They finished on 2026-09-30, before the X22 corpus change. The screening result records no training-corpus hash. The champion manifest must attest `training_corpus_sha256`, and the checker enforces it.
-3. **Degenerate validation behaviour.** Two completed SRSM cells accept every validation example (validation FAR = 1.0). Matched-operating-point axes remain well defined because they use the continuous score, but such models may produce ties. Ties are broken deterministically by example id.
-4. **Low statistical power.** Only 39 NOT_SAFE test examples, 8–32 pairs per family and 20 graph query groups. With δ = 0.05 and Holm across up to 15 axes, most scored axes are likely to end INCONCLUSIVE rather than as wins. This is a design property, not a result.
-5. **Single screening seed.** Any win requires retraining both champions at seeds 20260928 and 20260929 (D069 Phase 6), and that protocol is not yet run.
-6. **The length filter drops 42% of test examples** for both models identically (no truncation, by the DOE-3R contract). Long-context behaviour beyond 1500 characters is not tested.
-7. **Line endings.** Frozen hashes are over LF files. A re-checkout with CRLF conversion would make the checker block (fail-closed); it would not silently pass.
-8. **Selection rule written after SRSM validation numbers were visible** (§2 disclosure).
+**Applied frozen rule:** `not_falsified_partial`, meaning there is no SRSM_WIN and at least one axis is INCONCLUSIVE or BLOCKED. The result is **NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS**, with nS + nT + nE + nI + nB = 0 + 0 + 0 + 16 + 6 = 22.
 
-## 12. Reproduction Commands
+**Not claimed:**
+- that the Transformer universally dominates SRSM. The rule allows that only if all 22 axes are TRANSFORMER_WIN, and 6 are blocked;
+- that SRSM has no advantage. Several intervals are wide enough to contain SRSM advantages larger than δ;
+- any global SRSM superiority.
 
-From `experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/`:
+## 12. Threats to Validity
+
+1. **Low statistical power** is the main reason 14 axes are inconclusive. There are only 39 NOT_SAFE test examples, 8–32 pairs per family, 20 graph query groups, a 0.05 margin, and Holm across 15 axes. This was anticipated in the preregistration and is a design property, not a model property.
+2. **Single training seed.** Every comparison is between one S\* and one T\* checkpoint. The win rule therefore withholds even the strong T21/T22 signals until replication.
+3. **The length filter drops 42% of the test examples** for both models identically. Behaviour beyond 1500 characters is untested.
+4. **Selection disclosure** (§2): S\* selection was partially post hoc with respect to SRSM validation numbers.
+5. **Cost axes depend on the implementation.** T21/T22 measure these implementations on CPU with fp32, batch 1 and a single thread, not the architectures in the abstract.
+6. **Exporter history.** The v1 exact-zero causal check was rejected before any observation (D095). v2 uses a precision-aware bound, 64·ε·max(1, |z|, |z′|) in both float64 and float32. Worst observed deviation: 1.7e-7 (float32) and 3.8e-16 (float64) relative, for S\*.
+
+## 13. Process History (not model evidence)
+
+1. **D092:** DOE-3R completed on immutable frozen input in an isolated worktree (6/6 cells), and the champions were frozen by the validation-only rule.
+2. **D093:** the repository-scope gate was generalized to identity and provenance.
+3. **D094:** an isolated import-provenance launcher. The frozen exporter runs unchanged, and every project module is audited.
+4. **First authorized export.** It stopped at the v1 exact-zero causal check (max_abs_diff 2.38e-7). A diagnostic showed 1–2 ulp rounding for **both** champions, not leakage (`bd78b0e`, `fc8830d`). No observation was produced.
+5. **D095** (owner-approved): precision-aware causal check, with exporter v2 refrozen before any observation (`a34361c`).
+6. **D096:** `GIT_DIR`/`GIT_WORK_TREE` leaked into git-creating tests and corrupted shared git metadata (a stray `core.worktree`, an empty `.git/branches`, foreign commit `a2ecd0a`). It was repaired with owner approval, with no scientific or model impact. A standing rule now forbids exporting those variables.
+7. **Clean restart.** 8 sequential v2 runs on H_observation `97e7829` completed with no stop condition.
+8. **D097:** observation completeness gate. It was committed after run 8 and before its first execution, and then PASSED (60/60).
+9. **Scoring:** frozen `run_h_dom22.py` run unchanged (H5 `152692f`).
+
+## 14. Reproduction Commands
+
+From `experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/`, in the WSL venv. Never export `GIT_DIR` or `GIT_WORK_TREE` in the shell; pass them per command, or let the launcher set them.
 
 ```text
-python h_dom22_data_audit.py                 # model-free audit -> H_DOM22_DATA_AUDIT.json
-python check_h_dom22_readiness.py            # prints READY_TO_RUN | BLOCK_RUN -> H_DOM22_READINESS.json
-python test_h_dom22_metrics.py               # 14 unit tests (synthetic fixtures only)
-python run_h_dom22.py                        # 22-axis results (all BLOCKED while BLOCK_RUN)
+GIT_DIR=<worktree gitdir> GIT_WORK_TREE=<worktree> python check_h_dom22_readiness.py   # READY_TO_RUN (40/40)
+python h_dom22_launch_export.py --role S_star                                         # likewise T_star
+python h_dom22_launch_export.py --role S_star --memory-run 0                          # 0/1/2 for each role, alternating S, T
+python h_dom22_observation_gate.py                                                    # OBSERVATIONS_READY_FOR_SCORING
+GIT_DIR=<worktree gitdir> GIT_WORK_TREE=<worktree> python run_h_dom22.py               # results
 ```
 
-To unblock (each step needs its own decision-log entry; none was done here):
-1. Restore the frozen corpus for DOE-3R. The runner reads the working tree, so first set aside the X22 corpus changes, then `git show HEAD:<FACT_GRAPH>/N26…` / `N28…`. The X22 work stream owns those working-tree changes; they were not touched.
-2. Resume `11_tools/n29_doe3r_screening.py` (WSL venv) until all 6 cells are complete.
-3. Write `H_DOM22_CHAMPIONS.json` for the validation-selected cells. It must contain the checkpoint sha256, config sha256, parameter count and training-corpus sha256, and the checker recomputes the selection.
-4. `check_h_dom22_readiness.py` → READY_TO_RUN, then in WSL: `h_dom22_export_observations.py --role S_star`, `--role T_star`, plus `--memory-run 0/1/2` for each role.
-5. `python run_h_dom22.py`. For any axis that passes the screening bar, retrain both champions at seeds 20260928/20260929, export, and rerun.
+**Tests:** `test_h_dom22_metrics` (14), `test_h_dom22_causal_check` (11), `test_h_dom22_launcher` (6), `test_h_dom22_repository_scope` (7) and `test_h_dom22_observation_gate` (24). All pass.
 
-## 13. Artifact Hashes (sha256)
+**Next controlled step (not started):** the preregistered 3-seed confirmation for T21/T22. Retrain S\* and T\* under the identical DOE-3R protocol at seeds 20260928 and 20260929, then export and re-score. Only replication across all three seeds can turn T21/T22 into TRANSFORMER_WIN. No SRSM axis is pending confirmation.
+
+## 15. Artifact Hashes (sha256)
 
 | Artifact | sha256 |
 |---|---|
 | H_DOM22_PREREG.json | `35dec3c8ff47a1643d18c8f673e138abdadafebf15470ffceb911a2e07e606a2` |
 | H_DOM22_THRESHOLDS.json | `dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0` |
-| H_DOM22_CODE_MANIFEST.json | `0dc5bddd1b0a1a60626b29df76167241018148a31bdf095c6cc737354272edc8` |
+| H_DOM22_CODE_MANIFEST.json | `c2d534b374e1ce8ee3c272ac6b612a7da24f473fd74e8dd6315de628bc39e2e4` |
 | H_DOM22_OBSERVATION.schema.json | `b24a2aa092ec6c292821479b103382c7bfd42c77a18cca1f1955e800a89c3638` |
-| H_DOM22_READINESS.json | `1c908f67cc30d99626469ed3864162015c5a40eb13e8b477883481fb692a1044` |
-| H_DOM22_DATA_AUDIT.json | `ac201354ad97f838c8c3d7aadd2053b6f51b29e5e9383ae50b6715bb52a6245c` |
-| H_DOM22_RESULTS.json | `9419efd2966367258952b1759d022eb27f5371b10a112cafc088739e15b1438e` |
-| H_DOM22_RESULTS.csv | `ef4097b7f98d9a9e8c8f2ef3cb1bf2964e85a2fa962895b87e75a91a230a70ed` |
-| Frozen N28 corpus (DOE-3R; git blob `2141d671…`) | `a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb` |
-| Frozen N26 corpus (DOE-3R; git blob `9a96d46a…`) | `c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d` |
-| Tokenizer vocabulary | `36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2` |
-| Smoke-set example ids | `fb2c28791c698d59a6f4f9fcdf95752658b486dd68c9c8a45d7384843b33c72e` |
-| DOE3R_dataset_freeze_manifest.json | `c4bd71d0d8c6b11b1cfe4eabe188c8407a9196b9b48fd23382c6b4059bab5a8a` |
-| DOE3R_screening_result.json (untracked; validation fields only were read) | `bec156088e5df757d4700a1e81eb156d55365cb529792d7e5d9465df4f711d69` |
-| DOE4F_stage1_dataset.jsonl | `b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83` |
-| DOE5G_g17_g19_dataset.jsonl | `2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39` |
-| n29_doe3r_screening.py | `0650893bbc732f2b0171e2233065cfd3c77b25037a9c6e7bcf7e5d36b9bf0dbd` |
-| n29_transformer_control_attention.py | `0ce909a326d238f1cc67e6ad24f8e48fdf583daaa4d7d86faff8eeb601afa20a` |
-| Checkpoint SRSM_FIXED_SOFTMAX_k16 (not a champion) | `225b7c3623270171d2d41caaba154e861c532cc0f627820c94439ffb0be6e018` |
-| Checkpoint SRSM_FIXED_SOFTMAX_k32 (not a champion) | `18f16022f9a02d70e7fb08c181ee76f66308f4c7d8594c364cc6ffcac9a1200b` |
-| Checkpoint SRSM_FIXED_SOFTMAXFREE_k16 (not a champion) | `56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3` |
-| Checkpoint SRSM_FIXED_SOFTMAXFREE_k32 (incomplete training state) | `6770a66f61520ecbd3f9da3e3929c1642bc2eda87b8358c9b27b0a741cba70c1` |
+| H_DOM22_CHAMPIONS.json | `0054b59f440f02b79b7285b54e18ca3619674f4eff9e8a884c5dc6dc86e9bd44` |
+| H_DOM22_DATA_AUDIT.json | `fb1dc00bfe08be859a710d369467f83e5737ce4dec801c44f5f0b654ff2df539` |
+| H_DOM22_READINESS.json (at scoring) | `8f7f0c0ab95fa7ed5576958e9d879298ed7c2542e8100368679712091e8c8f73` |
+| H_DOM22_OBSERVATION_GATE.json | `0298eaef114f0ba0f6e40bc55e599fffe5bae798d09e51e42174f5eda3ebda03` |
+| H_DOM22_RESULTS.json | `e1c88b693ea5141db76c2954058f5cc89758081789d48ddbb6b07578f2410661` |
+| H_DOM22_RESULTS.csv | `23d9ae0e0051ddd6080a296fe2a815ca83858fe50ceb48a0972d4ece4945f60c` |
+| H_DOM22_RUNTIME_LEDGER.json (operational) | `312539cabc5973e6af43c7df87d741e7754e008005015ea5574fba2a6a301623` |
+| run_h_dom22.py | `1de07d6a15f60ba53894b93495c0a85138c42741726a2894add4bfdf80f607e3` |
+| h_dom22_metrics.py | `33dd3f926363d09dbb818a2eda4bd6c4ff9b281a7ce1b9211806c834b0c0a192` |
+| h_dom22_export_observations.py (v2) | `c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d` |
+| h_dom22_export_observations.py (v1, rejected) | `a03d4292057efe0d2b2eaa59ade6d245e9d88aafdf25633e8314196828d64004` |
+| h_dom22_causal_check.py | `652d47ad200647129a8a9b9855e4a906c41b0f5849267ddfe5e26273ea46ae40` |
+| h_dom22_launch_export.py | `e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69` |
+| h_dom22_observation_gate.py (at H_gate) | `7a77edc6d9b1f6bed3c04efe9c89b726543db812298afe7cd7c905ca8107a905` |
+| H_DOM22/build_runtime_ledger.py | `d8c32fce222aa22cdbc9a6c4bbf88c004cca3b162bdbb8b464bb0aefc10d11eb` |
+| Frozen N28 corpus (git blob `2141d671…`) | `a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb` |
+| S\* checkpoint | `56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3` |
+| T\* checkpoint | `efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f` |
 
-The per-file evaluation-code hashes are in `H_DOM22_CODE_MANIFEST.json`.
+**Primary X22 working-tree integrity** was re-verified after scoring and before this report: HEAD `da6a8ef`, 42 status entries (identical to the pre-H-DOM22 snapshot), `git diff` sha256 `db5fc132d6e58bd55756386e62c987ceba32a8440147821be873db9647ee4d87`, and no `core.worktree` in the shared config.
 
-## 14. What Has NOT Been Proved
+## Appendix — Operational Runtime (NOT A SCIENTIFIC AXIS RESULT)
 
-- **No comparison**: nothing about SRSM versus the Transformer on any of the 22 axes. No model was run and no Δ exists.
-- **Not falsified**: H-DOM22 has not been falsified.
-- **Not supported**: no evidence of Transformer dominance, partial or universal.
-- **No claim about SRSM**: that SRSM has, or lacks, any capability advantage, specialist or general.
-- **Not achievable here**: "Transformer universally dominates SRSM", even after a complete run, because at least 6 axes are blocked by data, oracle or design.
-- **Cells never compared**: the three completed SRSM cells have validation metrics, but none was compared with any Transformer. Those metrics are not H-DOM22 evidence.
-- **Earlier negative evidence**: the negative renewal-routing results (D058/D061/D064/D066) are neither strengthened nor weakened by this work.
-- **Exporter on real champions**: it has only been verified to refuse to run while blocked.
-- **Statistical behaviour on real data**: the unit tests use synthetic fixtures only.
+Source: `H_DOM22_RUNTIME_LEDGER.json` (OPERATIONAL_ONLY). These are shell wall-clock durations of whole launcher processes, including readiness, model loading and the forked causal check. They are not the T21/T22 measurements, which come only from the frozen observation records.
+
+| Run | Model | Type | Start (UTC) | End (UTC) | Elapsed (s) | Exit |
+|---|---|---|---|---|---|---|
+| 1 | S\* | main | 13:46:01 | 14:35:10 | 2949 | 0 |
+| 2 | T\* | main | 14:35:10 | 14:37:44 | 154 | 0 |
+| 3 | S\* | memory 0 | 14:37:44 | 14:51:07 | 803 | 0 |
+| 4 | T\* | memory 0 | 14:51:07 | 14:52:03 | 56 | 0 |
+| 5 | S\* | memory 1 | 14:52:03 | 15:05:29 | 806 | 0 |
+| 6 | T\* | memory 1 | 15:05:29 | 15:06:23 | 54 | 0 |
+| 7 | S\* | memory 2 | 15:06:23 | 15:19:47 | 804 | 0 |
+| 8 | T\* | memory 2 | 15:19:47 | 15:20:44 | 57 | 0 |
+
+**Totals:**
+- export wall-clock: 5683 s (main 3103 s, memory 2580 s);
+- D097 gate execution: about 1 s;
+- scoring: 22 s (15:23:15 → 15:23:37).
+
+**Estimate history** (all on 2026-10-07):
+
+| After | Kind | Estimated completion (UTC) |
+|---|---|---|
+| S\* main | PROVISIONAL | 19:10–21:45 |
+| T\* main | PROVISIONAL, per model | 16:41–17:51 |
+| memory pair 0 | MEASURED | 15:15–15:27 |
+
+The run actually ended at 15:20:44.
