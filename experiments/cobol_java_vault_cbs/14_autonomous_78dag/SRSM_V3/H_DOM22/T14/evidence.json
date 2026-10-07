@@ -1,16 +1,10 @@
 {
   "test_id": "T14",
-  "status": "BLOCKED",
-  "status_detail": "CHAMPIONS_NOT_FROZEN",
+  "status": "INCONCLUSIVE",
+  "status_detail": "interval spans the margin",
   "dataset_hash": {
     "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
   },
   "n": 63,
-  "blocking_reasons": [
-    "GLOBAL BLOCK_RUN (CHAMPIONS_NOT_FROZEN)",
-    "doe3r_screening_complete: 3/6 cells complete; missing ['SRSM_FIXED_SOFTMAXFREE_k32', 'TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
-    "doe3r_checkpoints_present: missing checkpoints ['TRANSFORMER_CONTROL_k16', 'TRANSFORMER_CONTROL_k32']",
-    "champion_manifest_present: H_DOM22_CHAMPIONS.json absent: CHAMPIONS_NOT_FROZEN (S* and T* cannot be frozen before DOE-3R completes)",
-    "doe3r_runner_corpus_not_drifted: working-tree corpus drifted (['N26_teacher_corpus.jsonl', 'N28_rendered_corpus.jsonl']); DOE-3R runner reads the working tree, so the 3 incomplete cells cannot be completed on the frozen dataset without an explicit frozen-corpus restore"
-  ]
+  "blocking_reasons": []
 }
