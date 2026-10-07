@@ -1,0 +1,29 @@
+BEGIN 2026-10-07T13:46:01Z nproc=24 mem=7800MB
+RUN --role S_star 2026-10-07T13:46:01Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/S_star/seed_20260927
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star 2026-10-07T14:35:10Z
+RUN --role T_star 2026-10-07T14:35:10Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/T_star/seed_20260927
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star 2026-10-07T14:37:44Z
+RUN --role S_star --memory-run 0 2026-10-07T14:37:44Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --memory-run 0 2026-10-07T14:51:07Z
+RUN --role T_star --memory-run 0 2026-10-07T14:51:07Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --memory-run 0 2026-10-07T14:52:03Z
+RUN --role S_star --memory-run 1 2026-10-07T14:52:03Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --memory-run 1 2026-10-07T15:05:29Z
+RUN --role T_star --memory-run 1 2026-10-07T15:05:29Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --memory-run 1 2026-10-07T15:06:23Z
+RUN --role S_star --memory-run 2 2026-10-07T15:06:23Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --memory-run 2 2026-10-07T15:19:47Z
+RUN --role T_star --memory-run 2 2026-10-07T15:19:47Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --memory-run 2 2026-10-07T15:20:44Z
+ALL_EXPORTS_DONE
+script exit 0

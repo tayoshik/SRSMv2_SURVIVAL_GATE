@@ -1,0 +1,131 @@
+{
+  "artifact": "H_DOM22_RUNTIME_LEDGER",
+  "classification": "OPERATIONAL_ONLY_NOT_A_SCIENTIFIC_RESULT",
+  "generated_UTC": "2026-10-07T15:20:54+00:00",
+  "completed_runs": 8,
+  "remaining_runs": 0,
+  "measured_elapsed_seconds": 5683.0,
+  "eta": {
+    "kind": "MEASURED_ETA",
+    "remaining_seconds": 0.0,
+    "range_UTC": [
+      "2026-10-07T15:20+00:00",
+      "2026-10-07T15:20+00:00"
+    ],
+    "basis": {}
+  },
+  "runs": [
+    {
+      "run_id": 1,
+      "model": "S_star",
+      "run_type": "main",
+      "memory_run_index": null,
+      "start_timestamp_UTC": "2026-10-07T13:46:01+00:00",
+      "end_timestamp_UTC": "2026-10-07T14:35:10+00:00",
+      "elapsed_seconds": 2949.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T13:46:01+00:00",
+      "launcher_finished": "2026-10-07T14:35:08+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 2,
+      "model": "T_star",
+      "run_type": "main",
+      "memory_run_index": null,
+      "start_timestamp_UTC": "2026-10-07T14:35:10+00:00",
+      "end_timestamp_UTC": "2026-10-07T14:37:44+00:00",
+      "elapsed_seconds": 154.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T14:35:10+00:00",
+      "launcher_finished": "2026-10-07T14:37:44+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 3,
+      "model": "S_star",
+      "run_type": "memory",
+      "memory_run_index": 0,
+      "start_timestamp_UTC": "2026-10-07T14:37:44+00:00",
+      "end_timestamp_UTC": "2026-10-07T14:51:07+00:00",
+      "elapsed_seconds": 803.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T14:37:44+00:00",
+      "launcher_finished": "2026-10-07T14:51:05+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 4,
+      "model": "T_star",
+      "run_type": "memory",
+      "memory_run_index": 0,
+      "start_timestamp_UTC": "2026-10-07T14:51:07+00:00",
+      "end_timestamp_UTC": "2026-10-07T14:52:03+00:00",
+      "elapsed_seconds": 56.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T14:51:07+00:00",
+      "launcher_finished": "2026-10-07T14:52:02+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 5,
+      "model": "S_star",
+      "run_type": "memory",
+      "memory_run_index": 1,
+      "start_timestamp_UTC": "2026-10-07T14:52:03+00:00",
+      "end_timestamp_UTC": "2026-10-07T15:05:29+00:00",
+      "elapsed_seconds": 806.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T14:52:03+00:00",
+      "launcher_finished": "2026-10-07T15:05:28+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 6,
+      "model": "T_star",
+      "run_type": "memory",
+      "memory_run_index": 1,
+      "start_timestamp_UTC": "2026-10-07T15:05:29+00:00",
+      "end_timestamp_UTC": "2026-10-07T15:06:23+00:00",
+      "elapsed_seconds": 54.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T15:05:29+00:00",
+      "launcher_finished": "2026-10-07T15:06:23+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 7,
+      "model": "S_star",
+      "run_type": "memory",
+      "memory_run_index": 2,
+      "start_timestamp_UTC": "2026-10-07T15:06:23+00:00",
+      "end_timestamp_UTC": "2026-10-07T15:19:47+00:00",
+      "elapsed_seconds": 804.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T15:06:23+00:00",
+      "launcher_finished": "2026-10-07T15:19:46+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": 8,
+      "model": "T_star",
+      "run_type": "memory",
+      "memory_run_index": 2,
+      "start_timestamp_UTC": "2026-10-07T15:19:47+00:00",
+      "end_timestamp_UTC": "2026-10-07T15:20:44+00:00",
+      "elapsed_seconds": 57.0,
+      "running_seconds": null,
+      "launcher_started": "2026-10-07T15:19:47+00:00",
+      "launcher_finished": "2026-10-07T15:20:44+00:00",
+      "exit_code": 0,
+      "status": "COMPLETE"
+    }
+  ]
+}

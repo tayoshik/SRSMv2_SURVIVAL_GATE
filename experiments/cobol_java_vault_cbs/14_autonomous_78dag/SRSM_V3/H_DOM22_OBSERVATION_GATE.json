@@ -1,0 +1,321 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_OBSERVATION_GATE",
+  "decision": "D097",
+  "verdict": "OBSERVATIONS_READY_FOR_SCORING",
+  "H_observation": "97e7829357bb2b343f24c9299299986349a43d23",
+  "H_gate": "5b1c063340f8c31e38460d5f0bcb84281be1e0b3",
+  "runtime_ledger_script_hash_during_runs": "d8c32fce222aa22cdbc9a6c4bbf88c004cca3b162bdbb8b464bb0aefc10d11eb",
+  "runtime_ledger_script_hash_at_gate": "d8c32fce222aa22cdbc9a6c4bbf88c004cca3b162bdbb8b464bb0aefc10d11eb",
+  "summary": {
+    "main_exports_valid": "2/2",
+    "memory_exports_valid": "6/6",
+    "runs_valid": "8/8",
+    "unexpected_artifacts": 0
+  },
+  "n_checks": 60,
+  "n_passed": 60,
+  "failed": [],
+  "checks": [
+    {
+      "check": "exporter_is_d095_v2",
+      "pass": true,
+      "detail": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d"
+    },
+    {
+      "check": "launcher_hash_unchanged",
+      "pass": true,
+      "detail": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69"
+    },
+    {
+      "check": "runtime_ledger_script_hash_unchanged",
+      "pass": true,
+      "detail": "{'during_runs': 'd8c32fce222aa22cdbc9a6c4bbf88c004cca3b162bdbb8b464bb0aefc10d11eb', 'at_gate': 'd8c32fce222aa22cdbc9a6c4bbf88c004cca3b162bdbb8b464bb0aefc10d11eb'}"
+    },
+    {
+      "check": "all_expected_files_present",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_unexpected_files",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_unexpected_dirs",
+      "pass": true,
+      "detail": "['S_star', 'S_star/seed_20260927', 'T_star', 'T_star/seed_20260927']"
+    },
+    {
+      "check": "S_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "56a86c27d41659128be97d56624bb288d9a9c27d3857ae583eb498d138f450b3"
+    },
+    {
+      "check": "S_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "S_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "S_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "S_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "S_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "S_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "S_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "S_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "S_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "S_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "S_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "S_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "S_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "S_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "S_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "S_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "S_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "S_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "T_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "efb9ae28a01abb7d60554211966f601942bc6f4925782f8bfa1ea6ea53e7bf6f"
+    },
+    {
+      "check": "T_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "T_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "T_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "T_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "T_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "T_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "T_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "T_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "T_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "T_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "T_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "T_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "T_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "T_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "T_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "T_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "T_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS', 'nan_inf': 0}"
+    },
+    {
+      "check": "T_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "T_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40 records pass"
+    },
+    {
+      "check": "T_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'forbidden': 0, 'loaded': 27}"
+    },
+    {
+      "check": "alignment:classification:ids_order_labels",
+      "pass": true,
+      "detail": "{'S_star': 465, 'T_star': 465}"
+    },
+    {
+      "check": "alignment:classification:schema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "alignment:pairs:ids_order_labels",
+      "pass": true,
+      "detail": "{'S_star': 63, 'T_star': 63}"
+    },
+    {
+      "check": "alignment:pairs:schema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "alignment:graph:ids_order_labels",
+      "pass": true,
+      "detail": "{'S_star': 916, 'T_star': 916}"
+    },
+    {
+      "check": "alignment:graph:schema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "single_head_across_runs",
+      "pass": true,
+      "detail": "['97e7829357bb2b343f24c9299299986349a43d23']"
+    },
+    {
+      "check": "single_branch_across_runs",
+      "pass": true,
+      "detail": "['experiment/doe3r-frozen-resume']"
+    },
+    {
+      "check": "single_exporter_sha256_across_runs",
+      "pass": true,
+      "detail": "['c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d']"
+    },
+    {
+      "check": "single_launcher_sha256_across_runs",
+      "pass": true,
+      "detail": "['e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69']"
+    },
+    {
+      "check": "gate_head_descends_from_observation_head",
+      "pass": true,
+      "detail": "{'H_observation': '97e7829357bb2b343f24c9299299986349a43d23', 'H_gate': '5b1c063340f8c31e38460d5f0bcb84281be1e0b3'}"
+    },
+    {
+      "check": "only_d097_changes_since_observation_head",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

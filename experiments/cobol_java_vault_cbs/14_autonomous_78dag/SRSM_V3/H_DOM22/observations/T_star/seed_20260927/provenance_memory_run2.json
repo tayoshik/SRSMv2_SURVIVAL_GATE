@@ -1,0 +1,164 @@
+{
+  "artifact": "H_DOM22_IMPORT_PROVENANCE_RUN",
+  "args": [
+    "--role",
+    "T_star",
+    "--memory-run",
+    "2"
+  ],
+  "started": "2026-10-07T15:19:47+00:00",
+  "finished": "2026-10-07T15:20:44+00:00",
+  "worktree": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+  "git_dir": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/.git/worktrees/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+  "head": "97e7829357bb2b343f24c9299299986349a43d23",
+  "branch": "experiment/doe3r-frozen-resume",
+  "exporter_sha256": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d",
+  "launcher_sha256": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69",
+  "exporter_exit_code": 0,
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.14.0+cpu",
+    "torch_threads": 1,
+    "cpu_count": 24,
+    "platform": "6.6.87.2-microsoft-standard-WSL2"
+  },
+  "loaded_project_modules": [
+    {
+      "module": "__main__",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/h_dom22_launch_export.py",
+      "sha256": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69"
+    },
+    {
+      "module": "__mp_main__",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/h_dom22_export_observations.py",
+      "sha256": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d"
+    },
+    {
+      "module": "attention",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/attention.py",
+      "sha256": "7341bfdd6e11533bb47a930a6fcc71c79ecd608122d8e75d2c67b12bb8f27dea"
+    },
+    {
+      "module": "block",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/block.py",
+      "sha256": "1c702d47e73307990a4bc59cfc35b507653c471b9bfd0260817293d2946a6061"
+    },
+    {
+      "module": "check_h_dom22_readiness",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/check_h_dom22_readiness.py",
+      "sha256": "7d3c4bdb1d389c765cbd1dc6a1fddc71342dd6b338f2d2172c72725592b41067"
+    },
+    {
+      "module": "config",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/config.py",
+      "sha256": "e095b8971d0e7193152177af36b3b7d832a93d3893044f3fa7adf1563134019d"
+    },
+    {
+      "module": "config_presets",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/config_presets.py",
+      "sha256": "b45accf434959c3be9d1a75948aaf29fb7f5941c73e9eabc3a7ec9c5c2e46d1e"
+    },
+    {
+      "module": "feedforward",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/feedforward.py",
+      "sha256": "f784e218eebf6106812e8ecaec0db6f78338b111c6cb6f48ed6a5e7586792bbc"
+    },
+    {
+      "module": "h_dom22_causal_check",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/h_dom22_causal_check.py",
+      "sha256": "652d47ad200647129a8a9b9855e4a906c41b0f5849267ddfe5e26273ea46ae40"
+    },
+    {
+      "module": "h_dom22_common",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/h_dom22_common.py",
+      "sha256": "ef6d6e3346c4668c5c02c1b36b86cae268d285eaddf0b47df8b0f76883d22bf4"
+    },
+    {
+      "module": "h_dom22_data_audit",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/h_dom22_data_audit.py",
+      "sha256": "973ab017bbbe0f4a69022ed5a35b3f72102f58111d91f1a6a6ba84fa9724aa25"
+    },
+    {
+      "module": "k41_scaling",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/k41_scaling.py",
+      "sha256": "18499afe7f7529f7933afd6f8ba3307f21655efccdc644d3078e5103687031a5"
+    },
+    {
+      "module": "leray_hopf",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/leray_hopf.py",
+      "sha256": "68a608e62ae1b84d1563a61dd6edba3807a197300b13d4a7689ba276b37a2a7d"
+    },
+    {
+      "module": "model",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/model.py",
+      "sha256": "ffb61b71d6853a6f725ba36908333b13d5b81b477266b7b5e8f8dceff56e25e6"
+    },
+    {
+      "module": "n28_structured_srsm_model",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n28_structured_srsm_model.py",
+      "sha256": "c0d4f1d55cd70d9f013308984ddff4b6d91faef8e71943692629021a0a84223b"
+    },
+    {
+      "module": "n28_train_structured",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n28_train_structured.py",
+      "sha256": "8426e5e4e57f8dec2f9423c1218d359d0ab125b7cea9bfc1dc65b840e6a9b2ee"
+    },
+    {
+      "module": "n29_doe3r_screening",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n29_doe3r_screening.py",
+      "sha256": "0650893bbc732f2b0171e2233065cfd3c77b25037a9c6e7bcf7e5d36b9bf0dbd"
+    },
+    {
+      "module": "n29_safe01_eval",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n29_safe01_eval.py",
+      "sha256": "aa71c66a31e1730872a05f5d36feb1ae0c54372b7da4f628f3fc28c078e1890d"
+    },
+    {
+      "module": "n29_safe01_model",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n29_safe01_model.py",
+      "sha256": "ff4e747821156e25910205ab43103a03ca1dab229332ca6a277620ed503d458c"
+    },
+    {
+      "module": "n29_safe01_train",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n29_safe01_train.py",
+      "sha256": "76cbd1bf79fad85fdfae2f81a00e9565ecefa7a2896e1e825b3b73b8e1a93da1"
+    },
+    {
+      "module": "n29_transformer_control_attention",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/11_tools/n29_transformer_control_attention.py",
+      "sha256": "0ce909a326d238f1cc67e6ad24f8e48fdf583daaa4d7d86faff8eeb601afa20a"
+    },
+    {
+      "module": "optimizer",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/optimizer.py",
+      "sha256": "503496fb4ef83943b640661dfbdac63ee1b456ba615bc6fead16fbf802c5cc41"
+    },
+    {
+      "module": "regularity_monitor",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/regularity_monitor.py",
+      "sha256": "963e9b00f27e64d1c9b228726247c70463dc4f15d9df81175d5fbea49e55a2da"
+    },
+    {
+      "module": "renewal_kernel",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/renewal_kernel.py",
+      "sha256": "281c4a959549eb49670e84805be94b75ea419827d405d2acefeee21cc6b0c7fa"
+    },
+    {
+      "module": "tokenizer_utils",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/tokenizer_utils.py",
+      "sha256": "28b28eb7c6342e00bac02afc2b5f7713e577c1e861267c823ab391297c7b7461"
+    },
+    {
+      "module": "torch.classes",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/_classes.py",
+      "sha256": null
+    },
+    {
+      "module": "torch.ops",
+      "path": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/_ops.py",
+      "sha256": null
+    }
+  ],
+  "forbidden_tree_modules": [],
+  "status": "PASS"
+}
