@@ -1,0 +1,4 @@
+BEGIN 2026-10-07T01:50:18Z nproc=24 mem=7800MB
+RUN --role S_star 2026-10-07T01:50:18Z
+STOP: causal-mask failure (max_abs_diff=2.384185791015625e-07)
+launcher: exporter exit 1; provenance PASS (26 project modules)
