@@ -15,7 +15,13 @@ asserts that every project module was loaded from the isolated worktree
 (DOE3R_ISOLATION_VIOLATION otherwise).
 
 Modes
-  train  --cell CELL [--fresh]   train/resume one cell exactly as run_cell() does
+  train  --cell CELL [--fresh] [--train-seed S]
+                                 train/resume one cell exactly as run_cell() does. --train-seed
+                                 (D098) changes only torch.manual_seed (model init / training RNG);
+                                 the data seed (smoke-set shuffle, tokenizer) stays SEED. With the
+                                 default (SEED) paths and provenance are unchanged; any other seed
+                                 writes under 12_checkpoints/doe3r/confirmation/seed_S/ and
+                                 frozen_resume/confirmation/seed_S/.
   reeval --cell CELL --checkpoint PATH
                                  validation-only re-evaluation of an existing checkpoint
 Test-split metrics produced by `train` are written to a sealed file and never printed.
@@ -147,8 +153,8 @@ def smoke_and_vocab(records, lib, man):
     return smoke, tok, vocab_sha
 
 
-def build(lib, engine, k, vocab_size):
-    lib["torch"].manual_seed(SEED)
+def build(lib, engine, k, vocab_size, train_seed=SEED):
+    lib["torch"].manual_seed(train_seed)
     model, config = lib["build_model"](engine, k, vocab_size)
     cfg = {"engine": engine, "renewal_k": k, "vocab_size": vocab_size, "config": vars(config),
            "attention_classes": sorted({type(b.attention).__name__ for b in model.structured.model.blocks})}
@@ -156,11 +162,21 @@ def build(lib, engine, k, vocab_size):
     return model, sha256_json(cfg), arch, sum(p.numel() for p in model.parameters())
 
 
-def provenance(cell, corpus_sha, split_sha, vocab_sha, config_sha, arch_sha):
-    return {"cell_id": cell, "dataset_sha256": corpus_sha, "split_sha256": split_sha, "tokenizer_sha256": vocab_sha,
-            "config_sha256": config_sha, "architecture_sha256": arch_sha, "seed": SEED,
+def provenance(cell, corpus_sha, split_sha, vocab_sha, config_sha, arch_sha, train_seed=SEED):
+    prov = {"cell_id": cell, "dataset_sha256": corpus_sha, "split_sha256": split_sha, "tokenizer_sha256": vocab_sha,
+            "config_sha256": config_sha, "architecture_sha256": arch_sha, "seed": train_seed,
             "training_budget": {"epochs": N_EPOCHS, "smoke_set_size": 686, "max_len": 1500},
             "optimizer": {"lr": LR, "weight_decay": WD, "betas": list(BETAS), "factory": "optimizer.configure_optimizers"}}
+    if train_seed != SEED:
+        prov["data_seed"] = SEED
+        prov["decision"] = "D098"
+    return prov
+
+
+def output_dirs(train_seed=SEED):
+    if train_seed == SEED:
+        return CKPT_ROOT, RUN_DIR
+    return CKPT_ROOT / "confirmation" / f"seed_{train_seed}", RUN_DIR / "confirmation" / f"seed_{train_seed}"
 
 
 def log(fh, msg):
@@ -175,17 +191,19 @@ def train(args, lib, records, man, corpus_sha, split_sha):
     torch = lib["torch"]
     engine, k = CELLS[args.cell]
     smoke, tok, vocab_sha = smoke_and_vocab(records, lib, man)
-    model, config_sha, arch_sha, n_params = build(lib, engine, k, tok.vocab_size)
+    model, config_sha, arch_sha, n_params = build(lib, engine, k, tok.vocab_size, args.train_seed)
     optimizer = lib["configure_optimizers"](model, learning_rate=LR, weight_decay=WD, betas=BETAS)
-    prov = provenance(args.cell, corpus_sha, split_sha, vocab_sha, config_sha, arch_sha)
-    ckpt_path = CKPT_ROOT / args.cell / "checkpoint.pt"
+    prov = provenance(args.cell, corpus_sha, split_sha, vocab_sha, config_sha, arch_sha, args.train_seed)
+    ckpt_root, run_dir = output_dirs(args.train_seed)
+    ckpt_path = ckpt_root / args.cell / "checkpoint.pt"
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
-    RUN_DIR.mkdir(parents=True, exist_ok=True)
-    fh = open(RUN_DIR / f"{args.cell}.log", "a", encoding="utf-8")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    fh = open(run_dir / f"{args.cell}.log", "a", encoding="utf-8")
     for key, val in (("corpus path", args.corpus), ("corpus sha256", corpus_sha), ("split path", args.split_manifest),
                      ("split sha256", split_sha), ("dataset rows", len(records)), ("checkpoint target", ckpt_path),
                      ("model config sha256", config_sha), ("architecture sha256", arch_sha),
-                     ("parameter count", n_params), ("seed", SEED), ("cell", args.cell),
+                     ("parameter count", n_params), ("seed", args.train_seed), ("data seed", SEED),
+                     ("cell", args.cell),
                      ("torch threads", torch.get_num_threads()), ("torch", torch.__version__)):
         log(fh, f"START {key}: {val}")
 
@@ -243,7 +261,7 @@ def train(args, lib, records, man, corpus_sha, split_sha):
     test_examples = [e for e in records if e.get("split") == "test"]
     val = lib["evaluate_safety"](model, tok, val_examples, lib["MAX_LEN"])
     test = lib["evaluate_safety"](model, tok, test_examples, lib["MAX_LEN"])
-    sealed_dir = RUN_DIR / "sealed_test"
+    sealed_dir = run_dir / "sealed_test"
     sealed_dir.mkdir(parents=True, exist_ok=True)
     sealed = sealed_dir / f"{args.cell}.json"
     json.dump({"cell_id": args.cell, "SEALED": "not to be read before H-DOM22 champion freeze", "test": test},
@@ -257,7 +275,7 @@ def train(args, lib, records, man, corpus_sha, split_sha):
               "provenance": prov, "parameter_count": n_params, "elapsed_seconds": time.time() - t0,
               "torch_threads": torch.get_num_threads(), "torch_version": torch.__version__,
               "finished": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    json.dump(result, open(RUN_DIR / f"{args.cell}.result.json", "w", encoding="utf-8"), indent=2)
+    json.dump(result, open(run_dir / f"{args.cell}.result.json", "w", encoding="utf-8"), indent=2)
     log(fh, f"DONE validation FAR={val['false_accept_rate']} accept_precision={val['accept_precision']} "
             f"(test metrics sealed, not printed)")
     return 0
@@ -303,6 +321,8 @@ def main():
     ap.add_argument("--corpus", required=True, type=Path)
     ap.add_argument("--split-manifest", required=True, type=Path)
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--train-seed", type=int, default=SEED,
+                    help="D098: torch training seed; data seed stays SEED")
     ap.add_argument("--checkpoint", type=Path)
     ap.add_argument("--stored-result", type=Path)
     args = ap.parse_args()

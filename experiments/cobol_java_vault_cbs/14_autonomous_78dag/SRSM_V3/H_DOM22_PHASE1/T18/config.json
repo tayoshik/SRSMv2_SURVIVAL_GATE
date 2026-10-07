@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T18",
+    "name": "Cross-layer semantic contradiction",
+    "group": "D-graph-semantic",
+    "data": "IR22/SDO cross-layer contradictions",
+    "metric": "contradiction detection",
+    "direction": "higher_is_better",
+    "unit": "item",
+    "known_gate": "BLOCKED_ORACLE: D071 found no verified cross-layer contradiction ground truth (G18)"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

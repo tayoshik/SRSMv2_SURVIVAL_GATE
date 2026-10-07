@@ -1,0 +1,10 @@
+{
+  "test_id": "T22",
+  "status": "INCONCLUSIVE",
+  "status_detail": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+  "dataset_hash": {
+    "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+  },
+  "n": 3,
+  "blocking_reasons": []
+}

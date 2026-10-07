@@ -1,0 +1,21 @@
+{
+  "metric_S": 3006656512.0,
+  "metric_T": 476053504.0,
+  "delta": -1.8430536957232841,
+  "holm": {
+    "level": 0.0035714285714285718,
+    "rejected": true,
+    "p": 0.0,
+    "rank": 2,
+    "m": 15
+  },
+  "classification": {
+    "status": "INCONCLUSIVE",
+    "ci": [
+      -1.8468756301075584,
+      -1.8430536957232841
+    ],
+    "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+  },
+  "bootstrap_n": 10000
+}

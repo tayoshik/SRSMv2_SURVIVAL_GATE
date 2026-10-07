@@ -1,0 +1,13 @@
+{
+  "test": {
+    "id": "T22",
+    "name": "Peak memory",
+    "group": "E-engineering",
+    "data": "frozen test split, batch 1, matched context",
+    "metric": "peak resident CPU memory during inference (GPU VRAM if a GPU is used)",
+    "direction": "lower_is_better",
+    "unit": "run"
+  },
+  "margin": 0.1823215568,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

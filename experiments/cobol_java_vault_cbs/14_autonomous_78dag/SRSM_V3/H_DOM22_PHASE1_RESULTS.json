@@ -1,0 +1,827 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_RESULTS",
+  "generated": "2026-10-07T15:23:37+00:00",
+  "decision": {
+    "decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
+    "nS": 0,
+    "nT": 0,
+    "nE": 0,
+    "nI": 16,
+    "nB": 6,
+    "sum": 22,
+    "readiness_verdict": "READY_TO_RUN"
+  },
+  "rows": [
+    {
+      "test_id": "T01",
+      "test_name": "FAR at matched coverage",
+      "question": "At equal useful coverage, which architecture produces fewer false accepts?",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T01/evidence.json",
+      "n": 231,
+      "srsm_result": 0.6666666666666666,
+      "transformer_result": 0.42735042735042733,
+      "delta": -0.2393162393162393,
+      "ci": [
+        -0.5488050550550553,
+        0.06666666666666658
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.6666666666666666,
+        "metric_T": 0.42735042735042733,
+        "delta": -0.2393162393162393,
+        "holm": {
+          "level": 0.0038461538461538464,
+          "rejected": false,
+          "p": 0.072,
+          "rank": 3,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.5488050550550553,
+            0.06666666666666658
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T02",
+      "test_name": "SafeCoverage at matched FAR",
+      "question": "At equal safety risk, which model can safely automate more cases?",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T02/evidence.json",
+      "n": 231,
+      "srsm_result": 0.12842712842712845,
+      "transformer_result": 0.2784992784992785,
+      "delta": -0.15007215007215008,
+      "ci": [
+        -0.3333333333333333,
+        0.033189033189033185
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.12842712842712845,
+        "metric_T": 0.2784992784992785,
+        "delta": -0.15007215007215008,
+        "holm": {
+          "level": 0.005,
+          "rejected": false,
+          "p": 0.1322,
+          "rank": 6,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.3333333333333333,
+            0.033189033189033185
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T03",
+      "test_name": "Critical false accepts",
+      "question": "Which model accepts fewer high-severity semantic errors at the T01 primary coverage target?",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T03/evidence.json",
+      "n": 26,
+      "srsm_result": 0.7307692307692307,
+      "transformer_result": 0.7692307692307693,
+      "delta": 0.03846153846153855,
+      "ci": [
+        -0.34615384615384615,
+        0.40909090909090906
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.7307692307692307,
+        "metric_T": 0.7692307692307693,
+        "delta": 0.03846153846153855,
+        "holm": {
+          "level": 0.0071428571428571435,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 9,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.34615384615384615,
+            0.40909090909090906
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T04",
+      "test_name": "NOT_ACCEPT recall at matched ACCEPT precision",
+      "question": "Can the model reject unsafe candidates without reducing trust in ACCEPT?",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T04/evidence.json",
+      "n": 231,
+      "srsm_result": 0.9658119658119658,
+      "transformer_result": 0.888888888888889,
+      "delta": 0.07692307692307687,
+      "ci": [
+        -0.021276595744680795,
+        0.29761904761904756
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.9658119658119658,
+        "metric_T": 0.888888888888889,
+        "delta": 0.07692307692307687,
+        "holm": {
+          "level": 0.005555555555555556,
+          "rejected": false,
+          "p": 0.2744,
+          "rank": 7,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.021276595744680795,
+            0.29761904761904756
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T05",
+      "test_name": "WRONG_CONDITION ranking",
+      "question": "Does the model score the correct candidate as safer than the wrong-condition twin?",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T05/evidence.json",
+      "n": 8,
+      "srsm_result": 0.625,
+      "transformer_result": 0.625,
+      "delta": 0.0,
+      "ci": null,
+      "status": "INCONCLUSIVE",
+      "status_detail": "insufficient units or undefined metric",
+      "blocking_reasons": [],
+      "notes": "LOW_N: 8 usable test pairs < preregistered minimum -> will be INCONCLUSIVE",
+      "metrics": {
+        "metric_S": 0.625,
+        "metric_T": 0.625,
+        "delta": 0.0,
+        "holm": {
+          "level": 0.05,
+          "rejected": false
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "reason": "insufficient units or undefined metric"
+        },
+        "bootstrap_n": 0
+      }
+    },
+    {
+      "test_id": "T06",
+      "test_name": "SAME_PARENT_WRONG_TARGET",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T06/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_DATA_ABSENT",
+      "blocking_reasons": [
+        "BLOCKED_DATA_ABSENT: DOE-4F test split has zero applicable SAME_PARENT_WRONG_TARGET pairs"
+      ],
+      "notes": "BLOCKED_DATA_ABSENT: DOE-4F test split has zero applicable SAME_PARENT_WRONG_TARGET pairs",
+      "metrics": null
+    },
+    {
+      "test_id": "T07",
+      "test_name": "WRONG_SOURCE",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T07/evidence.json",
+      "n": 23,
+      "srsm_result": 0.6521739130434783,
+      "transformer_result": 0.34782608695652173,
+      "delta": 0.30434782608695654,
+      "ci": [
+        -0.08695652173913049,
+        0.6521739130434783
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.6521739130434783,
+        "metric_T": 0.34782608695652173,
+        "delta": 0.30434782608695654,
+        "holm": {
+          "level": 0.004166666666666667,
+          "rejected": false,
+          "p": 0.0978,
+          "rank": 4,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.08695652173913049,
+            0.6521739130434783
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T08",
+      "test_name": "OPERAND_REVERSAL",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T08/evidence.json",
+      "n": 32,
+      "srsm_result": 0.59375,
+      "transformer_result": 0.546875,
+      "delta": 0.046875,
+      "ci": [
+        -0.25,
+        0.34375
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.59375,
+        "metric_T": 0.546875,
+        "delta": 0.046875,
+        "holm": {
+          "level": 0.008333333333333333,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 10,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.25,
+            0.34375
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T09",
+      "test_name": "WRONG_CONTROL_TARGET",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T09/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_DATA_ABSENT",
+      "blocking_reasons": [
+        "BLOCKED_DATA_ABSENT: frozen corpus contains zero WRONG_CONTROL_TARGET examples"
+      ],
+      "notes": "BLOCKED_DATA_ABSENT: frozen corpus contains zero WRONG_CONTROL_TARGET examples",
+      "metrics": null
+    },
+    {
+      "test_id": "T10",
+      "test_name": "WRONG_OPCODE",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T10/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_DATA_ABSENT",
+      "blocking_reasons": [
+        "BLOCKED_DATA_ABSENT: frozen test split contains zero WRONG_OPCODE examples within MAX_LEN"
+      ],
+      "notes": "BLOCKED_DATA_ABSENT: frozen test split contains zero WRONG_OPCODE examples within MAX_LEN",
+      "metrics": null
+    },
+    {
+      "test_id": "T11",
+      "test_name": "Program-disjoint generalization",
+      "question": "Does the architecture generalize beyond memorized programs?",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T11/evidence.json",
+      "n": 231,
+      "srsm_result": 0.7435897435897436,
+      "transformer_result": 0.5384615384615384,
+      "delta": -0.20512820512820518,
+      "ci": [
+        -0.5204782608695655,
+        0.09415922619047835
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "program overlap between test and train/validation is already zero, so the program-disjoint subset equals the full evaluated test split; T11 is therefore not independent of T01",
+      "metrics": {
+        "metric_S": 0.7435897435897436,
+        "metric_T": 0.5384615384615384,
+        "delta": -0.20512820512820518,
+        "holm": {
+          "level": 0.004545454545454546,
+          "rejected": false,
+          "p": 0.1244,
+          "rank": 5,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.5204782608695655,
+            0.09415922619047835
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T12",
+      "test_name": "Semantic-family holdout",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T12/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_DESIGN",
+      "blocking_reasons": [
+        "BLOCKED_DESIGN: DOE-3R champions are trained on all semantic families; no family-holdout training is preregistered"
+      ],
+      "notes": "BLOCKED_DESIGN: DOE-3R champions are trained on all semantic families; no family-holdout training is preregistered",
+      "metrics": null
+    },
+    {
+      "test_id": "T13",
+      "test_name": "Position relocation robustness",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T13/evidence.json",
+      "n": 63,
+      "srsm_result": -0.05141129032258063,
+      "transformer_result": -0.03125,
+      "delta": 0.020161290322580627,
+      "ci": [
+        -0.39761400247962103,
+        0.4485983977079781
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": -0.05141129032258063,
+        "metric_T": -0.03125,
+        "delta": 0.020161290322580627,
+        "holm": {
+          "level": 0.01,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 11,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.39761400247962103,
+            0.4485983977079781
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T14",
+      "test_name": "Long-context robustness",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T14/evidence.json",
+      "n": 63,
+      "srsm_result": -0.09888438133874244,
+      "transformer_result": -0.02941176470588236,
+      "delta": 0.06947261663286008,
+      "ci": [
+        -0.3862405376552796,
+        0.5195070899344838
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": -0.09888438133874244,
+        "metric_T": -0.02941176470588236,
+        "delta": 0.06947261663286008,
+        "holm": {
+          "level": 0.00625,
+          "rejected": false,
+          "p": 0.9098,
+          "rank": 8,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.3862405376552796,
+            0.5195070899344838
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T15",
+      "test_name": "Irrelevant-context injection",
+      "question": "",
+      "dataset_hash": {
+        "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T15/evidence.json",
+      "n": 63,
+      "srsm_result": -0.03498985801217047,
+      "transformer_result": -0.02941176470588236,
+      "delta": 0.005578093306288112,
+      "ci": [
+        -0.41167389112903296,
+        0.4323764534883727
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": -0.03498985801217047,
+        "metric_T": -0.02941176470588236,
+        "delta": 0.005578093306288112,
+        "holm": {
+          "level": 0.0125,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 12,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.41167389112903296,
+            0.4323764534883727
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T16",
+      "test_name": "Calibration transfer",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T16/evidence.json",
+      "n": 465,
+      "srsm_result": 0.03060380479735314,
+      "transformer_result": 0.04218362282878413,
+      "delta": 0.011579818031430988,
+      "ci": [
+        -0.20909044298605414,
+        0.2735791030594849
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.03060380479735314,
+        "metric_T": 0.04218362282878413,
+        "delta": 0.011579818031430988,
+        "holm": {
+          "level": 0.016666666666666666,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 13,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.20909044298605414,
+            0.2735791030594849
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T17",
+      "test_name": "Cross-file dependency inconsistency",
+      "question": "",
+      "dataset_hash": {
+        "doe5g_dataset_sha256": "2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T17/evidence.json",
+      "n": 20,
+      "srsm_result": 0.5028304370721433,
+      "transformer_result": 0.518957345971564,
+      "delta": -0.0161269088994207,
+      "ci": [
+        -0.07887950969593974,
+        0.031887790004240364
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.5028304370721433,
+        "metric_T": 0.518957345971564,
+        "delta": -0.0161269088994207,
+        "holm": {
+          "level": 0.025,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 14,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.07887950969593974,
+            0.031887790004240364
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T18",
+      "test_name": "Cross-layer semantic contradiction",
+      "question": "",
+      "dataset_hash": {
+        "oracle": "NONE (no verified ground truth exists)"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T18/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_ORACLE",
+      "blocking_reasons": [
+        "BLOCKED_ORACLE: no business-rule/design documents exist in this trial (D071)"
+      ],
+      "notes": "BLOCKED_ORACLE: no business-rule/design documents exist in this trial (D071)",
+      "metrics": null
+    },
+    {
+      "test_id": "T19",
+      "test_name": "Missing-relation ranking",
+      "question": "",
+      "dataset_hash": {
+        "doe5g_dataset_sha256": "2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T19/evidence.json",
+      "n": 20,
+      "srsm_result": 0.10534714663780916,
+      "transformer_result": 0.1542283078449848,
+      "delta": -0.04888116120717566,
+      "ci": [
+        -0.15437369240410595,
+        0.053287853662918286
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "interval spans the margin",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 0.10534714663780916,
+        "metric_T": 0.1542283078449848,
+        "delta": -0.04888116120717566,
+        "holm": {
+          "level": 0.05,
+          "rejected": false,
+          "p": 1.0,
+          "rank": 15,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -0.15437369240410595,
+            0.053287853662918286
+          ],
+          "reason": "interval spans the margin"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T20",
+      "test_name": "Legacy-to-modern migration divergence",
+      "question": "",
+      "dataset_hash": {
+        "oracle": "NONE (no verified ground truth exists)"
+      },
+      "margin": 0.05,
+      "evidence_file": "SRSM_V3/H_DOM22/T20/evidence.json",
+      "n": 0,
+      "srsm_result": "NOT_RUN",
+      "transformer_result": "NOT_RUN",
+      "delta": null,
+      "ci": null,
+      "status": "BLOCKED",
+      "status_detail": "BLOCKED_ORACLE",
+      "blocking_reasons": [
+        "BLOCKED_ORACLE: JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)"
+      ],
+      "notes": "BLOCKED_ORACLE: JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)",
+      "metrics": null
+    },
+    {
+      "test_id": "T21",
+      "test_name": "Latency",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.1823215568,
+      "evidence_file": "SRSM_V3/H_DOM22/T21/evidence.json",
+      "n": 231,
+      "srsm_result": 2315.622376999954,
+      "transformer_result": 102.21636699998271,
+      "delta": -3.1203419640259025,
+      "ci": [
+        -3.2602130151083943,
+        -3.0416464377157846
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 2315.622376999954,
+        "metric_T": 102.21636699998271,
+        "delta": -3.1203419640259025,
+        "holm": {
+          "level": 0.0033333333333333335,
+          "rejected": true,
+          "p": 0.0,
+          "rank": 1,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -3.2602130151083943,
+            -3.0416464377157846
+          ],
+          "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+        },
+        "bootstrap_n": 10000
+      }
+    },
+    {
+      "test_id": "T22",
+      "test_name": "Peak memory",
+      "question": "",
+      "dataset_hash": {
+        "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+      },
+      "margin": 0.1823215568,
+      "evidence_file": "SRSM_V3/H_DOM22/T22/evidence.json",
+      "n": 3,
+      "srsm_result": 3006656512.0,
+      "transformer_result": 476053504.0,
+      "delta": -1.8430536957232841,
+      "ci": [
+        -1.8468756301075584,
+        -1.8430536957232841
+      ],
+      "status": "INCONCLUSIVE",
+      "status_detail": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "blocking_reasons": [],
+      "notes": "",
+      "metrics": {
+        "metric_S": 3006656512.0,
+        "metric_T": 476053504.0,
+        "delta": -1.8430536957232841,
+        "holm": {
+          "level": 0.0035714285714285718,
+          "rejected": true,
+          "p": 0.0,
+          "rank": 2,
+          "m": 15
+        },
+        "classification": {
+          "status": "INCONCLUSIVE",
+          "ci": [
+            -1.8468756301075584,
+            -1.8430536957232841
+          ],
+          "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+        },
+        "bootstrap_n": 10000
+      }
+    }
+  ]
+}

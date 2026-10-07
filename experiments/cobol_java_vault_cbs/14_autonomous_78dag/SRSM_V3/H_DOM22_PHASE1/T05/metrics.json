@@ -1,0 +1,14 @@
+{
+  "metric_S": 0.625,
+  "metric_T": 0.625,
+  "delta": 0.0,
+  "holm": {
+    "level": 0.05,
+    "rejected": false
+  },
+  "classification": {
+    "status": "INCONCLUSIVE",
+    "reason": "insufficient units or undefined metric"
+  },
+  "bootstrap_n": 0
+}

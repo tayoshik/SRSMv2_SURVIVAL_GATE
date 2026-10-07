@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T17",
+    "name": "Cross-file dependency inconsistency",
+    "group": "D-graph-semantic",
+    "data": "DOE-5G G17 records over the verified 51-edge Program<->Copybook graph (zero-shot for both models)",
+    "metric": "balanced accuracy of true-edge vs non-edge using s(x)",
+    "direction": "higher_is_better",
+    "unit": "query group",
+    "zero_shot_note": "DOE-5G records have no split field; neither champion is trained on the graph task, so all 1810 G17 records (41 query groups) are evaluation-only for both models"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

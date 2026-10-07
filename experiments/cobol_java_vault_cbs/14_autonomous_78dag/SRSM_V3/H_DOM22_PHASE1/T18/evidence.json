@@ -1,0 +1,12 @@
+{
+  "test_id": "T18",
+  "status": "BLOCKED",
+  "status_detail": "BLOCKED_ORACLE",
+  "dataset_hash": {
+    "oracle": "NONE (no verified ground truth exists)"
+  },
+  "n": 0,
+  "blocking_reasons": [
+    "BLOCKED_ORACLE: no business-rule/design documents exist in this trial (D071)"
+  ]
+}

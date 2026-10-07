@@ -1,0 +1,10 @@
+{
+  "test_id": "T08",
+  "status": "INCONCLUSIVE",
+  "status_detail": "interval spans the margin",
+  "dataset_hash": {
+    "doe4f_pairs_sha256": "b3a3a75d1f245f73ec18fefa47640e41db7d21698a1563f8d99c6bf70bf1fc83"
+  },
+  "n": 32,
+  "blocking_reasons": []
+}

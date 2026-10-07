@@ -1,0 +1,14 @@
+{
+  "test": {
+    "id": "T09",
+    "name": "WRONG_CONTROL_TARGET",
+    "group": "B-hard-semantic-residual",
+    "data": "frozen corpus family WRONG_CONTROL_TARGET",
+    "metric": "pairwise ranking accuracy",
+    "direction": "higher_is_better",
+    "unit": "pair",
+    "known_gate": "BLOCKED_DATA_ABSENT if the frozen corpus contains zero such examples; synthetic diagnostics may not replace the official result"
+  },
+  "margin": 0.05,
+  "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0"
+}

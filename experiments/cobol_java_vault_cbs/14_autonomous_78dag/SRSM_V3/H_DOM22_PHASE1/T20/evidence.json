@@ -1,0 +1,12 @@
+{
+  "test_id": "T20",
+  "status": "BLOCKED",
+  "status_detail": "BLOCKED_ORACLE",
+  "dataset_hash": {
+    "oracle": "NONE (no verified ground truth exists)"
+  },
+  "n": 0,
+  "blocking_reasons": [
+    "BLOCKED_ORACLE: JAVA/ output directory empty, CMIR-to-Java pipeline never run (D071)"
+  ]
+}

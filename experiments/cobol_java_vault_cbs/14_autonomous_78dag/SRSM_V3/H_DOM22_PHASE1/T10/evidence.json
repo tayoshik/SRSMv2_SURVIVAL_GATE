@@ -1,0 +1,12 @@
+{
+  "test_id": "T10",
+  "status": "BLOCKED",
+  "status_detail": "BLOCKED_DATA_ABSENT",
+  "dataset_hash": {
+    "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+  },
+  "n": 0,
+  "blocking_reasons": [
+    "BLOCKED_DATA_ABSENT: frozen test split contains zero WRONG_OPCODE examples within MAX_LEN"
+  ]
+}

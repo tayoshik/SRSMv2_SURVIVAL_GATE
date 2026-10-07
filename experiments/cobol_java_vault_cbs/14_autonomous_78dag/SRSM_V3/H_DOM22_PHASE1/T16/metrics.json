@@ -1,0 +1,21 @@
+{
+  "metric_S": 0.03060380479735314,
+  "metric_T": 0.04218362282878413,
+  "delta": 0.011579818031430988,
+  "holm": {
+    "level": 0.016666666666666666,
+    "rejected": false,
+    "p": 1.0,
+    "rank": 13,
+    "m": 15
+  },
+  "classification": {
+    "status": "INCONCLUSIVE",
+    "ci": [
+      -0.20909044298605414,
+      0.2735791030594849
+    ],
+    "reason": "interval spans the margin"
+  },
+  "bootstrap_n": 10000
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "T12",
+  "status": "BLOCKED",
+  "status_detail": "BLOCKED_DESIGN",
+  "dataset_hash": {
+    "n28_frozen_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb"
+  },
+  "n": 0,
+  "blocking_reasons": [
+    "BLOCKED_DESIGN: DOE-3R champions are trained on all semantic families; no family-holdout training is preregistered"
+  ]
+}

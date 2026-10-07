@@ -1,0 +1,10 @@
+{
+  "test_id": "T17",
+  "status": "INCONCLUSIVE",
+  "status_detail": "interval spans the margin",
+  "dataset_hash": {
+    "doe5g_dataset_sha256": "2171477d1d149ac083eadbb75a379ac6bdc36925acc637abea6a0ae424a6af39"
+  },
+  "n": 20,
+  "blocking_reasons": []
+}
