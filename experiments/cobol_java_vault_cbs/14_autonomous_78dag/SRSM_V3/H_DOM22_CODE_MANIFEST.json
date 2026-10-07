@@ -3,23 +3,32 @@
   "artifact": "H_DOM22_CODE_MANIFEST",
   "note": "sha256 of the frozen evaluation implementation as committed (LF line endings). Any later change to a listed file makes the readiness checker return BLOCK_RUN; a re-checkout that converts line endings also blocks (fail-closed) and requires regenerating this manifest under a new decision record.",
   "revision": {
-    "decision": "D093 Repository Scope Gate Generalization",
-    "previous_manifest_sha256": "0dc5bddd1b0a1a60626b29df76167241018148a31bdf095c6cc737354272edc8",
-    "changed_files": [
-      "check_h_dom22_readiness.py"
-    ],
+    "decision": "D094 H-DOM22 Isolated Import-Provenance Binding",
+    "previous_manifest_sha256": "7b804c43606df3b2c7aa8dc0fd4b93dbb97fd8d07988e0b19d0e15d1dbefccc4",
+    "changed_files": [],
     "added_files": [
-      "test_h_dom22_repository_scope.py"
+      "h_dom22_launch_export.py",
+      "test_h_dom22_launcher.py"
     ],
-    "unchanged_hash_files": [
-      "h_dom22_common.py",
-      "h_dom22_data_audit.py",
-      "h_dom22_metrics.py",
-      "h_dom22_export_observations.py",
-      "run_h_dom22.py",
-      "test_h_dom22_metrics.py",
-      "H_DOM22_OBSERVATION.schema.json"
-    ]
+    "prior_revision": {
+      "decision": "D093 Repository Scope Gate Generalization",
+      "previous_manifest_sha256": "0dc5bddd1b0a1a60626b29df76167241018148a31bdf095c6cc737354272edc8",
+      "changed_files": [
+        "check_h_dom22_readiness.py"
+      ],
+      "added_files": [
+        "test_h_dom22_repository_scope.py"
+      ],
+      "unchanged_hash_files": [
+        "h_dom22_common.py",
+        "h_dom22_data_audit.py",
+        "h_dom22_metrics.py",
+        "h_dom22_export_observations.py",
+        "run_h_dom22.py",
+        "test_h_dom22_metrics.py",
+        "H_DOM22_OBSERVATION.schema.json"
+      ]
+    }
   },
   "files": {
     "h_dom22_common.py": "ef6d6e3346c4668c5c02c1b36b86cae268d285eaddf0b47df8b0f76883d22bf4",
@@ -30,7 +39,9 @@
     "run_h_dom22.py": "1de07d6a15f60ba53894b93495c0a85138c42741726a2894add4bfdf80f607e3",
     "test_h_dom22_metrics.py": "7f97cbcd2898a0b5b8ac8c4945c1d671cc23d79a5b7aa03337d8459af9e95593",
     "H_DOM22_OBSERVATION.schema.json": "b24a2aa092ec6c292821479b103382c7bfd42c77a18cca1f1955e800a89c3638",
-    "test_h_dom22_repository_scope.py": "28344f221383f6fdb29f8fcf58f57208432a1b2a3a5d58217e41947a92107e9e"
+    "test_h_dom22_repository_scope.py": "28344f221383f6fdb29f8fcf58f57208432a1b2a3a5d58217e41947a92107e9e",
+    "h_dom22_launch_export.py": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69",
+    "test_h_dom22_launcher.py": "37f68ed567ec4c2a06560f075bee199ba8654afea1a66d192e05d6f09ee57c67"
   },
   "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0",
   "prereg_sha256": "35dec3c8ff47a1643d18c8f673e138abdadafebf15470ffceb911a2e07e606a2"
