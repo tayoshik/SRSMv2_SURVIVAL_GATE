@@ -95,19 +95,17 @@ def main():
         p = float(torch.softmax(logits, dim=-1)[not_safe_idx])
         return p, (t2 - t1) * 1e3, (t2 - t0) * 1e3
 
-    # causal-mask check: appending a suffix must not change the decision at the original last position
-    probe = next(r["rendered_input"] for r in smoke if len(r["rendered_input"]) < MAX_LEN - 64)
-    ids = tok.encode(probe)
-    with torch.no_grad():
-        a, _ = model(torch.tensor([ids]), len(ids) - 1)
-        b, _ = model(torch.tensor([ids + tok.encode(" MOVE X TO Y.")]), len(ids) - 1)
-    max_diff = float((a["safety_logits"] - b["safety_logits"]).abs().max())
-    causal = {"pass": max_diff == 0.0, "max_abs_diff": max_diff}
-    if not causal["pass"]:
-        raise SystemExit(f"STOP: causal-mask failure (max_abs_diff={max_diff})")
+    # causal-mask check (D095): appending a suffix must not change the decision at the original
+    # last position beyond 64*eps(dtype)*max(1,|z|,|z'|), in both float64 and float32; hard stop otherwise
+    import h_dom22_causal_check as cc
+    causal, causal_pairs = cc.run_isolated(model, tok, cc.select_probes(smoke, MAX_LEN))
+    cc.require_pass(causal, causal_pairs)
 
     out_dir = c.H_DOM22_DIR / "observations" / args.role / f"seed_{args.seed}"
     out_dir.mkdir(parents=True, exist_ok=True)
+    tag = "main" if args.memory_run is None else f"memory_run{args.memory_run}"
+    with open(out_dir / f"causal_check_{tag}.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"summary": causal, "pairs": causal_pairs}, f, indent=1)
     header = {"kind": "header", "role": args.role, "cell_id": ent["cell_id"], "engine": ent["engine"],
               "renewal_k": ent["renewal_k"], "seed": args.seed, "checkpoint_sha256": ent["checkpoint_sha256"],
               "frozen_corpus_sha256": corpus_sha, "vocab_sha256": c.vocab_sha256(vocab),

@@ -3,45 +3,81 @@
   "artifact": "H_DOM22_CODE_MANIFEST",
   "note": "sha256 of the frozen evaluation implementation as committed (LF line endings). Any later change to a listed file makes the readiness checker return BLOCK_RUN; a re-checkout that converts line endings also blocks (fail-closed) and requires regenerating this manifest under a new decision record.",
   "revision": {
-    "decision": "D094 H-DOM22 Isolated Import-Provenance Binding",
-    "previous_manifest_sha256": "7b804c43606df3b2c7aa8dc0fd4b93dbb97fd8d07988e0b19d0e15d1dbefccc4",
-    "changed_files": [],
+    "decision": "D095 Precision-Aware Causal-Mask Numerical Tolerance",
+    "previous_manifest_sha256": "22493ac80fada9b57c5ac00d4c5ac3d29617ec6bd8f817e8d6a72688e5b4e32a",
+    "changed_files": [
+      "h_dom22_export_observations.py"
+    ],
     "added_files": [
+      "h_dom22_causal_check.py",
+      "test_h_dom22_causal_check.py"
+    ],
+    "exporter_history": {
+      "v1": {
+        "sha256": "a03d4292057efe0d2b2eaa59ade6d245e9d88aafdf25633e8314196828d64004",
+        "status": "REJECTED_BEFORE_OBSERVATIONS",
+        "reason": "single-probe exact-zero causal check is not a valid floating-point implementation"
+      },
+      "v2": {
+        "status": "D095_APPROVED_REFROZEN_BEFORE_OBSERVATIONS",
+        "sha256": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d"
+      }
+    },
+    "prior_revision": {
+      "decision": "D094 H-DOM22 Isolated Import-Provenance Binding",
+      "previous_manifest_sha256": "7b804c43606df3b2c7aa8dc0fd4b93dbb97fd8d07988e0b19d0e15d1dbefccc4",
+      "changed_files": [],
+      "added_files": [
+        "h_dom22_launch_export.py",
+        "test_h_dom22_launcher.py"
+      ],
+      "prior_revision": {
+        "decision": "D093 Repository Scope Gate Generalization",
+        "previous_manifest_sha256": "0dc5bddd1b0a1a60626b29df76167241018148a31bdf095c6cc737354272edc8",
+        "changed_files": [
+          "check_h_dom22_readiness.py"
+        ],
+        "added_files": [
+          "test_h_dom22_repository_scope.py"
+        ],
+        "unchanged_hash_files": [
+          "h_dom22_common.py",
+          "h_dom22_data_audit.py",
+          "h_dom22_metrics.py",
+          "h_dom22_export_observations.py",
+          "run_h_dom22.py",
+          "test_h_dom22_metrics.py",
+          "H_DOM22_OBSERVATION.schema.json"
+        ]
+      }
+    },
+    "unchanged_hash_files": [
+      "h_dom22_common.py",
+      "h_dom22_data_audit.py",
+      "check_h_dom22_readiness.py",
+      "h_dom22_metrics.py",
+      "run_h_dom22.py",
+      "test_h_dom22_metrics.py",
+      "H_DOM22_OBSERVATION.schema.json",
+      "test_h_dom22_repository_scope.py",
       "h_dom22_launch_export.py",
       "test_h_dom22_launcher.py"
-    ],
-    "prior_revision": {
-      "decision": "D093 Repository Scope Gate Generalization",
-      "previous_manifest_sha256": "0dc5bddd1b0a1a60626b29df76167241018148a31bdf095c6cc737354272edc8",
-      "changed_files": [
-        "check_h_dom22_readiness.py"
-      ],
-      "added_files": [
-        "test_h_dom22_repository_scope.py"
-      ],
-      "unchanged_hash_files": [
-        "h_dom22_common.py",
-        "h_dom22_data_audit.py",
-        "h_dom22_metrics.py",
-        "h_dom22_export_observations.py",
-        "run_h_dom22.py",
-        "test_h_dom22_metrics.py",
-        "H_DOM22_OBSERVATION.schema.json"
-      ]
-    }
+    ]
   },
   "files": {
     "h_dom22_common.py": "ef6d6e3346c4668c5c02c1b36b86cae268d285eaddf0b47df8b0f76883d22bf4",
     "h_dom22_data_audit.py": "973ab017bbbe0f4a69022ed5a35b3f72102f58111d91f1a6a6ba84fa9724aa25",
     "check_h_dom22_readiness.py": "7d3c4bdb1d389c765cbd1dc6a1fddc71342dd6b338f2d2172c72725592b41067",
     "h_dom22_metrics.py": "33dd3f926363d09dbb818a2eda4bd6c4ff9b281a7ce1b9211806c834b0c0a192",
-    "h_dom22_export_observations.py": "a03d4292057efe0d2b2eaa59ade6d245e9d88aafdf25633e8314196828d64004",
+    "h_dom22_export_observations.py": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d",
     "run_h_dom22.py": "1de07d6a15f60ba53894b93495c0a85138c42741726a2894add4bfdf80f607e3",
     "test_h_dom22_metrics.py": "7f97cbcd2898a0b5b8ac8c4945c1d671cc23d79a5b7aa03337d8459af9e95593",
     "H_DOM22_OBSERVATION.schema.json": "b24a2aa092ec6c292821479b103382c7bfd42c77a18cca1f1955e800a89c3638",
     "test_h_dom22_repository_scope.py": "28344f221383f6fdb29f8fcf58f57208432a1b2a3a5d58217e41947a92107e9e",
     "h_dom22_launch_export.py": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69",
-    "test_h_dom22_launcher.py": "37f68ed567ec4c2a06560f075bee199ba8654afea1a66d192e05d6f09ee57c67"
+    "test_h_dom22_launcher.py": "37f68ed567ec4c2a06560f075bee199ba8654afea1a66d192e05d6f09ee57c67",
+    "h_dom22_causal_check.py": "652d47ad200647129a8a9b9855e4a906c41b0f5849267ddfe5e26273ea46ae40",
+    "test_h_dom22_causal_check.py": "2325c838c041a037b1ae0c66a66ff481fb6744c6617a6c0d0c77d265ed534975"
   },
   "thresholds_sha256": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0",
   "prereg_sha256": "35dec3c8ff47a1643d18c8f673e138abdadafebf15470ffceb911a2e07e606a2"
