@@ -1,0 +1,32 @@
+{
+ "S_star": {
+  "cell": "SRSM_FIXED_SOFTMAXFREE_k16",
+  "torch.float32": {
+   "max_abs_diff": 4.76837158203125e-07,
+   "max_rel_diff": 1.7165219009312818e-07,
+   "n_pairs": 20,
+   "n_exact_zero": 4
+  },
+  "torch.float64": {
+   "max_abs_diff": 8.881784197001252e-16,
+   "max_rel_diff": 3.996589760714045e-16,
+   "n_pairs": 20,
+   "n_exact_zero": 6
+  }
+ },
+ "T_star": {
+  "cell": "TRANSFORMER_CONTROL_k16",
+  "torch.float32": {
+   "max_abs_diff": 2.384185791015625e-07,
+   "max_rel_diff": 6.745403513410874e-08,
+   "n_pairs": 20,
+   "n_exact_zero": 19
+  },
+  "torch.float64": {
+   "max_abs_diff": 4.440892098500626e-16,
+   "max_rel_diff": 1.6262699917367152e-16,
+   "n_pairs": 20,
+   "n_exact_zero": 11
+  }
+ }
+}
