@@ -3,14 +3,14 @@
   "artifact": "H_DOM22_READINESS",
   "verdict": "READY_TO_RUN",
   "primary_reason": null,
-  "n_checks": 38,
+  "n_checks": 40,
   "n_blockers": 0,
   "repository_provenance": {
     "root": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
     "reasons": [],
     "toplevel": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
     "git_common_dir": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
-    "head": "a3d1beb42fb8ad4da7fec1a693374ac35140c637",
+    "head": "a34361cd83ea82816fe976ad324eb859333c6875",
     "branch": "experiment/doe3r-frozen-resume"
   },
   "blockers": [],
@@ -23,7 +23,7 @@
         "reasons": [],
         "toplevel": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
         "git_common_dir": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
-        "head": "a3d1beb42fb8ad4da7fec1a693374ac35140c637",
+        "head": "a34361cd83ea82816fe976ad324eb859333c6875",
         "branch": "experiment/doe3r-frozen-resume"
       }
     },
@@ -165,7 +165,7 @@
     {
       "check": "frozen_file:h_dom22_export_observations.py",
       "pass": true,
-      "detail": "sha256 a03d4292057efe0d2b2eaa59ade6d245e9d88aafdf25633e8314196828d64004"
+      "detail": "sha256 c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d"
     },
     {
       "check": "frozen_file:run_h_dom22.py",
@@ -196,6 +196,16 @@
       "check": "frozen_file:test_h_dom22_launcher.py",
       "pass": true,
       "detail": "sha256 37f68ed567ec4c2a06560f075bee199ba8654afea1a66d192e05d6f09ee57c67"
+    },
+    {
+      "check": "frozen_file:h_dom22_causal_check.py",
+      "pass": true,
+      "detail": "sha256 652d47ad200647129a8a9b9855e4a906c41b0f5849267ddfe5e26273ea46ae40"
+    },
+    {
+      "check": "frozen_file:test_h_dom22_causal_check.py",
+      "pass": true,
+      "detail": "sha256 2325c838c041a037b1ae0c66a66ff481fb6744c6617a6c0d0c77d265ed534975"
     },
     {
       "check": "observation_schema_frozen",
