@@ -1,18 +1,31 @@
 {
   "program_id": "H-DOM22",
   "artifact": "H_DOM22_READINESS",
-  "verdict": "BLOCK_RUN",
+  "verdict": "READY_TO_RUN",
   "primary_reason": null,
-  "n_checks": 35,
-  "n_blockers": 1,
-  "blockers": [
-    "repository_scope: repo root = C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN"
-  ],
+  "n_checks": 36,
+  "n_blockers": 0,
+  "repository_provenance": {
+    "root": "C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+    "reasons": [],
+    "toplevel": "C:/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+    "git_common_dir": "C:/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
+    "head": "dc69888a63b6c900464f3f342799c222afbaf76b",
+    "branch": "experiment/doe3r-frozen-resume"
+  },
+  "blockers": [],
   "checks": [
     {
       "check": "repository_scope",
-      "pass": false,
-      "detail": "repo root = C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN"
+      "pass": true,
+      "detail": {
+        "root": "C:\\Project\\SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+        "reasons": [],
+        "toplevel": "C:/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
+        "git_common_dir": "C:/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
+        "head": "dc69888a63b6c900464f3f342799c222afbaf76b",
+        "branch": "experiment/doe3r-frozen-resume"
+      }
     },
     {
       "check": "doe3r_screening_complete",
@@ -142,7 +155,7 @@
     {
       "check": "frozen_file:check_h_dom22_readiness.py",
       "pass": true,
-      "detail": "sha256 fbb6605eea7c710e9dc15c74395f1d92dd90af3df226952a7ed0b0e332a2b90c"
+      "detail": "sha256 7d3c4bdb1d389c765cbd1dc6a1fddc71342dd6b338f2d2172c72725592b41067"
     },
     {
       "check": "frozen_file:h_dom22_metrics.py",
@@ -168,6 +181,11 @@
       "check": "frozen_file:H_DOM22_OBSERVATION.schema.json",
       "pass": true,
       "detail": "sha256 b24a2aa092ec6c292821479b103382c7bfd42c77a18cca1f1955e800a89c3638"
+    },
+    {
+      "check": "frozen_file:test_h_dom22_repository_scope.py",
+      "pass": true,
+      "detail": "sha256 28344f221383f6fdb29f8fcf58f57208432a1b2a3a5d58217e41947a92107e9e"
     },
     {
       "check": "observation_schema_frozen",
