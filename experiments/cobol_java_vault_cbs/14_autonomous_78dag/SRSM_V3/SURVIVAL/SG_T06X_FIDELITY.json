@@ -1,0 +1,283 @@
+{
+ "axis": "T06X",
+ "fidelity_ok": true,
+ "n": 46,
+ "pairs": [
+  {
+   "pos": "EX-001137",
+   "neg": "EX-002307",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000829",
+   "neg": "EX-002309",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001498",
+   "neg": "EX-002313",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000396",
+   "neg": "EX-002315",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000762",
+   "neg": "EX-002317",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001359",
+   "neg": "EX-002327",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001422",
+   "neg": "EX-002329",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000226",
+   "neg": "EX-002330",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000728",
+   "neg": "EX-002332",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000243",
+   "neg": "EX-002335",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001132",
+   "neg": "EX-002336",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001334",
+   "neg": "EX-002342",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001072",
+   "neg": "EX-002343",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000822",
+   "neg": "EX-002345",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000731",
+   "neg": "EX-002350",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001323",
+   "neg": "EX-002353",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000781",
+   "neg": "EX-002357",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001101",
+   "neg": "EX-002362",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001065",
+   "neg": "EX-002363",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001154",
+   "neg": "EX-002364",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001135",
+   "neg": "EX-002369",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000824",
+   "neg": "EX-002372",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001380",
+   "neg": "EX-002385",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001500",
+   "neg": "EX-002387",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001114",
+   "neg": "EX-002393",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001121",
+   "neg": "EX-002398",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000806",
+   "neg": "EX-002400",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001353",
+   "neg": "EX-002410",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001379",
+   "neg": "EX-002414",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000733",
+   "neg": "EX-002417",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001052",
+   "neg": "EX-002421",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001142",
+   "neg": "EX-002422",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000766",
+   "neg": "EX-002428",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000724",
+   "neg": "EX-002429",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000748",
+   "neg": "EX-002430",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001493",
+   "neg": "EX-002431",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001067",
+   "neg": "EX-002432",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000803",
+   "neg": "EX-002434",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000757",
+   "neg": "EX-002436",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000247",
+   "neg": "EX-002444",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001148",
+   "neg": "EX-002447",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-001149",
+   "neg": "EX-002453",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000845",
+   "neg": "EX-002454",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000830",
+   "neg": "EX-002457",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000401",
+   "neg": "EX-002463",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000780",
+   "neg": "EX-002468",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  }
+ ]
+}

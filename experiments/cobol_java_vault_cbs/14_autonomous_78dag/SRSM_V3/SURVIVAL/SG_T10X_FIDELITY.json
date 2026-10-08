@@ -1,0 +1,19 @@
+{
+ "axis": "T10X",
+ "fidelity_ok": true,
+ "n": 2,
+ "pairs": [
+  {
+   "pos": "EX-001477",
+   "neg": "EX-002298",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  },
+  {
+   "pos": "EX-000832",
+   "neg": "EX-002301",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true
+  }
+ ]
+}
