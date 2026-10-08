@@ -1,0 +1,1031 @@
+{
+ "artifact": "N00B_FAR_CHANNEL",
+ "rows": [
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 0,
+   "dist_from_end": 1256,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 3,
+   "dist_from_end": 1253,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 4,
+   "dist_from_end": 1252,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 8,
+   "dist_from_end": 1248,
+   "max_abs_dlogit": 0.01781463623046875,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 16,
+   "dist_from_end": 1240,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 32,
+   "dist_from_end": 1224,
+   "max_abs_dlogit": 0.01781463623046875,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 64,
+   "dist_from_end": 1192,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 100,
+   "dist_from_end": 1156,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 200,
+   "dist_from_end": 1056,
+   "max_abs_dlogit": 0.14650404453277588,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 300,
+   "dist_from_end": 956,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 400,
+   "dist_from_end": 856,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 500,
+   "dist_from_end": 756,
+   "max_abs_dlogit": 0.15845227241516113,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 600,
+   "dist_from_end": 656,
+   "max_abs_dlogit": 0.01781463623046875,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 700,
+   "dist_from_end": 556,
+   "max_abs_dlogit": 0.01781463623046875,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 800,
+   "dist_from_end": 456,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 957,
+   "dist_from_end": 299,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 1157,
+   "dist_from_end": 99,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000791",
+   "T": 1257,
+   "pos": 1197,
+   "dist_from_end": 59,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 0,
+   "dist_from_end": 1255,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 3,
+   "dist_from_end": 1252,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 4,
+   "dist_from_end": 1251,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 8,
+   "dist_from_end": 1247,
+   "max_abs_dlogit": 0.030544638633728027,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 16,
+   "dist_from_end": 1239,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 32,
+   "dist_from_end": 1223,
+   "max_abs_dlogit": 0.030544638633728027,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 64,
+   "dist_from_end": 1191,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 100,
+   "dist_from_end": 1155,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 200,
+   "dist_from_end": 1055,
+   "max_abs_dlogit": 0.14083361625671387,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 300,
+   "dist_from_end": 955,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 400,
+   "dist_from_end": 855,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 500,
+   "dist_from_end": 755,
+   "max_abs_dlogit": 0.1576477289199829,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 600,
+   "dist_from_end": 655,
+   "max_abs_dlogit": 0.030544638633728027,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 700,
+   "dist_from_end": 555,
+   "max_abs_dlogit": 0.030544638633728027,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 800,
+   "dist_from_end": 455,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 956,
+   "dist_from_end": 299,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 1156,
+   "dist_from_end": 99,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000792",
+   "T": 1256,
+   "pos": 1196,
+   "dist_from_end": 59,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 0,
+   "dist_from_end": 1262,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 3,
+   "dist_from_end": 1259,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 4,
+   "dist_from_end": 1258,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 8,
+   "dist_from_end": 1254,
+   "max_abs_dlogit": 0.12789273262023926,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 16,
+   "dist_from_end": 1246,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 32,
+   "dist_from_end": 1230,
+   "max_abs_dlogit": 0.12789273262023926,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 64,
+   "dist_from_end": 1198,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 100,
+   "dist_from_end": 1162,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 200,
+   "dist_from_end": 1062,
+   "max_abs_dlogit": 0.10917019844055176,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 300,
+   "dist_from_end": 962,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 400,
+   "dist_from_end": 862,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 500,
+   "dist_from_end": 762,
+   "max_abs_dlogit": 0.4310452938079834,
+   "laminar_flips_by_layer": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 600,
+   "dist_from_end": 662,
+   "max_abs_dlogit": 0.12789273262023926,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 700,
+   "dist_from_end": 562,
+   "max_abs_dlogit": 0.12789273262023926,
+   "laminar_flips_by_layer": {
+    "0": 3,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 800,
+   "dist_from_end": 462,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 963,
+   "dist_from_end": 299,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 1163,
+   "dist_from_end": 99,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  {
+   "example": "EX-000793",
+   "T": 1263,
+   "pos": 1203,
+   "dist_from_end": 59,
+   "max_abs_dlogit": 0.0,
+   "laminar_flips_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "laminar_flips_in_last60_by_layer": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  }
+ ]
+}
