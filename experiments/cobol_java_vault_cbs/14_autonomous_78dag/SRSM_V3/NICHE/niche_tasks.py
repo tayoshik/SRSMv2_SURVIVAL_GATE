@@ -137,6 +137,10 @@ def build(task, split, n):
                     ex = n06(rng, p, val, fl)
                     ex["base_item"] = b
                     out.append(ex)
+    if split == "train":
+        # NICHE-D1 fix: training order must be shuffled (as the DOE-3R smoke set is); the unshuffled
+        # generator order presented labels in blocks of 5-8, which batch-1 training cannot learn from
+        random.Random(f"NICHE-STAGEA-{task}-train-order").shuffle(out)
     for i, ex in enumerate(out):
         ex["id"] = f"{task}-{split}-{i:04d}"
         ex["split"] = split

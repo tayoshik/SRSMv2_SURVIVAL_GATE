@@ -1,11 +1,11 @@
 {
  "artifact": "NICHE_STAGEA_TASKS",
- "generator_sha256": "13a15801e750a377b8a05070c9f38a4ed82d13c2218d2309ba75c370a73e71da",
+ "generator_sha256": "087fa7f41389312673d35bc465e6fb915a94c3fc5307a762ad52199b2af27467",
  "tasks": {
   "N02": {
    "train": {
     "n": 686,
-    "sha256": "00775cb3187b8e0513deca18588a993ad03a0d440abdd8d34f694bad3878ec7a",
+    "sha256": "50166d6388fba8be047290b0139186fb2420a4652326eb76bf28f3ec9f9cc3fe",
     "label_ACCEPT": 344,
     "max_len": 699,
     "mean_len": 232.5
@@ -22,7 +22,7 @@
   "N03": {
    "train": {
     "n": 686,
-    "sha256": "be488d7e6c7fbe2ed7add9128a22c4a250ccd962f144fd95a78bf23f610bbf41",
+    "sha256": "e961204a5fab9ff8c2dc1782c6d892a0b12305d188be987c3db3b6614a5d5a53",
     "label_ACCEPT": 345,
     "max_len": 1112,
     "mean_len": 429.8
@@ -39,7 +39,7 @@
   "N06": {
    "train": {
     "n": 686,
-    "sha256": "124f3cd2955d1bf6c32e338b50425d39bf668f586b1e1b8814cf65f9d941b432",
+    "sha256": "5b1b7b3bb5f2b36195b5ae00e200408feb30e22b03775b941689b13020ad4283",
     "label_ACCEPT": 345,
     "max_len": 643,
     "mean_len": 638.0
