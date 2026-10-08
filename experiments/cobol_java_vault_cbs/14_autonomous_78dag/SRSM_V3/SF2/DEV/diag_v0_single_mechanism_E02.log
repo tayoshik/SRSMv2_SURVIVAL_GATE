@@ -1,0 +1,8 @@
+{"variant": "ALL", "losses": [0.8414, 0.8948, 0.9592, 0.9624, 0.8855], "val_acc": 0.503, "score_sd": 0.3964}
+{"variant": "stream_regularity", "losses": [0.7975, 0.3805, 0.1738, 0.0587, 0.0448], "val_acc": 1.0, "score_sd": 0.4999}
+{"variant": "peak_cap", "losses": [0.7975, 0.3805, 0.1738, 0.0587, 0.0448], "val_acc": 1.0, "score_sd": 0.4999}
+{"variant": "salience_topk", "losses": [0.8512, 0.8563, 0.885, 0.873, 0.8595], "val_acc": 0.68, "score_sd": 0.4731}
+{"variant": "signed_dual", "losses": [0.8584, 0.9454, 0.9325, 0.8757, 0.8261], "val_acc": 0.531, "score_sd": 0.4411}
+{"variant": "state_channel", "losses": [0.8439, 0.5224, 0.2633, 0.1245, 0.1456], "val_acc": 0.993, "score_sd": 0.4996}
+
+[exited with code 0]

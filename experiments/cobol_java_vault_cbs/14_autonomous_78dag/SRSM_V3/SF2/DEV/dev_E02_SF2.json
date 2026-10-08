@@ -1,0 +1,12 @@
+{
+ "task": "E02",
+ "arm": "SF2",
+ "n_fit": 539,
+ "n_val": 147,
+ "train_seconds": 432,
+ "internal_val_accuracy": {
+  "{\"incongruent_utterances\": 0}": 0.5,
+  "{\"incongruent_utterances\": 1}": 0.5,
+  "{\"incongruent_utterances\": 2}": 0.512
+ }
+}

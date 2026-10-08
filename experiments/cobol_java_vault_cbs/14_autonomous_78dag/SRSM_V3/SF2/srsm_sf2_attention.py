@@ -21,6 +21,10 @@ G  dynamic state channel (flag `state_channel`)
    m_t = (1 - g_t) m_{t-1} + g_t u_t,  g_t = sigmoid(W_g h_t) (* laminar_t if F on),  u_t = W_u h_t
    computed exactly in parallel: m_t = sum_{j<=t} g_j u_j prod_{l=j+1..t} (1 - g_l); output += W_m m_t
 All paths are causal by construction (verified by test_sf2_causality.py).
+v1 (dev-only fix, see SF2_DEV_LOG.md): C and E started in states that blocked learning on ARH-E02 internal
+validation (signed share 0.5; random far keys at full mass). v1 initialises the signed share at sigmoid(-3)
+~ 5% and gates far-key mass by a learned sigmoid(far_gate), far_gate init -4 (~2%); salience init std 0.01.
+The mechanisms themselves are unchanged.
 """
 from __future__ import annotations
 
@@ -47,7 +51,9 @@ class SF2Attention(nn.Module):
         self.w_geom = nn.Parameter(torch.tensor(4e-5))
         self.w_freq = nn.Parameter(torch.tensor(1e-4))
         self.salience = nn.Linear(d_model, 1, bias=False)
-        self.mix = nn.Parameter(torch.zeros(n_heads))           # sigmoid(0) = 0.5 signed share
+        nn.init.normal_(self.salience.weight, std=0.01)          # v1 (dev fix): small initial salience bias
+        self.far_gate = nn.Parameter(torch.tensor(-4.0))         # v1 (dev fix): far mass starts at ~2%, learned
+        self.mix = nn.Parameter(torch.full((n_heads,), -3.0))   # v1 (dev fix): signed share starts at ~5%
         self.gate = nn.Linear(d_model, 1)
         self.u_proj = nn.Linear(d_model, d_model, bias=False)
         self.m_proj = nn.Linear(d_model, d_model, bias=False)
@@ -74,7 +80,7 @@ class SF2Attention(nn.Module):
         causal = i[None, :] <= i[:, None]
         local = causal & (i[None, :] > i[:, None] - self.window)
         if not self.flags["salience_topk"]:
-            return local[None, None].expand(B, 1, T, T), None
+            return local[None, None].expand(B, 1, T, T), None, None
         sal = self.salience(h).squeeze(-1)                       # [B, T]
         if lam is not None:
             sal = sal * lam
@@ -83,18 +89,23 @@ class SF2Attention(nn.Module):
         k = min(self.topk, T)
         top = cand.topk(k, dim=-1).indices                         # [B, T, k]
         sel = torch.zeros(B, T, T, dtype=torch.bool, device=h.device).scatter_(-1, top, True) & far[None]
-        return (local[None] | sel)[:, None], (sal[:, None, None, :] * sel[:, None].float())
+        return (local[None] | sel)[:, None], (sal[:, None, None, :] * sel[:, None].float()), sel[:, None]
 
     # ---------------------------------------------------------------- E
-    def normalize(self, scores, mask):
-        neg = torch.finfo(scores.dtype).min
+    def normalize(self, scores, mask, far=None):
         s = scores.masked_fill(~mask, float("inf"))
         mn = s.min(-1, keepdim=True).values
         pos = (scores - mn).clamp(min=0).masked_fill(~mask, 0.0)
+        scale = None
+        if far is not None:   # far keys enter with a learned gate (v1): mass multiplied by sigmoid(far_gate)
+            scale = torch.where(far, torch.sigmoid(self.far_gate), torch.ones((), dtype=scores.dtype))
+            pos = pos * scale
         pos = pos / (pos.sum(-1, keepdim=True) + 1e-6)
         if not self.flags["signed_dual"]:
             return pos
         raw = scores.masked_fill(~mask, 0.0)
+        if scale is not None:
+            raw = raw * scale
         signed = raw / (raw.abs().sum(-1, keepdim=True) + 1e-6)
         m = torch.sigmoid(self.mix)[None, :, None, None]
         return (1 - m) * pos + m * signed
@@ -126,14 +137,14 @@ class SF2Attention(nn.Module):
         lam = q = None
         if self.flags["stream_regularity"]:
             lam, q = self.laminar(h)
-        mask, bias = self.allowed_mask(h, lam)
+        mask, bias, far = self.allowed_mask(h, lam)
         qh = self.q_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
         kh = self.k_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
         vh = self.v_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
         scores = qh @ kh.transpose(-2, -1) * self.d_head ** -0.5
         if bias is not None:
             scores = scores + bias
-        w = self.cap(self.normalize(scores, mask), mask)
+        w = self.cap(self.normalize(scores, mask, far), mask)
         out = (self.drop(w) @ vh).transpose(1, 2).contiguous().view(B, T, D)
         out = self.o_proj(out)
         if self.flags["state_channel"]:

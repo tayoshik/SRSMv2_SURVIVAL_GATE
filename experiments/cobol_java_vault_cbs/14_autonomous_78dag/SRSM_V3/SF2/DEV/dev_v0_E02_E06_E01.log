@@ -1,0 +1,6 @@
+{"task": "E02", "arm": "SF2", "n_fit": 539, "n_val": 147, "train_seconds": 432, "internal_val_accuracy": {"{\"incongruent_utterances\": 0}": 0.5, "{\"incongruent_utterances\": 1}": 0.5, "{\"incongruent_utterances\": 2}": 0.512}}
+{"task": "E06", "arm": "SF2", "n_fit": 559, "n_val": 127, "train_seconds": 322, "internal_val_accuracy": {"{\"distance_level\": 150}": 1.0, "{\"distance_level\": 20}": 1.0, "{\"distance_level\": 400}": 1.0}}
+{"task": "E01", "arm": "SF2", "n_fit": 547, "n_val": 139, "train_seconds": 803, "internal_val_accuracy": {"{\"distance_level\": 1000}": 0.852, "{\"distance_level\": 150}": 1.0, "{\"distance_level\": 20}": 0.865, "{\"distance_level\": 400}": 0.963, "{\"distance_level\": 60}": 1.0}}
+SF2_DEV_DONE
+
+[exited with code 0]

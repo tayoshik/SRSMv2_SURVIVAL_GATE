@@ -1,0 +1,6 @@
+OK
+{"variant": "ALL", "losses": [0.82, 0.9336, 0.9213, 0.8816, 0.7091], "val_acc": 0.769, "score_sd": 0.458}
+{"variant": "salience_topk", "losses": [0.7936, 0.6937, 0.3721, 0.0958, 0.1293], "val_acc": 1.0, "score_sd": 0.4983}
+{"variant": "signed_dual", "losses": [0.832, 0.5768, 0.2387, 0.1258, 0.126], "val_acc": 0.973, "score_sd": 0.4995}
+
+[exited with code 0]

@@ -1,0 +1,12 @@
+{
+ "task": "E02",
+ "arm": "T_LOCAL",
+ "n_fit": 539,
+ "n_val": 147,
+ "train_seconds": 185,
+ "internal_val_accuracy": {
+  "{\"incongruent_utterances\": 0}": 0.903,
+  "{\"incongruent_utterances\": 1}": 0.909,
+  "{\"incongruent_utterances\": 2}": 1.0
+ }
+}

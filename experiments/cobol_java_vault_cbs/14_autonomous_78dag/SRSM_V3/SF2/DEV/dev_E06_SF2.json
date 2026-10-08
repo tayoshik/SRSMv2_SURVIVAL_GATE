@@ -1,0 +1,12 @@
+{
+ "task": "E06",
+ "arm": "SF2",
+ "n_fit": 559,
+ "n_val": 127,
+ "train_seconds": 322,
+ "internal_val_accuracy": {
+  "{\"distance_level\": 150}": 1.0,
+  "{\"distance_level\": 20}": 1.0,
+  "{\"distance_level\": 400}": 1.0
+ }
+}
