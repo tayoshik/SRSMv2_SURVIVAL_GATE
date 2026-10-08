@@ -1,0 +1,174 @@
+{
+ "artifact": "SG07_T07X_AUDIT",
+ "inputs": {
+  "n26_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+  "n28_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+  "n09_sha256": "b7eacb47b8b9c99f898a132f3b3e1dce15a156a11806f5a7fcb8a27dac7ca557",
+  "cobol_src_sha256": "0868a0be5188fbfcfdb3bd03a5a30acc588772c4f2a977c1aad8eda29eadf8da",
+  "generator_sha256": "dfe7b45b7e14445549a5628f5d75949e7b5b1f672bc79e245700dc512cddd064"
+ },
+ "generation_seed": "SG07-T07X-20261008",
+ "eligible_positives": 92,
+ "units": {
+  "test": 42,
+  "validation": 18
+ },
+ "units_by_program": {
+  "test/EOMPROC0.cob": 21,
+  "test/HOLDCALC0.cob": 17,
+  "validation/TXNPOST0.cob": 12,
+  "test/CTRFIL0.cob": 4,
+  "validation/FEECALC0.cob": 3,
+  "validation/SARFIL0.cob": 3
+ },
+ "negative_origin": {
+  "SG07_GENERATED": 55,
+  "N26_EXISTING": 5
+ },
+ "excluded": [
+  {
+   "pos": "EX-000236",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000237",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000238",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000251",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000252",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000253",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001050",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001051",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001052",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001054",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001055",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001056",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001057",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001059",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001106",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001110",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001125",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001126",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001129",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001138",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001146",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000810",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000818",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000826",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000830",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000832",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001367",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001388",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001491",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001494",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001495",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001498",
+   "reason": "duplicate positive text (earlier unit kept)"
+  }
+ ],
+ "excluded_reasons": {
+  "positive exceeds MAX_LEN": 28,
+  "duplicate positive text (earlier unit kept)": 4
+ },
+ "leakage_checks": {
+  "program_disjoint_from_train": true,
+  "no_text_in_train_split": true,
+  "single_mutation_wrong_source": true,
+  "negative_never_equals_any_corpus_positive": true,
+  "no_duplicate_positive_text": true,
+  "no_duplicate_negative_text": true,
+  "all_within_max_len": true,
+  "splits_program_disjoint": true
+ },
+ "verdict": "READY",
+ "dataset_sha256": "0a2abd1e811880bc4d3cf7a2ae2a0496dabb62aaf522852e1f1c13aa48cf6b6e"
+}

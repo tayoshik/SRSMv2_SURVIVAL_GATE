@@ -167,7 +167,7 @@ def generate():
              "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
              "generation_seed": GEN_SEED, "eligible_positives": len(eligible),
              "units": {s: len([u for u in units if u["split"] == s]) for s in SPLITS},
-             "units_by_program": dict(Counter((u["split"], u["program"]) for u in units).most_common()),
+             "units_by_program": dict(Counter(f'{u["split"]}/{u["program"]}' for u in units).most_common()),
              "negative_origin": dict(Counter(u["negative_origin"] for u in units)),
              "excluded": excluded, "excluded_reasons": dict(Counter(e["reason"] for e in excluded)),
              "leakage_checks": checks, "verdict": "READY" if all(checks.values()) else "BLOCK_RUN",
