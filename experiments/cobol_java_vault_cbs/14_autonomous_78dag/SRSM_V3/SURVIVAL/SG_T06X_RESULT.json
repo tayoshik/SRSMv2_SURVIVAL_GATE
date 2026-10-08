@@ -1,0 +1,213 @@
+{
+ "artifact": "SG_T06X_RESULT",
+ "axis": "T06X",
+ "status": "INCONCLUSIVE",
+ "detail": "interval spans the margin",
+ "screening_classification": {
+  "status": "INCONCLUSIVE",
+  "ci": [
+   -0.1844660194174757,
+   0.11650485436893199
+  ],
+  "reason": "interval spans the margin"
+ },
+ "replicated": null,
+ "holm": {
+  "T06X": {
+   "level": 0.016666666666666666,
+   "rejected": false,
+   "p": 1.0,
+   "rank": 1,
+   "m": 3
+  },
+  "T07X": {
+   "level": 0.025,
+   "rejected": false,
+   "p": 1.0,
+   "rank": 2,
+   "m": 3
+  },
+  "T10X": {
+   "level": 0.05,
+   "rejected": false,
+   "p": 1.0,
+   "rank": 3,
+   "m": 3
+  }
+ },
+ "margin": 0.05,
+ "primary_test": {
+  "split": "test",
+  "n_units": 103,
+  "units_by_program": {
+   "EOMPROC0.cob": 58,
+   "HOLDCALC0.cob": 23,
+   "CTRFIL0.cob": 18,
+   "INTCALC0.cob": 4
+  },
+  "seeds": {
+   "20260927": {
+    "acc_srsm": 0.4854368932038835,
+    "acc_transformer": 0.5242718446601942,
+    "delta": -0.03883495145631066,
+    "ci": [
+     -0.1844660194174757,
+     0.11650485436893199
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 1.0,
+    "relation": "within margin",
+    "lopo_delta": {
+     "CTRFIL0.cob": -0.03529411764705881,
+     "EOMPROC0.cob": -0.0222222222222222,
+     "HOLDCALC0.cob": -0.050000000000000044,
+     "INTCALC0.cob": -0.04040404040404033
+    },
+    "lopo_delta_without_dominant": -0.0222222222222222,
+    "program_cluster_ci95": [
+     -0.052631578947368474,
+     0.0
+    ],
+    "program_clusters": 4
+   },
+   "20260928": {
+    "acc_srsm": 0.4563106796116505,
+    "acc_transformer": 0.4563106796116505,
+    "delta": 0.0,
+    "ci": [
+     -0.13592233009708737,
+     0.1262135922330097
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 1.0,
+    "relation": "within margin",
+    "lopo_delta": {
+     "CTRFIL0.cob": 0.011764705882352955,
+     "EOMPROC0.cob": 0.06666666666666665,
+     "HOLDCALC0.cob": -0.03749999999999998,
+     "INTCALC0.cob": -0.01010101010101011
+    },
+    "lopo_delta_without_dominant": 0.06666666666666665,
+    "program_cluster_ci95": [
+     -0.05263157894736842,
+     0.14814814814814814
+    ],
+    "program_clusters": 4
+   },
+   "20260929": {
+    "acc_srsm": 0.46601941747572817,
+    "acc_transformer": 0.47572815533980584,
+    "delta": -0.009708737864077666,
+    "ci": [
+     -0.1553398058252427,
+     0.13592233009708737
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 1.0,
+    "relation": "within margin",
+    "lopo_delta": {
+     "CTRFIL0.cob": -0.03529411764705881,
+     "EOMPROC0.cob": 0.04444444444444445,
+     "HOLDCALC0.cob": 0.0,
+     "INTCALC0.cob": -0.02020202020202022
+    },
+    "lopo_delta_without_dominant": 0.04444444444444445,
+    "program_cluster_ci95": [
+     -0.04938271604938271,
+     0.1363636363636364
+    ],
+    "program_clusters": 4
+   }
+  },
+  "dominant_program": "EOMPROC0.cob"
+ },
+ "secondary_validation": {
+  "split": "validation",
+  "n_units": 70,
+  "units_by_program": {
+   "TXNPOST0.cob": 30,
+   "SARFIL0.cob": 16,
+   "OFACCHK0.cob": 13,
+   "FEECALC0.cob": 11
+  },
+  "seeds": {
+   "20260927": {
+    "acc_srsm": 0.5142857142857142,
+    "acc_transformer": 0.4857142857142857,
+    "delta": 0.028571428571428525,
+    "ci": [
+     -0.15714285714285714,
+     0.21428571428571427
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 1.0,
+    "relation": "within margin",
+    "lopo_delta": {
+     "FEECALC0.cob": 0.03389830508474578,
+     "OFACCHK0.cob": 0.07017543859649128,
+     "SARFIL0.cob": 0.01851851851851849,
+     "TXNPOST0.cob": -0.024999999999999967
+    },
+    "lopo_delta_without_dominant": -0.024999999999999967,
+    "program_cluster_ci95": [
+     -0.09090909090909088,
+     0.08910891089108908
+    ],
+    "program_clusters": 4
+   },
+   "20260928": {
+    "acc_srsm": 0.4142857142857143,
+    "acc_transformer": 0.5142857142857142,
+    "delta": -0.09999999999999992,
+    "ci": [
+     -0.31428571428571433,
+     0.11428571428571427
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 0.5934,
+    "relation": "< -margin",
+    "lopo_delta": {
+     "FEECALC0.cob": -0.06779661016949151,
+     "OFACCHK0.cob": -0.1403508771929825,
+     "SARFIL0.cob": -0.1296296296296297,
+     "TXNPOST0.cob": -0.04999999999999999
+    },
+    "lopo_delta_without_dominant": -0.04999999999999999,
+    "program_cluster_ci95": [
+     -0.19512195121951215,
+     0.03448275862068967
+    ],
+    "program_clusters": 4
+   },
+   "20260929": {
+    "acc_srsm": 0.5142857142857142,
+    "acc_transformer": 0.45714285714285713,
+    "delta": 0.057142857142857106,
+    "ci": [
+     -0.12857142857142856,
+     0.24285714285714288
+    ],
+    "ci_level": 0.9833333333333333,
+    "p_sign_vs_margin": 0.9252,
+    "relation": "> +margin",
+    "lopo_delta": {
+     "FEECALC0.cob": 0.050847457627118675,
+     "OFACCHK0.cob": 0.12280701754385964,
+     "SARFIL0.cob": 0.037037037037037035,
+     "TXNPOST0.cob": 0.0
+    },
+    "lopo_delta_without_dominant": 0.0,
+    "program_cluster_ci95": [
+     -0.12727272727272726,
+     0.13043478260869562
+    ],
+    "program_clusters": 4
+   }
+  },
+  "dominant_program": "TXNPOST0.cob"
+ },
+ "notes": [
+  "validation is secondary corroboration only; its ecosystem influenced champion selection",
+  "program-cluster intervals rest on very few clusters (low-cluster-count evidence)"
+ ]
+}
