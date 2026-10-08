@@ -1,13 +1,13 @@
 {
   "program_id": "H-DOM22",
   "artifact": "H_DOM22_RESULTS",
-  "generated": "2026-10-07T15:23:37+00:00",
+  "generated": "2026-10-08T06:26:18+00:00",
   "decision": {
     "decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
     "nS": 0,
-    "nT": 0,
+    "nT": 2,
     "nE": 0,
-    "nI": 16,
+    "nI": 14,
     "nB": 6,
     "sum": 22,
     "readiness_verdict": "READY_TO_RUN"
@@ -754,8 +754,8 @@
         -3.2602130151083943,
         -3.0416464377157846
       ],
-      "status": "INCONCLUSIVE",
-      "status_detail": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "status": "TRANSFORMER_WIN",
+      "status_detail": "TRANSFORMER_WIN",
       "blocking_reasons": [],
       "notes": "",
       "metrics": {
@@ -770,12 +770,11 @@
           "m": 15
         },
         "classification": {
-          "status": "INCONCLUSIVE",
+          "status": "TRANSFORMER_WIN",
           "ci": [
             -3.2602130151083943,
             -3.0416464377157846
-          ],
-          "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+          ]
         },
         "bootstrap_n": 10000
       }
@@ -797,8 +796,8 @@
         -1.8468756301075584,
         -1.8430536957232841
       ],
-      "status": "INCONCLUSIVE",
-      "status_detail": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "status": "TRANSFORMER_WIN",
+      "status_detail": "TRANSFORMER_WIN",
       "blocking_reasons": [],
       "notes": "",
       "metrics": {
@@ -813,12 +812,11 @@
           "m": 15
         },
         "classification": {
-          "status": "INCONCLUSIVE",
+          "status": "TRANSFORMER_WIN",
           "ci": [
             -1.8468756301075584,
             -1.8430536957232841
-          ],
-          "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+          ]
         },
         "bootstrap_n": 10000
       }

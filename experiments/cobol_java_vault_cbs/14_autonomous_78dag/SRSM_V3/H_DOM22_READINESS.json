@@ -10,7 +10,7 @@
     "reasons": [],
     "toplevel": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
     "git_common_dir": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
-    "head": "182c1ddc17afb3734b785089665b5c8c79cf6fe9",
+    "head": "09f721a91a02ebdddfdfee0e538e420318534c23",
     "branch": "experiment/doe3r-frozen-resume"
   },
   "blockers": [],
@@ -23,7 +23,7 @@
         "reasons": [],
         "toplevel": "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN",
         "git_common_dir": "/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/.git",
-        "head": "182c1ddc17afb3734b785089665b5c8c79cf6fe9",
+        "head": "09f721a91a02ebdddfdfee0e538e420318534c23",
         "branch": "experiment/doe3r-frozen-resume"
       }
     },

@@ -10,12 +10,11 @@
     "m": 15
   },
   "classification": {
-    "status": "INCONCLUSIVE",
+    "status": "TRANSFORMER_WIN",
     "ci": [
       -1.8468756301075584,
       -1.8430536957232841
-    ],
-    "reason": "screening bar passed for Transformer; multi-seed confirmation not yet run"
+    ]
   },
   "bootstrap_n": 10000
 }

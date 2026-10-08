@@ -1,1 +1,1 @@
-{"decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS", "nS": 0, "nT": 0, "nE": 0, "nI": 16, "nB": 6, "sum": 22, "readiness_verdict": "READY_TO_RUN"}
+{"decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS", "nS": 0, "nT": 2, "nE": 0, "nI": 14, "nB": 6, "sum": 22, "readiness_verdict": "READY_TO_RUN"}

@@ -1,0 +1,154 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_T21_T22_CONFIRMATION",
+  "decision": "D098",
+  "rule": {
+    "win_rule": "SRSM_WIN iff Holm-adjusted lower confidence bound of Delta_i > delta_i AND the sign and margin replicate in the multi-seed confirmation; TRANSFORMER_WIN iff Holm-adjusted upper bound < -delta_i AND replicates",
+    "seed_policy": "DOE-3R provides one seed per cell. Any axis that passes the margin+Holm bar on the screening seed requires confirmation with S* and T* retrained under the identical protocol at seeds 20260928 and 20260929 (3 seeds total); the axis is a WIN only if all three seeds give Delta_i > delta_i (D069 Phase 6). Deterministic frozen evaluation is not repeated except for runtime variance (T21/T22)."
+  },
+  "phase1_accounting": {
+    "decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
+    "nS": 0,
+    "nT": 0,
+    "nE": 0,
+    "nI": 16,
+    "nB": 6,
+    "sum": 22,
+    "readiness_verdict": "READY_TO_RUN"
+  },
+  "phase2_accounting": {
+    "decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
+    "nS": 0,
+    "nT": 2,
+    "nE": 0,
+    "nI": 14,
+    "nB": 6,
+    "sum": 22,
+    "readiness_verdict": "READY_TO_RUN"
+  },
+  "non_confirmation_axes_identical_to_phase1": true,
+  "axes": {
+    "T21": {
+      "margin": 0.1823215568,
+      "metric_scale": "ln(latency_T / latency_S); 0.18232 = ln(1.2)",
+      "seeds": [
+        {
+          "seed": 20260927,
+          "role": "screening",
+          "n": 231,
+          "n_ok": true,
+          "srsm": 2315.622376999954,
+          "transformer": 102.21636699998271,
+          "ratio_srsm_over_transformer": 22.654125214608204,
+          "delta_log_ratio": -3.1203419640259025,
+          "ci_descriptive": [
+            -3.2602130151083943,
+            -3.0416464377157846
+          ],
+          "ci_level": 0.9966666666666667,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        },
+        {
+          "seed": 20260928,
+          "role": "confirmation",
+          "n": 231,
+          "n_ok": true,
+          "srsm": 2045.261737999681,
+          "transformer": 93.85824700075318,
+          "ratio_srsm_over_transformer": 21.790964602005282,
+          "delta_log_ratio": -3.0814954160816024,
+          "ci_descriptive": [
+            -3.183780928032471,
+            -2.9956795276839134
+          ],
+          "ci_level": 0.9966666666666667,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        },
+        {
+          "seed": 20260929,
+          "role": "confirmation",
+          "n": 231,
+          "n_ok": true,
+          "srsm": 2045.658386003197,
+          "transformer": 94.75304099760251,
+          "ratio_srsm_over_transformer": 21.589369211432036,
+          "delta_log_ratio": -3.0722010273992066,
+          "ci_descriptive": [
+            -3.182976841052731,
+            -3.0409309051399087
+          ],
+          "ci_level": 0.9966666666666667,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        }
+      ],
+      "phase1_status": "INCONCLUSIVE",
+      "phase1_reason": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "frozen_driver_status": "TRANSFORMER_WIN",
+      "frozen_driver_reason": "TRANSFORMER_WIN"
+    },
+    "T22": {
+      "margin": 0.1823215568,
+      "metric_scale": "ln(memory_T / memory_S); 0.18232 = ln(1.2)",
+      "seeds": [
+        {
+          "seed": 20260927,
+          "role": "screening",
+          "n": 3,
+          "n_ok": true,
+          "srsm": 3006656512.0,
+          "transformer": 476053504.0,
+          "ratio_srsm_over_transformer": 6.315795360682819,
+          "delta_log_ratio": -1.8430536957232841,
+          "ci_descriptive": [
+            -1.8468756301075584,
+            -1.8430536957232841
+          ],
+          "ci_level": 0.9964285714285714,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        },
+        {
+          "seed": 20260928,
+          "role": "confirmation",
+          "n": 3,
+          "n_ok": true,
+          "srsm": 3024703488.0,
+          "transformer": 475738112.0,
+          "ratio_srsm_over_transformer": 6.357917122267471,
+          "delta_log_ratio": -1.849700827214516,
+          "ci_descriptive": [
+            -1.849700827214516,
+            -1.84368094245333
+          ],
+          "ci_level": 0.9964285714285714,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        },
+        {
+          "seed": 20260929,
+          "role": "confirmation",
+          "n": 3,
+          "n_ok": true,
+          "srsm": 3006320640.0,
+          "transformer": 478195712.0,
+          "ratio_srsm_over_transformer": 6.286799660804989,
+          "delta_log_ratio": -1.8384521432665124,
+          "ci_descriptive": [
+            -1.8385806344800317,
+            -1.8360144535119494
+          ],
+          "ci_level": 0.9964285714285714,
+          "beyond_minus_margin": true,
+          "beyond_plus_margin": false
+        }
+      ],
+      "phase1_status": "INCONCLUSIVE",
+      "phase1_reason": "screening bar passed for Transformer; multi-seed confirmation not yet run",
+      "frozen_driver_status": "TRANSFORMER_WIN",
+      "frozen_driver_reason": "TRANSFORMER_WIN"
+    }
+  }
+}
