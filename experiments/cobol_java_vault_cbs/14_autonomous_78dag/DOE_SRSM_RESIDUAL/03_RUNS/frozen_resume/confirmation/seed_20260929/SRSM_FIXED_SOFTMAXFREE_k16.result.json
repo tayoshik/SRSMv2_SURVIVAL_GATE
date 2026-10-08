@@ -1,0 +1,242 @@
+{
+  "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+  "engine": "SRSM_FIXED_SOFTMAXFREE",
+  "renewal_k": 16,
+  "status": "COMPLETE",
+  "epoch_mean_losses": [
+    0.6829756982443799,
+    0.4772672142241043,
+    0.5228304118995408,
+    0.39586451985343885,
+    0.3098467487852374
+  ],
+  "skipped_examples": 0,
+  "nonfinite_losses": 0,
+  "resumed_from_checkpoint": false,
+  "validation": {
+    "n_evaluated": 234,
+    "n_skipped_too_long": 151,
+    "stage1_confusion": {
+      "true_not_safe_pred_not_safe_TP": 9,
+      "true_safe_pred_not_safe_FP": 17,
+      "true_safe_pred_safe_TN": 186,
+      "true_not_safe_pred_safe_FN": 22
+    },
+    "false_accept_rate": 0.7096774193548387,
+    "not_accept_recall": 0.2903225806451613,
+    "accept_precision": 0.8942307692307693,
+    "balanced_accuracy": 0.6032893691403146,
+    "stage2_substage_accuracy": 0.8709677419354839,
+    "stage2_n_evaluated": 31,
+    "stage2_confusion": {
+      "CORRECT": {
+        "CORRECT": 27,
+        "OPEN": 1
+      },
+      "OPEN": {
+        "CORRECT": 3,
+        "OPEN": 0
+      }
+    },
+    "per_example_sample": [
+      {
+        "example_id": "EX-000791",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000792",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000793",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000794",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000795",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000796",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000797",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000798",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000799",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000800",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000801",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000802",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000803",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000836",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000837",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000838",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000839",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "OPEN"
+      },
+      {
+        "example_id": "EX-000840",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000841",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000842",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      }
+    ]
+  },
+  "test_sealed": {
+    "path": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/confirmation/seed_20260929/sealed_test/SRSM_FIXED_SOFTMAXFREE_k16.json",
+    "sha256": "a96c2ed8486e362c103d202b03f6dda45c75f4b7df9fbc4d52e5a37af5d7193a"
+  },
+  "checkpoint": {
+    "path": "12_checkpoints/doe3r/confirmation/seed_20260929/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt",
+    "sha256": "f67979e061a0543c8234e02fbcba742d66013d1e49a7a23e7364d92afb34f3aa"
+  },
+  "provenance": {
+    "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+    "dataset_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+    "tokenizer_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+    "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+    "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+    "seed": 20260929,
+    "training_budget": {
+      "epochs": 5,
+      "smoke_set_size": 686,
+      "max_len": 1500
+    },
+    "optimizer": {
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "factory": "optimizer.configure_optimizers"
+    },
+    "data_seed": 20260927,
+    "decision": "D098"
+  },
+  "parameter_count": 3914038,
+  "elapsed_seconds": 6725.370343446732,
+  "torch_threads": 12,
+  "torch_version": "2.14.0+cpu",
+  "finished": "2026-10-08T03:06:51+00:00"
+}
