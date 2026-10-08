@@ -23,6 +23,7 @@ class Register(unittest.TestCase):
                          (PRIM["cell_id"], PRIM["config_sha256"], SEED, "abc"))
         self.assertNotIn("validation_metrics_used", e)
         self.assertNotIn("validation", e)
+        self.assertEqual(e["dataset_attestation"], "HASH_BOUND (provenance embedded in checkpoint)")
 
     def test_each_mismatch_refuses(self):
         mutations = [("status", lambda r: r.update(status="RUNNING")),

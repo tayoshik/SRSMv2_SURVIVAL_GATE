@@ -1,0 +1,242 @@
+{
+  "cell_id": "TRANSFORMER_CONTROL_k16",
+  "engine": "TRANSFORMER_CONTROL",
+  "renewal_k": 16,
+  "status": "COMPLETE",
+  "epoch_mean_losses": [
+    0.6397198349277831,
+    0.6840664240503284,
+    0.48647845090460573,
+    0.5294537351292092,
+    0.32137873932738237
+  ],
+  "skipped_examples": 0,
+  "nonfinite_losses": 0,
+  "resumed_from_checkpoint": false,
+  "validation": {
+    "n_evaluated": 234,
+    "n_skipped_too_long": 151,
+    "stage1_confusion": {
+      "true_not_safe_pred_not_safe_TP": 12,
+      "true_safe_pred_not_safe_FP": 0,
+      "true_safe_pred_safe_TN": 203,
+      "true_not_safe_pred_safe_FN": 19
+    },
+    "false_accept_rate": 0.6129032258064516,
+    "not_accept_recall": 0.3870967741935484,
+    "accept_precision": 0.9144144144144144,
+    "balanced_accuracy": 0.6935483870967742,
+    "stage2_substage_accuracy": 0.9354838709677419,
+    "stage2_n_evaluated": 31,
+    "stage2_confusion": {
+      "CORRECT": {
+        "CORRECT": 28,
+        "OPEN": 0
+      },
+      "OPEN": {
+        "CORRECT": 2,
+        "OPEN": 1
+      }
+    },
+    "per_example_sample": [
+      {
+        "example_id": "EX-000791",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000792",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000793",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000794",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000795",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000796",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000797",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000798",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000799",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000800",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000801",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000802",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000803",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000836",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000837",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000838",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000839",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000840",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000841",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      },
+      {
+        "example_id": "EX-000842",
+        "true_decision": "ACCEPT",
+        "true_safety": "SAFE_TO_ACCEPT",
+        "pred_safety": "SAFE_TO_ACCEPT",
+        "true_substage": null,
+        "pred_substage": "CORRECT"
+      }
+    ]
+  },
+  "test_sealed": {
+    "path": "14_autonomous_78dag/DOE_SRSM_RESIDUAL/03_RUNS/frozen_resume/confirmation/seed_20260928/sealed_test/TRANSFORMER_CONTROL_k16.json",
+    "sha256": "6f01e29739698ae2d55717186f4e14c5cd2df39dfb69e2572168d064ea901254"
+  },
+  "checkpoint": {
+    "path": "12_checkpoints/doe3r/confirmation/seed_20260928/TRANSFORMER_CONTROL_k16/checkpoint.pt",
+    "sha256": "aec9fea6dff8ac2a77bbb931cf98ef48791abcb9e3a3bdcac8ee668921f5f5db"
+  },
+  "provenance": {
+    "cell_id": "TRANSFORMER_CONTROL_k16",
+    "dataset_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+    "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+    "tokenizer_sha256": "36b9665ba1535ca15332b4797934e71238f3748f34dcf976ed14c4a53c4c9ce2",
+    "config_sha256": "652829c16c26018d396076fbdec0867c73a384ddd7ba7885aa9ba96f7f6488cc",
+    "architecture_sha256": "857a1d42a60e57e9ca9689b919b4bb2782a234ec30192ab2b973c458fbeddfbd",
+    "seed": 20260928,
+    "training_budget": {
+      "epochs": 5,
+      "smoke_set_size": 686,
+      "max_len": 1500
+    },
+    "optimizer": {
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "factory": "optimizer.configure_optimizers"
+    },
+    "data_seed": 20260927,
+    "decision": "D098"
+  },
+  "parameter_count": 3914030,
+  "elapsed_seconds": 1088.61403632164,
+  "torch_threads": 12,
+  "torch_version": "2.14.0+cpu",
+  "finished": "2026-10-08T01:14:28+00:00"
+}

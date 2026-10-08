@@ -20,7 +20,9 @@ PRIMARY = 20260927
 SEEDS = (20260928, 20260929)
 ROLES = ("S_star", "T_star")
 IDENTITY_KEYS = ("cell_id", "engine", "renewal_k", "config_sha256", "architecture_sha256", "parameter_count",
-                 "training_corpus_sha256", "split_sha256", "dataset_attestation")
+                 "training_corpus_sha256", "split_sha256")
+# fresh D098 checkpoints embed their dataset provenance (the primary S* attestation describes the reused Phase-1 cell)
+REPLICATION_ATTESTATION = "HASH_BOUND (provenance embedded in checkpoint)"
 RUN_ROOT = c.CBS_ROOT / "14_autonomous_78dag" / "DOE_SRSM_RESIDUAL" / "03_RUNS" / "frozen_resume" / "confirmation"
 
 
@@ -43,8 +45,8 @@ def entry(prim: dict, result: dict, seed: int, ckpt_sha: str) -> dict:
     ) if not ok]
     if problems:
         raise SystemExit(f"STOP: {prim['cell_id']} seed {seed} training result fails {problems}")
-    ent = {k: prim[k] for k in IDENTITY_KEYS if k in prim}
-    ent.update(seed=seed, checkpoint_relpath=result["checkpoint"]["path"], checkpoint_sha256=ckpt_sha,
+    ent = {k: prim[k] for k in IDENTITY_KEYS}
+    ent.update(dataset_attestation=REPLICATION_ATTESTATION, seed=seed, checkpoint_relpath=result["checkpoint"]["path"], checkpoint_sha256=ckpt_sha,
                resumed_from_checkpoint=result.get("resumed_from_checkpoint"),
                training_result_sha256=None, decision="D098")
     return ent

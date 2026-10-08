@@ -38,5 +38,45 @@
       "balanced_accuracy": 0.6825838232957254,
       "n_evaluated": 234
     }
+  },
+  "replications": {
+    "S_star": {
+      "20260928": {
+        "cell_id": "SRSM_FIXED_SOFTMAXFREE_k16",
+        "engine": "SRSM_FIXED_SOFTMAXFREE",
+        "renewal_k": 16,
+        "config_sha256": "5e21e778562832838df57317fe733aa6f6e2564695cab155b8f16eb7ffa22143",
+        "architecture_sha256": "f876410dab3338613fac885aef3bb5866cfe40456c820962902f46699e0b4030",
+        "parameter_count": 3914038,
+        "training_corpus_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+        "dataset_attestation": "HASH_BOUND (provenance embedded in checkpoint)",
+        "seed": 20260928,
+        "checkpoint_relpath": "12_checkpoints/doe3r/confirmation/seed_20260928/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt",
+        "checkpoint_sha256": "67fe51b8efdf235a57d4f4c75994572f87f2cc3aaecb82d4bc9825dec58122c9",
+        "resumed_from_checkpoint": false,
+        "training_result_sha256": "c861af5be21164ffc0d26573490b5204cdb00422a0af8d21197798f55cbb0284",
+        "decision": "D098"
+      }
+    },
+    "T_star": {
+      "20260928": {
+        "cell_id": "TRANSFORMER_CONTROL_k16",
+        "engine": "TRANSFORMER_CONTROL",
+        "renewal_k": 16,
+        "config_sha256": "652829c16c26018d396076fbdec0867c73a384ddd7ba7885aa9ba96f7f6488cc",
+        "architecture_sha256": "857a1d42a60e57e9ca9689b919b4bb2782a234ec30192ab2b973c458fbeddfbd",
+        "parameter_count": 3914030,
+        "training_corpus_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+        "split_sha256": "29d69b170d848bd4067964dc9ecd77165675e8edad28817f69e69a32de02b259",
+        "dataset_attestation": "HASH_BOUND (provenance embedded in checkpoint)",
+        "seed": 20260928,
+        "checkpoint_relpath": "12_checkpoints/doe3r/confirmation/seed_20260928/TRANSFORMER_CONTROL_k16/checkpoint.pt",
+        "checkpoint_sha256": "aec9fea6dff8ac2a77bbb931cf98ef48791abcb9e3a3bdcac8ee668921f5f5db",
+        "resumed_from_checkpoint": false,
+        "training_result_sha256": "3060dbdffe19cb0ac8e058e9c0337d0a69e3cb95e2cf6115751ff5b4497d4919",
+        "decision": "D098"
+      }
+    }
   }
 }
