@@ -87,3 +87,27 @@ Branch `experiment/srsm-survival-gate` (isolated worktree), started from H-DOM22
 
 - **T10** (WRONG_OPCODE) and **T06** (SAME_PARENT_WRONG_TARGET): N26 generators exist, so held-out expansion is possible in the same way as T07.
 - **T09** (WRONG_CONTROL_TARGET): the generator is NOT_YET_IMPLEMENTED, and a new mutation definition would be needed (the N15 CALL graph or N23 PERFORM targets could ground it).
+
+## SG07 — T07X (WRONG_SOURCE, expanded) · INCONCLUSIVE (frozen `SG07_T07X_RESULT.json`)
+
+- **Setup:** preregistered (`62dab08`) before generation. 42 independent test base units in 3 programs, plus 18 validation units in 3 programs. Leakage audit 8/8 passed. Renderer fidelity 7/7 byte-identical.
+- **Test Δ (S−T pairwise accuracy):** +0.048 / +0.071 / 0.000 at seeds 20260927 / 28 / 29. The screening CI is [−0.167, +0.262] and the bootstrap p versus the margin is 1.0. Leave-one-program-out signs flip with seed and program.
+- **Validation (secondary):** +0.083 / −0.167 / −0.167.
+- **Conclusion: CONTRADICTED** for the hypothesis that H-DOM22 T07's +0.30 reflects an SRSM capability. That signal rested on 3 independent mutations and does not replicate at the independent-unit level.
+
+## SG08 — T06X (SAME_PARENT_WRONG_TARGET) · INCONCLUSIVE (frozen `SG_T06X_RESULT.json`)
+
+- **Setup:** 103 independent test units in 4 programs, plus 70 validation units. Audit 8/8 passed. Fidelity 46/46.
+- **Test Δ:** −0.039 / 0.000 / −0.010. The screening CI is [−0.184, +0.117].
+- **Both models are near chance** (pairwise accuracy 0.46–0.52): a floor effect. Neither architecture demonstrates this capability. Equivalence (90% CI within ±0.05) is also not shown.
+
+## SG09 — T10X (WRONG_OPCODE) · BLOCKED (dataset construction, before any score)
+
+- **Audit failure:** `no_duplicate_negative_text`. Two statements of one paragraph mutate to the same opcode, giving dependent units (one such case in test, one in validation).
+- **No post-hoc exclusion was added.** Even with deduplication there would be about 10 test units, 8–9 of them from EOMPROC0, which was pre-declared as unable to satisfy the dominant-program rule.
+
+## Family and Survival Gate state
+
+- **Holm family {T07X, T06X, T10X}:** all screening p = 1, no rejection.
+- **Confirmed SRSM capability wins: 0.** Confirmed Transformer capability wins: 0.
+- **State: SURVIVAL_GATE_PENDING_ABLATION.** Neither PIVOT nor FREEZE may be chosen yet. FREEZE additionally requires the *measured* semantics-preserving optimized latency (SG10–SG12), and PIVOT requires a preregistered mechanism-ablation program (SG16).
