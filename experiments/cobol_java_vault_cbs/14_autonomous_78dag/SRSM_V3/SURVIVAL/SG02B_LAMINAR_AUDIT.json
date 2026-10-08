@@ -1,0 +1,61 @@
+{
+ "artifact": "SG02B_LAMINAR_AUDIT",
+ "role": "S_star",
+ "cell": "SRSM_FIXED_SOFTMAXFREE_k16",
+ "n_examples": 234,
+ "n_tokens": 210486,
+ "split": "validation (within MAX_LEN), no labels read",
+ "per_layer": [
+  {
+   "min_frac_laminar": 0.49817386269569397,
+   "max_q": 0.10580547153949738,
+   "non_laminar_tokens": 60349,
+   "w_geom": 3.9999998989515007e-05,
+   "w_freq": 9.999999747378752e-05,
+   "eps_star": 0.05,
+   "eps_margin": -0.05580547153949737
+  },
+  {
+   "min_frac_laminar": 0.8293683528900146,
+   "max_q": 0.06311120092868805,
+   "non_laminar_tokens": 4679,
+   "w_geom": 3.9999998989515007e-05,
+   "w_freq": 9.999999747378752e-05,
+   "eps_star": 0.05,
+   "eps_margin": -0.013111200928688047
+  },
+  {
+   "min_frac_laminar": 1.0,
+   "max_q": 0.04953662306070328,
+   "non_laminar_tokens": 0,
+   "w_geom": 3.9999998989515007e-05,
+   "w_freq": 9.999999747378752e-05,
+   "eps_star": 0.05,
+   "eps_margin": 0.0004633769392967252
+  },
+  {
+   "min_frac_laminar": 1.0,
+   "max_q": 0.033468279987573624,
+   "non_laminar_tokens": 0,
+   "w_geom": 3.9999998989515007e-05,
+   "w_freq": 9.999999747378752e-05,
+   "eps_star": 0.05,
+   "eps_margin": 0.01653172001242638
+  }
+ ],
+ "forced_all_laminar": {
+  "decision_logits_bitwise_identical": "84/234",
+  "max_abs_logit_diff": 1.9096553325653076
+ },
+ "latency_total_s": {
+  "original": 608.8226650079996,
+  "forced_all_laminar": 129.14054280400063,
+  "speedup": 4.714419281418252
+ },
+ "inference_mutates_regularity_buffers": [
+  true,
+  true,
+  true,
+  true
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "artifact": "SG01_BASELINE_FREEZE",
+ "program": "SRSM Survival Gate",
+ "date": "2026-10-08",
+ "baseline_commit": "10b0a1f3fc25200d5c0830a07b4196049d44753f",
+ "baseline_tag": "H-DOM22 R2 (C6 10b0a1f)",
+ "h_dom22_decision": {
+  "decision": "NO_COUNTEREXAMPLE_FOUND_IN_COMPLETED_TESTS",
+  "nS": 0,
+  "nT": 2,
+  "nE": 0,
+  "nI": 14,
+  "nB": 6,
+  "sum": 22,
+  "readiness_verdict": "READY_TO_RUN"
+ },
+ "axes": {
+  "T01": "INCONCLUSIVE",
+  "T02": "INCONCLUSIVE",
+  "T03": "INCONCLUSIVE",
+  "T04": "INCONCLUSIVE",
+  "T05": "INCONCLUSIVE",
+  "T06": "BLOCKED",
+  "T07": "INCONCLUSIVE",
+  "T08": "INCONCLUSIVE",
+  "T09": "BLOCKED",
+  "T10": "BLOCKED",
+  "T11": "INCONCLUSIVE",
+  "T12": "BLOCKED",
+  "T13": "INCONCLUSIVE",
+  "T14": "INCONCLUSIVE",
+  "T15": "INCONCLUSIVE",
+  "T16": "INCONCLUSIVE",
+  "T17": "INCONCLUSIVE",
+  "T18": "BLOCKED",
+  "T19": "INCONCLUSIVE",
+  "T20": "BLOCKED",
+  "T21": "TRANSFORMER_WIN",
+  "T22": "TRANSFORMER_WIN"
+ },
+ "confirmed_transformer_advantages": {
+  "T21": "latency, S* 21.6-22.7x slower, replicated 3/3 seeds",
+  "T22": "peak RSS, S* 6.29-6.36x higher, replicated 3/3 seeds"
+ },
+ "conditions": "CPU fp32 batch 1, 1 thread, i7-13700F, WSL2 6.6.87.2, torch 2.14.0+cpu",
+ "rules": [
+  "H-DOM22 history is not rewritten; Survival Gate results are new results",
+  "INCONCLUSIVE is not LOSS; BLOCKED is not negative evidence",
+  "the frozen Phase-2 cost result stands even if a later optimized implementation is faster"
+ ],
+ "artifact_sha256": {
+  "H_DOM22_PREREG.json": "35dec3c8ff47a1643d18c8f673e138abdadafebf15470ffceb911a2e07e606a2",
+  "H_DOM22_THRESHOLDS.json": "dfbade382b61bd3a68554ce5f6d533c742d002ee67957f42c747808dd87dfef0",
+  "H_DOM22_CODE_MANIFEST.json": "c2d534b374e1ce8ee3c272ac6b612a7da24f473fd74e8dd6315de628bc39e2e4",
+  "H_DOM22_CHAMPIONS.json": "7728d0526dda2198f7a51bfbb62ae2f0462b87e7dca41a6dcc997ed0ebdc151f",
+  "H_DOM22_PHASE1_RESULTS.json": "e1c88b693ea5141db76c2954058f5cc89758081789d48ddbb6b07578f2410661",
+  "H_DOM22_RESULTS.json": "f09635b7e17b4f4d78fddbcc80739ed98821a9b0b154617cdc3dde1d1cac3b15",
+  "H_DOM22_RESULTS.csv": "6e518cef4f800481309ddc3824e2f3bb00e628d6aab603bb0ca78bf015ec7469",
+  "H_DOM22_T21_T22_CONFIRMATION.json": "b2826dbb8e36755187c5836f03e31da239c8a5b141a3bee77f21d8a51f97ef32",
+  "H_DOM22_OBSERVATION_GATE.json": "0298eaef114f0ba0f6e40bc55e599fffe5bae798d09e51e42174f5eda3ebda03",
+  "H_DOM22_CONFIRMATION_GATE.json": "1359c7eea621fb548a18e6314ee2ab01714eb39a43a836a1047a9994fa84ded3",
+  "H_DOM22_FINAL_REPORT.md": "6e94070e18c551bb37d0f54cd76cd54909839d841d9a09ac50397d425e23dd84",
+  "H_DOM22_FINAL_REPORT_R2.md": "7fc904b4839ccdb533838153db8f31eebccd8638e5932d4c524978fd5226e211"
+ }
+}

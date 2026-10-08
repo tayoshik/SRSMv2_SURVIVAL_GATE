@@ -1,0 +1,1641 @@
+{
+ "artifact": "SG02_LATENCY_PROFILE",
+ "conditions": {
+  "device": "cpu",
+  "dtype": "float32",
+  "batch": 1,
+  "threads": 1,
+  "torch": "2.14.0+cpu"
+ },
+ "inputs": "validation split within MAX_LEN, length quantiles (0.1, 0.25, 0.5, 0.75, 0.9, 1.0)",
+ "roles": {
+  "S_star": {
+   "cell": "SRSM_FIXED_SOFTMAXFREE_k16",
+   "config": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "d_ff": 1024,
+    "renewal_k": 16
+   },
+   "parameters": 3914038,
+   "rows": [
+    {
+     "quantile": 0.1,
+     "example_id": "EX-002177",
+     "n_chars": 390,
+     "wall_ms_unprofiled": 413.0612419999995,
+     "profiled_total_self_cpu_ms": 492.9931599999999,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 476.733321,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 1.5472412109375
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 344.631413,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.00743865966796875
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.3662209999999759,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.01190185546875
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 5.674309000000023,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 4.5703125
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 7.583425999999992,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 9.283447265625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 3.4743489999999584,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 9.283447265625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 22.069472999999938,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.5921173095703125
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 0.5350510000000795,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 66.152695,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 9.283447265625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 44.739296,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 16.257471000000077,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 9.283447265625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 1.7501040000000794,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 1.5234375
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 255.1363510000009,
+       "calls": 1548,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 24.134077999999352,
+       "calls": 3096,
+       "self_cpu_mem_MB": 300.078125
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 21.034582999999934,
+       "calls": 44,
+       "self_cpu_mem_MB": 47.95460510253906
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 19.95655500000054,
+       "calls": 1577,
+       "self_cpu_mem_MB": 181.34686279296875
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 11.940496000001556,
+       "calls": 4859,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 11.81569699999984,
+       "calls": 15,
+       "self_cpu_mem_MB": 7.617362976074219
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 8.93327099999676,
+       "calls": 3208,
+       "self_cpu_mem_MB": -55.61720275878906
+      },
+      {
+       "op": "aten::clamp",
+       "self_cpu_ms": 8.737735999999888,
+       "calls": 44,
+       "self_cpu_mem_MB": 27.9693603515625
+      },
+      {
+       "op": "aten::log",
+       "self_cpu_ms": 7.967255999999994,
+       "calls": 4,
+       "self_cpu_mem_MB": 9.283447265625
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 6.548980000000011,
+       "calls": 8,
+       "self_cpu_mem_MB": 10.806884765625
+      },
+      {
+       "op": "aten::where",
+       "self_cpu_ms": 6.503029999999883,
+       "calls": 8,
+       "self_cpu_mem_MB": 9.3072509765625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 5.962408999999956,
+       "calls": 16,
+       "self_cpu_mem_MB": 6.09375
+      },
+      {
+       "op": "aten::select",
+       "self_cpu_ms": 5.571074000000111,
+       "calls": 10906,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::div_",
+       "self_cpu_ms": 4.28282899999898,
+       "calls": 3148,
+       "self_cpu_mem_MB": -0.0120086669921875
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 3.530702000000107,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.2142333984375
+      }
+     ]
+    },
+    {
+     "quantile": 0.25,
+     "example_id": "EX-002133",
+     "n_chars": 561,
+     "wall_ms_unprofiled": 813.8573810000019,
+     "profiled_total_self_cpu_ms": 852.0025939999995,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 831.7941789999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 2.2226715087890625
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 687.891315,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.010700225830078125
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.3787760000000708,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.017120361328125
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 6.723685000000085,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 6.57421875
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 6.770812999999878,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 19.20904541015625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 1.5524839999998803,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 19.20904541015625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 33.51412799999991,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 1.2176856994628906
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 0.8523490000000457,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 62.1335389999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 19.20904541015625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 42.60467199999993,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 19.769717000000092,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 19.20904541015625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 2.9268480000000565,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 2.19140625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 543.0586329999961,
+       "calls": 2232,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 48.6235249999982,
+       "calls": 4464,
+       "self_cpu_mem_MB": 619.03125
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 16.960765000000364,
+       "calls": 15,
+       "self_cpu_mem_MB": 10.957206726074219
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 16.540595000001336,
+       "calls": 2261,
+       "self_cpu_mem_MB": 372.11619567871094
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 15.483120000008608,
+       "calls": 4576,
+       "self_cpu_mem_MB": -115.13426208496094
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 14.143801999998354,
+       "calls": 6911,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 12.193111000000076,
+       "calls": 44,
+       "self_cpu_mem_MB": 98.25839233398438
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 9.216567000000069,
+       "calls": 8,
+       "self_cpu_mem_MB": 21.40045166015625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 8.930032000000036,
+       "calls": 16,
+       "self_cpu_mem_MB": 8.765625
+      },
+      {
+       "op": "aten::select",
+       "self_cpu_ms": 8.509780999997647,
+       "calls": 15694,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::div_",
+       "self_cpu_ms": 6.849540999998063,
+       "calls": 4516,
+       "self_cpu_mem_MB": -0.0172271728515625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 6.816060999999841,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 6.60735699999964,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.30816650390625
+      },
+      {
+       "op": "aten::index",
+       "self_cpu_ms": 4.938362999997539,
+       "calls": 2248,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::masked_select",
+       "self_cpu_ms": 4.920754000000219,
+       "calls": 4,
+       "self_cpu_mem_MB": 18.668487548828125
+      }
+     ]
+    },
+    {
+     "quantile": 0.5,
+     "example_id": "EX-002282",
+     "n_chars": 950,
+     "wall_ms_unprofiled": 2414.933915999999,
+     "profiled_total_self_cpu_ms": 2545.3957659999987,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 2512.601989999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 3.7667922973632812
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 2028.1493750000004,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.01811981201171875
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.3514680000002845,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.02899169921875
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 10.740297000000078,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 11.1328125
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 19.115393000000097,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 55.084228515625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 6.9623079999999025,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 55.084228515625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 59.25080699999974,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 3.4696273803710938
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 2.4468859999999406,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 275.76561600000014,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 55.084228515625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 198.26373800000002,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 77.64803899999998,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 55.084228515625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 3.9739830000000076,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 3.7109375
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 1682.4056399999783,
+       "calls": 3788,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 134.8280300000071,
+       "calls": 7576,
+       "self_cpu_mem_MB": 1770.078125
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 70.99959400000158,
+       "calls": 44,
+       "self_cpu_mem_MB": 279.17164611816406
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 62.455822000001305,
+       "calls": 3817,
+       "self_cpu_mem_MB": 1058.7138061523438
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 56.48176800001009,
+       "calls": 11579,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 48.13756200000113,
+       "calls": 7688,
+       "self_cpu_mem_MB": -330.30013275146484
+      },
+      {
+       "op": "aten::log",
+       "self_cpu_ms": 36.98620800000033,
+       "calls": 4,
+       "self_cpu_mem_MB": 55.084228515625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 27.520848000001045,
+       "calls": 15,
+       "self_cpu_mem_MB": 18.55486297607422
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 26.669498000000253,
+       "calls": 8,
+       "self_cpu_mem_MB": 58.795166015625
+      },
+      {
+       "op": "aten::clamp",
+       "self_cpu_ms": 21.894750000000755,
+       "calls": 44,
+       "self_cpu_mem_MB": 165.5426025390625
+      },
+      {
+       "op": "aten::where",
+       "self_cpu_ms": 20.189790999999502,
+       "calls": 8,
+       "self_cpu_mem_MB": 55.1422119140625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 19.825278000000516,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 18.200428000000304,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.5218505859375
+      },
+      {
+       "op": "aten::div",
+       "self_cpu_ms": 17.924150999999547,
+       "calls": 28,
+       "self_cpu_mem_MB": 179.11068725585938
+      },
+      {
+       "op": "aten::select",
+       "self_cpu_ms": 16.670180999981945,
+       "calls": 26586,
+       "self_cpu_mem_MB": 0.0
+      }
+     ]
+    },
+    {
+     "quantile": 0.75,
+     "example_id": "EX-001900",
+     "n_chars": 1243,
+     "wall_ms_unprofiled": 4260.453443000003,
+     "profiled_total_self_cpu_ms": 4329.860518000002,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 4287.914143,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 4.9202728271484375
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 3339.3518779999995,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.023708343505859375
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.32695000000053553,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.037933349609375
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 12.560823999999789,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 14.56640625
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 32.67281200000027,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 94.30230712890625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 12.55561500000034,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 94.30230712890625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 76.36086099999991,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.928012847900391
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 4.023831000000122,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 635.0346829999996,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 94.30230712890625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 475.2961759999996,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 122.8520149999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 94.30230712890625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 4.590333000000101,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 4.85546875
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 2819.260519999994,
+       "calls": 4960,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 214.31868500003847,
+       "calls": 9920,
+       "self_cpu_mem_MB": 3027.34375
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 188.17429600001367,
+       "calls": 15095,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 117.19080600001185,
+       "calls": 4989,
+       "self_cpu_mem_MB": 1807.598403930664
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 110.6618000000007,
+       "calls": 44,
+       "self_cpu_mem_MB": 476.41998291015625
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 92.87214500001643,
+       "calls": 10032,
+       "self_cpu_mem_MB": -565.5443267822266
+      },
+      {
+       "op": "aten::clamp",
+       "self_cpu_ms": 67.91114199999836,
+       "calls": 44,
+       "self_cpu_mem_MB": 283.2862548828125
+      },
+      {
+       "op": "aten::log",
+       "self_cpu_ms": 58.37356900000002,
+       "calls": 4,
+       "self_cpu_mem_MB": 94.30230712890625
+      },
+      {
+       "op": "aten::div",
+       "self_cpu_ms": 44.532505000001635,
+       "calls": 28,
+       "self_cpu_mem_MB": 306.5962677001953
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 42.914008000001076,
+       "calls": 8,
+       "self_cpu_mem_MB": 99.15777587890625
+      },
+      {
+       "op": "aten::where",
+       "self_cpu_ms": 40.933603999999,
+       "calls": 8,
+       "self_cpu_mem_MB": 94.378173828125
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 34.387750000000935,
+       "calls": 15,
+       "self_cpu_mem_MB": 24.27751922607422
+      },
+      {
+       "op": "aten::abs",
+       "self_cpu_ms": 33.116672000000605,
+       "calls": 24,
+       "self_cpu_mem_MB": 187.46630859375
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 31.546748999998556,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 29.024119000000063,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.68280029296875
+      }
+     ]
+    },
+    {
+     "quantile": 0.9,
+     "example_id": "EX-001910",
+     "n_chars": 1290,
+     "wall_ms_unprofiled": 4212.201548999999,
+     "profiled_total_self_cpu_ms": 6768.721401999997,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 6703.599042999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.097206115722656
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 5569.981522,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.02460479736328125
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.5174510000008158,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.03936767578125
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 20.82615299999947,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 15.1171875
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 51.3339739999997,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 101.568603515625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 21.123734000000404,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 101.568603515625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 125.24034399999842,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 6.381965637207031
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 6.5813690000004135,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 630.2744079999993,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 101.568603515625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 445.7243489999997,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 196.62147099999967,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 101.568603515625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 7.138698000000557,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.0390625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 4726.573214999989,
+       "calls": 5148,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 350.70109200007124,
+       "calls": 10296,
+       "self_cpu_mem_MB": 3260.234375
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 231.76229799997463,
+       "calls": 15659,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 154.55125100000254,
+       "calls": 5177,
+       "self_cpu_mem_MB": 1946.25927734375
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 137.3630190000092,
+       "calls": 10408,
+       "self_cpu_mem_MB": -609.1304397583008
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 96.50453199999679,
+       "calls": 44,
+       "self_cpu_mem_MB": 512.9372100830078
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 69.35884300000035,
+       "calls": 8,
+       "self_cpu_mem_MB": 106.607666015625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 54.17982999999868,
+       "calls": 15,
+       "self_cpu_mem_MB": 25.19548797607422
+      },
+      {
+       "op": "aten::clamp",
+       "self_cpu_ms": 52.291879999994066,
+       "calls": 44,
+       "self_cpu_mem_MB": 305.0994873046875
+      },
+      {
+       "op": "aten::div",
+       "self_cpu_ms": 51.689245999996785,
+       "calls": 28,
+       "self_cpu_mem_MB": 330.2160339355469
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 51.6704179999996,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 46.33462000000058,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.7086181640625
+      },
+      {
+       "op": "aten::log",
+       "self_cpu_ms": 37.08933100000047,
+       "calls": 4,
+       "self_cpu_mem_MB": 101.568603515625
+      },
+      {
+       "op": "aten::select",
+       "self_cpu_ms": 36.54994500003028,
+       "calls": 36106,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::masked_select",
+       "self_cpu_ms": 34.12005500000133,
+       "calls": 4,
+       "self_cpu_mem_MB": 100.30525207519531
+      }
+     ]
+    },
+    {
+     "quantile": 1.0,
+     "example_id": "EX-000844",
+     "n_chars": 1369,
+     "wall_ms_unprofiled": 4877.236757000006,
+     "profiled_total_self_cpu_ms": 4896.244918999996,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 4852.262334999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.405731201171875
+      },
+      "srsm.regularity_monitor": {
+       "cpu_ms": 4110.511313999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.026111602783203125
+      },
+      "srsm.regularity_tau": {
+       "cpu_ms": 0.32719099999952594,
+       "calls": 8,
+       "cpu_mem_alloc_MB": 0.041778564453125
+      },
+      "attn.qkv_proj": {
+       "cpu_ms": 14.688099999999977,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 16.04296875
+      },
+      "attn.qk_scores": {
+       "cpu_ms": 37.47469100000069,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 114.38970947265625
+      },
+      "srsm.k41_bias": {
+       "cpu_ms": 15.679640000000013,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 114.38970947265625
+      },
+      "srsm.renewal_mask": {
+       "cpu_ms": 85.20654400000022,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 7.184535980224609
+      },
+      "srsm.renewal_complexity_stat": {
+       "cpu_ms": 4.5349769999997225,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.shifted_l1_normalize+diagnostics": {
+       "cpu_ms": 386.242929,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 114.38970947265625
+      },
+      "srsm.attention_diagnostics": {
+       "cpu_ms": 258.2127239999997,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 0.0
+      },
+      "srsm.leray_hopf": {
+       "cpu_ms": 138.40644700000016,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 114.38970947265625
+      },
+      "attn.o_proj": {
+       "cpu_ms": 5.004529000000329,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.34765625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::_fft_r2c",
+       "self_cpu_ms": 3490.1491189999997,
+       "calls": 5464,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::pow",
+       "self_cpu_ms": 258.0640469999793,
+       "calls": 10928,
+       "self_cpu_mem_MB": 3671.125
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 121.31283000000073,
+       "calls": 16607,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 110.675263999988,
+       "calls": 5493,
+       "self_cpu_mem_MB": 2190.8682708740234
+      },
+      {
+       "op": "aten::sum",
+       "self_cpu_ms": 96.45024500000831,
+       "calls": 11040,
+       "self_cpu_mem_MB": -686.0390396118164
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 67.03539100000073,
+       "calls": 44,
+       "self_cpu_mem_MB": 577.3549499511719
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 51.20444599999976,
+       "calls": 8,
+       "self_cpu_mem_MB": 119.73736572265625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 37.775977000000424,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::div",
+       "self_cpu_ms": 37.163107000000196,
+       "calls": 28,
+       "self_cpu_mem_MB": 371.89186096191406
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 36.5548200000003,
+       "calls": 15,
+       "self_cpu_mem_MB": 26.73845672607422
+      },
+      {
+       "op": "aten::clamp",
+       "self_cpu_ms": 36.40237900000217,
+       "calls": 44,
+       "self_cpu_mem_MB": 343.5869140625
+      },
+      {
+       "op": "aten::max",
+       "self_cpu_ms": 35.75424500000221,
+       "calls": 12,
+       "self_cpu_mem_MB": 0.75201416015625
+      },
+      {
+       "op": "aten::masked_select",
+       "self_cpu_ms": 25.984022000000813,
+       "calls": 4,
+       "self_cpu_mem_MB": 113.04689025878906
+      },
+      {
+       "op": "aten::select",
+       "self_cpu_ms": 25.93594900007986,
+       "calls": 38318,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::abs",
+       "self_cpu_ms": 23.798171999999322,
+       "calls": 24,
+       "self_cpu_mem_MB": 227.5201873779297
+      }
+     ]
+    }
+   ]
+  },
+  "T_star": {
+   "cell": "TRANSFORMER_CONTROL_k16",
+   "config": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "d_ff": 1024,
+    "renewal_k": 16
+   },
+   "parameters": 3914030,
+   "rows": [
+    {
+     "quantile": 0.1,
+     "example_id": "EX-002177",
+     "n_chars": 390,
+     "wall_ms_unprofiled": 27.210710999995058,
+     "profiled_total_self_cpu_ms": 29.72885099999999,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 17.234036999999997,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 1.5234375
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 10.517458000000014,
+       "calls": 15,
+       "self_cpu_mem_MB": 7.617362976074219
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 5.773864000000005,
+       "calls": 8,
+       "self_cpu_mem_MB": 10.806884765625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 5.353424999999991,
+       "calls": 16,
+       "self_cpu_mem_MB": 6.09375
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 1.7248239999999988,
+       "calls": 4,
+       "self_cpu_mem_MB": 9.283447265625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 1.004819,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 0.8717089999999981,
+       "calls": 4,
+       "self_cpu_mem_MB": 6.09375
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 0.6531040000000052,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 0.38257899999999745,
+       "calls": 4,
+       "self_cpu_mem_MB": 9.283432006835938
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.2846489999999954,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 0.2519699999999957,
+       "calls": 9,
+       "self_cpu_mem_MB": 3.427734375
+      },
+      {
+       "op": "aten::softmax",
+       "self_cpu_ms": 0.13614500000000135,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.092851,
+       "calls": 2,
+       "self_cpu_mem_MB": 0.76171875
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.08620200000000386,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.07326199999999972,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.5802154541015625
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.06167100000000528,
+       "calls": 39,
+       "self_cpu_mem_MB": 14.264373779296875
+      }
+     ]
+    },
+    {
+     "quantile": 0.25,
+     "example_id": "EX-002133",
+     "n_chars": 561,
+     "wall_ms_unprofiled": 45.794448000009425,
+     "profiled_total_self_cpu_ms": 46.254549999999966,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 27.991440999999995,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 2.19140625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 15.310981,
+       "calls": 15,
+       "self_cpu_mem_MB": 10.957206726074219
+      },
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 10.849734999999988,
+       "calls": 8,
+       "self_cpu_mem_MB": 21.40045166015625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 7.589958,
+       "calls": 16,
+       "self_cpu_mem_MB": 8.765625
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 3.5169509999999953,
+       "calls": 4,
+       "self_cpu_mem_MB": 19.20904541015625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 2.2018869999999935,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 1.663927000000005,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 1.287619000000001,
+       "calls": 4,
+       "self_cpu_mem_MB": 19.209030151367188
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 1.2651289999999973,
+       "calls": 4,
+       "self_cpu_mem_MB": 8.765625
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 0.39938799999999725,
+       "calls": 9,
+       "self_cpu_mem_MB": 4.9306640625
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.36448400000000425,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.14838100000000623,
+       "calls": 4,
+       "self_cpu_mem_MB": 1.2005653381347656
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.12896100000002433,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.11009799999999996,
+       "calls": 2,
+       "self_cpu_mem_MB": 1.095703125
+      },
+      {
+       "op": "aten::view",
+       "self_cpu_ms": 0.07215399999999891,
+       "calls": 86,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.06707699999998969,
+       "calls": 39,
+       "self_cpu_mem_MB": 26.373916625976562
+      }
+     ]
+    },
+    {
+     "quantile": 0.5,
+     "example_id": "EX-002282",
+     "n_chars": 950,
+     "wall_ms_unprofiled": 108.25492899999745,
+     "profiled_total_self_cpu_ms": 99.99816100000001,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 68.574797,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 3.7109375
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 27.98255900000003,
+       "calls": 8,
+       "self_cpu_mem_MB": 58.795166015625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 25.976182999999963,
+       "calls": 15,
+       "self_cpu_mem_MB": 18.55486297607422
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 12.908245999999984,
+       "calls": 16,
+       "self_cpu_mem_MB": 14.84375
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 9.284744000000007,
+       "calls": 4,
+       "self_cpu_mem_MB": 55.084228515625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 6.167707999999993,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 5.775252999999983,
+       "calls": 4,
+       "self_cpu_mem_MB": 55.08421325683594
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 5.500796999999994,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 2.2040780000000013,
+       "calls": 4,
+       "self_cpu_mem_MB": 14.84375
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 0.8355290000000004,
+       "calls": 9,
+       "self_cpu_mem_MB": 8.349609375
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.6472910000000637,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.4524129999999941,
+       "calls": 4,
+       "self_cpu_mem_MB": 3.4427642822265625
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.15833999999993534,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.1445050000000001,
+       "calls": 2,
+       "self_cpu_mem_MB": 1.85546875
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.10398099999995469,
+       "calls": 39,
+       "self_cpu_mem_MB": 67.21725463867188
+      },
+      {
+       "op": "aten::view",
+       "self_cpu_ms": 0.09873999999999211,
+       "calls": 86,
+       "self_cpu_mem_MB": 0.0
+      }
+     ]
+    },
+    {
+     "quantile": 0.75,
+     "example_id": "EX-001900",
+     "n_chars": 1243,
+     "wall_ms_unprofiled": 166.6010889999967,
+     "profiled_total_self_cpu_ms": 158.46445099999994,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 117.56840299999999,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 4.85546875
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 49.66442699999998,
+       "calls": 8,
+       "self_cpu_mem_MB": 99.15777587890625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 34.04460200000007,
+       "calls": 15,
+       "self_cpu_mem_MB": 24.27751922607422
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 17.07439700000001,
+       "calls": 4,
+       "self_cpu_mem_MB": 94.30230712890625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 16.85222700000001,
+       "calls": 16,
+       "self_cpu_mem_MB": 19.421875
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 11.138408000000027,
+       "calls": 4,
+       "self_cpu_mem_MB": 94.30229187011719
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 11.130502000000057,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 10.23229099999999,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 2.819070999999989,
+       "calls": 4,
+       "self_cpu_mem_MB": 19.421875
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 1.1206790000000133,
+       "calls": 9,
+       "self_cpu_mem_MB": 10.9248046875
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.8531919999999492,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.7152680000000019,
+       "calls": 4,
+       "self_cpu_mem_MB": 5.893894195556641
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.25515399999999727,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.21361499999999994,
+       "calls": 2,
+       "self_cpu_mem_MB": 2.427734375
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.12443600000000839,
+       "calls": 39,
+       "self_cpu_mem_MB": 110.17741394042969
+      },
+      {
+       "op": "aten::view",
+       "self_cpu_ms": 0.1130600000000888,
+       "calls": 86,
+       "self_cpu_mem_MB": 0.0
+      }
+     ]
+    },
+    {
+     "quantile": 0.9,
+     "example_id": "EX-001910",
+     "n_chars": 1290,
+     "wall_ms_unprofiled": 169.66721800000073,
+     "profiled_total_self_cpu_ms": 168.5913199999999,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 124.64837000000001,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.0390625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 50.58386100000001,
+       "calls": 8,
+       "self_cpu_mem_MB": 106.607666015625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 36.32613900000001,
+       "calls": 15,
+       "self_cpu_mem_MB": 25.19548797607422
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 18.721453999999973,
+       "calls": 4,
+       "self_cpu_mem_MB": 101.568603515625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 17.945773999999982,
+       "calls": 16,
+       "self_cpu_mem_MB": 20.15625
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 12.124276,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 11.93082900000002,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 11.70782,
+       "calls": 4,
+       "self_cpu_mem_MB": 101.56858825683594
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 3.266441999999988,
+       "calls": 4,
+       "self_cpu_mem_MB": 20.15625
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 1.1204359999999947,
+       "calls": 9,
+       "self_cpu_mem_MB": 11.337890625
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.9663889999999984,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.9039020000000182,
+       "calls": 4,
+       "self_cpu_mem_MB": 6.3480377197265625
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.24656799999999066,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.15552799999999992,
+       "calls": 2,
+       "self_cpu_mem_MB": 2.51953125
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.15360600000002683,
+       "calls": 39,
+       "self_cpu_mem_MB": 118.04397583007812
+      },
+      {
+       "op": "aten::view",
+       "self_cpu_ms": 0.1420969999999627,
+       "calls": 86,
+       "self_cpu_mem_MB": 0.0
+      }
+     ]
+    },
+    {
+     "quantile": 1.0,
+     "example_id": "EX-000844",
+     "n_chars": 1369,
+     "wall_ms_unprofiled": 194.9934299999967,
+     "profiled_total_self_cpu_ms": 184.45274799999999,
+     "stages": {
+      "block.attention_total": {
+       "cpu_ms": 139.260422,
+       "calls": 4,
+       "cpu_mem_alloc_MB": 5.34765625
+      }
+     },
+     "top_ops_by_self_cpu": [
+      {
+       "op": "aten::bmm",
+       "self_cpu_ms": 56.83720100000002,
+       "calls": 8,
+       "self_cpu_mem_MB": 119.73736572265625
+      },
+      {
+       "op": "aten::addmm",
+       "self_cpu_ms": 37.422103999999976,
+       "calls": 15,
+       "self_cpu_mem_MB": 26.73845672607422
+      },
+      {
+       "op": "aten::_softmax",
+       "self_cpu_ms": 20.90599699999998,
+       "calls": 4,
+       "self_cpu_mem_MB": 114.38970947265625
+      },
+      {
+       "op": "aten::mm",
+       "self_cpu_ms": 18.966833000000065,
+       "calls": 16,
+       "self_cpu_mem_MB": 21.390625
+      },
+      {
+       "op": "aten::mul",
+       "self_cpu_ms": 14.387366000000007,
+       "calls": 4,
+       "self_cpu_mem_MB": 114.38969421386719
+      },
+      {
+       "op": "aten::copy_",
+       "self_cpu_ms": 14.090210999999984,
+       "calls": 27,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::masked_fill_",
+       "self_cpu_ms": 12.481675000000013,
+       "calls": 4,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::gelu",
+       "self_cpu_ms": 3.135669000000002,
+       "calls": 4,
+       "self_cpu_mem_MB": 21.390625
+      },
+      {
+       "op": "aten::add",
+       "self_cpu_ms": 1.2388739999999647,
+       "calls": 9,
+       "self_cpu_mem_MB": 12.0322265625
+      },
+      {
+       "op": "aten::native_layer_norm",
+       "self_cpu_ms": 0.9117560000000204,
+       "calls": 9,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::bitwise_not",
+       "self_cpu_ms": 0.866349999999984,
+       "calls": 4,
+       "self_cpu_mem_MB": 7.149356842041016
+      },
+      {
+       "op": "aten::matmul",
+       "self_cpu_ms": 0.26908899999989194,
+       "calls": 24,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::index_select",
+       "self_cpu_ms": 0.22506299999999999,
+       "calls": 2,
+       "self_cpu_mem_MB": 2.673828125
+      },
+      {
+       "op": "aten::view",
+       "self_cpu_ms": 0.15720699999996884,
+       "calls": 86,
+       "self_cpu_mem_MB": 0.0
+      },
+      {
+       "op": "aten::empty",
+       "self_cpu_ms": 0.1469350000000217,
+       "calls": 39,
+       "self_cpu_mem_MB": 131.87403869628906
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

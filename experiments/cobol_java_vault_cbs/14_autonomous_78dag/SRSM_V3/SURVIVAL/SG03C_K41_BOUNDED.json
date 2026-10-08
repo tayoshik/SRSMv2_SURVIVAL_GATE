@@ -1,0 +1,1 @@
+{"n": 60, "decision_logits_bitwise_identical": "60/60", "max_abs_logit_diff": 0.0, "bias_tensors_bitwise_identical": true, "k41_cache_MB_original_after_n": 627.6629486083984, "k41_cache_MB_bounded": 28.597427368164062}
