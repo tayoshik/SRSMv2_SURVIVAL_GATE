@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""SRSM-SF2 — SoftmaxFree SRSM attention, redesigned for C / E / F / G (owner authorization 2026-10-08).
+
+NEW architecture (ARCHITECTURE_CHANGE). It does not modify attention.py or any frozen H-DOM22 file;
+the frozen S* remains the reference. Drop-in for SafetyGatedSRSM blocks: forward(h) -> (out, None).
+Every mechanism is a switch so that each can be ablated one at a time.
+
+F  regularity-preserving stability (flag `stream_regularity`, `peak_cap`)
+   Q_t = w_geom * |h_t - h_{t-1}|^2 + w_freq * |h_t - EMA_t(h)|^2   (causal, O(T*D), no prefix FFT)
+   laminar_t = sigmoid((eps - Q_t) / sigma)  (soft; used as an event gate by C and G)
+   peak_cap: Leray-Hopf-style bound - no single key receives more than (1 - eta) of a row's mass
+C  content-directed sparse long-range access (flag `salience_topk`)
+   every query attends to its local causal window (w = 16) PLUS the top-k (k = 16) most SALIENT earlier
+   positions outside the window, salience_j = <a, h_j> (learned) * laminar_j (if F on). The selected
+   far keys also receive the salience as an additive score bias, so the selector is trained.
+   Replaces the content-independent RegularityMonitor event selection of S*.
+E  signed / competing evidence (flag `signed_dual`)
+   weights = (1 - mix_h) * positive channel (shifted-L1 over allowed keys)
+             + mix_h * signed channel (L1 of raw scores: X07, can be negative),  mix_h learned per head
+G  dynamic state channel (flag `state_channel`)
+   m_t = (1 - g_t) m_{t-1} + g_t u_t,  g_t = sigmoid(W_g h_t) (* laminar_t if F on),  u_t = W_u h_t
+   computed exactly in parallel: m_t = sum_{j<=t} g_j u_j prod_{l=j+1..t} (1 - g_l); output += W_m m_t
+All paths are causal by construction (verified by test_sf2_causality.py).
+"""
+from __future__ import annotations
+
+import torch
+import torch.nn as nn
+
+
+class SF2Attention(nn.Module):
+    def __init__(self, d_model, n_heads, window=16, topk=16, dropout=0.1, stream_regularity=True,
+                 peak_cap=True, salience_topk=True, signed_dual=True, state_channel=True,
+                 eps_star=0.05, sigma_q=0.01, ema_decay=0.9, eta=0.05):
+        super().__init__()
+        assert d_model % n_heads == 0
+        self.d_model, self.n_heads, self.d_head = d_model, n_heads, d_model // n_heads
+        self.window, self.topk = window, topk
+        self.flags = dict(stream_regularity=stream_regularity, peak_cap=peak_cap, salience_topk=salience_topk,
+                          signed_dual=signed_dual, state_channel=state_channel)
+        self.q_proj = nn.Linear(d_model, d_model, bias=False)
+        self.k_proj = nn.Linear(d_model, d_model, bias=False)
+        self.v_proj = nn.Linear(d_model, d_model, bias=False)
+        self.o_proj = nn.Linear(d_model, d_model, bias=False)
+        self.drop = nn.Dropout(dropout)
+        self.eps_star, self.sigma_q, self.ema_decay, self.eta = eps_star, sigma_q, ema_decay, eta
+        self.w_geom = nn.Parameter(torch.tensor(4e-5))
+        self.w_freq = nn.Parameter(torch.tensor(1e-4))
+        self.salience = nn.Linear(d_model, 1, bias=False)
+        self.mix = nn.Parameter(torch.zeros(n_heads))           # sigmoid(0) = 0.5 signed share
+        self.gate = nn.Linear(d_model, 1)
+        self.u_proj = nn.Linear(d_model, d_model, bias=False)
+        self.m_proj = nn.Linear(d_model, d_model, bias=False)
+        nn.init.zeros_(self.m_proj.weight)                      # state channel starts silent
+        self.last = {}
+
+    # ---------------------------------------------------------------- F
+    def laminar(self, h):
+        B, T, D = h.shape
+        dh = torch.zeros_like(h)
+        dh[:, 1:] = h[:, 1:] - h[:, :-1]
+        # causal EMA via exact parallel form: ema_t = sum_j (1-a) a^(t-j) h_j, a = ema_decay
+        a = self.ema_decay
+        t = torch.arange(T, device=h.device, dtype=h.dtype)
+        w = torch.tril((a ** (t[:, None] - t[None, :]).clamp(min=0)) * (1 - a))
+        ema = torch.einsum("ts,bsd->btd", w, h)
+        q = self.w_geom * dh.pow(2).mean(-1) + self.w_freq * (h - ema).pow(2).mean(-1)
+        return torch.sigmoid((self.eps_star - q) / self.sigma_q), q
+
+    # ---------------------------------------------------------------- C
+    def allowed_mask(self, h, lam):
+        B, T, _ = h.shape
+        i = torch.arange(T, device=h.device)
+        causal = i[None, :] <= i[:, None]
+        local = causal & (i[None, :] > i[:, None] - self.window)
+        if not self.flags["salience_topk"]:
+            return local[None, None].expand(B, 1, T, T), None
+        sal = self.salience(h).squeeze(-1)                       # [B, T]
+        if lam is not None:
+            sal = sal * lam
+        far = causal & ~local                                     # [T, T]
+        cand = sal[:, None, :].expand(B, T, T).masked_fill(~far[None], float("-inf"))
+        k = min(self.topk, T)
+        top = cand.topk(k, dim=-1).indices                         # [B, T, k]
+        sel = torch.zeros(B, T, T, dtype=torch.bool, device=h.device).scatter_(-1, top, True) & far[None]
+        return (local[None] | sel)[:, None], (sal[:, None, None, :] * sel[:, None].float())
+
+    # ---------------------------------------------------------------- E
+    def normalize(self, scores, mask):
+        neg = torch.finfo(scores.dtype).min
+        s = scores.masked_fill(~mask, float("inf"))
+        mn = s.min(-1, keepdim=True).values
+        pos = (scores - mn).clamp(min=0).masked_fill(~mask, 0.0)
+        pos = pos / (pos.sum(-1, keepdim=True) + 1e-6)
+        if not self.flags["signed_dual"]:
+            return pos
+        raw = scores.masked_fill(~mask, 0.0)
+        signed = raw / (raw.abs().sum(-1, keepdim=True) + 1e-6)
+        m = torch.sigmoid(self.mix)[None, :, None, None]
+        return (1 - m) * pos + m * signed
+
+    def cap(self, w, mask):
+        if not self.flags["peak_cap"]:
+            return w
+        excess = (w.abs().max(-1, keepdim=True).values - (1 - self.eta)).clamp(min=0)
+        hit = (w.abs() == w.abs().max(-1, keepdim=True).values).float()
+        cnt = mask.float().sum(-1, keepdim=True).clamp(min=1)
+        return (w - hit * excess * torch.sign(w) + excess / cnt * mask.float()) * mask.float()
+
+    # ---------------------------------------------------------------- G
+    def state(self, h, lam):
+        g = torch.sigmoid(self.gate(h)).squeeze(-1)               # [B, T]
+        if lam is not None:
+            g = g * lam
+        u = self.u_proj(h)
+        logkeep = torch.log1p(-g.clamp(max=1 - 1e-6))
+        L = torch.cumsum(logkeep, dim=1)                         # L_t = sum_{l<=t} log(1-g_l)
+        T = h.shape[1]
+        causal = torch.tril(torch.ones(T, T, dtype=torch.bool, device=h.device))
+        expo = (L[:, :, None] - L[:, None, :]).masked_fill(~causal[None], float("-inf"))
+        W = torch.exp(expo) * g[:, None, :]                       # W[t, j] = g_j prod_{l=j+1..t}(1-g_l)
+        return self.m_proj(torch.einsum("btj,bjd->btd", W, u))
+
+    def forward(self, h):
+        B, T, D = h.shape
+        lam = q = None
+        if self.flags["stream_regularity"]:
+            lam, q = self.laminar(h)
+        mask, bias = self.allowed_mask(h, lam)
+        qh = self.q_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
+        kh = self.k_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
+        vh = self.v_proj(h).view(B, T, self.n_heads, self.d_head).transpose(1, 2)
+        scores = qh @ kh.transpose(-2, -1) * self.d_head ** -0.5
+        if bias is not None:
+            scores = scores + bias
+        w = self.cap(self.normalize(scores, mask), mask)
+        out = (self.drop(w) @ vh).transpose(1, 2).contiguous().view(B, T, D)
+        out = self.o_proj(out)
+        if self.flags["state_channel"]:
+            out = out + self.state(h, lam)
+        self.last = {"laminar_mean": None if lam is None else float(lam.mean().detach())}
+        return out, None
