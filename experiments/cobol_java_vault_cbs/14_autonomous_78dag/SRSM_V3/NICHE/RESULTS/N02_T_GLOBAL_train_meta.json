@@ -1,0 +1,27 @@
+{
+ "task": "N02",
+ "arm": "T_GLOBAL",
+ "seed": 20261008,
+ "epochs": 5,
+ "n_train": 686,
+ "vocab_size": 97,
+ "attention_windows": [
+  "1501"
+ ],
+ "parameters": 3914030,
+ "epoch_mean_losses": [
+  0.6965604307382972,
+  0.465318561831376,
+  0.498483887883316,
+  0.4400623544243202,
+  0.36069484634172433
+ ],
+ "nonfinite_losses": 0,
+ "skipped_examples": 0,
+ "train_seconds": 214.18849921226501,
+ "train_threads": 12,
+ "train_peak_rss_MB": 577.6171875,
+ "checkpoint_sha256": "db0c72d8889603273fec5ba178167decaac0c3b2d3aac2313f7b55305b1c1589",
+ "runner_sha256": "59e4eedda941c6019e0041c61411b5e479384a0207e70a6a0a133204ea1d5720",
+ "torch": "2.14.0+cpu"
+}

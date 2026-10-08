@@ -1,0 +1,11 @@
+{
+ "task": "N06",
+ "arm": "S_STAR",
+ "n_test": 500,
+ "threads": 1,
+ "rss_peak_after_load_MB": 248.36328125,
+ "eval_peak_rss_MB": 354.296875,
+ "median_latency_ms": 1030.84963999936,
+ "checkpoint_sha256": "2532f4ab76f25b3c8ad77c5dd4bbd5cbf1f766b05f9ece28f54c466ba323da7e",
+ "runner_sha256": "59e4eedda941c6019e0041c61411b5e479384a0207e70a6a0a133204ea1d5720"
+}

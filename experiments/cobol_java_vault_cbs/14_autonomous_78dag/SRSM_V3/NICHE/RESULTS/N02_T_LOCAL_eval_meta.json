@@ -1,0 +1,11 @@
+{
+ "task": "N02",
+ "arm": "T_LOCAL",
+ "n_test": 500,
+ "threads": 1,
+ "rss_peak_after_load_MB": 248.96875,
+ "eval_peak_rss_MB": 303.96484375,
+ "median_latency_ms": 6.44424300026003,
+ "checkpoint_sha256": "e8a40c7eaf4056229bb6d56604e6aad0fcb5133253265702d3b743bebe3de39a",
+ "runner_sha256": "59e4eedda941c6019e0041c61411b5e479384a0207e70a6a0a133204ea1d5720"
+}
