@@ -1,0 +1,66 @@
+{
+ "artifact": "ARH_STAGEA_DATA",
+ "generator_sha256": "2d6dd7ad6605630c9eae95882727e37b01348a8b6e7138f55e224523e7a60d88",
+ "tasks": {
+  "E01": {
+   "train": {
+    "n": 686,
+    "sha256": "8bdc8e0b1ad6c7141ca45b2a4112a3d72ae0ceaaf62083e3d739c65259b1010c"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "ffa57bd50e07257840fe08642dc6b9f4b6299bcf363649d10defebd96a791373"
+   }
+  },
+  "E02": {
+   "train": {
+    "n": 686,
+    "sha256": "e693a848fcd2737e727c3b757d5936c12ab94d94da858dfaded5b3be8bf293d1"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "7ec17861a9f5bc8311c7d58a07aa300016c283800782f041d84f3fa54d28293f"
+   }
+  },
+  "E04": {
+   "train": {
+    "n": 684,
+    "sha256": "1d12abb77cdc17cc04de6ce8f4c8dd101dfb120818fd49de1d04f1fac7e6867c"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "9175de371d5143ddc2690085582b0cc0abf78b8885d9ccdb95a8d7d20cfa31e1"
+   }
+  },
+  "E05": {
+   "train": {
+    "n": 686,
+    "sha256": "d37f9924d4666da6e2ed9e331c718633a698615ad1d92532fdd92ca151a2deb3"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "22281e1ef148adb3d03b9aff0fa7619fc3696acee118258953faea833c792056"
+   }
+  },
+  "E06": {
+   "train": {
+    "n": 686,
+    "sha256": "fbc0180c93b19d833aa115815b165ab904450cd4edb685bd0e0b2b6d90795da1"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "395b87abefde4c6ac112abdd53e2bf3672c54970cbe202e81501ca36a48d3c95"
+   }
+  },
+  "E09": {
+   "train": {
+    "n": 686,
+    "sha256": "789d56ef082cf2281c82280806996dae74b8acb5ae0a7f8db5eb28730099e66c"
+   },
+   "test": {
+    "n": 600,
+    "sha256": "bf60be9c7363427f45d53da490b73d27fc65dcbd678862f74606b979c5de883b"
+   }
+  }
+ }
+}
