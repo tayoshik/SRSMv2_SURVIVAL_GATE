@@ -114,7 +114,8 @@ def n06(rng, p, val, fill_lines=None):
 
 
 def build(task, split, n):
-    rng = random.Random(f"NICHE-STAGEA-{task}-{split}")
+    # NICHE-D2: fresh test split (the ND2 diagnostic looked at the v1 test levels d=0/4 of N02)
+    rng = random.Random(f"NICHE-STAGEA-{task}-{split}" + ("-v2" if split == "test" else ""))
     out = []
     if task == "N02":
         grid = [(d, k) for d in (0, 4, 16, 64) for k in ("RANDOM", "HARD")]

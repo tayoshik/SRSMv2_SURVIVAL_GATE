@@ -1,6 +1,6 @@
 {
  "artifact": "NICHE_STAGEA_TASKS",
- "generator_sha256": "087fa7f41389312673d35bc465e6fb915a94c3fc5307a762ad52199b2af27467",
+ "generator_sha256": "c5a5995d8d8c922cf0fa79b4517e0df5c56e4203c42f320de38d36c453d6bf81",
  "tasks": {
   "N02": {
    "train": {
@@ -12,10 +12,10 @@
    },
    "test": {
     "n": 500,
-    "sha256": "26b7e0d1a038a280bae929a7fd21a5b12d3dc039b1250b1c61c2877bc1c88da1",
+    "sha256": "9abc7814fe83e9bc9e2c790c4bda139f0d0a40a7678bebb7beb8103dbf646fb6",
     "label_ACCEPT": 252,
-    "max_len": 695,
-    "mean_len": 232.2
+    "max_len": 701,
+    "mean_len": 232.0
    },
    "train_test_text_overlap": 2
   },
@@ -29,10 +29,10 @@
    },
    "test": {
     "n": 500,
-    "sha256": "5d037e08f8d8052ece01a3bfc8e55fe8ec9466eb92ba77dcb767407b0c39209b",
+    "sha256": "add85b4adf684c56fcdeb84f8922f82272c7965d01b8d23b5e3948994486ff0b",
     "label_ACCEPT": 250,
-    "max_len": 1111,
-    "mean_len": 430.1
+    "max_len": 1112,
+    "mean_len": 430.4
    },
    "train_test_text_overlap": 0
   },
@@ -46,10 +46,10 @@
    },
    "test": {
     "n": 500,
-    "sha256": "3fd962c215a75579378d16ef3048e2662e8aed6435f009c356625c181c181230",
+    "sha256": "6a800a5362bccfa8b0e88a9042621e6af32d5bcf6d939f55fd2c2466bfce77e6",
     "label_ACCEPT": 250,
     "max_len": 643,
-    "mean_len": 638.3
+    "mean_len": 638.4
    },
    "train_test_text_overlap": 0
   }

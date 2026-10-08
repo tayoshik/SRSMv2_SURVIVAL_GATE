@@ -8,7 +8,7 @@ attention differs):
   T_LOCAL  FixedWindowCausalAttention window 16 (= DOE-3R TRANSFORMER_CONTROL_k16)
   T_GLOBAL same construction and initial weights as T_LOCAL, window widened to MAX_LEN+1
            (full causal attention). Not budget-matched to T_LOCAL by design.
-Training protocol = DOE-3R: n29_safe01_train.training_step, configure_optimizers(lr 1e-3, wd 0,
+Training protocol = DOE-3R except lr (NICHE-D2): training_step, configure_optimizers(lr 1e-4, wd 0,
 betas (0.9, 0.95)), 5 epochs over the 686 task-train examples in file order, GRAD_CLIP 1.0,
 torch.manual_seed(20261008) before construction, CPU fp32 (default threads); vocab = n28
 build_vocab over the task-train texts.
@@ -46,7 +46,7 @@ from n29_doe3r_screening import build_model  # noqa: E402
 from n29_transformer_control_attention import FixedWindowCausalAttention  # noqa: E402
 from optimizer import configure_optimizers  # noqa: E402
 
-SEED, EPOCHS, LR, WD, BETAS = 20261008, 5, 1e-3, 0.0, (0.9, 0.95)
+SEED, EPOCHS, LR, WD, BETAS = 20261008, 5, 1e-4, 0.0, (0.9, 0.95)   # NICHE-D2: lr 1e-3 collapses (see ND2)
 
 
 def sha(p):
