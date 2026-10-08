@@ -1,0 +1,61 @@
+{
+ "fidelity_ok": true,
+ "pairs": [
+  {
+   "split": "validation",
+   "pos": "EX-001501",
+   "neg": "EX-002471",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "test",
+   "pos": "EX-001070",
+   "neg": "EX-002472",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "validation",
+   "pos": "EX-001494",
+   "neg": "EX-002473",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "test",
+   "pos": "EX-000741",
+   "neg": "EX-002475",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "test",
+   "pos": "EX-001072",
+   "neg": "EX-002481",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "validation",
+   "pos": "EX-000840",
+   "neg": "EX-002492",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  },
+  {
+   "split": "validation",
+   "pos": "EX-001495",
+   "neg": "EX-002494",
+   "pos_eq_N28": true,
+   "neg_eq_N28": true,
+   "eq_DOE4F_NEAR_SHORT_CLEAN": true
+  }
+ ]
+}
