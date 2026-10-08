@@ -1,0 +1,91 @@
+{
+ "artifact": "SG_T10X_AUDIT",
+ "axis": "T10X",
+ "inputs": {
+  "n26_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+  "n28_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+  "n09_sha256": "b7eacb47b8b9c99f898a132f3b3e1dce15a156a11806f5a7fcb8a27dac7ca557",
+  "cobol_src_sha256": "0868a0be5188fbfcfdb3bd03a5a30acc588772c4f2a977c1aad8eda29eadf8da",
+  "generator_sha256": "1fd6211163e0d8fbb1ce8a79c17ab367ad5bd542cccdef6e733c9439b1848eb9"
+ },
+ "generation_seed": "SG09-T10X-20261008",
+ "eligible_positives": 31,
+ "units": {
+  "test": 12,
+  "validation": 8
+ },
+ "units_by_program": {
+  "test/EOMPROC0.cob": 9,
+  "validation/FEECALC0.cob": 5,
+  "test/HOLDCALC0.cob": 2,
+  "validation/TXNPOST0.cob": 2,
+  "test/CTRFIL0.cob": 1,
+  "validation/SARFIL0.cob": 1
+ },
+ "negative_origin": {
+  "T10X_GENERATED": 19,
+  "N26_EXISTING": 1
+ },
+ "excluded": [
+  {
+   "pos": "EX-000785",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000786",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001051",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001126",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001129",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001138",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000810",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000818",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000826",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000832",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001387",
+   "reason": "positive exceeds MAX_LEN"
+  }
+ ],
+ "excluded_reasons": {
+  "duplicate positive text (earlier unit kept)": 2,
+  "positive exceeds MAX_LEN": 9
+ },
+ "leakage_checks": {
+  "program_disjoint_from_train": true,
+  "no_text_in_train_split": true,
+  "single_mutation": true,
+  "negative_never_equals_any_corpus_positive": true,
+  "no_duplicate_positive_text": true,
+  "no_duplicate_negative_text": false,
+  "all_within_max_len": true,
+  "splits_program_disjoint": true
+ },
+ "verdict": "BLOCK_RUN",
+ "dataset_sha256": "d629412badd5d18744b350e491c9bd20594f2ccf759ea3881bf4dd639afae056"
+}

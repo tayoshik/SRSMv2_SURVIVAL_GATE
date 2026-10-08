@@ -1,0 +1,1180 @@
+{
+ "artifact": "SG_T06X_AUDIT",
+ "axis": "T06X",
+ "inputs": {
+  "n26_sha256": "c546f62aafc3a497dd855df9e43efd2434f300c22391fca9076a57c4b1dd6a5d",
+  "n28_sha256": "a8e6adfe4a7b53fd5b5e21bd022b27717a9ddcd9672a1616a24da2ddf91202fb",
+  "n09_sha256": "b7eacb47b8b9c99f898a132f3b3e1dce15a156a11806f5a7fcb8a27dac7ca557",
+  "cobol_src_sha256": "0868a0be5188fbfcfdb3bd03a5a30acc588772c4f2a977c1aad8eda29eadf8da",
+  "generator_sha256": "1fd6211163e0d8fbb1ce8a79c17ab367ad5bd542cccdef6e733c9439b1848eb9"
+ },
+ "generation_seed": "SG08-T06X-20261008",
+ "eligible_positives": 456,
+ "units": {
+  "test": 103,
+  "validation": 70
+ },
+ "units_by_program": {
+  "test/EOMPROC0.cob": 58,
+  "validation/TXNPOST0.cob": 30,
+  "test/HOLDCALC0.cob": 23,
+  "test/CTRFIL0.cob": 18,
+  "validation/SARFIL0.cob": 16,
+  "validation/OFACCHK0.cob": 13,
+  "validation/FEECALC0.cob": 11,
+  "test/INTCALC0.cob": 4
+ },
+ "negative_origin": {
+  "T06X_GENERATED": 173
+ },
+ "excluded": [
+  {
+   "pos": "EX-000220",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000221",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000222",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000223",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000224",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000225",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000226",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000227",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000228",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000229",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000230",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000231",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000232",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000233",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000234",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000235",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000236",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000237",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000238",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000239",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000240",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000241",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000242",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000243",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000244",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000245",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000246",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000247",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000248",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000249",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000250",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000251",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000252",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000253",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000254",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000255",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000391",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000392",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000395",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000396",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000400",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000401",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000405",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000406",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000409",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000410",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000414",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000415",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000418",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000419",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000422",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000423",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000425",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000426",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000729",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000730",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000732",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000733",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000785",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000786",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000788",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000789",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001048",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001049",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001050",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001051",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001052",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001053",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001055",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001056",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001057",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001058",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001059",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001060",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001061",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001078",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001079",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001080",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001081",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001082",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001083",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001094",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001095",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001096",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001097",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001098",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001099",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001100",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001101",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001102",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001103",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001104",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001105",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001106",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001107",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001108",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001109",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001110",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001111",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001112",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001113",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001114",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001115",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001116",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001117",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001118",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001119",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001120",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001121",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001123",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001124",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001125",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001126",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001127",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001128",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001129",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001130",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001131",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001134",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001135",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001136",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001137",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001138",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001139",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001140",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001141",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001142",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001143",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001144",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001145",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001146",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001147",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001148",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001152",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001154",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000796",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000797",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000798",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000799",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000800",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000801",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000802",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000803",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000804",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000807",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000808",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000810",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000811",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000812",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000813",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000815",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000816",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000818",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000819",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000820",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000821",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000823",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000824",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000826",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000827",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000828",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000829",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000831",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000832",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000833",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000834",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000835",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-000839",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000846",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-000847",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001331",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001332",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001334",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001335",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001336",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001337",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001338",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001339",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001340",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001341",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001342",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001343",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001344",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001345",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001346",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001347",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001348",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001350",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001351",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001352",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001353",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001354",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001355",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001356",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001357",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001358",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001359",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001360",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001361",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001364",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001365",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001366",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001368",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001369",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001370",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001371",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001372",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001373",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001374",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001375",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001376",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001377",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001378",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001379",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001380",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001381",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001382",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001383",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001384",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001385",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001386",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001389",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001390",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001391",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001392",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001395",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001396",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001399",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001400",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001404",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001405",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001408",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001409",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001412",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001413",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001417",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001418",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001421",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001422",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001423",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001424",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001426",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001427",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001430",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001431",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001434",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001435",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001436",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001437",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001443",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001444",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001447",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001448",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001449",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001450",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001451",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001452",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001453",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001454",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001455",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001456",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001457",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001458",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001459",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001460",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001461",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001462",
+   "reason": "positive exceeds MAX_LEN"
+  },
+  {
+   "pos": "EX-001464",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001470",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001471",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001478",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001479",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001491",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001492",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001493",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001494",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001495",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001496",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001497",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001498",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001499",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001500",
+   "reason": "duplicate positive text (earlier unit kept)"
+  },
+  {
+   "pos": "EX-001509",
+   "reason": "duplicate positive text (earlier unit kept)"
+  }
+ ],
+ "excluded_reasons": {
+  "positive exceeds MAX_LEN": 188,
+  "duplicate positive text (earlier unit kept)": 95
+ },
+ "leakage_checks": {
+  "program_disjoint_from_train": true,
+  "no_text_in_train_split": true,
+  "single_mutation": true,
+  "negative_never_equals_any_corpus_positive": true,
+  "no_duplicate_positive_text": true,
+  "no_duplicate_negative_text": true,
+  "all_within_max_len": true,
+  "splits_program_disjoint": true
+ },
+ "verdict": "READY",
+ "dataset_sha256": "eea8ff83b9bcf526ad762c347c72f43f4ad96115c2cf9da14a7720f4a9374d4e"
+}
