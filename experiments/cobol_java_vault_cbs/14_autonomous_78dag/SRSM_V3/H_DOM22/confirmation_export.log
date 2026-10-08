@@ -1,0 +1,55 @@
+BEGIN 2026-10-08T03:23:45Z nproc=24 mem=7800MB
+RUN --role S_star --seed 20260928 2026-10-08T03:23:45Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/S_star/seed_20260928
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260928 2026-10-08T04:09:28Z
+RUN --role T_star --seed 20260928 2026-10-08T04:09:28Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/T_star/seed_20260928
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260928 2026-10-08T04:12:04Z
+RUN --role S_star --seed 20260928 --memory-run 0 2026-10-08T04:12:04Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260928 --memory-run 0 2026-10-08T04:25:13Z
+RUN --role T_star --seed 20260928 --memory-run 0 2026-10-08T04:25:13Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260928 --memory-run 0 2026-10-08T04:26:04Z
+RUN --role S_star --seed 20260928 --memory-run 1 2026-10-08T04:26:04Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260928 --memory-run 1 2026-10-08T04:39:21Z
+RUN --role T_star --seed 20260928 --memory-run 1 2026-10-08T04:39:21Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260928 --memory-run 1 2026-10-08T04:40:15Z
+RUN --role S_star --seed 20260928 --memory-run 2 2026-10-08T04:40:15Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260928 --memory-run 2 2026-10-08T04:53:33Z
+RUN --role T_star --seed 20260928 --memory-run 2 2026-10-08T04:53:33Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260928 --memory-run 2 2026-10-08T04:54:28Z
+RUN --role S_star --seed 20260929 2026-10-08T04:54:28Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/S_star/seed_20260929
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260929 2026-10-08T05:40:17Z
+RUN --role T_star --seed 20260929 2026-10-08T05:40:17Z
+exported 465 classification, 63 pair, 916 graph records to /mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/H_DOM22/observations/T_star/seed_20260929
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260929 2026-10-08T05:42:48Z
+RUN --role S_star --seed 20260929 --memory-run 0 2026-10-08T05:42:48Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260929 --memory-run 0 2026-10-08T05:56:04Z
+RUN --role T_star --seed 20260929 --memory-run 0 2026-10-08T05:56:04Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260929 --memory-run 0 2026-10-08T05:56:58Z
+RUN --role S_star --seed 20260929 --memory-run 1 2026-10-08T05:56:58Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260929 --memory-run 1 2026-10-08T06:10:15Z
+RUN --role T_star --seed 20260929 --memory-run 1 2026-10-08T06:10:15Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260929 --memory-run 1 2026-10-08T06:11:05Z
+RUN --role S_star --seed 20260929 --memory-run 2 2026-10-08T06:11:05Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role S_star --seed 20260929 --memory-run 2 2026-10-08T06:24:21Z
+RUN --role T_star --seed 20260929 --memory-run 2 2026-10-08T06:24:21Z
+launcher: exporter exit 0; provenance PASS (27 project modules)
+RUN_OK --role T_star --seed 20260929 --memory-run 2 2026-10-08T06:25:15Z
+ALL_EXPORTS_DONE
+script exit 0

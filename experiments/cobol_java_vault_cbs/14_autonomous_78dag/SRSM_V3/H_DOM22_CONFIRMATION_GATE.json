@@ -1,0 +1,647 @@
+{
+  "program_id": "H-DOM22",
+  "artifact": "H_DOM22_CONFIRMATION_GATE",
+  "decision": "D098",
+  "verdict": "CONFIRMATION_READY_FOR_SCORING",
+  "H_confirmation_observation": "182c1ddc17afb3734b785089665b5c8c79cf6fe9",
+  "HEAD": "182c1ddc17afb3734b785089665b5c8c79cf6fe9",
+  "summary": {
+    "confirmation_runs_valid": "16/16",
+    "unexpected_artifacts": 0
+  },
+  "n_checks": 126,
+  "n_passed": 126,
+  "failed": [],
+  "checks": [
+    {
+      "check": "exporter_is_d095_v2",
+      "pass": true,
+      "detail": "c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d"
+    },
+    {
+      "check": "launcher_hash_unchanged",
+      "pass": true,
+      "detail": "e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69"
+    },
+    {
+      "check": "confirmation_seeds_preregistered",
+      "pass": true,
+      "detail": "[20260928, 20260929]"
+    },
+    {
+      "check": "all_expected_files_present",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_unexpected_files",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_unexpected_dirs",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "seed_20260928:S_star:replication_is_frozen_cell",
+      "pass": true,
+      "detail": "{'cell_id': 'SRSM_FIXED_SOFTMAXFREE_k16', 'seed': 20260928, 'checkpoint_relpath': '12_checkpoints/doe3r/confirmation/seed_20260928/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt'}"
+    },
+    {
+      "check": "seed_20260928:S_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "67fe51b8efdf235a57d4f4c75994572f87f2cc3aaecb82d4bc9825dec58122c9"
+    },
+    {
+      "check": "seed_20260928:S_star:training_provenance",
+      "pass": true,
+      "detail": "{'status': 'COMPLETE', 'nonfinite': 0, 'seed': 20260928, 'data_seed': 20260927, 'resumed': False}"
+    },
+    {
+      "check": "seed_20260928:S_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:S_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260928:S_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260928:S_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:S_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260928']}"
+    },
+    {
+      "check": "seed_20260928:S_star:main:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260928', '--memory-run', '0']}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run0:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260928', '--memory-run', '1']}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run1:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260928', '--memory-run', '2']}"
+    },
+    {
+      "check": "seed_20260928:S_star:memory_run2:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:T_star:replication_is_frozen_cell",
+      "pass": true,
+      "detail": "{'cell_id': 'TRANSFORMER_CONTROL_k16', 'seed': 20260928, 'checkpoint_relpath': '12_checkpoints/doe3r/confirmation/seed_20260928/TRANSFORMER_CONTROL_k16/checkpoint.pt'}"
+    },
+    {
+      "check": "seed_20260928:T_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "aec9fea6dff8ac2a77bbb931cf98ef48791abcb9e3a3bdcac8ee668921f5f5db"
+    },
+    {
+      "check": "seed_20260928:T_star:training_provenance",
+      "pass": true,
+      "detail": "{'status': 'COMPLETE', 'nonfinite': 0, 'seed': 20260928, 'data_seed': 20260927, 'resumed': False}"
+    },
+    {
+      "check": "seed_20260928:T_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:T_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260928:T_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260928:T_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:T_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260928']}"
+    },
+    {
+      "check": "seed_20260928:T_star:main:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260928', '--memory-run', '0']}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run0:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260928', '--memory-run', '1']}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run1:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260928', '--memory-run', '2']}"
+    },
+    {
+      "check": "seed_20260928:T_star:memory_run2:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260928:alignment:classification",
+      "pass": true,
+      "detail": "{'S': 465, 'T': 465, 'phase1': 465}"
+    },
+    {
+      "check": "seed_20260928:alignment:pairs",
+      "pass": true,
+      "detail": "{'S': 63, 'T': 63, 'phase1': 63}"
+    },
+    {
+      "check": "seed_20260928:alignment:graph",
+      "pass": true,
+      "detail": "{'S': 916, 'T': 916, 'phase1': 916}"
+    },
+    {
+      "check": "seed_20260929:S_star:replication_is_frozen_cell",
+      "pass": true,
+      "detail": "{'cell_id': 'SRSM_FIXED_SOFTMAXFREE_k16', 'seed': 20260929, 'checkpoint_relpath': '12_checkpoints/doe3r/confirmation/seed_20260929/SRSM_FIXED_SOFTMAXFREE_k16/checkpoint.pt'}"
+    },
+    {
+      "check": "seed_20260929:S_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "f67979e061a0543c8234e02fbcba742d66013d1e49a7a23e7364d92afb34f3aa"
+    },
+    {
+      "check": "seed_20260929:S_star:training_provenance",
+      "pass": true,
+      "detail": "{'status': 'COMPLETE', 'nonfinite': 0, 'seed': 20260929, 'data_seed': 20260927, 'resumed': False}"
+    },
+    {
+      "check": "seed_20260929:S_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:S_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260929:S_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260929:S_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:S_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260929']}"
+    },
+    {
+      "check": "seed_20260929:S_star:main:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260929', '--memory-run', '0']}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run0:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260929', '--memory-run', '1']}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run1:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'S_star', '--seed', '20260929', '--memory-run', '2']}"
+    },
+    {
+      "check": "seed_20260929:S_star:memory_run2:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:T_star:replication_is_frozen_cell",
+      "pass": true,
+      "detail": "{'cell_id': 'TRANSFORMER_CONTROL_k16', 'seed': 20260929, 'checkpoint_relpath': '12_checkpoints/doe3r/confirmation/seed_20260929/TRANSFORMER_CONTROL_k16/checkpoint.pt'}"
+    },
+    {
+      "check": "seed_20260929:T_star:checkpoint_file_hash",
+      "pass": true,
+      "detail": "0fe9284061aecbc5a0931e458d0a2a45a94c924a9a0fbd8374e5e43ca67bd3f8"
+    },
+    {
+      "check": "seed_20260929:T_star:training_provenance",
+      "pass": true,
+      "detail": "{'status': 'COMPLETE', 'nonfinite': 0, 'seed': 20260929, 'data_seed': 20260927, 'resumed': False}"
+    },
+    {
+      "check": "seed_20260929:T_star:main:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:T_star:main:classification:rows",
+      "pass": true,
+      "detail": "465 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:main:pairs:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260929:T_star:main:pairs:rows",
+      "pass": true,
+      "detail": "63 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:main:graph:header_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "seed_20260929:T_star:main:graph:rows",
+      "pass": true,
+      "detail": "916 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:main:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:T_star:main:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260929']}"
+    },
+    {
+      "check": "seed_20260929:T_star:main:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run0:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run0:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run0:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run0:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260929', '--memory-run', '0']}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run0:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run1:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run1:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run1:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run1:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260929', '--memory-run', '1']}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run1:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run2:header",
+      "pass": true,
+      "detail": "{'causal': 'PASS'}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run2:memory_record",
+      "pass": true,
+      "detail": "1 rows"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run2:causal_audit",
+      "pass": true,
+      "detail": "40/40"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run2:provenance",
+      "pass": true,
+      "detail": "{'status': 'PASS', 'exit': 0, 'args': ['--role', 'T_star', '--seed', '20260929', '--memory-run', '2']}"
+    },
+    {
+      "check": "seed_20260929:T_star:memory_run2:runtime_equivalent_to_phase1",
+      "pass": true,
+      "detail": "{'python': '3.12.3', 'torch': '2.14.0+cpu', 'torch_threads': 1, 'cpu_count': 24, 'platform': '6.6.87.2-microsoft-standard-WSL2'}"
+    },
+    {
+      "check": "seed_20260929:alignment:classification",
+      "pass": true,
+      "detail": "{'S': 465, 'T': 465, 'phase1': 465}"
+    },
+    {
+      "check": "seed_20260929:alignment:pairs",
+      "pass": true,
+      "detail": "{'S': 63, 'T': 63, 'phase1': 63}"
+    },
+    {
+      "check": "seed_20260929:alignment:graph",
+      "pass": true,
+      "detail": "{'S': 916, 'T': 916, 'phase1': 916}"
+    },
+    {
+      "check": "single_head_across_confirmation_runs",
+      "pass": true,
+      "detail": "['182c1ddc17afb3734b785089665b5c8c79cf6fe9']"
+    },
+    {
+      "check": "single_branch_across_confirmation_runs",
+      "pass": true,
+      "detail": "['experiment/doe3r-frozen-resume']"
+    },
+    {
+      "check": "single_exporter_sha256_across_confirmation_runs",
+      "pass": true,
+      "detail": "['c3995c2a9dddb737d815bf31c7728ecc241fe5b370e9e7e45650b3b0076a6e7d']"
+    },
+    {
+      "check": "single_launcher_sha256_across_confirmation_runs",
+      "pass": true,
+      "detail": "['e191b13278f0cd11bfa993b846cd2d0040712dd04c6fd131a70cee5f68908c69']"
+    },
+    {
+      "check": "no_code_change_since_confirmation_observations",
+      "pass": true,
+      "detail": "{'H_confirmation_observation': '182c1ddc17afb3734b785089665b5c8c79cf6fe9', 'HEAD': '182c1ddc17afb3734b785089665b5c8c79cf6fe9', 'changed': set()}"
+    },
+    {
+      "check": "phase1_observations_and_snapshots_unchanged",
+      "pass": true,
+      "detail": "{'worktree_status': ''}"
+    }
+  ]
+}
