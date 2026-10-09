@@ -1,0 +1,21 @@
+{
+ "artifact": "SRSM_EVOLUTION_TREE",
+ "nodes": {
+  "S_STAR": {"parent": null, "status": "FROZEN_HISTORICAL", "code": "attention.py + regularity_monitor.py + renewal_kernel.py (H-DOM22 frozen)",
+             "mechanisms": ["prefix-FFT regularity", "laminar events", "last-k recency renewal", "K41 distance bias", "shifted-L1", "Leray-Hopf cap"]},
+  "SF2": {"parent": "S_STAR", "status": "FROZEN_RESEARCH_VARIANT", "commit": "dd5e6bd",
+          "sha256": "d4a44e12ee76fc8940f6d811c013acbfc5b63cbceb7154cf985fffccc76fe76a",
+          "fixed_weaknesses": ["W01", "W02", "W03", "W12"],
+          "mechanisms": ["streaming regularity (dense form)", "learned query-independent salience top-k", "far gate", "signed dual channel", "gated state channel", "peak cap"],
+          "evidence": "ARH v1 E06: 100% far content-following (= T_global); slower than T_global"},
+  "CAND_SF2_001": {"parent": "SF2", "status": "IMPLEMENTED", "hypothesis": "H01 streaming SF2 (same function, O(T(w+k)))", "weakness": "W04",
+                   "micro": "equivalence max |diff| 2.4e-7 at T = 40, 200, 700, 1443; causal; MICRO_OK"},
+  "CAND_SF2_002": {"parent": "SF2", "status": "IMPLEMENTED", "hypothesis": "H03 uncertainty-triggered retrieval (per-query far gate)", "weakness": "W07",
+                   "micro": "init-equivalent to SF2; causal; gradient reaches rho_w"},
+  "CAND_SF2_003": {"parent": "SF2", "status": "IMPLEMENTED", "hypothesis": "H05 state-change-gated admission", "weakness": "W08",
+                   "micro": "init-equivalent; causality FAILED on v0 (sequence-mean normaliser leaked the future; failure type B, implementation) -> fixed to a causal running mean; causal; gradient reaches beta"},
+  "CAND_SF2_004": {"parent": "SF2", "status": "IMPLEMENTED", "hypothesis": "H04 polarity dual channel", "weakness": "W09",
+                   "micro": "init-equivalent; causal; gradient reaches polarity, pol_out"}
+ },
+ "reserves": {"H02": "query-conditioned selection (first reserve)", "H13": "regularity x salience coupling (second reserve)"}
+}

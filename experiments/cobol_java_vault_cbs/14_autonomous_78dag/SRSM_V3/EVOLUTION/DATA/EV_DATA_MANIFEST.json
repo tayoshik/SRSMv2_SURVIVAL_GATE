@@ -1,0 +1,23 @@
+{
+ "input_length": 363,
+ "near_zone": [
+  51,
+  59
+ ],
+ "far_zone": [
+  0,
+  20
+ ],
+ "elig": {
+  "0": 20,
+  "1": 60
+ },
+ "n_dev": 1024,
+ "n_promo": 1440,
+ "n_twins": 288,
+ "sha256": {
+  "EV_DEV_train.jsonl": "071f8fc76c79536b87be2ba84290fde4772fc4eaf16f1794f13dbd873c6c0019",
+  "EV_PROMO_test.jsonl": "3e73d13f88dd6dc7df90770495c76cfb8702eb922a1b92709f863d6ba530634a",
+  "EV_PROMO_twins.jsonl": "45e25508e502364f65dcfc4fb95aaab3fdc815d260177097d891c09ae4b764cb"
+ }
+}
