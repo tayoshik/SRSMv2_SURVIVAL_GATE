@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" font-family="sans-serif" font-size="11">
+<rect width="560" height="340" fill="white"/>
+<text x="60" y="22" font-size="13">E09: accuracy in S* renewal-reachable vs unreachable strata</text>
+<line x1="60" y1="290" x2="410" y2="290" stroke="#333"/>
+<line x1="60" y1="40" x2="60" y2="290" stroke="#333"/>
+<text x="52" y="294.0" text-anchor="end">0.0</text>
+<line x1="60" y1="290.0" x2="410" y2="290.0" stroke="#eee"/>
+<text x="52" y="244.0" text-anchor="end">0.2</text>
+<line x1="60" y1="240.0" x2="410" y2="240.0" stroke="#eee"/>
+<text x="52" y="194.0" text-anchor="end">0.4</text>
+<line x1="60" y1="190.0" x2="410" y2="190.0" stroke="#eee"/>
+<text x="52" y="144.0" text-anchor="end">0.6</text>
+<line x1="60" y1="140.0" x2="410" y2="140.0" stroke="#eee"/>
+<text x="52" y="93.99999999999999" text-anchor="end">0.8</text>
+<line x1="60" y1="89.99999999999999" x2="410" y2="89.99999999999999" stroke="#eee"/>
+<text x="52" y="44.0" text-anchor="end">1.0</text>
+<line x1="60" y1="40.0" x2="410" y2="40.0" stroke="#eee"/>
+<text x="60.0" y="308" text-anchor="middle">stratum</text>
+<text x="15" y="165.0" transform="rotate(-90 15 165.0)">accuracy</text>
+<polyline points="60.0,155.92741935483872" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="60.0" cy="155.92741935483872" r="3" fill="#d62728"/>
+<line x1="420" y1="46" x2="440" y2="46" stroke="#d62728" stroke-width="2"/>
+<text x="445" y="50">S_STAR reachable</text>
+<polyline points="60.0,156.93548387096774" fill="none" stroke="#9467bd" stroke-width="2"/>
+<circle cx="60.0" cy="156.93548387096774" r="3" fill="#9467bd"/>
+<line x1="420" y1="60" x2="440" y2="60" stroke="#9467bd" stroke-width="2"/>
+<text x="445" y="64">SF2 reachable</text>
+<polyline points="60.0,156.93548387096774" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="60.0" cy="156.93548387096774" r="3" fill="#1f77b4"/>
+<line x1="420" y1="74" x2="440" y2="74" stroke="#1f77b4" stroke-width="2"/>
+<text x="445" y="78">T_LOCAL reachable</text>
+<polyline points="60.0,155.92741935483872" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="60.0" cy="155.92741935483872" r="3" fill="#2ca02c"/>
+<line x1="420" y1="88" x2="440" y2="88" stroke="#2ca02c" stroke-width="2"/>
+<text x="445" y="92">T_GLOBAL reachable</text>
+<polyline points="60.0,165.7102272727273" fill="none" stroke="#d62728" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="60.0" cy="165.7102272727273" r="3" fill="#d62728"/>
+<line x1="420" y1="102" x2="440" y2="102" stroke="#d62728" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="445" y="106">S_STAR unreach.</text>
+<polyline points="60.0,164.28977272727275" fill="none" stroke="#9467bd" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="60.0" cy="164.28977272727275" r="3" fill="#9467bd"/>
+<line x1="420" y1="116" x2="440" y2="116" stroke="#9467bd" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="445" y="120">SF2 unreach.</text>
+<polyline points="60.0,169.9715909090909" fill="none" stroke="#1f77b4" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="60.0" cy="169.9715909090909" r="3" fill="#1f77b4"/>
+<line x1="420" y1="130" x2="440" y2="130" stroke="#1f77b4" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="445" y="134">T_LOCAL unreach.</text>
+<polyline points="60.0,157.89772727272725" fill="none" stroke="#2ca02c" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="60.0" cy="157.89772727272725" r="3" fill="#2ca02c"/>
+<line x1="420" y1="144" x2="440" y2="144" stroke="#2ca02c" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="445" y="148">T_GLOBAL unreach.</text>
+</svg>

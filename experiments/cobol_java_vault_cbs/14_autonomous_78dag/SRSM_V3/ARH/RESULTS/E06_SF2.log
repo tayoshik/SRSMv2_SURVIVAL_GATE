@@ -1,0 +1,5 @@
+epoch=0 mean_loss=0.98078 elapsed=91s
+epoch=1 mean_loss=0.72443 elapsed=178s
+epoch=2 mean_loss=0.30424 elapsed=267s
+epoch=3 mean_loss=0.19798 elapsed=353s
+epoch=4 mean_loss=0.01454 elapsed=442s
