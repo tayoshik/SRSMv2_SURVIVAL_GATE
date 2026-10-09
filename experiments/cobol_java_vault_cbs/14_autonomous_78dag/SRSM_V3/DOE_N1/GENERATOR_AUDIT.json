@@ -1,0 +1,290 @@
+{
+ "artifact": "DOE_N1_GENERATOR_AUDIT",
+ "overall": "READY",
+ "checks": {
+  "01_no_cross_split_duplicates": {
+   "pass": true
+  },
+  "01b_identity_pools_disjoint": {
+   "pass": true
+  },
+  "02_independent_solver_100pct": {
+   "pass": true,
+   "n_mismatch": 0,
+   "examples": []
+  },
+  "03_all_inputs_identical_length": {
+   "pass": true,
+   "lengths": [
+    1443
+   ]
+  },
+  "04_label_balance_per_cell_family": {
+   "pass": true,
+   "n_groups": 40
+  },
+  "04b_train_full_factorial_balanced": {
+   "pass": true,
+   "groups": 256
+  },
+  "05_position_gap_lookup": {
+   "pass": true,
+   "acc": 0.5090277777777777,
+   "majority": 0.5
+  },
+  "05b_factor_family_lookup": {
+   "pass": true,
+   "acc": 0.5,
+   "majority": 0.5
+  },
+  "06_majority_vote_not_sufficient_in_C_high": {
+   "pass": true,
+   "majority_vote_acc": 0.5316666666666666
+  },
+  "06b_reports_alone_uninformative": {
+   "pass": true,
+   "report_only_acc": 0.5033333333333333
+  },
+  "07_last60_lexical_far": {
+   "pass": true,
+   "acc": 0.5,
+   "majority": 0.5
+  },
+  "08_subject_redaction_presence_not_perfect": {
+   "pass": true,
+   "acc": 0.7910416666666666,
+   "note": "legitimate partial cue (locating a redacted subject line is part of the task); must not be perfect"
+  },
+  "09_distance_levels_realized": {
+   "pass": true
+  },
+  "10_factor_A_not_aliased": {
+   "pass": true,
+   "correlations": {
+    "relevant_line_R1": -0.08261681563273317,
+    "relevant_line_R2": -0.0833673806906318,
+    "label_yes": 0.0,
+    "n_subject_lines": 0.08206099398622183
+   },
+   "constant": [
+    "input length 1443",
+    "query position 1440-1442",
+    "relevant events = 2"
+   ],
+   "by_definition": "eligible-event count (40 vs 240) IS Factor A (density = 2/eligible); padding count = 240 - eligible"
+  },
+  "10b_density_levels": {
+   "pass": true,
+   "realized": [
+    0.008333333333333333,
+    0.05
+   ]
+  },
+  "11_design_resolution_iv": {
+   "pass": true,
+   "orthogonal_mains": true,
+   "balanced": true,
+   "resolution_iv": true,
+   "two_factor_alias_chains": [
+    [
+     "AB",
+     "CD",
+     "EF"
+    ],
+    [
+     "AC",
+     "BD",
+     "FG"
+    ],
+    [
+     "AD",
+     "BC",
+     "EG"
+    ],
+    [
+     "AE",
+     "BF",
+     "DG"
+    ],
+    [
+     "AF",
+     "BE",
+     "CG"
+    ],
+    [
+     "AG",
+     "CF",
+     "DE"
+    ],
+    [
+     "BG",
+     "CE",
+     "DF"
+    ]
+   ],
+   "priority_interactions_distinct_chains": true,
+   "predicted_regime_cell": [
+    "N1-15"
+   ],
+   "predicted_regime_cell_complete_evidence": true
+  },
+  "12_counterfactual_twins_minimal": {
+   "pass": true,
+   "n": 960
+  },
+  "13_no_demographic_tokens": {
+   "pass": true
+  }
+ },
+ "per_cell_family_labels": {
+  "ANC-CONTRA|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-CONTRA|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-DISTRACT|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-DISTRACT|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-EASY|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-EASY|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-FAR|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-FAR|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-01|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-01|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-02|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-02|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-03|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-03|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-04|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-04|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-05|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-05|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-06|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-06|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-07|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-07|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-08|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-08|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-09|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-09|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-10|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-10|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-11|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-11|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-12|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-12|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-13|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-13|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-14|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-14|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-15|FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-15|FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-16|FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-16|FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  }
+ },
+ "data_sha256": {
+  "N1_test.jsonl": "ec258fb98709c2060dd5dede5f64d948782d6240092dcc148199655c8ccf590b",
+  "N1_test_twins.jsonl": "660e65487dee177ec055089bae497592862f247a599d41f0ef26bf949c5bd7a0",
+  "N1_train.jsonl": "c868997e5bd5bdee8485cb16226abc7d216ebfb7fe8a5b4f069120f618611279"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "artifact": "DOE_N1_GENERATOR_CONFIG",
+ "generator_sha256": "40a05dbf6dd5a48808a9fc7001f536eb6eea7638782064c96657c3932cc3e2aa",
+ "n_lines": 240,
+ "line_width": 6,
+ "input_length": 1443,
+ "near_zone_lines": [
+  231,
+  239
+ ],
+ "far_zone_lines": [
+  0,
+  73
+ ],
+ "factor_A_levels": {
+  "0": "2/40 = 5% event density",
+  "1": "2/240 = 0.833% event density (1 per 120)"
+ },
+ "n_train": 2048,
+ "n_test": 4800,
+ "n_test_twins": 960,
+ "test_per_cell": 240,
+ "families": {
+  "train": [
+   "FAM1",
+   "FAM2"
+  ],
+  "test": [
+   "FAM3",
+   "FAM4"
+  ]
+ },
+ "pools": {
+  "train": "ABCDEFGHIJKLM",
+  "test": "NOPQRSTUVWXYZ"
+ },
+ "seeds": [
+  "DOE-N1-train",
+  "DOE-N1-train-order",
+  "DOE-N1-test",
+  "DOE-N1-test-twins"
+ ],
+ "design_properties": {
+  "orthogonal_mains": true,
+  "balanced": true,
+  "resolution_iv": true,
+  "two_factor_alias_chains": [
+   [
+    "AB",
+    "CD",
+    "EF"
+   ],
+   [
+    "AC",
+    "BD",
+    "FG"
+   ],
+   [
+    "AD",
+    "BC",
+    "EG"
+   ],
+   [
+    "AE",
+    "BF",
+    "DG"
+   ],
+   [
+    "AF",
+    "BE",
+    "CG"
+   ],
+   [
+    "AG",
+    "CF",
+    "DE"
+   ],
+   [
+    "BG",
+    "CE",
+    "DF"
+   ]
+  ],
+  "priority_interactions_distinct_chains": true,
+  "predicted_regime_cell": [
+   "N1-15"
+  ],
+  "predicted_regime_cell_complete_evidence": true
+ },
+ "data_sha256": {
+  "N1_test.jsonl": "ec258fb98709c2060dd5dede5f64d948782d6240092dcc148199655c8ccf590b",
+  "N1_test_twins.jsonl": "660e65487dee177ec055089bae497592862f247a599d41f0ef26bf949c5bd7a0",
+  "N1_train.jsonl": "c868997e5bd5bdee8485cb16226abc7d216ebfb7fe8a5b4f069120f618611279"
+ }
+}
