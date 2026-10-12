@@ -88,21 +88,73 @@
   },
   "CAND_SF2_003": {
    "parent": "SF2",
-   "status": "IMPLEMENTED",
+   "status": "UNRESOLVED",
    "hypothesis": "H05 state-change-gated admission",
    "weakness": "W08",
-   "micro": "init-equivalent; causality FAILED on v0 (sequence-mean normaliser leaked the future; failure type B, implementation) -> fixed to a causal running mean; causal; gradient reaches beta"
+   "micro": "init-equivalent; causality FAILED on v0 (sequence-mean normaliser leaked the future; failure type B, implementation) -> fixed to a causal running mean; causal; gradient reaches beta",
+   "gen1b": {
+    "val_best": 0.463,
+    "best_epoch": 0,
+    "epochs": 8,
+    "promo_all": 0.4,
+    "promo_R1": 0.0,
+    "promo_R2": 1.0,
+    "probes": {
+     "beta_per_layer": [
+      -0.001,
+      -0.0037,
+      -0.002,
+      0.0012
+     ],
+     "falsifier_threshold": 0.05,
+     "intact_acc_EG": 0.0,
+     "ablate_beta_acc_EG": 0.0
+    },
+    "failure_type": "OPTIMIZATION_FAILURE -> MECHANISM_NOT_ACTIVATED (never left SF2's constant-OPEN collapse; beta never received a signal; the hypothesis is untested)",
+    "checkpoint_sha256": "b3f7f8db06b143c2fed5a4c9480aceefb2c41c9522e71a18039649186dfe17f5"
+   }
   },
   "CAND_SF2_004": {
    "parent": "SF2",
-   "status": "IMPLEMENTED",
+   "status": "CONTRADICTED",
    "hypothesis": "H04 polarity dual channel",
    "weakness": "W09",
-   "micro": "init-equivalent; causal; gradient reaches polarity, pol_out"
+   "micro": "init-equivalent; causal; gradient reaches polarity, pol_out",
+   "gen1b": {
+    "val_best": 0.537,
+    "best_epoch": 6,
+    "epochs": 10,
+    "promo_all": 0.503,
+    "promo_R1": 0.301,
+    "promo_R2": 0.807,
+    "promo_R1_near": 0.391,
+    "promo_R1_far": 0.175,
+    "probes": {
+     "polarity_auc_last_layer": 0.743,
+     "auc_falsifier": 0.6,
+     "intact_acc_C": 0.222,
+     "ablate_opposition_acc_C": 0.25,
+     "far_content_following": 0.031
+    },
+    "failure_type": "MECHANISM_NOT_ACTIVATED at the decision level (polarity representation learned, AUC 0.74; the opposition stream is not used: ablation does not hurt)",
+    "checkpoint_frozen_sha256": "1e573eeafcf364a4b350edd068b79c49d25dd8dc40459da33b541049dfc47ace"
+   }
   }
  },
  "reserves": {
   "H02": "query-conditioned selection (first reserve)",
   "H13": "regularity x salience coupling (second reserve)"
+ },
+ "generation_1_summary": {
+  "promoted": [],
+  "promising": [],
+  "contradicted": [
+   "CAND_SF2_002",
+   "CAND_SF2_004"
+  ],
+  "unresolved": [
+   "CAND_SF2_003"
+  ],
+  "cross_cutting": "SF2 start-up collapse (constant OPEN / no learning past epoch 0) on EV dev, ARH v2 E09 and E01; 2 of 4 SF2-family models escaped, unrelated to their mechanisms -> SF2 descendants not evaluable until H16 is resolved"
  }
 }

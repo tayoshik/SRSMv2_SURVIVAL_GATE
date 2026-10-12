@@ -1,0 +1,16 @@
+{
+ "arm": "CAND_SF2_004",
+ "protocol": "g1b",
+ "promo_file": "EV_PROMO2_test.jsonl",
+ "probes": {
+  "far_content_following": 0.03125,
+  "polarity_auc_last_layer": 0.7433333333333333,
+  "ablate_opposition_acc_C": 0.25,
+  "intact_acc_C": 0.2222222222222222
+ },
+ "median_latency_ms": 246.14148399996338,
+ "eval_peak_rss_MB": 301.1875,
+ "parameters": 4965710,
+ "checkpoint_sha256": "1e573eeafcf364a4b350edd068b79c49d25dd8dc40459da33b541049dfc47ace",
+ "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"
+}

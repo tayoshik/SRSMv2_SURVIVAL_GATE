@@ -11,3 +11,11 @@ TRAIN CAND_SF2_002 2026-10-12T03:53:06Z
 EVAL CAND_SF2_002 2026-10-12T05:53:11Z
 {"arm": "CAND_SF2_002", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.175, "rho_decision_mean": {"NEAR": 0.07380932454139434, "FAR": 0.08287690871631119}, "rho_far_minus_near": 0.009067584174916848, "ablate_rho_acc": 0.45}, "median_latency_ms": 143.3025500009535, "eval_peak_rss_MB": 297.4296875, "parameters": 4441422, "checkpoint_sha256": "1afb836d92f0bcd4d39335e85f325714f6fd635a9ef184c35df2b03446214c17", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
 TRAIN CAND_SF2_003 2026-10-12T05:58:54Z
+{"task": "EV", "arm": "CAND_SF2_003", "epochs_run": 8, "best_epoch": 0, "best_val_acc": 0.4634146341463415, "stopped": "early", "convergence": "BY_RULE"}
+EVAL CAND_SF2_003 2026-10-12T06:50:50Z
+{"arm": "CAND_SF2_003", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.0, "beta_per_layer": [-0.0010323148453608155, -0.003727942705154419, -0.0019911155104637146, 0.0011550855124369264], "ablate_beta_acc_EG": 0.0, "intact_acc_EG": 0.0}, "median_latency_ms": 370.9860689996276, "eval_peak_rss_MB": 289.55078125, "parameters": 4440402, "checkpoint_sha256": "b3f7f8db06b143c2fed5a4c9480aceefb2c41c9522e71a18039649186dfe17f5", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN CAND_SF2_004 2026-10-12T07:05:03Z
+{"task": "EV", "arm": "CAND_SF2_004", "epochs_run": 10, "best_epoch": 6, "best_val_acc": 0.5365853658536586, "stopped": "early", "convergence": "BY_RULE"}
+EVAL CAND_SF2_004 2026-10-12T08:13:28Z
+{"arm": "CAND_SF2_004", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.03125, "polarity_auc_last_layer": 0.7433333333333333, "ablate_opposition_acc_C": 0.25, "intact_acc_C": 0.2222222222222222}, "median_latency_ms": 246.14148399996338, "eval_peak_rss_MB": 301.1875, "parameters": 4965710, "checkpoint_sha256": "1e573eeafcf364a4b350edd068b79c49d25dd8dc40459da33b541049dfc47ace", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN S_STAR 2026-10-12T08:22:54Z
