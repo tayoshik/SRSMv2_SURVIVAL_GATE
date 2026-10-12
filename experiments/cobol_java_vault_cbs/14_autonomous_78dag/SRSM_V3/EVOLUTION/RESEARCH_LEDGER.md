@@ -17,4 +17,5 @@
 | RL-004 | Where does SF2 separate from T_global? | prior regime A B C D E high (cell N1-15) | ARH, NICHE | DOE-N1 (`6fc91ac`) | not started (waits for ARH v2 and an S\* timing) | — | BLOCKED (compute) | uncontended timing → train 4 arms |
 | RL-005 | Is any SRSM mechanism transferable to T_global? | M1–M4 transplant | SF2 mechanisms | DOE-N2 mechanism arms | arms being built | — | OPEN | implement + micro-test + preregister the design |
 | RL-006 | Can SF2's sparse access be cheap? | H01 streaming | W04 (SF2 dense O(T²)) | CAND-001 equivalence | function-equivalent (2.4e-7) | the cost niche is possible in principle | OPEN | latency crossover on a quiet machine |
-| RL-007 | Do gen-1 mechanisms activate and help? | H03, H05, H04 | W07, W08, W09 | EV discovery lane | running (SF2 control first) | — | OPEN | probes + ablations → promote / reject |
+| RL-007 | Do gen-1 mechanisms activate and help? | H03, H05, H04 | W07, W08, W09 | EV discovery gen 1 (patience 3, cap 10) | SF2 never left its initial weights (val 0.46); T_global 0.56 | budget too short: **UNRESOLVED** (W15) | CLOSED (uninformative) | gen-1b |
+| RL-008 | Same, under an adequate budget | H03, H05, H04 | gen-1 curves | EV discovery gen 1b (min 8 epochs, cap 20, fresh EV_PROMO2) | running | — | OPEN | probes + ablations → promote / reject |

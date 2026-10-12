@@ -1,0 +1,8 @@
+TRAIN SF2 2026-10-09T22:06:20Z
+TRAIN SF2 2026-10-12T01:50:29Z
+{"task": "EV", "arm": "SF2", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.4634146341463415, "stopped": "early"}
+EVAL SF2 2026-10-12T02:15:02Z
+{"arm": "SF2", "probes": {"far_content_following": 0.0}, "median_latency_ms": 262.8603580001254, "eval_peak_rss_MB": 293.68359375, "parameters": 4440398, "checkpoint_sha256": "3dd653573f88f522a05cf981ba911a15f1108e62ab97c62dfecac6a07c6a0ec4", "runner_sha256": "d6529884145fe07642d643abc6510e8bd425c5f690c2815b474b2e183f17817e"}
+TRAIN T_GLOBAL 2026-10-12T02:23:56Z
+{"task": "EV", "arm": "T_GLOBAL", "epochs_run": 9, "best_epoch": 5, "best_val_acc": 0.5609756097560976, "stopped": "early"}
+EVAL T_GLOBAL 2026-10-12T02:43:58Z

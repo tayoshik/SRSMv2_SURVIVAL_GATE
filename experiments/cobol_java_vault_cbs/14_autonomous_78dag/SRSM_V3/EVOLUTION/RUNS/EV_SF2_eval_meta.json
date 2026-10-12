@@ -1,0 +1,11 @@
+{
+ "arm": "SF2",
+ "probes": {
+  "far_content_following": 0.0
+ },
+ "median_latency_ms": 262.8603580001254,
+ "eval_peak_rss_MB": 293.68359375,
+ "parameters": 4440398,
+ "checkpoint_sha256": "3dd653573f88f522a05cf981ba911a15f1108e62ab97c62dfecac6a07c6a0ec4",
+ "runner_sha256": "d6529884145fe07642d643abc6510e8bd425c5f690c2815b474b2e183f17817e"
+}

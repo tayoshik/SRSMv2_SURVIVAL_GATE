@@ -21,9 +21,58 @@ sys.path.insert(0, str(HERE))
 import arh_run_v2 as V  # noqa: E402
 from ev_candidates import CANDIDATES  # noqa: E402
 
+import copy  # noqa: E402
+import math  # noqa: E402
+import os  # noqa: E402
+
 A, N, torch = V.A, V.N, V.torch
 V.MAX_EPOCHS = 10
 TASK = "EV"
+# gen-1b (EV_PROTOCOL=g1b): gen 1 left SF2 at its initial weights and T_global only 0.10 above majority, so
+# patience starts counting only after MIN_EPOCHS = 8; cap 20; fresh promotion set EV_PROMO2. Same rule for every arm.
+PROTOCOL = os.environ.get("EV_PROTOCOL", "g1")
+G1B_MIN_EPOCHS, G1B_MAX_EPOCHS, G1B_PATIENCE = 8, 20, 3
+PROMO = {"g1": ("EV_PROMO_test.jsonl", "EV_PROMO_twins.jsonl"), "g1b": ("EV_PROMO2_test.jsonl", "EV_PROMO2_twins.jsonl")}[PROTOCOL]
+
+
+def train_g1b(arm, model, tok, rows, ckpt, out_dir):
+    fit = [e for e in rows if not V.is_val(e)]
+    val = [e for e in rows if V.is_val(e)]
+    opt = N.configure_optimizers(model, learning_rate=N.LR, weight_decay=N.WD, betas=N.BETAS)
+    log = open(out_dir / f"{TASK}_{arm}.log", "w", encoding="utf-8")
+    t0 = time.time()
+    best, best_state, best_ep, since, curve = -1.0, None, -1, 0, []
+    model.train()
+    for ep in range(G1B_MAX_EPOCHS):
+        ls = []
+        for ex in fit:
+            l = N.training_step(model, opt, tok, ex, max_len=N.MAX_LEN)
+            if l is None:
+                continue
+            if not math.isfinite(l):
+                raise SystemExit(f"STOP: non-finite loss at epoch {ep}")
+            ls.append(l)
+        acc = V.val_accuracy(model, tok, val)
+        curve.append({"epoch": ep, "mean_loss": sum(ls) / len(ls), "val_acc": acc, "elapsed_s": round(time.time() - t0)})
+        log.write(json.dumps(curve[-1]) + "\n"); log.flush()
+        if acc > best:
+            best, best_state, best_ep, since = acc, copy.deepcopy(model.state_dict()), ep, 0
+        else:
+            since += 1
+            if ep + 1 >= G1B_MIN_EPOCHS and since >= G1B_PATIENCE:
+                break
+    model.load_state_dict(best_state)
+    torch.save({"model_state": model.state_dict(), "arm": arm, "task": TASK, "seed": N.SEED}, ckpt)
+    meta = {"task": TASK, "arm": arm, "protocol": PROTOCOL, "min_epochs": G1B_MIN_EPOCHS, "max_epochs": G1B_MAX_EPOCHS,
+            "patience": G1B_PATIENCE, "epochs_run": len(curve), "best_epoch": best_ep, "best_val_acc": best,
+            "stopped": "early" if len(curve) < G1B_MAX_EPOCHS else "cap",
+            "convergence": "CONVERGENCE_NOT_ESTABLISHED" if best_ep == len(curve) - 1 and len(curve) == G1B_MAX_EPOCHS else "BY_RULE",
+            "curve": curve, "train_seconds": time.time() - t0, "train_threads": torch.get_num_threads(),
+            "train_peak_rss_MB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+            "parameters": sum(p.numel() for p in model.parameters()), "checkpoint_sha256": N.sha(ckpt), "runner_sha256": N.sha(__file__)}
+    (out_dir / f"{TASK}_{arm}_train_meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: meta[k] for k in ("task", "arm", "epochs_run", "best_epoch", "best_val_acc", "stopped", "convergence")}))
+    return 0
 
 
 def make(arm, vocab):
@@ -135,12 +184,14 @@ def main():
     model = make(arm, tok.vocab_size)
     ckpt = out / f"{TASK}_{arm}.pt"
     if mode == "train":
+        if PROTOCOL == "g1b":
+            return train_g1b(arm, model, tok, tr, ckpt, out)
         return V.train(TASK, arm, model, tok, tr, ckpt, out)
     model.load_state_dict(torch.load(ckpt, map_location="cpu")["model_state"])
     torch.set_num_threads(1)
     model.eval()
     res = []
-    for tag, fn in (("promo", "EV_PROMO_test.jsonl"), ("twins", "EV_PROMO_twins.jsonl")):
+    for tag, fn in (("promo", PROMO[0]), ("twins", PROMO[1])):
         for l in open(data / fn):
             ex = json.loads(l)
             t1 = time.perf_counter()
@@ -151,9 +202,9 @@ def main():
     with open(out / f"{TASK}_{arm}_scores.jsonl", "w", newline="\n") as f:
         for r in res:
             f.write(json.dumps(r) + "\n")
-    promo = [json.loads(l) for l in open(data / "EV_PROMO_test.jsonl")]
+    promo = [json.loads(l) for l in open(data / PROMO[0])]
     pr = probes(arm, model, tok, promo)
-    meta = {"arm": arm, "probes": pr, "median_latency_ms": sorted(r["latency_ms"] for r in res)[len(res) // 2],
+    meta = {"arm": arm, "protocol": PROTOCOL, "promo_file": PROMO[0], "probes": pr, "median_latency_ms": sorted(r["latency_ms"] for r in res)[len(res) // 2],
             "eval_peak_rss_MB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
             "parameters": sum(p.numel() for p in model.parameters()), "checkpoint_sha256": N.sha(ckpt), "runner_sha256": N.sha(__file__)}
     (out / f"{TASK}_{arm}_eval_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
