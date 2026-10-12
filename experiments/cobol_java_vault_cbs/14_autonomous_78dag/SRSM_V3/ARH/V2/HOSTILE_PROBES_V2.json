@@ -1,0 +1,112 @@
+{
+ "artifact": "ARH_V2_HOSTILE_PROBES",
+ "content_swap": {
+  "E04": {
+   "n_items": 150,
+   "n_swappable": 150,
+   "S_STAR": {
+    "orig_acc": 0.6666666666666666,
+    "content_following": 0.3333333333333333
+   },
+   "SF2": {
+    "orig_acc": 1.0,
+    "content_following": 1.0
+   },
+   "T_LOCAL": {
+    "orig_acc": 0.6666666666666666,
+    "content_following": 0.3333333333333333
+   },
+   "T_GLOBAL": {
+    "orig_acc": 1.0,
+    "content_following": 1.0
+   }
+  },
+  "E05": {
+   "n_items": 150,
+   "n_swappable": 150,
+   "S_STAR": {
+    "orig_acc": 0.5133333333333333,
+    "content_following": 0.5
+   },
+   "SF2": {
+    "orig_acc": 0.4866666666666667,
+    "content_following": 0.5133333333333333
+   },
+   "T_LOCAL": {
+    "orig_acc": 0.48,
+    "content_following": 0.5133333333333333
+   },
+   "T_GLOBAL": {
+    "orig_acc": 0.5333333333333333,
+    "content_following": 0.5333333333333333
+   }
+  },
+  "E06": {
+   "n_items": 150,
+   "n_swappable": 150,
+   "S_STAR": {
+    "orig_acc": 0.3333333333333333,
+    "content_following": 0.52
+   },
+   "SF2": {
+    "orig_acc": 1.0,
+    "content_following": 0.9933333333333333
+   },
+   "T_LOCAL": {
+    "orig_acc": 0.36666666666666664,
+    "content_following": 0.5133333333333333
+   },
+   "T_GLOBAL": {
+    "orig_acc": 1.0,
+    "content_following": 1.0
+   }
+  }
+ },
+ "identity_pool": {
+  "E05": {
+   "S_STAR": {
+    "train": 0.41333333333333333,
+    "test": 0.4533333333333333,
+    "gap_train_minus_test": -0.03999999999999998
+   },
+   "SF2": {
+    "train": 0.41333333333333333,
+    "test": 0.5066666666666667,
+    "gap_train_minus_test": -0.09333333333333338
+   },
+   "T_LOCAL": {
+    "train": 0.3933333333333333,
+    "test": 0.43333333333333335,
+    "gap_train_minus_test": -0.040000000000000036
+   },
+   "T_GLOBAL": {
+    "train": 0.4866666666666667,
+    "test": 0.5733333333333334,
+    "gap_train_minus_test": -0.08666666666666667
+   }
+  },
+  "E06": {
+   "S_STAR": {
+    "train": 0.3333333333333333,
+    "test": 0.3333333333333333,
+    "gap_train_minus_test": 0.0
+   },
+   "SF2": {
+    "train": 0.9933333333333333,
+    "test": 1.0,
+    "gap_train_minus_test": -0.00666666666666671
+   },
+   "T_LOCAL": {
+    "train": 0.2733333333333333,
+    "test": 0.38,
+    "gap_train_minus_test": -0.10666666666666669
+   },
+   "T_GLOBAL": {
+    "train": 1.0,
+    "test": 1.0,
+    "gap_train_minus_test": 0.0
+   }
+  }
+ },
+ "runner_sha256": "85c2f21bda72a51355233a0659838522d56916574ed940a7f4ff9db959a9df82"
+}
