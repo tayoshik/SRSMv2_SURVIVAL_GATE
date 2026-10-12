@@ -1,0 +1,13 @@
+{
+ "arm": "T_GLOBAL",
+ "protocol": "g1b",
+ "promo_file": "EV_PROMO2_test.jsonl",
+ "probes": {
+  "far_content_following": 0.09375
+ },
+ "median_latency_ms": 57.748562999222486,
+ "eval_peak_rss_MB": 268.140625,
+ "parameters": 3914030,
+ "checkpoint_sha256": "b311267a39240a16a250600da9c543c75fdeba4cabb971dcf4189355907cb443",
+ "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"
+}

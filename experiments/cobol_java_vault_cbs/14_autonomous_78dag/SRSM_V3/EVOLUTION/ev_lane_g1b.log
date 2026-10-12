@@ -1,0 +1,13 @@
+TRAIN SF2 2026-10-12T02:45:35Z
+{"task": "EV", "arm": "SF2", "epochs_run": 8, "best_epoch": 0, "best_val_acc": 0.4634146341463415, "stopped": "early", "convergence": "BY_RULE"}
+EVAL SF2 2026-10-12T03:29:27Z
+{"arm": "SF2", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.0}, "median_latency_ms": 197.41655199959496, "eval_peak_rss_MB": 289.98828125, "parameters": 4440398, "checkpoint_sha256": "3dd653573f88f522a05cf981ba911a15f1108e62ab97c62dfecac6a07c6a0ec4", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN T_GLOBAL 2026-10-12T03:36:05Z
+{"task": "EV", "arm": "T_GLOBAL", "epochs_run": 9, "best_epoch": 5, "best_val_acc": 0.5609756097560976, "stopped": "early", "convergence": "BY_RULE"}
+EVAL T_GLOBAL 2026-10-12T03:50:51Z
+{"arm": "T_GLOBAL", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.09375}, "median_latency_ms": 57.748562999222486, "eval_peak_rss_MB": 268.140625, "parameters": 3914030, "checkpoint_sha256": "b311267a39240a16a250600da9c543c75fdeba4cabb971dcf4189355907cb443", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN CAND_SF2_002 2026-10-12T03:53:06Z
+{"task": "EV", "arm": "CAND_SF2_002", "epochs_run": 20, "best_epoch": 16, "best_val_acc": 0.6097560975609756, "stopped": "cap", "convergence": "BY_RULE"}
+EVAL CAND_SF2_002 2026-10-12T05:53:11Z
+{"arm": "CAND_SF2_002", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.175, "rho_decision_mean": {"NEAR": 0.07380932454139434, "FAR": 0.08287690871631119}, "rho_far_minus_near": 0.009067584174916848, "ablate_rho_acc": 0.45}, "median_latency_ms": 143.3025500009535, "eval_peak_rss_MB": 297.4296875, "parameters": 4441422, "checkpoint_sha256": "1afb836d92f0bcd4d39335e85f325714f6fd635a9ef184c35df2b03446214c17", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN CAND_SF2_003 2026-10-12T05:58:54Z
