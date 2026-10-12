@@ -1,0 +1,7 @@
+{"epoch": 0, "mean_loss": 0.9836684115002289, "val_acc": 0.625, "elapsed_s": 224}
+{"epoch": 1, "mean_loss": 0.9035672833313151, "val_acc": 0.625, "elapsed_s": 416}
+{"epoch": 2, "mean_loss": 0.972282060939821, "val_acc": 0.7, "elapsed_s": 662}
+{"epoch": 3, "mean_loss": 0.900372732268176, "val_acc": 0.7375, "elapsed_s": 942}
+{"epoch": 4, "mean_loss": 0.8241156469444627, "val_acc": 0.675, "elapsed_s": 1225}
+{"epoch": 5, "mean_loss": 0.8105176303124788, "val_acc": 0.725, "elapsed_s": 1516}
+{"epoch": 6, "mean_loss": 0.6584337219283644, "val_acc": 0.65, "elapsed_s": 1866}

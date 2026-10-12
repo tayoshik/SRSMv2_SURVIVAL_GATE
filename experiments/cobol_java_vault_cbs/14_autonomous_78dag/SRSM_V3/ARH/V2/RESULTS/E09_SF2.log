@@ -1,0 +1,4 @@
+{"epoch": 0, "mean_loss": 0.9711035805482151, "val_acc": 0.625, "elapsed_s": 1155}
+{"epoch": 1, "mean_loss": 0.9221198767847797, "val_acc": 0.625, "elapsed_s": 2299}
+{"epoch": 2, "mean_loss": 0.902201653581221, "val_acc": 0.5875, "elapsed_s": 3486}
+{"epoch": 3, "mean_loss": 0.923619048285149, "val_acc": 0.5375, "elapsed_s": 4711}

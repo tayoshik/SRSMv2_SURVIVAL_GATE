@@ -1,0 +1,45 @@
+{
+ "task": "E09",
+ "arm": "SF2",
+ "seed": 20261008,
+ "n_fit": 606,
+ "n_val": 80,
+ "max_epochs": 12,
+ "patience": 3,
+ "epochs_run": 4,
+ "best_epoch": 0,
+ "best_val_acc": 0.625,
+ "stopped": "early",
+ "curve": [
+  {
+   "epoch": 0,
+   "mean_loss": 0.9711035805482151,
+   "val_acc": 0.625,
+   "elapsed_s": 1155
+  },
+  {
+   "epoch": 1,
+   "mean_loss": 0.9221198767847797,
+   "val_acc": 0.625,
+   "elapsed_s": 2299
+  },
+  {
+   "epoch": 2,
+   "mean_loss": 0.902201653581221,
+   "val_acc": 0.5875,
+   "elapsed_s": 3486
+  },
+  {
+   "epoch": 3,
+   "mean_loss": 0.923619048285149,
+   "val_acc": 0.5375,
+   "elapsed_s": 4711
+  }
+ ],
+ "train_seconds": 4712.028856277466,
+ "train_threads": 8,
+ "train_peak_rss_MB": 3229.19140625,
+ "parameters": 4440398,
+ "checkpoint_sha256": "25951668d284ff0801d1b8e8233ee34925c7d1df8e5f965f39d726daa0e90a90",
+ "runner_sha256": "a81a875b6e2e8061662563edc56520bcaef5eded7cb81b923fe9e7cdce0c9c5a"
+}

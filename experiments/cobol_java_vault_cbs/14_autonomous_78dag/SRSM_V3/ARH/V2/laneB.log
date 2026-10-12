@@ -1,0 +1,79 @@
+BEGIN lane B 2026-10-09T21:06:31Z
+TRAIN E06 T_LOCAL 2026-10-09T21:06:31Z
+{"task": "E06", "arm": "T_LOCAL", "epochs_run": 6, "best_epoch": 2, "best_val_acc": 0.6140350877192983, "stopped": "early"}
+EVAL E06 T_LOCAL 2026-10-09T21:13:52Z
+{"task": "E06", "arm": "T_LOCAL", "median_latency_ms": 27.265137003269047, "eval_peak_rss_MB": 298.66796875}
+TRAIN E06 T_GLOBAL 2026-10-09T21:14:40Z
+{"task": "E06", "arm": "T_GLOBAL", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E06 T_GLOBAL 2026-10-09T21:21:25Z
+{"task": "E06", "arm": "T_GLOBAL", "median_latency_ms": 28.727755998261273, "eval_peak_rss_MB": 298.5703125}
+TRAIN E02 T_LOCAL 2026-10-09T21:22:18Z
+{"task": "E02", "arm": "T_LOCAL", "epochs_run": 9, "best_epoch": 5, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E02 T_LOCAL 2026-10-09T22:27:09Z
+{"task": "E02", "arm": "T_LOCAL", "median_latency_ms": 54.523309008800425, "eval_peak_rss_MB": 306.69921875}
+TRAIN E02 T_GLOBAL 2026-10-09T22:28:04Z
+BEGIN lane B 2026-10-12T01:50:29Z
+SKIP_DONE E06 T_LOCAL
+SKIP_DONE E06 T_GLOBAL
+SKIP_DONE E02 T_LOCAL
+TRAIN E02 T_GLOBAL 2026-10-12T01:50:29Z
+{"task": "E02", "arm": "T_GLOBAL", "epochs_run": 10, "best_epoch": 6, "best_val_acc": 0.6956521739130435, "stopped": "early"}
+EVAL E02 T_GLOBAL 2026-10-12T02:07:18Z
+{"task": "E02", "arm": "T_GLOBAL", "median_latency_ms": 73.8939800000935, "eval_peak_rss_MB": 306.125}
+TRAIN E04 T_LOCAL 2026-10-12T02:08:28Z
+{"task": "E04", "arm": "T_LOCAL", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.6666666666666666, "stopped": "early"}
+EVAL E04 T_LOCAL 2026-10-12T02:16:56Z
+{"task": "E04", "arm": "T_LOCAL", "median_latency_ms": 86.9464769998558, "eval_peak_rss_MB": 321.80859375}
+TRAIN E04 T_GLOBAL 2026-10-12T02:18:14Z
+{"task": "E04", "arm": "T_GLOBAL", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E04 T_GLOBAL 2026-10-12T02:26:31Z
+{"task": "E04", "arm": "T_GLOBAL", "median_latency_ms": 102.80685999987327, "eval_peak_rss_MB": 322.4609375}
+TRAIN E01 T_LOCAL 2026-10-12T02:28:01Z
+{"task": "E01", "arm": "T_LOCAL", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.5588235294117647, "stopped": "early"}
+EVAL E01 T_LOCAL 2026-10-12T02:37:22Z
+{"task": "E01", "arm": "T_LOCAL", "median_latency_ms": 34.69210800039946, "eval_peak_rss_MB": 355.12109375}
+TRAIN E01 T_GLOBAL 2026-10-12T02:38:46Z
+{"task": "E01", "arm": "T_GLOBAL", "epochs_run": 7, "best_epoch": 3, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E01 T_GLOBAL 2026-10-12T02:54:58Z
+{"task": "E01", "arm": "T_GLOBAL", "median_latency_ms": 39.336022000497906, "eval_peak_rss_MB": 354.0703125}
+TRAIN E05 T_LOCAL 2026-10-12T02:56:36Z
+{"task": "E05", "arm": "T_LOCAL", "epochs_run": 5, "best_epoch": 1, "best_val_acc": 0.4626865671641791, "stopped": "early"}
+EVAL E05 T_LOCAL 2026-10-12T03:09:36Z
+{"task": "E05", "arm": "T_LOCAL", "median_latency_ms": 97.0050589994571, "eval_peak_rss_MB": 372.3046875}
+TRAIN E05 T_GLOBAL 2026-10-12T03:11:17Z
+{"task": "E05", "arm": "T_GLOBAL", "epochs_run": 8, "best_epoch": 4, "best_val_acc": 0.7014925373134329, "stopped": "early"}
+EVAL E05 T_GLOBAL 2026-10-12T03:28:03Z
+{"task": "E05", "arm": "T_GLOBAL", "median_latency_ms": 65.45904199992947, "eval_peak_rss_MB": 382.5390625}
+TRAIN E09 T_LOCAL 2026-10-12T03:29:17Z
+{"task": "E09", "arm": "T_LOCAL", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.625, "stopped": "early"}
+EVAL E09 T_LOCAL 2026-10-12T03:43:13Z
+{"task": "E09", "arm": "T_LOCAL", "median_latency_ms": 200.2999180003826, "eval_peak_rss_MB": 421.5546875}
+TRAIN E09 T_GLOBAL 2026-10-12T03:45:33Z
+{"task": "E09", "arm": "T_GLOBAL", "epochs_run": 7, "best_epoch": 3, "best_val_acc": 0.7375, "stopped": "early"}
+EVAL E09 T_GLOBAL 2026-10-12T04:17:11Z
+{"task": "E09", "arm": "T_GLOBAL", "median_latency_ms": 262.79717000034, "eval_peak_rss_MB": 419.12890625}
+TRAIN E09 SF2 2026-10-12T04:20:27Z
+{"task": "E09", "arm": "SF2", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.625, "stopped": "early"}
+EVAL E09 SF2 2026-10-12T05:39:51Z
+{"task": "E09", "arm": "SF2", "median_latency_ms": 1051.1090339987277, "eval_peak_rss_MB": 687.7265625}
+TRAIN E05 SF2 2026-10-12T06:03:54Z
+{"task": "E05", "arm": "SF2", "epochs_run": 12, "best_epoch": 9, "best_val_acc": 0.6119402985074627, "stopped": "cap"}
+EVAL E05 SF2 2026-10-12T07:26:05Z
+{"task": "E05", "arm": "SF2", "median_latency_ms": 292.6949489992694, "eval_peak_rss_MB": 521.36328125}
+TRAIN E01 SF2 2026-10-12T07:31:35Z
+{"task": "E01", "arm": "SF2", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.5588235294117647, "stopped": "early"}
+EVAL E01 SF2 2026-10-12T08:07:16Z
+{"task": "E01", "arm": "SF2", "median_latency_ms": 95.79992900034995, "eval_peak_rss_MB": 511.57421875}
+TRAIN E04 SF2 2026-10-12T08:17:29Z
+{"task": "E04", "arm": "SF2", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E04 SF2 2026-10-12T08:38:39Z
+{"task": "E04", "arm": "SF2", "median_latency_ms": 348.09818400026415, "eval_peak_rss_MB": 380.44140625}
+TRAIN E02 SF2 2026-10-12T08:45:28Z
+{"task": "E02", "arm": "SF2", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.5797101449275363, "stopped": "early"}
+EVAL E02 SF2 2026-10-12T09:02:13Z
+{"task": "E02", "arm": "SF2", "median_latency_ms": 290.4311169986613, "eval_peak_rss_MB": 341.5625}
+TRAIN E06 SF2 2026-10-12T09:05:20Z
+{"task": "E06", "arm": "SF2", "epochs_run": 5, "best_epoch": 1, "best_val_acc": 1.0, "stopped": "early"}
+EVAL E06 SF2 2026-10-12T09:23:34Z
+{"task": "E06", "arm": "SF2", "median_latency_ms": 95.82800499993027, "eval_peak_rss_MB": 333.61328125}
+LANE_DONE B 2026-10-12T09:25:45Z

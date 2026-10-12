@@ -1,0 +1,63 @@
+{
+ "task": "E09",
+ "arm": "T_GLOBAL",
+ "seed": 20261008,
+ "n_fit": 606,
+ "n_val": 80,
+ "max_epochs": 12,
+ "patience": 3,
+ "epochs_run": 7,
+ "best_epoch": 3,
+ "best_val_acc": 0.7375,
+ "stopped": "early",
+ "curve": [
+  {
+   "epoch": 0,
+   "mean_loss": 0.9836684115002289,
+   "val_acc": 0.625,
+   "elapsed_s": 224
+  },
+  {
+   "epoch": 1,
+   "mean_loss": 0.9035672833313151,
+   "val_acc": 0.625,
+   "elapsed_s": 416
+  },
+  {
+   "epoch": 2,
+   "mean_loss": 0.972282060939821,
+   "val_acc": 0.7,
+   "elapsed_s": 662
+  },
+  {
+   "epoch": 3,
+   "mean_loss": 0.900372732268176,
+   "val_acc": 0.7375,
+   "elapsed_s": 942
+  },
+  {
+   "epoch": 4,
+   "mean_loss": 0.8241156469444627,
+   "val_acc": 0.675,
+   "elapsed_s": 1225
+  },
+  {
+   "epoch": 5,
+   "mean_loss": 0.8105176303124788,
+   "val_acc": 0.725,
+   "elapsed_s": 1516
+  },
+  {
+   "epoch": 6,
+   "mean_loss": 0.6584337219283644,
+   "val_acc": 0.65,
+   "elapsed_s": 1866
+  }
+ ],
+ "train_seconds": 1866.166714668274,
+ "train_threads": 8,
+ "train_peak_rss_MB": 1186.28515625,
+ "parameters": 3914030,
+ "checkpoint_sha256": "fad0faab4b60bd445e5908828e5470ec42ab66bbeed627c53bf944ff3fff76e6",
+ "runner_sha256": "a81a875b6e2e8061662563edc56520bcaef5eded7cb81b923fe9e7cdce0c9c5a"
+}
