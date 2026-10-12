@@ -1,0 +1,8 @@
+{"epoch": 0, "max_high_factors": 1, "n_stage": 59, "mean_loss": 0.9987274643223164, "val_acc": 0.3170731707317073, "elapsed_s": 14}
+{"epoch": 1, "max_high_factors": 2, "n_stage": 214, "mean_loss": 1.0747607350349426, "val_acc": 0.3170731707317073, "elapsed_s": 64}
+{"epoch": 2, "max_high_factors": 3, "n_stage": 470, "mean_loss": 0.9378318177179453, "val_acc": 0.4634146341463415, "elapsed_s": 156}
+{"epoch": 3, "max_high_factors": 4, "n_stage": 727, "mean_loss": 1.0830767120156524, "val_acc": 0.43902439024390244, "elapsed_s": 284}
+{"epoch": 4, "max_high_factors": 5, "n_stage": 882, "mean_loss": 1.1707980129603812, "val_acc": 0.4268292682926829, "elapsed_s": 434}
+{"epoch": 5, "max_high_factors": 6, "n_stage": 935, "mean_loss": 1.102195745864933, "val_acc": 0.4634146341463415, "elapsed_s": 598}
+{"epoch": 6, "max_high_factors": 7, "n_stage": 942, "mean_loss": 1.0486328150502864, "val_acc": 0.45121951219512196, "elapsed_s": 765}
+{"epoch": 7, "max_high_factors": 7, "n_stage": 942, "mean_loss": 1.0112107903023069, "val_acc": 0.4268292682926829, "elapsed_s": 930}
