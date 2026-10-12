@@ -19,3 +19,11 @@ TRAIN CAND_SF2_004 2026-10-12T07:05:03Z
 EVAL CAND_SF2_004 2026-10-12T08:13:28Z
 {"arm": "CAND_SF2_004", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.03125, "polarity_auc_last_layer": 0.7433333333333333, "ablate_opposition_acc_C": 0.25, "intact_acc_C": 0.2222222222222222}, "median_latency_ms": 246.14148399996338, "eval_peak_rss_MB": 301.1875, "parameters": 4965710, "checkpoint_sha256": "1e573eeafcf364a4b350edd068b79c49d25dd8dc40459da33b541049dfc47ace", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
 TRAIN S_STAR 2026-10-12T08:22:54Z
+{"task": "EV", "arm": "S_STAR", "epochs_run": 8, "best_epoch": 0, "best_val_acc": 0.4634146341463415, "stopped": "early", "convergence": "BY_RULE"}
+EVAL S_STAR 2026-10-12T10:15:28Z
+{"arm": "S_STAR", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.0}, "median_latency_ms": 1020.9270340055809, "eval_peak_rss_MB": 286.15625, "parameters": 3914038, "checkpoint_sha256": "7673747e32c12238814c87dceece957ac3761442987198dfabd79c569f31b425", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+TRAIN T_LOCAL 2026-10-12T10:49:14Z
+{"task": "EV", "arm": "T_LOCAL", "epochs_run": 8, "best_epoch": 0, "best_val_acc": 0.4634146341463415, "stopped": "early", "convergence": "BY_RULE"}
+EVAL T_LOCAL 2026-10-12T11:09:46Z
+{"arm": "T_LOCAL", "protocol": "g1b", "promo_file": "EV_PROMO2_test.jsonl", "probes": {"far_content_following": 0.0}, "median_latency_ms": 81.68024999758927, "eval_peak_rss_MB": 268.3828125, "parameters": 3914030, "checkpoint_sha256": "c8c88282c8b7246c40a5095e876b5ed16140570763e7b9159b0eefbbb22591c6", "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"}
+LANE_DONE EV_G1B 2026-10-12T11:12:58Z

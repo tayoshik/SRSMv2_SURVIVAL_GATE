@@ -1,0 +1,13 @@
+{
+ "arm": "S_STAR",
+ "protocol": "g1b",
+ "promo_file": "EV_PROMO2_test.jsonl",
+ "probes": {
+  "far_content_following": 0.0
+ },
+ "median_latency_ms": 1020.9270340055809,
+ "eval_peak_rss_MB": 286.15625,
+ "parameters": 3914038,
+ "checkpoint_sha256": "7673747e32c12238814c87dceece957ac3761442987198dfabd79c569f31b425",
+ "runner_sha256": "8dd92c766d60f6ae8f58c945f655a70c11b03f40c2772464f9bdcf99398a91c5"
+}
