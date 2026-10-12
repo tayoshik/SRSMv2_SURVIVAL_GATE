@@ -94,3 +94,20 @@ The review checks: receptive field, parameter count (T_global_PM), convergence p
 ## Not allowed after N2 data exist
 
 Changing arms, seeds, endpoints, thresholds, the contrast family, the niche, or the decision mapping. An SF3 discovered in the Evolution Lab cannot enter N2 (program §40).
+
+## Addendum 1 — parameter counts (`n2_arms.py`, measured before any N1 result)
+
+**Parameter counts** (vocab 100):
+
+| Arm | Parameters |
+|---|---|
+| T_GLOBAL = TG | 3,914,798 |
+| SF2 | 4,441,166 |
+| T_GLOBAL_PM | 4,442,162 (d_ff 1024 → 1281) |
+| TG+M1+M2 | 3,915,838 |
+| TG+M1+M4, TG+M1+M3, TG+M2+M3, TG+M2+M4 | ≈ 4.44 M |
+| TG+M3+M4, TG+M1+M2+M3+M4 | ≈ 4.97 M |
+
+- M3 and M4 each add about 525k parameters; M1 and M2 add about 1k.
+- **Rule:** a C5 (M3) or C6 (M4) main effect counts toward Decision B only if, additionally, the best arm containing that mechanism beats T_GLOBAL_PM on the niche (all 3 seeds, hierarchical CI LB > 0). Otherwise it is classified as CAPACITY_EXPLAINED.
+- The full model with every mechanism is exactly T_GLOBAL at initialisation (logit difference 0.0).
