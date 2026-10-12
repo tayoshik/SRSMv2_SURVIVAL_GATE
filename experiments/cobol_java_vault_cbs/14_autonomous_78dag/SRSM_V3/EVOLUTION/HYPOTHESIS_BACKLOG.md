@@ -21,4 +21,11 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H13 | Regularity × salience coupling (irregular and salient) | — | RANKED (second reserve) |
 | H14 | Counterfactual-importance salience | — | RANKED |
 | H15 | Recovery reset gate | — | RANKED |
+| H16 | SF2 collapse from near-closed initial far paths | gen-1b | RANKED (control) |
+| H17 | Confidence-driven far gate (child of CAND-002) | gen-1b | RANKED (after collapse) |
+| H18 | Class-balanced loss control | gen-1b | RANKED (control; training trick) |
+| H19 | Shifted-L1 normalisation ill-conditioned → start-up collapse (S* and SF2) | gen-1b, ARH v2 | SELECTED (G2-D1 diagnostic) |
+| H20 | Local-first far-mass warm start | gen-1b | RANKED (training schedule) |
+| H21 | Route polarity to a decision slot (child of CAND-004) | gen-1b | RANKED (after collapse) |
+| H22 | CAND-SF2-005: SF2 + sparsemax / entmax normalisation (softmax-free) | H19 | SELECTED (if H19 is supported) |
 | N2-M | Transplant M1 salience, M2 signed, M3 dual polarity, M4 gated state into T_global | Decision B of the DOE program | SELECTED (arms being built) |
