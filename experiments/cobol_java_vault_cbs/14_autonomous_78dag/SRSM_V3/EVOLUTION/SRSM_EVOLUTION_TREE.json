@@ -38,10 +38,35 @@
   },
   "CAND_SF2_001": {
    "parent": "SF2",
-   "status": "IMPLEMENTED",
+   "status": "MECHANISM_VERIFIED",
    "hypothesis": "H01 streaming SF2 (same function, O(T(w+k)))",
    "weakness": "W04",
-   "micro": "equivalence max |diff| 2.4e-7 at T = 40, 200, 700, 1443; causal; MICRO_OK"
+   "micro": "equivalence max |diff| 2.4e-7 at T = 40, 200, 700, 1443; causal; MICRO_OK",
+   "cost_crossover": {
+    "artifact": "COST_CROSSOVER.json",
+    "crossover_T_vs_T_GLOBAL": 4096,
+    "ms_at_8192": {
+     "T_GLOBAL": 2243.2,
+     "CAND_SF2_001": 598.8,
+     "SF2": "SKIPPED_MEMORY"
+    },
+    "rss_MB_at_8192": {
+     "T_GLOBAL": 2431,
+     "CAND_SF2_001": 1064
+    },
+    "ms_at_4096": {
+     "T_GLOBAL": 529.6,
+     "CAND_SF2_001": 371.6,
+     "SF2": 4447.5
+    },
+    "scaling_per_doubling": {
+     "T_GLOBAL": "~4x (quadratic)",
+     "CAND_SF2_001": "~1.6-2x (near-linear)",
+     "SF2": "~4-5x"
+    }
+   },
+   "novelty_gate": "same function as SF2 (|diff| 2.4e-7) -> implementation variant SF2-S, not SF3 (decision at synthesis review)",
+   "open": "long-context capability test >= 4096 positions needed for a sparse-access niche (model position table is 2048: config change -> proposed at synthesis review)"
   },
   "CAND_SF2_002": {
    "parent": "SF2",

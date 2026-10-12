@@ -1,0 +1,116 @@
+{
+ "artifact": "CAND_SF2_001_COST_CROSSOVER",
+ "measurements": [
+  {
+   "arm": "T_GLOBAL",
+   "T": 256,
+   "median_ms": 4.050535004353151,
+   "peak_rss_MB": 225.37890625
+  },
+  {
+   "arm": "SF2",
+   "T": 256,
+   "median_ms": 14.829617000941653,
+   "peak_rss_MB": 238.4140625
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 256,
+   "median_ms": 16.965489005087875,
+   "peak_rss_MB": 259.78515625
+  },
+  {
+   "arm": "T_GLOBAL",
+   "T": 512,
+   "median_ms": 9.207800001604483,
+   "peak_rss_MB": 236.9296875
+  },
+  {
+   "arm": "SF2",
+   "T": 512,
+   "median_ms": 47.26295900036348,
+   "peak_rss_MB": 280.0703125
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 512,
+   "median_ms": 34.48659100104123,
+   "peak_rss_MB": 278.2421875
+  },
+  {
+   "arm": "T_GLOBAL",
+   "T": 1024,
+   "median_ms": 37.034282002423424,
+   "peak_rss_MB": 275.5234375
+  },
+  {
+   "arm": "SF2",
+   "T": 1024,
+   "median_ms": 204.90243999665836,
+   "peak_rss_MB": 438.046875
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 1024,
+   "median_ms": 76.6354000006686,
+   "peak_rss_MB": 330.4609375
+  },
+  {
+   "arm": "T_GLOBAL",
+   "T": 2048,
+   "median_ms": 142.18885800073622,
+   "peak_rss_MB": 368.0859375
+  },
+  {
+   "arm": "SF2",
+   "T": 2048,
+   "median_ms": 1122.3718429973815,
+   "peak_rss_MB": 848.2578125
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 2048,
+   "median_ms": 171.67403100029333,
+   "peak_rss_MB": 437.421875
+  },
+  {
+   "arm": "T_GLOBAL",
+   "T": 4096,
+   "median_ms": 529.603180999402,
+   "peak_rss_MB": 781.828125
+  },
+  {
+   "arm": "SF2",
+   "T": 4096,
+   "median_ms": 4447.513883002102,
+   "peak_rss_MB": 2517.66015625
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 4096,
+   "median_ms": 371.61731800006237,
+   "peak_rss_MB": 648.2890625
+  },
+  {
+   "arm": "T_GLOBAL",
+   "T": 8192,
+   "median_ms": 2243.237128997862,
+   "peak_rss_MB": 2431.12109375
+  },
+  {
+   "arm": "SF2",
+   "T": 8192,
+   "status": "SKIPPED_MEMORY",
+   "estimated_GB": 11.542724608
+  },
+  {
+   "arm": "CAND_SF2_001",
+   "T": 8192,
+   "median_ms": 598.8350399929914,
+   "peak_rss_MB": 1064.26953125
+  }
+ ],
+ "crossover_T_vs_T_GLOBAL": 4096,
+ "falsifier": "no crossover vs T_GLOBAL up to T = 8192 -> H01 cost claim CONTRADICTED",
+ "verdict": "CROSSOVER_FOUND"
+}
