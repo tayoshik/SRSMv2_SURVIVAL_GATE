@@ -58,7 +58,7 @@ VERBS = "sckrpnw"
 FACTORS = "ABCDEFG"
 POOLS = {"train": "ABCDEFGHIJKLM", "test": "NOPQRSTUVWXYZ"}
 FAMILIES = {"train": ("FAM1", "FAM2"), "test": ("FAM3", "FAM4")}
-N_TRAIN, N_TEST_PER_CELL = 2048, 240
+N_TRAIN, N_TEST_PER_CELL = 8192, 240  # Amendment 2 (owner 2026-10-12): train 2048 -> 8192; test unchanged
 LABEL_DECISION = {"YES": "ACCEPT", "NO": "CORRECT", "INSUFFICIENT_EVIDENCE": "OPEN"}
 
 
@@ -278,7 +278,7 @@ def build(out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     cells = design_matrix()
     props = design_properties(cells)
-    # train: full 2^7 factorial, balanced, FAM1/FAM2, 16 scenarios per factor combination
+    # train: full 2^7 factorial, balanced, FAM1/FAM2, N_TRAIN / 128 scenarios per factor combination
     rng = random.Random("DOE-N1-train")
     train = []
     combos = list(itertools.product((0, 1), repeat=7))

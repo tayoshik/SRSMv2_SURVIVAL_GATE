@@ -188,3 +188,34 @@ The review checks: receptive-field mismatch, parameter count (T_global_PM), non-
 `DESIGN_MATRIX.csv`, `GENERATOR_CONFIG.json`, `GENERATOR_AUDIT.json`, `LEARNING_CURVES/`, `RESULTS.csv`, `RESULTS.json`, `EFFECTS.json`, `PHASE_DIAGRAMS/`, `FINAL_REPORT.md`.
 
 **Escalation (§42):** a change to the primary metric, the oracle, a factor definition, the matrix feasibility or architecture semantics stops the run for the owner.
+
+## Amendment 2 — training size and staged execution (owner decision 2026-10-12; pre-observation)
+
+**Status when committed:** no DOE-N1 model has been trained or evaluated.
+
+**Why.** On the same generator logic at 363 positions (Evolution dev configuration; `EVOLUTION/PILOT/`), T_global's learnability depends on the amount of training data:
+
+| T_global, 363 positions | Train | R1 | Far content-following |
+|---|---|---|---|
+| no curriculum | 1024 | 0.26 | 0.09 |
+| curriculum | 1024 | 0.00 | 0.00 |
+| 4× data | 4096 | 0.49 | 0.44 |
+
+DOE-N1 as frozen (1443 positions, 2048 train) was therefore expected to come out UNINFORMATIVE.
+
+**Changes (training and execution only):**
+1. **N_TRAIN 2048 → 8192** (full 2^7 factorial × 64, balanced). Same seeds `DOE-N1-train` and `DOE-N1-train-order`.
+   - **Test data byte-identical** (`N1_test.jsonl`, `N1_test_twins.jsonl` sha256 unchanged, verified).
+   - Audit READY.
+2. **Staged order:**
+   1. T_GLOBAL;
+   2. **feasibility gate**;
+   3. if the gate passes, SF2 and T_LOCAL;
+   4. S\*: uncontended timing first, then training if the projected wall-clock at the common cap is ≤ 7 days, otherwise **BLOCKED_COST** (reported as such, never as a loss).
+3. **Feasibility gate (`doe_n1_gate.py`, frozen now).** It is computed from T_GLOBAL's test scores only. It uses absolute performance, never a comparison.
+   - T_GLOBAL's primary score (R1 or R2 per cell) is computed in each of the 20 cells.
+   - If **more than 10 of the 20 cells are < 0.60**, the result is **DOE_N1_INFEASIBLE_AT_SCALE**: no further DOE-N1 arms are trained, and the program goes to the final synthesis (DOE-N2 negative branch / §44).
+   - Otherwise the result is **GATE_PASSED**.
+   - An R2 cell answered OPEN by a constant-OPEN model is not informative, so a T_GLOBAL whose predictions are ≥ 90% one class overall also fails the gate.
+
+**Unchanged:** test set, oracle, factors and levels, design matrix, metrics, MES, classification rules, analysis code, and the convergence rule (patience 3, cap 12).
