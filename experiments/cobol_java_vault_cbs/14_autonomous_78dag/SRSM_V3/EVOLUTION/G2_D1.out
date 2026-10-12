@@ -1,0 +1,8 @@
+T_GLOBAL {"init_qk_grad_mean": 8.178802490234375, "loss_curve_32": [1.67, 1.2073, 1.0568, 1.2082, 1.35, 1.0264, 1.4106, 1.0171], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+SF2 {"init_qk_grad_mean": 32.7066068649292, "loss_curve_32": [1.7404, 1.4539, 0.9208, 1.2559, 1.3404, 1.1452, 1.4758, 1.0558], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+S_STAR {"init_qk_grad_mean": 5.25888592004776, "loss_curve_32": [1.5807, 1.5523, 1.0063, 1.1577, 1.393, 1.1445, 1.4575, 1.0513], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+SF2_SOFTMAX_DIAG {"init_qk_grad_mean": 16.625260651111603, "loss_curve_32": [1.732, 1.3907, 0.8709, 1.2868, 1.3579, 1.0296, 1.4844, 1.0465], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+CAND_SF2_005 {"init_qk_grad_mean": 1252.9982833862305, "loss_curve_32": [1.4577, 0.8367, 1.0244, 0.9504, 1.3158, 1.2882, 1.4215, 1.049], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+SF2_V0INIT {"init_qk_grad_mean": 70.34690856933594, "loss_curve_32": [1.6846, 1.5829, 0.936, 1.2614, 1.3309, 1.061, 1.4471, 1.0508], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.4634146341463415}
+SF2_CLASSBAL {"init_qk_grad_mean": 32.7066068649292, "loss_curve_32": [1.4411, 1.4871, 0.8994, 1.1742, 1.4213, 1.3403, 1.2332, 0.9978], "val_top_pred_frac": 1.0, "collapsed": true, "val_acc": 0.3170731707317073}
+VERDICT {"sf2_over_tglobal_init_grad": 3.9989481227822075, "H19": "NOT_SUPPORTED", "H16_control_v0init_collapsed": true, "H18_control_classbal_collapsed": true, "CAND_SF2_005_collapsed": true}

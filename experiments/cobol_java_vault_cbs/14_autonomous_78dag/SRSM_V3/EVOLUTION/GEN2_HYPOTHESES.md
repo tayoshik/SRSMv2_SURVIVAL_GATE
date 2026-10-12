@@ -55,3 +55,27 @@ The probes run on 32 EV dev items at initialisation, and over the first 256 trai
 **Verdict rule (frozen now):**
 - **H19 is SUPPORTED** if SF2's score-gradient norm is < 0.5 × T_global's at init **and** SF2+softmax escapes the constant output within 256 steps while SF2 does not.
 - In that case, CAND-SF2-005 (sparsemax) gets a micro-test, then a gen-2 discovery run under the gen-1b protocol with a **fresh promotion set** (EV_PROMO3).
+
+## G2-D1 result (`G2_D1/G2_D1_RESULT.json`): H19 NOT_SUPPORTED by the frozen rule
+
+| Variant | Init q/k gradient | Collapsed after 256 steps |
+|---|---|---|
+| T_GLOBAL | 8.2 | yes |
+| S_STAR | 5.3 | yes |
+| SF2 | 32.7 (ratio to T_GLOBAL **4.0**; the rule required < 0.5) | yes |
+| SF2_SOFTMAX_DIAG | 16.6 | yes |
+| SF2_V0INIT | 70.3 | yes |
+| SF2_CLASSBAL | 32.7 | yes |
+| CAND_SF2_005 (sparsemax) | **1253** | yes |
+
+**Conclusions:**
+- **H19 is rejected.** Shifted-L1 does not starve gradients, and a softmax swap does not prevent collapse.
+- **H22 / CAND-SF2-005 is archived.** Its motivation (H19) is gone, and its initial gradient is 150× T_global's.
+- **H16 and H18 are not supported** within 256 steps.
+
+**Design limit (recorded, verdict not changed):**
+- *Every* variant, T_global included, is collapsed at 256 steps. The early majority phase is universal on this task.
+- T_global escapes later (validation 0.52 at epoch 2 of gen-1); SF2 and S\* do not.
+- A diagnostic aimed at the *escape* has to look at epochs 2–8, not at the first 256 steps.
+
+**New hypothesis H23:** SF2 score instability, a 4× larger score-path gradient, keeps it in the collapsed basin.
