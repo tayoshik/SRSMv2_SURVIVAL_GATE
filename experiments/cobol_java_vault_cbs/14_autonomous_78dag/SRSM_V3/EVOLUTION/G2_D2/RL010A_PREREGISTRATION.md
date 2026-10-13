@@ -62,3 +62,7 @@ Constants: majority M = 0.507 (INSUFFICIENT_EVIDENCE share of the N1 validation 
 ## When it is read
 
 Once, after `N1_SF2.log` is final (SF2 train_meta written), with T_LOCAL read once when final. The result goes to `G2_D2/RL010A_RESULT.json` and to the ledger.
+
+## Deviation log
+
+- **2026-10-13 04:27Z.** While checking wall-clock progress, the full `N1_T_LOCAL.log` epoch-0 line (including its val_acc) was displayed. The rule above was frozen at 02:34Z and is unchanged. The reading still happens once, when the T_LOCAL log is final. Later progress checks read only `elapsed_s`.
