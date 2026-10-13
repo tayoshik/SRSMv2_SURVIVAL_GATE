@@ -1,0 +1,67 @@
+{
+ "artifact": "RL009B_SCALE_PILOT",
+ "n_train": 4096,
+ "epochs_run": 8,
+ "best_epoch": 4,
+ "best_val_acc": 0.6674418604651163,
+ "promo_R1": 0.48726851851851855,
+ "promo_R2": 0.8888888888888888,
+ "far_content_following": 0.44375,
+ "baseline_1024": {
+  "R1": 0.259,
+  "R2": 0.939,
+  "far_content_following": 0.094
+ },
+ "verdict": "NOT_LEARNABLE_AT_4X",
+ "curve": [
+  {
+   "epoch": 0,
+   "mean_loss": 1.1385158162198343,
+   "val_acc": 0.541860465116279,
+   "elapsed_s": 1110
+  },
+  {
+   "epoch": 1,
+   "mean_loss": 0.9817162109316466,
+   "val_acc": 0.6232558139534884,
+   "elapsed_s": 1990
+  },
+  {
+   "epoch": 2,
+   "mean_loss": 0.9044207595897981,
+   "val_acc": 0.6395348837209303,
+   "elapsed_s": 2544
+  },
+  {
+   "epoch": 3,
+   "mean_loss": 0.8375831964626341,
+   "val_acc": 0.6651162790697674,
+   "elapsed_s": 3061
+  },
+  {
+   "epoch": 4,
+   "mean_loss": 0.8165835601398351,
+   "val_acc": 0.6674418604651163,
+   "elapsed_s": 3585
+  },
+  {
+   "epoch": 5,
+   "mean_loss": 0.8022785107878732,
+   "val_acc": 0.6209302325581395,
+   "elapsed_s": 4246
+  },
+  {
+   "epoch": 6,
+   "mean_loss": 0.7752368696364941,
+   "val_acc": 0.6488372093023256,
+   "elapsed_s": 4908
+  },
+  {
+   "epoch": 7,
+   "mean_loss": 0.7950795412385074,
+   "val_acc": 0.6488372093023256,
+   "elapsed_s": 5496
+  }
+ ],
+ "runner_sha256": "0a71bdfa81b3a99edf0653fa0f603e3893424658d312afbc9b28fd5e057f1e03"
+}
