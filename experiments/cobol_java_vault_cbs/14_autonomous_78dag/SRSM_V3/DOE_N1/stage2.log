@@ -11,3 +11,4 @@ S2-STEP1 S* uncontended timing start 2026-10-13T01:16:11Z
  "decision": "TRAIN"
 }
 S2-STEP2 launch SF2 + T_LOCAL 2026-10-13T01:17:49Z
+S2-RELAUNCH SF2 + T_LOCAL (detached) 2026-10-13T02:27:13Z
