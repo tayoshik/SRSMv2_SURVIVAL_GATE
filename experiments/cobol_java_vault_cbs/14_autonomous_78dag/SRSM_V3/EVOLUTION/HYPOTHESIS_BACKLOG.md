@@ -28,5 +28,8 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H20 | Local-first far-mass warm start | gen-1b | RANKED (training schedule) |
 | H21 | Route polarity to a decision slot (child of CAND-004) | gen-1b | RANKED (after collapse) |
 | H22 | CAND-SF2-005: SF2 + sparsemax / entmax normalisation (softmax-free) | H19 | ARCHIVED (motivation H19 rejected; init score gradient 150× T_global = instability risk) |
-| H23 | SF2 score instability: 4× larger score-path gradient than T_global (sparsemax 150×) keeps it in the collapsed state; a bounded score scale / gradient-normalised salience would let it escape | G2-D1 | NEW |
+| H23 | SF2 score instability: 4× larger score-path gradient than T_global (sparsemax 150×) keeps it in the collapsed state; a bounded score scale / gradient-normalised salience would let it escape | G2-D1 | REJECTED as stated (RL-010a, existing gen-1b curves: SF2 leaves the loss plateau at epoch 2 like T_global, and its validation then falls *below* majority, i.e. not a stuck / constant-output basin). A reformulation (instability → poor generalisation) is held until RL-010a reads |
+| H24 | Data scale: SF2's EV failure is a small-data generalisation gap; at 8192 examples SF2 generalises above majority | RL-010a (gen-1b curves, RL-009b) | TESTING (RL-010a, free: DOE-N1 SF2 validation curve; rule frozen `a28ae9a`) |
+| H25 | Far access not activated at the tested scales: SF2 learns the same near / local cues as T_LOCAL | RL-010a | TESTING (RL-010a secondary; per-cell answer from the frozen DOE-N1 analysis) |
+| H26 | The EV dev validation set (n = 82, SE 0.055) exaggerated the SF2 vs T_global learnability gap | RL-010a | NEW (methodological: use n ≥ 800 validation sets for later learnability claims) |
 | N2-M | Transplant M1 salience, M2 signed, M3 dual polarity, M4 gated state into T_global | Decision B of the DOE program | SELECTED (arms being built) |
