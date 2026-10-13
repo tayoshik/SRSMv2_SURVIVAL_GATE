@@ -1,0 +1,10 @@
+{
+ "artifact": "DOE_N1_S_STAR_TIMING",
+ "uncontended": true,
+ "threads": 12,
+ "n_timed": 20,
+ "seconds_per_example": 4.119505178928375,
+ "projected_days_at_cap_12": 4.687081448025174,
+ "threshold_days": 7,
+ "decision": "TRAIN"
+}

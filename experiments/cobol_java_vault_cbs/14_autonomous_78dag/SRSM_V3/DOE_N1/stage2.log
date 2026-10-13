@@ -1,0 +1,13 @@
+S2-STEP1 S* uncontended timing start 2026-10-13T01:16:11Z
+{"task": "N1", "arm": "S_STAR", "epochs_run": 1, "best_epoch": 0, "best_val_acc": 0.0, "stopped": "cap"}
+{
+ "artifact": "DOE_N1_S_STAR_TIMING",
+ "uncontended": true,
+ "threads": 12,
+ "n_timed": 20,
+ "seconds_per_example": 4.119505178928375,
+ "projected_days_at_cap_12": 4.687081448025174,
+ "threshold_days": 7,
+ "decision": "TRAIN"
+}
+S2-STEP2 launch SF2 + T_LOCAL 2026-10-13T01:17:49Z
