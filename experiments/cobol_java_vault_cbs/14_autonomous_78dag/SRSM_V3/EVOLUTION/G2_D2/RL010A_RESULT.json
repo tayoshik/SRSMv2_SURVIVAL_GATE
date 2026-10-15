@@ -1,0 +1,119 @@
+{
+ "artifact": "RL010A_RESULT",
+ "rule": "EVOLUTION/G2_D2/RL010A_PREREGISTRATION.md (frozen a28ae9a)",
+ "majority": 0.507,
+ "se": 0.017,
+ "thresholds": {
+  "escape": 0.557,
+  "no_escape": 0.527,
+  "secondary_2se": 0.034
+ },
+ "SF2": {
+  "epochs_run": 7,
+  "best_epoch": 3,
+  "best_val_acc": 0.7487980769230769,
+  "stopped": "early",
+  "curve": [
+   [
+    0,
+    0.4868,
+    1.1839
+   ],
+   [
+    1,
+    0.5901,
+    0.9968
+   ],
+   [
+    2,
+    0.7007,
+    0.8954
+   ],
+   [
+    3,
+    0.7488,
+    0.7812
+   ],
+   [
+    4,
+    0.7476,
+    0.7533
+   ],
+   [
+    5,
+    0.7392,
+    0.7731
+   ],
+   [
+    6,
+    0.7416,
+    0.7554
+   ]
+  ]
+ },
+ "T_LOCAL": {
+  "epochs_run": 10,
+  "best_epoch": 6,
+  "best_val_acc": 0.6394230769230769,
+  "stopped": "early",
+  "curve": [
+   [
+    0,
+    0.5481,
+    1.1213
+   ],
+   [
+    1,
+    0.5901,
+    0.9757
+   ],
+   [
+    2,
+    0.5853,
+    0.9865
+   ],
+   [
+    3,
+    0.5793,
+    0.9627
+   ],
+   [
+    4,
+    0.5925,
+    0.9608
+   ],
+   [
+    5,
+    0.607,
+    0.9193
+   ],
+   [
+    6,
+    0.6394,
+    0.8962
+   ],
+   [
+    7,
+    0.625,
+    0.9049
+   ],
+   [
+    8,
+    0.6334,
+    0.8928
+   ],
+   [
+    9,
+    0.637,
+    0.8923
+   ]
+  ]
+ },
+ "SF2_minus_T_LOCAL_best": 0.109375,
+ "primary_verdict_H24": "SF2_ESCAPES",
+ "secondary_verdict_H25": "SF2_ABOVE_T_LOCAL",
+ "inputs_sha256": {
+  "N1_SF2.log": "b29666560f29fe5a9ce6f06a392549ec48a82a3c92d7385486a8e6dd32fd58df",
+  "N1_T_LOCAL.log": "4d76142db04718101e76ffaa81441a5a7385bee73ad6405850582980fab4329d"
+ }
+}
