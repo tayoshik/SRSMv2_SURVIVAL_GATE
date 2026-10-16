@@ -1,0 +1,169 @@
+{
+ "artifact": "DOE_N1_FRESH1_AUDIT",
+ "generator_sha256": "622f55cedfb720979177d007b78eef2bb5d8d33b8877d9ac5a20e17397781738",
+ "seeds": [
+  "DOE-N1-FRESH1-test",
+  "DOE-N1-FRESH1-test-twins"
+ ],
+ "n_test": 4800,
+ "n_twins": 960,
+ "overlap_with_original_any_split": 0,
+ "duplicates_within_fresh": 0,
+ "lengths": [
+  1443
+ ],
+ "chars_not_in_train": [],
+ "label_balance_per_cell_family": {
+  "N1-01/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-01/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-02/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-02/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-03/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-03/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-04/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-04/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-05/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-05/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-06/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-06/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-07/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-07/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-08/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-08/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-09/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-09/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-10/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-10/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-11/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-11/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-12/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-12/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-13/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-13/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-14/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-14/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-15/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-15/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "N1-16/FAM3": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "N1-16/FAM4": {
+   "INSUFFICIENT_EVIDENCE": 120
+  },
+  "ANC-EASY/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-EASY/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-FAR/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-FAR/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-DISTRACT/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-DISTRACT/FAM4": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-CONTRA/FAM3": {
+   "YES": 60,
+   "NO": 60
+  },
+  "ANC-CONTRA/FAM4": {
+   "YES": 60,
+   "NO": 60
+  }
+ },
+ "train_copy_identical": true,
+ "data_sha256": {
+  "N1_test.jsonl": "d1798306dc22f0c9833b16b6dc63f9f7d7ce6f99d7419be26fdcb49bf6f38119",
+  "N1_test_twins.jsonl": "83f0697f90e2b25cfa9a4d4a02a5da7b9db2f2eb0bdcdebe6faa2be9b98cfeb9",
+  "N1_train.jsonl": "ce1e0d3293b49532b7c701e2b2b124b1f0f6b7138b04b365b815fae78699a4d1"
+ },
+ "overall": "READY"
+}
