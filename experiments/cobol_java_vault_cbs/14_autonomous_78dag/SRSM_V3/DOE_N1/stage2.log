@@ -12,3 +12,20 @@ S2-STEP1 S* uncontended timing start 2026-10-13T01:16:11Z
 }
 S2-STEP2 launch SF2 + T_LOCAL 2026-10-13T01:17:49Z
 S2-RELAUNCH SF2 + T_LOCAL (detached) 2026-10-13T02:27:13Z
+{"task": "N1", "arm": "T_LOCAL", "epochs_run": 10, "best_epoch": 6, "best_val_acc": 0.6394230769230769, "stopped": "early"}
+S2 T_LOCAL train rc=0 2026-10-13T21:40:15Z
+{"arm": "T_LOCAL", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 541.3828125, "median_latency_ms": 602.1873040008359, "checkpoint_sha256": "f8ea5fc89901f7c8d9148d5f7797c0144f3dced33f20ab
+{"arm": "T_LOCAL", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 541.3828125, "median_latency_ms": 609.3157040013466, "checkpoint_sha256": "f8ea5fc89901f7c8d9148d5f7797c0144f3dced33f20ab
+S2 T_LOCAL eval rc=0 2026-10-13T22:39:53Z
+S2 S_STAR start 2026-10-13T22:39:53Z
+{"task": "N1", "arm": "SF2", "epochs_run": 7, "best_epoch": 3, "best_val_acc": 0.7487980769230769, "stopped": "early"}
+S2 SF2 train rc=0 2026-10-14T23:40:17Z
+{"arm": "SF2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 823.6015625, "median_latency_ms": 3107.9100869828835, "checkpoint_sha256": "dd0c3ddedb4f324d7083c05660e455a4db757b96f3a4429c3
+{"arm": "SF2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 823.6015625, "median_latency_ms": 3156.6969890263863, "checkpoint_sha256": "dd0c3ddedb4f324d7083c05660e455a4db757b96f3a4429c3
+S2 SF2 eval rc=0 2026-10-15T04:47:02Z
+{"task": "N1", "arm": "S_STAR", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.5072115384615384, "stopped": "early"}
+S2 S_STAR train rc=0 2026-10-15T22:26:29Z
+{"arm": "S_STAR", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 705.94921875, "median_latency_ms": 6654.161822982132, "checkpoint_sha256": "0b1fafb52a0e09103e8f1b299405adedffdd93bc7d5e35
+{"arm": "S_STAR", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 790.40234375, "median_latency_ms": 6732.401310000569, "checkpoint_sha256": "0b1fafb52a0e09103e8f1b299405adedffdd93bc7d5e35
+S2 S_STAR eval rc=0 2026-10-16T09:29:26Z
+S2-DONE 2026-10-16T09:29:26Z

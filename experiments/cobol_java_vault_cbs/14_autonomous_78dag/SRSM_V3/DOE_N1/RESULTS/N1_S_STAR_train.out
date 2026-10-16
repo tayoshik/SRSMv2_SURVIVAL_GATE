@@ -1,0 +1,1 @@
+{"task": "N1", "arm": "S_STAR", "epochs_run": 4, "best_epoch": 0, "best_val_acc": 0.5072115384615384, "stopped": "early"}
