@@ -1,0 +1,10 @@
+{
+ "arm": "T_GLOBAL_PM",
+ "tag": "twins",
+ "n": 960,
+ "threads": 1,
+ "eval_peak_rss_MB": 570.3671875,
+ "median_latency_ms": 279.1363130090758,
+ "checkpoint_sha256": "dc50848f8bfc7f26766e0ddc67a7555917cb10873f5fe31d75102f60f0c25c40",
+ "runner_sha256": "c51bab5488d3916dafcbf7e01871326f597a3b14fcdc64f14db5e858f8a697d3"
+}

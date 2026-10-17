@@ -12,6 +12,8 @@ Candidate: far x no-contradiction (informative R2 cells N1-06, N1-14) + far-regi
 Verdict: C1 or C2 fail -> PARAMETER_MATCH_CONFOUNDED; C3 or C4 fail -> NICHE_NOT_SUPPORTED;
 all pass -> DOE_N1_SURVIVING_FAR_EVIDENCE_NICHE; otherwise PENDING (missing results).
 Usage: python b_analysis.py [--gate-b1]   (from DOE_N1/; --gate-b1 exits 3 if C1/C2 fail, for run_b.sh)
+Fix 2026-10-18 (serialisation only, criteria unchanged): numpy bools cast to bool; the first run crashed
+in json.dumps after writing its results file (see HOSTILE_B/DEVIATIONS.md).
 """
 import json
 import sys
@@ -83,10 +85,10 @@ def main():
         if x is None:
             return None
         cells_ok = all(x[f"d_{c}"] > 0 for c in CELLS)
-        return cells_ok and ((x["far_dAUC_ci"][0] > 0) if ci else (x["far_dAUC"] > 0))
+        return bool(cells_ok and ((x["far_dAUC_ci"][0] > 0) if ci else (x["far_dAUC"] > 0)))
     o = res["orig_SF2_vs_T_GLOBAL_PM"]
-    c1 = None if o is None else all(o[f"d_{c}"] > 0 for c in CELLS)
-    c2 = None if o is None else o["far_dAUC_ci"][0] > 0
+    c1 = None if o is None else bool(all(o[f"d_{c}"] > 0 for c in CELLS))
+    c2 = None if o is None else bool(o["far_dAUC_ci"][0] > 0)
     f1, f2 = dir_ok(res["fresh_SF2_vs_T_GLOBAL"]), dir_ok(res["fresh_SF2_vs_T_GLOBAL_PM"])
     c3 = None if (f1 is None or f2 is None) else (f1 and f2)
     c4 = dir_ok(res["orig_S2_SF2_vs_T_GLOBAL"])

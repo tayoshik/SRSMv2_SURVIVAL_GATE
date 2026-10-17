@@ -1,0 +1,42 @@
+{
+ "artifact": "DOE_N1_HOSTILE_B",
+ "rule": "HOSTILE_REVIEW_A.md \u00a77 (frozen before any B result)",
+ "orig_SF2_vs_T_GLOBAL_PM": {
+  "d_N1-06": 0.2833333333333333,
+  "d_N1-14": 0.15416666666666667,
+  "far_dAUC": 0.12554796006944446,
+  "far_dAUC_ci": [
+   0.10593169487847227,
+   0.14539561631944445
+  ]
+ },
+ "fresh_SF2_vs_T_GLOBAL": {
+  "d_N1-06": 0.10416666666666663,
+  "d_N1-14": 0.14583333333333326,
+  "far_dAUC": 0.0479470486111111,
+  "far_dAUC_ci": [
+   0.029916124131944433,
+   0.06653857421874997
+  ]
+ },
+ "fresh_SF2_vs_T_GLOBAL_PM": {
+  "d_N1-06": 0.2875,
+  "d_N1-14": 0.17083333333333328,
+  "far_dAUC": 0.10542426215277778,
+  "far_dAUC_ci": [
+   0.08441232638888888,
+   0.1260314127604166
+  ]
+ },
+ "orig_S2_SF2_vs_T_GLOBAL": null,
+ "fresh_S2_SF2_vs_T_GLOBAL": null,
+ "orig_T_LOCAL_far_auc": 0.4771869574652778,
+ "fresh_T_LOCAL_far_auc": 0.4937114800347222,
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": null
+ },
+ "verdict": "PENDING"
+}

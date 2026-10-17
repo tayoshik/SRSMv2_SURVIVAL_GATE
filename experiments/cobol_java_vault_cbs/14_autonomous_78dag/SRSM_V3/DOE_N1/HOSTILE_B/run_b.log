@@ -1,0 +1,42 @@
+B-START 2026-10-16T22:40:10Z
+B copy T_GLOBAL sha ok
+{"arm": "T_GLOBAL", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 536.90234375, "median_latency_ms": 539.8091769893654, "checkpoint_sha256": "5792e591fe3aecea016530df8cb10dce3a3e1ba4a7c2
+{"arm": "T_GLOBAL", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 536.90234375, "median_latency_ms": 564.7374569671229, "checkpoint_sha256": "5792e591fe3aecea016530df8cb10dce3a3e1ba4a7c2
+B T_GLOBAL eval FRESH1/DATA rc=0 2026-10-16T23:34:51Z
+B copy T_LOCAL sha ok
+{"arm": "T_LOCAL", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 537.27734375, "median_latency_ms": 569.0000290051103, "checkpoint_sha256": "f8ea5fc89901f7c8d9148d5f7797c0144f3dced33f20a
+{"arm": "T_LOCAL", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 557.95703125, "median_latency_ms": 576.0557199828327, "checkpoint_sha256": "f8ea5fc89901f7c8d9148d5f7797c0144f3dced33f20a
+B T_LOCAL eval FRESH1/DATA rc=0 2026-10-17T00:32:32Z
+B copy SF2 sha ok
+{"arm": "SF2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 835.94140625, "median_latency_ms": 2959.4005739782006, "checkpoint_sha256": "dd0c3ddedb4f324d7083c05660e455a4db757b96f3a4429c
+{"arm": "SF2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 835.94140625, "median_latency_ms": 2725.769084994681, "checkpoint_sha256": "dd0c3ddedb4f324d7083c05660e455a4db757b96f3a4429c3
+B SF2 eval FRESH1/DATA rc=0 2026-10-17T05:28:28Z
+{"task": "N1", "arm": "T_GLOBAL_PM", "epochs_run": 9, "best_epoch": 5, "best_val_acc": 0.7103365384615384, "stopped": "early"}
+B T_GLOBAL_PM train DATA rc=0 2026-10-17T12:26:22Z
+{"arm": "T_GLOBAL_PM", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 451.0703125, "median_latency_ms": 291.9864699942991, "checkpoint_sha256": "dc50848f8bfc7f26766e0ddc67a7555917cb10873f
+{"arm": "T_GLOBAL_PM", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 569.4765625, "median_latency_ms": 298.28940401785076, "checkpoint_sha256": "dc50848f8bfc7f26766e0ddc67a7555917cb10873
+B T_GLOBAL_PM eval DATA rc=0 2026-10-17T12:57:23Z
+B copy T_GLOBAL_PM sha ok
+{"arm": "T_GLOBAL_PM", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 570.3671875, "median_latency_ms": 298.3776959590614, "checkpoint_sha256": "dc50848f8bfc7f26766e0ddc67a7555917cb10873f
+{"arm": "T_GLOBAL_PM", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 570.3671875, "median_latency_ms": 279.1363130090758, "checkpoint_sha256": "dc50848f8bfc7f26766e0ddc67a7555917cb10873f
+B T_GLOBAL_PM eval FRESH1/DATA rc=0 2026-10-17T13:27:46Z
+Traceback (most recent call last):
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/DOE_N1/HOSTILE/b_analysis.py", line 111, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/DOE_N1/HOSTILE/b_analysis.py", line 104, in main
+    print(json.dumps({"criteria": res["criteria"], "verdict": v}))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
+B2-START 2026-10-17T13:27:54Z
