@@ -5,6 +5,7 @@
 - **No model has been trained or evaluated on N2 data.**
 - The generator, the data (hash-committed, regenerable bit-identically) and the generator / shortcut / alias audit exist. The audit is **READY**: `GENERATOR_AUDIT.json`.
 - Training starts only after this commit and the owner's go (item 11).
+- **Owner go given 2026-10-20.** The same-family HOLDOUT is not reinstated; FAM5 is the only sealed external family holdout. PRE-RUN FREEZE: `RUN_MANIFEST.json` and `RUN_ENV_AND_CONFIG.json`.
 
 **Companion documents:**
 - `DESIGN_MATRIX_DRAFT.csv`
@@ -96,9 +97,11 @@
 
 | Verdict | Requires |
 |---|---|
-| **CONFIRMED_DIRECTIONAL_NICHE** | Δ_TG > 0 in **≥ 2 of 3** seeds; pooled Δ̄_TG cluster-aware 95% CI LB > 0; pooled Δ̄_TG > 0 on the **sealed FAM5** holdout; pooled Δ̄_PM > 0; integrity gates (C-S0) |
-| **CONFIRMED_STRONG_NICHE** | all of the above, **and** Δ_TG > 0 in **3 / 3** seeds |
-| **NOT_CONFIRMED** | anything else, with reason codes |
+| **CONFIRMED_STRONG_NICHE** | Δ_TG > 0 in **3 / 3** seeds; pooled Δ̄_TG cluster-aware 95% CI LB > 0; pooled Δ̄_TG > 0 on the **sealed FAM5** holdout; pooled Δ̄_PM > 0; integrity gates (C-S0). Effect size is reported separately by the practical flag |
+| **CONFIRMED_DIRECTIONAL_NICHE** | as STRONG but **≥ 2 of 3** seeds (not 3 / 3), **and** C-P1 met (Δ̄_TG ≥ 0.05 and Δ̄_PM ≥ 0.05) |
+| **CONFIRMED_DIRECTIONAL_BUT_SMALL** | as DIRECTIONAL (≥ 2 / 3 seeds, CI LB > 0, FAM5 > 0, PM > 0), but C-P1 not met: scientifically present, practically small |
+| **NOT_CONFIRMED** | the scientific criteria fail, with reason codes |
+| **BLOCKED_INVALID** | an integrity gate (C-S0) fails |
 
 **Practical significance (separate from scientific):**
 - C-P1: Δ̄ ≥ **0.05 ΔAUC** against both T_GLOBAL and T_GLOBAL_PM. This is the program MES fixed before N1 (`6fc91ac`), kept on the AUC scale (owner, item 3).
@@ -108,12 +111,15 @@
 **Secondary (Holm):** FFD Δ; FFD − matched B1D1 Δ; B×C, E×G, A×D and B effects on Δ.
 **Additionally reported:** paired twin-ordering accuracy and the accuracy decomposition.
 
-**N2-B** runs **only if** N2-A ≥ CONFIRMED_DIRECTIONAL_NICHE (item 12), after owner acknowledgement.
+**N2-B** runs **only if** the final state is CONFIRMED_STRONG_NICHE or CONFIRMED_DIRECTIONAL_NICHE (item 12; BUT_SMALL does not qualify), after owner acknowledgement.
 
 ## 6. Hostile review, stops and immutability
 
 - Hostile review and integrity stops as in SAP §7.
 - Training must not start unless the generator audit, alias audit, shortcut audit and this preregistration are all PASS and committed (item 11).
+- **Execution order** (owner): (A) train SF2 / T_GLOBAL / T_GLOBAL_PM × 3 paired seeds (+ T_LOCAL 1 seed) → (B) evaluate TEST → (C) mechanical primary analysis → (D) hash and commit the primary artifacts (`PRIMARY_RESULTS.json`; then `PRIMARY_FREEZE.json` with that commit and hash) → (E) only then unseal FAM5 → (F) FAM5 evaluation → (G) states by the preregistered rules only → (H) hostile review → (I) N2-A final freeze.
+- **FAM5 exposure.** No FAM5 prediction, score or aggregate exists before step D: the runner and the analysis refuse FAM5 without a matching `PRIMARY_FREEZE.json`.
+- **Bug policy.** A scientific-impacting bug found during the run → **ABORT_N2_A**: no fix-and-continue; cause and scope recorded; re-preregistration. Logging, monitoring or crash-recovery fixes that touch no model semantics, data, metric or threshold are allowed, and each is recorded.
 
 **Frozen once training starts:** arms, seeds, endpoints, region, tiers, thresholds, secondary family, decision rules, design, generator and data. An SF3 or an efficient SF2 kernel cannot enter N2.
 

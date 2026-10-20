@@ -39,9 +39,10 @@
 |---|---|---|
 | L1 | SF2 s1 → SF2 s2 → SF2 s3 | ≈ 150 h (critical path) |
 | L2 | T_GLOBAL s1 → PM s1 → T_GLOBAL s2 → PM s2 → T_GLOBAL s3 → PM s3 → T_LOCAL | ≈ 140 h |
-| E1–E4 | sharded evaluation of each checkpoint as soon as its training ends | overlaps; the last SF2 evaluation adds ≈ 12 h |
+| E | sharded TEST evaluation of each checkpoint as soon as its training ends. At most **2** concurrent evaluation workers while any training runs, **6** after (WSL memory 7.6 GiB: SF2 training ≈ 2.6 GB, other training ≤ 1.5 GB, SF2 evaluation ≈ 0.85 GB per worker) | overlaps; the last SF2 TEST evaluation adds ≈ 8 h |
+| FAM5 | after the primary freeze only: 6 workers, all arms (≈ 66 job-hours) | ≈ 11 h |
 
-**N2-A wall-clock ≈ 7–7.5 days** (range 6–10 days, depending on epoch counts and on contention from the evaluation lanes). Then the TEST analysis, the FAM5 unsealing, and the hostile review: under 1 day, zero-compute.
+**N2-A wall-clock ≈ 7–7.5 days** (TEST phase ≈ 6.6 days + FAM5 phase ≈ 0.5 day) (range 6–10 days, depending on epoch counts and on contention from the evaluation lanes). Then the TEST analysis, the FAM5 unsealing, and the hostile review: under 1 day, zero-compute.
 
 **Before training (not compute-heavy):**
 - the N2 runner (`doe_n2_run.py`: the N1 runner unchanged in protocol, plus sharded evaluation and FAM5 score sealing);

@@ -46,10 +46,12 @@ Pooled: Δ̄ = the mean over the three paired seeds.
 | C-S3 | pooled Δ̄_TG > 0 on the **sealed FAM5 holdout** (direction) |
 | C-S4 | pooled Δ̄_PM > 0 (TEST) |
 
-**Verdicts:**
-- **CONFIRMED_STRONG_NICHE:** C-S0, C-S1b, C-S2, C-S3, C-S4.
-- **CONFIRMED_DIRECTIONAL_NICHE:** C-S0, C-S1a, C-S2, C-S3, C-S4 (and not STRONG).
-- **NOT_CONFIRMED:** otherwise. Reason codes: SEED_INCONSISTENT, CI_INCLUDES_ZERO, FAM5_SIGN_LOSS, PM_NOT_POSITIVE, INTEGRITY.
+**States** (the only allowed N2-A outcomes; coded in `doe_n2_analyze.final_state`):
+- **BLOCKED_INVALID:** C-S0 fails.
+- **CONFIRMED_STRONG_NICHE:** C-S1b, C-S2, C-S3, C-S4. Effect size is reported by the practical flag.
+- **CONFIRMED_DIRECTIONAL_NICHE:** C-S1a (not C-S1b), C-S2, C-S3, C-S4, **and C-P1**.
+- **CONFIRMED_DIRECTIONAL_BUT_SMALL:** C-S1a (not C-S1b), C-S2, C-S3, C-S4, **without C-P1**.
+- **NOT_CONFIRMED:** otherwise. Reason codes: SEED_INCONSISTENT, CI_INCLUDES_ZERO, FAM5_SIGN_LOSS, PM_NOT_POSITIVE.
 
 These are intersection–union tests, so no multiplicity adjustment applies.
 
@@ -89,12 +91,12 @@ These are intersection–union tests, so no multiplicity adjustment applies.
 
 **Generation.** FAM5 is generated with TEST, its data hash is committed, and its audit is data-only (no model).
 
-**Evaluation.**
-- FAM5 is evaluated in the same jobs as TEST.
-- Each score file is sha256-hashed on creation and logged.
-- No script reads FAM5 score files before the TEST primary analysis output (C-S0 to C-S2, C-S4, the secondaries) is committed.
+**Evaluation only after the primary freeze.** No FAM5 prediction, score or aggregate is produced before `PRIMARY_RESULTS.json` is committed and `PRIMARY_FREEZE.json` (that commit plus the file's sha256) is written. `doe_n2_run.py eval … fam5` and `doe_n2_analyze.py fam5` both refuse otherwise (tested).
 
-**After that commit:** the FAM5 analysis runs once and supplies C-S3 and the FAM5 columns. A read of FAM5 scores before then is an integrity violation and is reported as such.
+**Then:**
+1. FAM5 evaluation (`run_n2a_fam5.sh`);
+2. the uncontended latency measurement (C-P2);
+3. the FAM5 analysis, run once → C-S3 → `FINAL_STATE.json`.
 
 ## 7. Stops and hostile review
 
@@ -116,7 +118,7 @@ These are intersection–union tests, so no multiplicity adjustment applies.
 - the legitimate-cue share (subject-line redaction, AUC 0.873);
 - confirmation that only R_far and the preregistered secondaries are interpreted.
 
-## 8. N2-B (only if N2-A ≥ CONFIRMED_DIRECTIONAL_NICHE, then owner acknowledgement)
+## 8. N2-B (only if FINAL_STATE ∈ {CONFIRMED_STRONG_NICHE, CONFIRMED_DIRECTIONAL_NICHE}, then owner acknowledgement)
 
 **Arms:** T_GLOBAL and SF2 (the N2-A checkpoints, reused), plus TG+M1 (new; 3 seeds; micro-tested: initial logit difference vs T_GLOBAL = 0, gradient reaches the M1 parameters).
 

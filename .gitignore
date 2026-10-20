@@ -3,3 +3,7 @@ __pycache__/
 experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b/dataset_build/
 experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b2/dataset_build/
 experiments/cobol_java_vault_cbs/09_logs/bootstrap_step_b3/ir_build/
+
+# DOE checkpoints are never tracked (sha256 recorded in train metas)
+*.pt
+experiments/cobol_java_vault_cbs/12_checkpoints/

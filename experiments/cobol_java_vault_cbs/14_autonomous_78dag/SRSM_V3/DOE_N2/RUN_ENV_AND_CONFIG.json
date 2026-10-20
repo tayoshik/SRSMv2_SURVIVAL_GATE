@@ -1,0 +1,395 @@
+{
+ "artifact": "DOE_N2A_RUN_ENV_AND_CONFIG",
+ "environment": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.14.0+cpu",
+  "numpy": "2.5.3",
+  "cuda_available": false,
+  "gpu": null,
+  "torch_default_threads": 4,
+  "omp_num_threads_env": "4",
+  "cpu": {
+   "model": "13th Gen Intel(R) Core(TM) i7-13700F",
+   "logical_cpus": 24,
+   "mem_total": "7987356 kB"
+  },
+  "device_policy": "CPU fp32 only"
+ },
+ "arm_seed": {
+  "SF2_s20262001": {
+   "arch_sha256": "aaee6b8a71835fdd78d2aaacdec378bfc37357569df2656bc914bf7dae51959e",
+   "attention_blocks": [
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    }
+   ],
+   "parameters": 4440398,
+   "init_state_sha256": "aa8e86aa985d266a0bc294c2dd6894c47985772a0bd8d549034766437701a9dc",
+   "vocab_size": 97
+  },
+  "SF2_s20262002": {
+   "arch_sha256": "aaee6b8a71835fdd78d2aaacdec378bfc37357569df2656bc914bf7dae51959e",
+   "attention_blocks": [
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    }
+   ],
+   "parameters": 4440398,
+   "init_state_sha256": "d0aca54ab5af4847e107ccd867566d26d4c19d4fc93d567fb3eb5cc0123782c4",
+   "vocab_size": 97
+  },
+  "SF2_s20262003": {
+   "arch_sha256": "aaee6b8a71835fdd78d2aaacdec378bfc37357569df2656bc914bf7dae51959e",
+   "attention_blocks": [
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    },
+    {
+     "attn": "SF2Attention",
+     "window": 16,
+     "topk": 16,
+     "flags": {
+      "stream_regularity": true,
+      "peak_cap": true,
+      "salience_topk": true,
+      "signed_dual": true,
+      "state_channel": true
+     },
+     "eta": 0.05,
+     "eps_star": 0.05
+    }
+   ],
+   "parameters": 4440398,
+   "init_state_sha256": "6c90b2542a29b7d1f344af81216041cbed403bba3958b2cd81d80e1c767c12fe",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_s20262001": {
+   "arch_sha256": "b205e8b1f51da7a104a598bbd8365e948210997a921ff686c80e257a62be64a3",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 3914030,
+   "init_state_sha256": "d599187d681e66efa87ffceaa6ce7ae1615e82efa44839769543d9f947be8265",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_s20262002": {
+   "arch_sha256": "b205e8b1f51da7a104a598bbd8365e948210997a921ff686c80e257a62be64a3",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 3914030,
+   "init_state_sha256": "a34a4528bfef28fbc35a69bc5a041a072ad35d245daab4f80f2b207028a1ef9b",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_s20262003": {
+   "arch_sha256": "b205e8b1f51da7a104a598bbd8365e948210997a921ff686c80e257a62be64a3",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 3914030,
+   "init_state_sha256": "f603ad3a052d43f19db4bfb68941d431f900bbc3a68fe9bd5ade4dd0f4fa2327",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_PM_s20262001": {
+   "arch_sha256": "31ac68061702b5ef3d318a5f1799b974fb334f1494b9c261702b718586aa9448",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 4441394,
+   "init_state_sha256": "b40fe080ee4be235bcc915cb2242f926f1d75be567cf2d2138a60bfd91f38340",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_PM_s20262002": {
+   "arch_sha256": "31ac68061702b5ef3d318a5f1799b974fb334f1494b9c261702b718586aa9448",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 4441394,
+   "init_state_sha256": "b232e23bcb7acd308056af797b1b76478eb9f065a335b5c2f695e53fba072ed4",
+   "vocab_size": 97
+  },
+  "T_GLOBAL_PM_s20262003": {
+   "arch_sha256": "31ac68061702b5ef3d318a5f1799b974fb334f1494b9c261702b718586aa9448",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 1501
+    }
+   ],
+   "parameters": 4441394,
+   "init_state_sha256": "196172102c85ca028bceeeae4d11b126645380be8d93fa45688f83b0fe6593ff",
+   "vocab_size": 97
+  },
+  "T_LOCAL_s20262001": {
+   "arch_sha256": "f9fd7a180c6d63698aad321ec693a36f2a63ca85f803559bcfbb75dcedb88cec",
+   "attention_blocks": [
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 16
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 16
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 16
+    },
+    {
+     "attn": "FixedWindowCausalAttention",
+     "window_size": 16
+    }
+   ],
+   "parameters": 3914030,
+   "init_state_sha256": "d599187d681e66efa87ffceaa6ce7ae1615e82efa44839769543d9f947be8265",
+   "vocab_size": 97
+  }
+ },
+ "configuration_hash_by_arm": {
+  "SF2": "aaee6b8a71835fdd78d2aaacdec378bfc37357569df2656bc914bf7dae51959e",
+  "T_GLOBAL": "b205e8b1f51da7a104a598bbd8365e948210997a921ff686c80e257a62be64a3",
+  "T_GLOBAL_PM": "31ac68061702b5ef3d318a5f1799b974fb334f1494b9c261702b718586aa9448",
+  "T_LOCAL": "f9fd7a180c6d63698aad321ec693a36f2a63ca85f803559bcfbb75dcedb88cec"
+ },
+ "arch_identical_across_seeds": true,
+ "init_differs_across_seeds": {
+  "SF2": true,
+  "T_GLOBAL": true,
+  "T_GLOBAL_PM": true,
+  "T_LOCAL": true
+ },
+ "runner_sha256": "b60d633838cf90988de87b0ce990b29640084c7670626d528813bfece9576c8d"
+}

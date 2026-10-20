@@ -1,0 +1,137 @@
+{
+ "artifact": "DOE_N2A_RUN_MANIFEST (PRE-RUN FREEZE)",
+ "scientific_reference_commit": "bb0b82e (finalized preregistration)",
+ "source_commit_at_freeze_parent": "bb0b82eb10ce9c04f3954bbb4175be5bd60633fe",
+ "arms": {
+  "SF2": "3 paired seeds",
+  "T_GLOBAL": "3 paired seeds",
+  "T_GLOBAL_PM": "3 paired seeds",
+  "T_LOCAL": "1 seed (diagnostic)"
+ },
+ "training_seeds": [
+  20262001,
+  20262002,
+  20262003
+ ],
+ "t_local_seed": 20262001,
+ "evaluation": {
+  "bootstrap_seed": 20262020,
+  "bootstrap_B": 10000,
+  "deterministic": "batch 1, no sampling; 4 shards per checkpoint, sharded == unsharded verified",
+  "primary_corpus": "TEST (FAM3/FAM4, 38,400 items)",
+  "sealed_corpus": "FAM5 (19,200 items), evaluated only after PRIMARY_FREEZE"
+ },
+ "configuration_hash_by_arm": {
+  "SF2": "aaee6b8a71835fdd78d2aaacdec378bfc37357569df2656bc914bf7dae51959e",
+  "T_GLOBAL": "b205e8b1f51da7a104a598bbd8365e948210997a921ff686c80e257a62be64a3",
+  "T_GLOBAL_PM": "31ac68061702b5ef3d318a5f1799b974fb334f1494b9c261702b718586aa9448",
+  "T_LOCAL": "f9fd7a180c6d63698aad321ec693a36f2a63ca85f803559bcfbb75dcedb88cec"
+ },
+ "init_state_sha256_by_arm_seed": {
+  "SF2_s20262001": "aa8e86aa985d266a0bc294c2dd6894c47985772a0bd8d549034766437701a9dc",
+  "SF2_s20262002": "d0aca54ab5af4847e107ccd867566d26d4c19d4fc93d567fb3eb5cc0123782c4",
+  "SF2_s20262003": "6c90b2542a29b7d1f344af81216041cbed403bba3958b2cd81d80e1c767c12fe",
+  "T_GLOBAL_s20262001": "d599187d681e66efa87ffceaa6ce7ae1615e82efa44839769543d9f947be8265",
+  "T_GLOBAL_s20262002": "a34a4528bfef28fbc35a69bc5a041a072ad35d245daab4f80f2b207028a1ef9b",
+  "T_GLOBAL_s20262003": "f603ad3a052d43f19db4bfb68941d431f900bbc3a68fe9bd5ade4dd0f4fa2327",
+  "T_GLOBAL_PM_s20262001": "b40fe080ee4be235bcc915cb2242f926f1d75be567cf2d2138a60bfd91f38340",
+  "T_GLOBAL_PM_s20262002": "b232e23bcb7acd308056af797b1b76478eb9f065a335b5c2f695e53fba072ed4",
+  "T_GLOBAL_PM_s20262003": "196172102c85ca028bceeeae4d11b126645380be8d93fa45688f83b0fe6593ff",
+  "T_LOCAL_s20262001": "d599187d681e66efa87ffceaa6ce7ae1615e82efa44839769543d9f947be8265"
+ },
+ "parameters_by_arm": {
+  "SF2": 4440398,
+  "T_GLOBAL": 3914030,
+  "T_GLOBAL_PM": 4441394,
+  "T_LOCAL": 3914030
+ },
+ "generator_sha256": "3e4ee821774a8cd6bdac28ceacbf6e9ed43094db51532f2224a24d0a252251a0",
+ "data_sha256": {
+  "N2_train.jsonl": "6c19dfa91329d0bbd5dec41c5765bfcbc1f51c74b4fe1980e2750743202a7e33",
+  "N2_test.jsonl": "42bd422b0aab9013dbf9cad6e241de5e808bf3912bfc703c8bb295dafc729b5a",
+  "N2_fam5_sealed.jsonl": "032b6467cec167bda0d1648da2a6278574a5f1bcea0e2144d5ba7d512339cd4d"
+ },
+ "environment": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.14.0+cpu",
+  "numpy": "2.5.3",
+  "cuda_available": false,
+  "gpu": null,
+  "torch_default_threads": 4,
+  "omp_num_threads_env": "4",
+  "cpu": {
+   "model": "13th Gen Intel(R) Core(TM) i7-13700F",
+   "logical_cpus": 24,
+   "mem_total": "7987356 kB"
+  },
+  "device_policy": "CPU fp32 only"
+ },
+ "rules": {
+  "checkpoint_naming": "DOE_N2/RESULTS/N2_<ARM>_s<SEED>.pt (+ .log, _train_meta.json)",
+  "checkpoint_selection": "best validation-accuracy epoch weights (10% hash validation split of N2_train), as DOE-N1",
+  "early_stopping": "patience 3 epochs without validation improvement; cap 12; CONVERGENCE_NOT_ESTABLISHED if best = last epoch at cap",
+  "threads": "training OMP_NUM_THREADS=8 (two lanes); evaluation 1 thread per shard; <=2 eval workers during training, <=6 after",
+  "states": [
+   "CONFIRMED_STRONG_NICHE",
+   "CONFIRMED_DIRECTIONAL_NICHE",
+   "CONFIRMED_DIRECTIONAL_BUT_SMALL",
+   "NOT_CONFIRMED",
+   "BLOCKED_INVALID"
+  ],
+  "n2b_allowed_only_for": [
+   "CONFIRMED_STRONG_NICHE",
+   "CONFIRMED_DIRECTIONAL_NICHE"
+  ],
+  "order": [
+   "A train 3x3 + T_LOCAL",
+   "B TEST eval",
+   "C primary analysis",
+   "D hash+commit PRIMARY_RESULTS, write+commit PRIMARY_FREEZE",
+   "E unseal FAM5",
+   "F FAM5 eval",
+   "G states by preregistered rules",
+   "H hostile review",
+   "I N2-A final freeze"
+  ],
+  "after_results_forbidden": [
+   "adding seeds",
+   "changing thresholds",
+   "reselecting cells",
+   "changing metrics",
+   "tuning hyperparameters"
+  ],
+  "bug_policy": "scientific-impacting bug -> ABORT_N2_A (record cause and scope, re-preregister); logging/monitoring/crash-recovery fixes allowed and recorded"
+ },
+ "file_sha256": {
+  "DOE_N2/doe_n2_run.py": "b60d633838cf90988de87b0ce990b29640084c7670626d528813bfece9576c8d",
+  "DOE_N2/doe_n2_analyze.py": "20c302587c700fec7521f0f80e432c79315eb00c2a0dcd82eb05a67818f082c5",
+  "DOE_N2/doe_n2_generator.py": "3e4ee821774a8cd6bdac28ceacbf6e9ed43094db51532f2224a24d0a252251a0",
+  "DOE_N2/doe_n2_audit.py": "a8865246ed53f76b6d0b987f4309a68761fa93b93b02a276191e04b8d858ba8e",
+  "DOE_N2/alias_audit_n2.py": "504231978be089bab8248b09e3c63cf2eef843af8e1275dcefdbc1cbce97c7bc",
+  "DOE_N2/doe_n2_freeze.py": "90844b91de4bb03c41068b03771600dc321f3bd0bcd2e6d78e870fe9fb554fef",
+  "DOE_N2/run_n2a.sh": "12c657d3dd82a75a9da6a46fa16ed7742256c49870df148e80d98e8e0465cb7b",
+  "DOE_N2/run_n2a_fam5.sh": "34fad7b6e3b0d93d72e96a09cb26f996630ebfe253bd06c6e674e3e1ab584e73",
+  "DOE_N2/n2a_status.sh": "dcd9040963842c90959f6dd19b688d798322b8ca65d9126998c7327acc613931",
+  "DOE_N2/test_doe_n2_analyze.py": "ac8786858575c98900428462fa7fef3637597da699d3dc2082a103fd2c52fa5b",
+  "DOE_N2/n2_arms.py": "3bbd732f24f28ad8ab9eb1e0161f140da9cc9ebca60340ad5d3a733e276b781c",
+  "DOE_N2/n2_mech_attention.py": "6bde9f97b4b7fcb0a25efc0d7839505bd744f4af6de91215955c68a48a5ed3ea",
+  "ARH/V2/arh_run_v2.py": "a81a875b6e2e8061662563edc56520bcaef5eded7cb81b923fe9e7cdce0c9c5a",
+  "ARH/arh_run.py": "f85667d2890a87d9ecb372eebae22bbac1450f440f6f5516dd814207458fd50d",
+  "NICHE/niche_run.py": "59e4eedda941c6019e0041c61411b5e479384a0207e70a6a0a133204ea1d5720",
+  "SF2/srsm_sf2_attention.py": "d4a44e12ee76fc8940f6d811c013acbfc5b63cbceb7154cf985fffccc76fe76a",
+  "DOE_N1/doe_n1_generator.py": "622f55cedfb720979177d007b78eef2bb5d8d33b8877d9ac5a20e17397781738",
+  "DOE_N1/doe_n1_audit.py": "7da4eca448b00a666abb5efd916cb2e48ba9fa59421e29ea468f6caf74a6348d",
+  "DOE_N2/GENERATOR_CONFIG.json": "9cc0e0ee245503b40329189248453e8b6abe39ef4c8d42b521aa7071b91ab517",
+  "DOE_N2/GENERATOR_AUDIT.json": "3243e05b08eb4a9dfc6f4638bacf94f3618929d81f02c78c96771469b9122105",
+  "DOE_N2/RUN_ENV_AND_CONFIG.json": "486578f0cdddf083c1ae399ecbfd66c261e1a5d27b64e1d687f6b6544b22f78c",
+  "DOE_N2/DESIGN_MATRIX_DRAFT.csv": "ceaa66298766607cbbe706d2f4079fa5f1acd221cfd5b90147aef73e99467031",
+  "DOE_N2/PREREGISTRATION_DRAFT.md": "277aa8282b3cde0c35e981a3f1f0cefc5ff4335b37ef86953dc8a4b3d6d8dd23",
+  "DOE_N2/STATISTICAL_ANALYSIS_PLAN.md": "a23b52deda6890a9f875f127f647c87af4cf0fe776aa6909ea7c4d46cd9f266a",
+  "DOE_N2/COMPUTE_BUDGET.md": "79dc863559d4aa8ef2da56b737ad06f64f4506664a52c53e138a58795e83c30d",
+  "DOE_N2/GENERATOR_AUDIT_PLAN.md": "b8cffa12f407b14058643506afca5517e3f2b56b86cc51093caa2e6ed854f13f",
+  "DOE_N2/ALIAS_AUDIT.md": "de75dcaf591e7e4f9e3075b6544ab79a05001edddd4f5ecd44d0d480827c24ce",
+  "11_tools/n29_safe01_train.py (MAX_LEN 1500)": "76cbd1bf79fad85fdfae2f81a00e9565ecefa7a2896e1e825b3b73b8e1a93da1",
+  "config_presets.py (tiny: d_model 256, 4 layers)": "b45accf434959c3be9d1a75948aaf29fb7f5941c73e9eabc3a7ec9c5c2e46d1e"
+ }
+}
