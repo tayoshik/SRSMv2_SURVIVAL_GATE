@@ -40,3 +40,25 @@ Traceback (most recent call last):
     raise TypeError(f'Object of type {o.__class__.__name__} '
 TypeError: Object of type bool is not JSON serializable
 B2-START 2026-10-17T13:27:54Z
+B2-RELAUNCH 2026-10-17T23:05:41Z
+{"criteria": {"C1": true, "C2": true, "C3": true, "C4": null}, "verdict": "PENDING"}
+{"task": "N1", "arm": "T_GLOBAL_S2", "epochs_run": 8, "best_epoch": 4, "best_val_acc": 0.7151442307692307, "stopped": "early"}
+B T_GLOBAL_S2 train DATA rc=0 2026-10-18T17:30:42Z
+{"arm": "T_GLOBAL_S2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 566.09765625, "median_latency_ms": 619.1135459957877, "checkpoint_sha256": "1f4ea506550baab16335e3a5a7434ccd6f4f4dc8c
+{"arm": "T_GLOBAL_S2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 566.09765625, "median_latency_ms": 628.4079350007232, "checkpoint_sha256": "1f4ea506550baab16335e3a5a7434ccd6f4f4dc8c
+B T_GLOBAL_S2 eval DATA rc=0 2026-10-18T18:33:01Z
+B copy T_GLOBAL_S2 sha ok
+{"arm": "T_GLOBAL_S2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 535.52734375, "median_latency_ms": 646.005430011428, "checkpoint_sha256": "1f4ea506550baab16335e3a5a7434ccd6f4f4dc8cd
+{"arm": "T_GLOBAL_S2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 535.52734375, "median_latency_ms": 658.8566540012835, "checkpoint_sha256": "1f4ea506550baab16335e3a5a7434ccd6f4f4dc8c
+B T_GLOBAL_S2 eval FRESH1/DATA rc=0 2026-10-18T19:37:48Z
+{"task": "N1", "arm": "SF2_S2", "epochs_run": 9, "best_epoch": 5, "best_val_acc": 0.7512019230769231, "stopped": "early"}
+B SF2_S2 train DATA rc=0 2026-10-19T23:16:52Z
+{"arm": "SF2_S2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 804.75390625, "median_latency_ms": 1575.1563220110256, "checkpoint_sha256": "061e688b156a1a4ff8cebfc222d2b7b4910e21780a3b6
+{"arm": "SF2_S2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 804.75390625, "median_latency_ms": 1561.1454249883536, "checkpoint_sha256": "061e688b156a1a4ff8cebfc222d2b7b4910e21780a3b6
+B SF2_S2 eval DATA rc=0 2026-10-20T01:55:55Z
+B copy SF2_S2 sha ok
+{"arm": "SF2_S2", "tag": "test", "n": 4800, "threads": 1, "eval_peak_rss_MB": 798.8125, "median_latency_ms": 1587.2592050000094, "checkpoint_sha256": "061e688b156a1a4ff8cebfc222d2b7b4910e21780a3b68615
+{"arm": "SF2_S2", "tag": "twins", "n": 960, "threads": 1, "eval_peak_rss_MB": 798.8125, "median_latency_ms": 1607.3292460059747, "checkpoint_sha256": "061e688b156a1a4ff8cebfc222d2b7b4910e21780a3b68615
+B SF2_S2 eval FRESH1/DATA rc=0 2026-10-20T04:36:18Z
+{"criteria": {"C1": true, "C2": true, "C3": true, "C4": true}, "verdict": "DOE_N1_SURVIVING_FAR_EVIDENCE_NICHE"}
+B-DONE 2026-10-20T04:36:32Z

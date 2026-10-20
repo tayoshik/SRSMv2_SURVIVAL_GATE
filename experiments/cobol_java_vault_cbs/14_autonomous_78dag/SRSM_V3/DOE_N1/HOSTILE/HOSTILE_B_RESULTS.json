@@ -28,15 +28,31 @@
    0.1260314127604166
   ]
  },
- "orig_S2_SF2_vs_T_GLOBAL": null,
- "fresh_S2_SF2_vs_T_GLOBAL": null,
+ "orig_S2_SF2_vs_T_GLOBAL": {
+  "d_N1-06": 0.09583333333333333,
+  "d_N1-14": 0.20833333333333326,
+  "far_dAUC": 0.021239149305555594,
+  "far_dAUC_ci": [
+   0.0025352647569444665,
+   0.04029635959201391
+  ]
+ },
+ "fresh_S2_SF2_vs_T_GLOBAL": {
+  "d_N1-06": 0.09583333333333333,
+  "d_N1-14": 0.3041666666666666,
+  "far_dAUC": 0.03518337673611116,
+  "far_dAUC_ci": [
+   0.016749213324652786,
+   0.055055853949652685
+  ]
+ },
  "orig_T_LOCAL_far_auc": 0.4771869574652778,
  "fresh_T_LOCAL_far_auc": 0.4937114800347222,
  "criteria": {
   "C1": true,
   "C2": true,
   "C3": true,
-  "C4": null
+  "C4": true
  },
- "verdict": "PENDING"
+ "verdict": "DOE_N1_SURVIVING_FAR_EVIDENCE_NICHE"
 }
