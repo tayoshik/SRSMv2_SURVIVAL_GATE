@@ -1,4 +1,4 @@
-# DOE-N2 — Alias Audit (DRAFT)
+# DOE-N2 — Alias Audit (FINALIZED)
 
 **Computed by:** `alias_audit_n2.py` → `ALIAS_AUDIT_RESULT.json`, plus a resolution check over all words of length ≤ 4. No data or model was involved.
 
@@ -49,3 +49,7 @@ The minimum-compute argument rests on how N2 spends compute.
 - Nothing within the main factorial.
 - H is estimable only at B = 1, D = 1. Its interaction with B or D is not estimable, by design: the condition is meaningful only there.
 - **Training seed is a blocking factor.** Arms are paired within seed, so arm contrasts are within-block.
+
+## 5. Realised design check (2026-10-20)
+
+`doe_n2_audit.py` re-derived the 64 main-factorial cells from the generated TEST data. B×C, E×G and A×D are clear of each other, of every main effect and of every other 2FI. The realised cells equal `DESIGN_MATRIX_DRAFT.csv` (check `ALIAS_required_2fi_clear_full_factorial` and `DESIGN_matrix_matches_csv`: PASS).

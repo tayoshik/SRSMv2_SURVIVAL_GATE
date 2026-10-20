@@ -1,134 +1,156 @@
-# DOE-N2 — Confirmatory Far-Evidence Sufficiency Experiment · Preregistration DRAFT
+# DOE-N2 — Confirmatory Far-Evidence Sufficiency Experiment · Preregistration (FINALIZED, pre-training)
 
-**Status:** DRAFT for owner review (2026-10-20).
-- No N2 generator, data or model exists.
-- No training has been started.
-- After owner approval and resolution of §9, the final preregistration is committed with the generator audit and data hashes, and only then does training start.
+**Status:**
+- Finalised 2026-10-20 under the owner instruction of that date (items 1–12); N2-A is authorised by the owner.
+- **No model has been trained or evaluated on N2 data.**
+- The generator, the data (hash-committed, regenerable bit-identically) and the generator / shortcut / alias audit exist. The audit is **READY**: `GENERATOR_AUDIT.json`.
+- Training starts only after this commit and the owner's go (item 11).
 
 **Companion documents:**
 - `DESIGN_MATRIX_DRAFT.csv`
-- `ALIAS_AUDIT.md` (+ `alias_audit_n2.py`, `ALIAS_AUDIT_RESULT.json`)
+- `ALIAS_AUDIT.md`
 - `GENERATOR_AUDIT_PLAN.md`
 - `STATISTICAL_ANALYSIS_PLAN.md` (SAP)
 - `COMPUTE_BUDGET.md`
 
-## 1. Background and independence from DOE-N1
+**Code and outputs:**
+- generator: `doe_n2_generator.py`
+- audits: `doe_n2_audit.py`, `alias_audit_n2.py`
+- outputs: `GENERATOR_CONFIG.json`, `GENERATOR_AUDIT.json`, `ALIAS_AUDIT_RESULT.json`
 
-**DOE-N1 (exploratory, `127fdee`).** Hostile reviews A (`4f86567`) and B (`cd06918`) left one candidate: better far-evidence completeness recognition by SF2. B's frozen verdict was `DOE_N1_SURVIVING_FAR_EVIDENCE_NICHE`.
+## 1. Relation to DOE-N1
 
-**Post-B addendum** (`DOE_N1/HOSTILE_B/QCOUNT_ADDENDUM.md`):
-- the N1 endpoint was reachable by a global redaction-count shortcut (count-only AUC 0.90);
-- with that shortcut neutralised, SF2's advantage is seed-unstable (seed 1 +0.14, seed 2 −0.09).
+**Kept as history (unchanged):** the frozen DOE-N1 results (`127fdee`), hostile review A (`4f86567`), and hostile review B with its frozen verdict `DOE_N1_SURVIVING_FAR_EVIDENCE_NICHE` (`cd06918`).
 
-**N2 therefore treats the hypothesis as unconfirmed and possibly shortcut-driven,** and tests it in a design where that shortcut cannot exist.
+**Scientific interpretation of N1 after the `?`-count discovery: CONFOUNDED / SHORTCUT_CONTAMINATED** (`DOE_N1/HOSTILE_B/QCOUNT_ADDENDUM.md`):
+- a count-only classifier reaches AUC 0.90 on N1 far items;
+- with the shortcut neutralised, SF2's advantage is seed-unstable (+0.14 vs −0.09).
 
-**Not reused from N1 as confirmation data:**
-- N1 data (train, test, twins, FRESH1);
-- N1 checkpoints (all seeds, T_GLOBAL_PM);
-- N1-selected cells (N1-06, N1-14, ANC-*).
+**N2 is not a replication of N1.** It is a **fresh decisive experiment with a corrected generator**.
+
+**Not reused:**
+- N1 data, checkpoints and selected cells;
+- N1 observed effect sizes, for any threshold.
 
 **N1 informs only:**
-- the design (factors, the shortcut fix, N_TRAIN 8192);
+- the design (factors, the shortcut fixes, N_TRAIN 8192);
 - power planning.
-
-It never informs thresholds.
 
 ## 2. Hypotheses
 
-**H-N2 (primary).** On a far-evidence sufficiency task, SF2 discriminates complete from redacted decisive evidence better than full-attention Transformers, including a parameter-matched one. The decisive evidence, or its absence, lies ≥ 1000 positions before the decision, and redaction marks carry no information about completeness.
+**H-N2 (primary).** On a far-evidence sufficiency task, SF2 discriminates **evidence-present from evidence-missing counterfactual twins** better than full-attention Transformers, including a parameter-matched one. In this task:
+- the decisive evidence, or its redaction, lies ≥ 1000 positions before the decision;
+- all nuisance variables are matched between twins.
 
-**Measure:** cell-stratified within-cell AUC over the preregistered far region R_far (all B = 1 main-factorial cells).
+**Measure:** the cell-stratified within-cell AUC over the preregistered far region R_far (all 32 B = 1 main-factorial cells).
 
-**H-N2-FFD (key secondary).** The advantage persists, and is larger, when hard distractors are also far and only far (FFD block). There, T_LOCAL cannot solve the task in principle, T_GLOBAL sees everything, and SF2 must retrieve selectively.
+**H-N2-FFD (key secondary).** The same holds when the hard distractors are also far and only far (FFD block). There:
+- T_LOCAL cannot solve the task in principle;
+- T_GLOBAL sees everything;
+- SF2 must select (at least 102 candidate far positions per item vs a top-k of 16, audited).
 
-**H-N2-B (conditional).** The advantage is carried by the transferable M1 semantic-salience mechanism, not by the SF2 architecture as a whole.
+**H-N2-B (conditional).** The advantage is carried by the transferable M1 semantic-salience mechanism rather than by the SF2 architecture as a whole.
 
 ## 3. Arms and seeds
 
 | Arm | Definition | Seeds |
 |---|---|---|
-| SF2 | frozen SF2 v1 (`SF2/srsm_sf2_attention.py`; dense reference implementation, unchanged) | 3 |
-| T_GLOBAL | NICHE construction, full causal attention | 3 |
-| T_GLOBAL_PM | `DOE_N2/n2_arms.make_pm` (frozen `f06eadb`): FFN widened to SF2's parameter count | 3 |
-| T_LOCAL | window 16, receptive field ≈ 61 positions; **diagnostic control only** | 1 |
-| TG+M1 (N2-B only) | T_GLOBAL with every block attention replaced by `n2_mech_attention.MechAttention(..., M1=1, M2=0, M3=0, M4=0)`, loaded from T_GLOBAL's weights (strict=False), so it equals T_GLOBAL at initialisation. **Not in the frozen 2^(4−1) arm list** (which has no M1-only arm): it is added to `n2_arms.MECH_ARMS` and micro-tested (initial logit difference vs T_GLOBAL = 0; gradient reaches the M1 parameters) before N2-B | 3 |
+| SF2 | frozen SF2 v1 (`SF2/srsm_sf2_attention.py`; dense reference implementation, unchanged) | 3 paired |
+| T_GLOBAL | NICHE construction, full causal attention (window MAX_LEN + 1 = 1501 ≥ 1443, audited) | 3 paired |
+| T_GLOBAL_PM | `n2_arms.make_pm` (frozen `f06eadb`), FFN widened to SF2's parameter count | 3 paired |
+| T_LOCAL | window 16 × 4 layers → receptive field 61 positions (audited); **diagnostic control only** | **1** (seed 20262001) |
+| TG+M1 (N2-B only) | T_GLOBAL with every block attention replaced by `MechAttention(M1=1, M2=M3=M4=0)` loaded from T_GLOBAL (strict=False), so it equals T_GLOBAL at initialisation. Not in the frozen 2^(4−1) list; added and micro-tested before N2-B | 3 paired |
 
-- **Training seeds:** 20262001, 20262002, 20262003, paired across arms. They are new, distinct from the N1 seeds 20261008 and 20261018.
+- **Training seeds:** 20262001, 20262002, 20262003 (new; not the N1 seeds).
 - **Protocol:** exactly N1's (NICHE-D2 optimiser, lr 1e-4, 10% hash validation, best-epoch weights, patience 3, cap 12, CPU fp32).
 
-## 4. Data and design
+## 4. Data (`doe_n2_generator.py`; `GENERATOR_AUDIT_PLAN.md` §1)
 
-**Generator:** N1 rules plus changes G1–G5 (`GENERATOR_AUDIT_PLAN.md` §1):
-- G1: F within-cell;
-- G2: H = far-only hard distractors;
-- G3: fresh seeds;
-- G4: training full factorial over A–H, 8192 items;
-- G5: identical redaction marks in every item (shortcut fix).
+**Base:** N1 rules plus corrections G1–G6.
 
-**Test design** (`ALIAS_AUDIT.md`):
-- **main factorial:** full 2^6 over A B C D E G (64 cells; no aliasing at any order; B×C, E×G and A×D mutually clear);
-- **FFD block:** B = 1, D = 1, H = 1 × full 2^4 over A C E G (16 cells);
-- 120 items per cell, 50% F = 0 / 50% F = 1;
-- **two corpora:** TEST and a sealed HOLDOUT, each 9,600 items plus 2,400 twins.
+- **G1 Counterfactual twins.** Every test latent scenario yields an evidence-present and an evidence-missing item.
+- **G5 Swap construction.** The twins differ only by one swap of a redaction mark: the decisive element vs a matched distractor line carrying the same value. This makes the following identical within every pair: character multiset, length, separator count, event count, distractor count and types, query position, relevant-line positions, number and form of redaction marks (6 `?` characters, one `??` actor mark, in every item).
+- **G6 D redefined (N2 only).** D manipulates ID similarity only; distractor verbs are uniform over all 7 verbs at both levels. In E1G1 the setter shares no letter with the subject. Both changes are needed for G5.
+- **G2 FFD.** Far-only hard distractors.
+- **G3 Fresh seeds.**
+- **G4 Training.** Full factorial over A–H, 8192 independent latents, FAM1 / FAM2. The same construction makes the training data nuisance-free as well.
 
-**Generator audit:** every check in `GENERATOR_AUDIT_PLAN.md` must be READY. That includes:
-- N13: T_LOCAL cannot solve far items in principle;
-- N14: T_GLOBAL sees everything;
-- N15: SF2 must select;
-- N16: no redaction-count or redaction-form shortcut.
+**Test design:**
+- 64-cell full 2^6 over A B C D E G, plus the 16-cell FFD block (`DESIGN_MATRIX_DRAFT.csv`; aliasing in `ALIAS_AUDIT.md`).
+- **TEST (FAM3 / FAM4):** 240 independent latent twin pairs per cell = 38,400 items. Surface variants are never counted as independent samples: the unit of inference is the latent pair.
+- **FAM5 (ring topology), sealed external family holdout:** 120 latent twin pairs per cell = 19,200 items. Model outputs on FAM5 are hashed and **not opened until the primary TEST analysis is committed**.
+- The same-family fresh HOLDOUT of the earlier draft is replaced by FAM5. The owner may reinstate it; that adds about 1.6 days of SF2 evaluation.
 
-## 5. Endpoints, criteria and decisions
+**Audit: READY.** Highlights (full results in `GENERATOR_AUDIT.json`):
+- every nuisance-only probe (count, character histogram, subject-mention counts, T_LOCAL-receptive-field local probe) has F0 vs F1 AUC **exactly 0.500** on TEST far / FFD and FAM5;
+- mark-position probe: maximum CI lower bound 0.513 (near region; far region 0.495). All are under the frozen block line, CI LB ≤ 0.52;
+- the intended far-evidence oracle is 100% correct, and the local oracle gives no information on far items;
+- the independent solver agrees 100%;
+- there are 0 duplicates, including against every N1 split.
 
-These are fully specified in the SAP. In brief:
-- **Primary:** Δ_TG,s and Δ_PM,s in AUC_far (cell-stratified), per seed and pooled.
-- **Scientific confirmation (N2-A), all required:**
-  - C-S1: 3 / 3 seeds Δ_TG > 0;
-  - C-S2: pooled cluster-bootstrap 95% CI LB > 0;
-  - C-S3: HOLDOUT sign maintained;
-  - C-S4: pooled Δ_PM > 0;
-  - C-S0: integrity gates.
-- **Practical confirmation (separate):**
-  - C-P1: Δ̄ ≥ 0.05 vs both comparators (program MES, fixed before N1);
-  - C-P2: latency ≤ 3 × T_GLOBAL (fixed before N1).
+## 5. Endpoints and decisions (full specification: SAP)
 
-  These are not N1-derived.
-- **Secondary (Holm):** FFD Δ; FFD − matched B1D1 Δ; B×C, E×G, A×D and B effects on Δ.
-- **N2-B** runs only after `N2A_SCIENTIFIC_CONFIRMED` and owner acknowledgement. Verdicts: M1_TRANSFERABLE / PARTIAL_TRANSFER / SF2_ARCHITECTURE_SPECIFIC / INCONCLUSIVE (SAP §8).
+**Primary:** Δ_TG,s and Δ_PM,s in AUC_far (cell-stratified, within-cell present-vs-missing), per seed and pooled.
+
+**Scientific confirmation (tiered):**
+
+| Verdict | Requires |
+|---|---|
+| **CONFIRMED_DIRECTIONAL_NICHE** | Δ_TG > 0 in **≥ 2 of 3** seeds; pooled Δ̄_TG cluster-aware 95% CI LB > 0; pooled Δ̄_TG > 0 on the **sealed FAM5** holdout; pooled Δ̄_PM > 0; integrity gates (C-S0) |
+| **CONFIRMED_STRONG_NICHE** | all of the above, **and** Δ_TG > 0 in **3 / 3** seeds |
+| **NOT_CONFIRMED** | anything else, with reason codes |
+
+**Practical significance (separate from scientific):**
+- C-P1: Δ̄ ≥ **0.05 ΔAUC** against both T_GLOBAL and T_GLOBAL_PM. This is the program MES fixed before N1 (`6fc91ac`), kept on the AUC scale (owner, item 3).
+- C-P2: SF2 latency ≤ 3 × T_GLOBAL (fixed before N1 in `56062b0`).
+- Neither threshold is derived from N1 observations.
+
+**Secondary (Holm):** FFD Δ; FFD − matched B1D1 Δ; B×C, E×G, A×D and B effects on Δ.
+**Additionally reported:** paired twin-ordering accuracy and the accuracy decomposition.
+
+**N2-B** runs **only if** N2-A ≥ CONFIRMED_DIRECTIONAL_NICHE (item 12), after owner acknowledgement.
 
 ## 6. Hostile review, stops and immutability
 
-Hostile review and integrity stops are as in SAP §7.
+- Hostile review and integrity stops as in SAP §7.
+- Training must not start unless the generator audit, alias audit, shortcut audit and this preregistration are all PASS and committed (item 11).
 
-**After N2 data exist, nothing below may change:**
-- arms, seeds, endpoints, region, thresholds;
-- secondary family, decision rules, design or generator.
-
-An SF3, or an efficient SF2 kernel, cannot enter N2.
+**Frozen once training starts:** arms, seeds, endpoints, region, tiers, thresholds, secondary family, decision rules, design, generator and data. An SF3 or an efficient SF2 kernel cannot enter N2.
 
 ## 7. Deviations from the pre-N1 DOE-N2 framework (`56062b0`)
 
-| Framework item | This draft | Reason |
+| Framework item | Final | Reason |
 |---|---|---|
-| Niche filled mechanically from N1 `niche_primary` (ANC-DISTRACT) | primary = far-evidence sufficiency over R_far | N1 hostile review A eliminated ANC-DISTRACT (abstention / locality); owner instruction 2026-10-20 |
-| Primary = cell accuracy (R1 / R2) | threshold-free cell-stratified AUC | N1 showed accuracy differences driven by abstention tendency |
-| 8-arm M1–M4 mechanism DOE | N2-B with TG+M1 only, conditional on N2-A | owner instruction; budget |
-| Seeds 20261008–10 | 20262001–03 | independence from N1 checkpoints and seeds |
-| FAM5 ring family, 400 items per niche cell | FAM3 / FAM4 only; 120 per cell × 80 cells × 2 corpora | full-factorial coverage; FAM5 deferred (owner may reinstate, §9) |
-| Hierarchical bootstrap resampling seeds | item-cluster bootstrap with seeds as blocks + all-seeds criterion; seed-random-effects interval as sensitivity | with 3 seeds, seed resampling is degenerate; owner instruction specifies "3 seeds all positive" separately |
-| Practical win: latency ≤ 3 × | kept (C-P2), plus C-P1 (MES on the AUC scale) | practical vs scientific separation (owner) |
+| Niche from N1 `niche_primary` (ANC-DISTRACT) | far-evidence sufficiency over R_far | ANC-DISTRACT eliminated in N1 review A; owner instruction |
+| Primary = cell accuracy | threshold-free cell-stratified twin AUC | N1 abstention confound |
+| 8-arm M1–M4 DOE | conditional N2-B with TG+M1 only | owner instruction; budget |
+| Seeds 20261008–10 | 20262001–03 | independence from N1 |
+| FAM5, 400 per niche cell | FAM5 as sealed external family holdout, 120 latent pairs per cell × 80 cells | owner item 9; full coverage |
+| Hierarchical bootstrap over seeds | latent-pair cluster bootstrap with seeds as blocks, plus seed-count criteria (tiered) | 3 seeds make seed resampling degenerate; owner item 2 |
+| CONFIRMED needs 3 / 3 seeds | tiers: DIRECTIONAL (≥ 2 / 3), STRONG (3 / 3) | owner item 2 |
+| N1 factor D (neutral `w` verbs at D = 0) | D = ID similarity only, uniform verbs (G6) | required for the nuisance-matched twin swap (G5) |
 
 ## 8. Risks (stated before data)
 
-- **Low power for C-S1:** about 0.2–0.4 (SAP §9). The shortcut-free N1 effect is seed-unstable. A NOT_CONFIRMED outcome is the most likely single result, and it would be informative.
-- **The shortcut fix may change difficulty for every arm.** No arm-specific adjustment is allowed afterwards.
+- **Power** (SAP §9): about 0.5–0.65 for DIRECTIONAL and about 0.2–0.25 for STRONG, if the shortcut-free N1 seed spread holds. The effect may be smaller (winner's curse, corrected generator). NOT_CONFIRMED remains plausible and informative.
+- **The corrected generator changes the task for every arm.** No arm-specific adjustment is allowed afterwards.
 - **C-P2 is expected to fail** with the dense SF2 implementation.
+- **Residual near-region mark-position signal** (AUC 0.514, LB 0.513). It is under the block rule, and the primary far region is unaffected (0.495). It is reported in the hostile review.
+- **The legitimate partial cue** "any redaction on a subject line" reaches AUC 0.873. Using it requires finding the subject's far lines, which is the intended retrieval. Distinguishing decisive from non-decisive redaction is needed in about 1/4 of present items.
 
-## 9. Owner decisions required before the final preregistration
+## 9. Resolved owner decisions (2026-10-20)
 
-1. **Authorise compute:** about 7 days for N2-A (10 trainings), and about 1.5 days for N2-B if reached. This exceeds the §28 autonomous budget.
-2. **C-S1 form:** keep "3 / 3 seeds positive" (power ≈ 0.2–0.4), or choose an alternative now, e.g. "≥ 2 / 3 and pooled CI LB > 0".
-3. **Practical threshold C-P1:** confirm MES = 0.05 applied on the AUC scale, or set another value from an external rationale (not from N1 observations).
-4. T_LOCAL: 1 seed (diagnostic) or 3.
-5. Twins and items per cell: keep 120 per cell with twins, or reduce (`COMPUTE_BUDGET.md` §6).
-6. FAM5: reinstate or keep deferred.
-7. **Go / no-go given the post-B addendum:** run N2-A as a definitive test, or stop the SF2-niche line and move to the final synthesis or FREEZE path.
+1. N2-A authorised.
+2. Tiers for C-S1 (item 2).
+3. C-P1: MES 0.05 ΔAUC (item 3).
+4. T_LOCAL: 1 seed (item 4).
+5. Twins with matched nuisances (item 5).
+6. Nuisance-only probes with a BLOCK rule (item 6).
+7. 64 + 16 cells (item 7).
+8. 240 latent twin pairs per cell (item 8).
+9. FAM5 sealed (item 9).
+10. Oracle checks (item 10).
+11. Gating (item 11).
+12. N2-B condition (item 12).
+
+**Still open for the owner:** reinstate the same-family HOLDOUT (yes / no; default no); final go to start training.

@@ -1,81 +1,81 @@
-cell,block,A,B,C,D,E,G,H,F_within,n_items,n_F0,n_F1,primary_far_region,ffd_block,twins_n
-MF-00,MAIN_FACTORIAL,0,0,0,0,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-01,MAIN_FACTORIAL,0,0,0,0,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-02,MAIN_FACTORIAL,0,0,0,0,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-03,MAIN_FACTORIAL,0,0,0,0,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-04,MAIN_FACTORIAL,0,0,0,1,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-05,MAIN_FACTORIAL,0,0,0,1,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-06,MAIN_FACTORIAL,0,0,0,1,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-07,MAIN_FACTORIAL,0,0,0,1,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-08,MAIN_FACTORIAL,0,0,1,0,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-09,MAIN_FACTORIAL,0,0,1,0,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-10,MAIN_FACTORIAL,0,0,1,0,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-11,MAIN_FACTORIAL,0,0,1,0,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-12,MAIN_FACTORIAL,0,0,1,1,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-13,MAIN_FACTORIAL,0,0,1,1,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-14,MAIN_FACTORIAL,0,0,1,1,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-15,MAIN_FACTORIAL,0,0,1,1,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-16,MAIN_FACTORIAL,0,1,0,0,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-17,MAIN_FACTORIAL,0,1,0,0,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-18,MAIN_FACTORIAL,0,1,0,0,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-19,MAIN_FACTORIAL,0,1,0,0,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-20,MAIN_FACTORIAL,0,1,0,1,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-21,MAIN_FACTORIAL,0,1,0,1,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-22,MAIN_FACTORIAL,0,1,0,1,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-23,MAIN_FACTORIAL,0,1,0,1,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-24,MAIN_FACTORIAL,0,1,1,0,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-25,MAIN_FACTORIAL,0,1,1,0,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-26,MAIN_FACTORIAL,0,1,1,0,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-27,MAIN_FACTORIAL,0,1,1,0,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-28,MAIN_FACTORIAL,0,1,1,1,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-29,MAIN_FACTORIAL,0,1,1,1,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-30,MAIN_FACTORIAL,0,1,1,1,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-31,MAIN_FACTORIAL,0,1,1,1,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-32,MAIN_FACTORIAL,1,0,0,0,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-33,MAIN_FACTORIAL,1,0,0,0,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-34,MAIN_FACTORIAL,1,0,0,0,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-35,MAIN_FACTORIAL,1,0,0,0,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-36,MAIN_FACTORIAL,1,0,0,1,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-37,MAIN_FACTORIAL,1,0,0,1,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-38,MAIN_FACTORIAL,1,0,0,1,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-39,MAIN_FACTORIAL,1,0,0,1,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-40,MAIN_FACTORIAL,1,0,1,0,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-41,MAIN_FACTORIAL,1,0,1,0,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-42,MAIN_FACTORIAL,1,0,1,0,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-43,MAIN_FACTORIAL,1,0,1,0,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-44,MAIN_FACTORIAL,1,0,1,1,0,0,0,balanced 0/1,120,60,60,0,0,0
-MF-45,MAIN_FACTORIAL,1,0,1,1,0,1,0,balanced 0/1,120,60,60,0,0,0
-MF-46,MAIN_FACTORIAL,1,0,1,1,1,0,0,balanced 0/1,120,60,60,0,0,60
-MF-47,MAIN_FACTORIAL,1,0,1,1,1,1,0,balanced 0/1,120,60,60,0,0,60
-MF-48,MAIN_FACTORIAL,1,1,0,0,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-49,MAIN_FACTORIAL,1,1,0,0,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-50,MAIN_FACTORIAL,1,1,0,0,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-51,MAIN_FACTORIAL,1,1,0,0,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-52,MAIN_FACTORIAL,1,1,0,1,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-53,MAIN_FACTORIAL,1,1,0,1,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-54,MAIN_FACTORIAL,1,1,0,1,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-55,MAIN_FACTORIAL,1,1,0,1,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-56,MAIN_FACTORIAL,1,1,1,0,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-57,MAIN_FACTORIAL,1,1,1,0,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-58,MAIN_FACTORIAL,1,1,1,0,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-59,MAIN_FACTORIAL,1,1,1,0,1,1,0,balanced 0/1,120,60,60,1,0,60
-MF-60,MAIN_FACTORIAL,1,1,1,1,0,0,0,balanced 0/1,120,60,60,1,0,0
-MF-61,MAIN_FACTORIAL,1,1,1,1,0,1,0,balanced 0/1,120,60,60,1,0,0
-MF-62,MAIN_FACTORIAL,1,1,1,1,1,0,0,balanced 0/1,120,60,60,1,0,60
-MF-63,MAIN_FACTORIAL,1,1,1,1,1,1,0,balanced 0/1,120,60,60,1,0,60
-FFD-00,FAR_FAR_DISTRACTOR,0,1,0,1,0,0,1,balanced 0/1,120,60,60,0,1,0
-FFD-01,FAR_FAR_DISTRACTOR,0,1,0,1,0,1,1,balanced 0/1,120,60,60,0,1,0
-FFD-02,FAR_FAR_DISTRACTOR,0,1,0,1,1,0,1,balanced 0/1,120,60,60,0,1,60
-FFD-03,FAR_FAR_DISTRACTOR,0,1,0,1,1,1,1,balanced 0/1,120,60,60,0,1,60
-FFD-04,FAR_FAR_DISTRACTOR,0,1,1,1,0,0,1,balanced 0/1,120,60,60,0,1,0
-FFD-05,FAR_FAR_DISTRACTOR,0,1,1,1,0,1,1,balanced 0/1,120,60,60,0,1,0
-FFD-06,FAR_FAR_DISTRACTOR,0,1,1,1,1,0,1,balanced 0/1,120,60,60,0,1,60
-FFD-07,FAR_FAR_DISTRACTOR,0,1,1,1,1,1,1,balanced 0/1,120,60,60,0,1,60
-FFD-08,FAR_FAR_DISTRACTOR,1,1,0,1,0,0,1,balanced 0/1,120,60,60,0,1,0
-FFD-09,FAR_FAR_DISTRACTOR,1,1,0,1,0,1,1,balanced 0/1,120,60,60,0,1,0
-FFD-10,FAR_FAR_DISTRACTOR,1,1,0,1,1,0,1,balanced 0/1,120,60,60,0,1,60
-FFD-11,FAR_FAR_DISTRACTOR,1,1,0,1,1,1,1,balanced 0/1,120,60,60,0,1,60
-FFD-12,FAR_FAR_DISTRACTOR,1,1,1,1,0,0,1,balanced 0/1,120,60,60,0,1,0
-FFD-13,FAR_FAR_DISTRACTOR,1,1,1,1,0,1,1,balanced 0/1,120,60,60,0,1,0
-FFD-14,FAR_FAR_DISTRACTOR,1,1,1,1,1,0,1,balanced 0/1,120,60,60,0,1,60
-FFD-15,FAR_FAR_DISTRACTOR,1,1,1,1,1,1,1,balanced 0/1,120,60,60,0,1,60
+cell,block,A,B,C,D,E,G,H,primary_far_region,F,test_latent_twin_pairs,test_items,fam5_sealed_latent_twin_pairs,fam5_sealed_items
+MF-00,MAIN_FACTORIAL,0,0,0,0,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-01,MAIN_FACTORIAL,0,0,0,0,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-02,MAIN_FACTORIAL,0,0,0,0,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-03,MAIN_FACTORIAL,0,0,0,0,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-04,MAIN_FACTORIAL,0,0,0,1,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-05,MAIN_FACTORIAL,0,0,0,1,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-06,MAIN_FACTORIAL,0,0,0,1,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-07,MAIN_FACTORIAL,0,0,0,1,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-08,MAIN_FACTORIAL,0,0,1,0,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-09,MAIN_FACTORIAL,0,0,1,0,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-10,MAIN_FACTORIAL,0,0,1,0,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-11,MAIN_FACTORIAL,0,0,1,0,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-12,MAIN_FACTORIAL,0,0,1,1,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-13,MAIN_FACTORIAL,0,0,1,1,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-14,MAIN_FACTORIAL,0,0,1,1,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-15,MAIN_FACTORIAL,0,0,1,1,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-16,MAIN_FACTORIAL,0,1,0,0,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-17,MAIN_FACTORIAL,0,1,0,0,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-18,MAIN_FACTORIAL,0,1,0,0,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-19,MAIN_FACTORIAL,0,1,0,0,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-20,MAIN_FACTORIAL,0,1,0,1,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-21,MAIN_FACTORIAL,0,1,0,1,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-22,MAIN_FACTORIAL,0,1,0,1,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-23,MAIN_FACTORIAL,0,1,0,1,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-24,MAIN_FACTORIAL,0,1,1,0,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-25,MAIN_FACTORIAL,0,1,1,0,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-26,MAIN_FACTORIAL,0,1,1,0,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-27,MAIN_FACTORIAL,0,1,1,0,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-28,MAIN_FACTORIAL,0,1,1,1,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-29,MAIN_FACTORIAL,0,1,1,1,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-30,MAIN_FACTORIAL,0,1,1,1,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-31,MAIN_FACTORIAL,0,1,1,1,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-32,MAIN_FACTORIAL,1,0,0,0,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-33,MAIN_FACTORIAL,1,0,0,0,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-34,MAIN_FACTORIAL,1,0,0,0,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-35,MAIN_FACTORIAL,1,0,0,0,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-36,MAIN_FACTORIAL,1,0,0,1,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-37,MAIN_FACTORIAL,1,0,0,1,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-38,MAIN_FACTORIAL,1,0,0,1,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-39,MAIN_FACTORIAL,1,0,0,1,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-40,MAIN_FACTORIAL,1,0,1,0,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-41,MAIN_FACTORIAL,1,0,1,0,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-42,MAIN_FACTORIAL,1,0,1,0,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-43,MAIN_FACTORIAL,1,0,1,0,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-44,MAIN_FACTORIAL,1,0,1,1,0,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-45,MAIN_FACTORIAL,1,0,1,1,0,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-46,MAIN_FACTORIAL,1,0,1,1,1,0,0,0,within-cell twin (present/missing),240,480,120,240
+MF-47,MAIN_FACTORIAL,1,0,1,1,1,1,0,0,within-cell twin (present/missing),240,480,120,240
+MF-48,MAIN_FACTORIAL,1,1,0,0,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-49,MAIN_FACTORIAL,1,1,0,0,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-50,MAIN_FACTORIAL,1,1,0,0,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-51,MAIN_FACTORIAL,1,1,0,0,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-52,MAIN_FACTORIAL,1,1,0,1,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-53,MAIN_FACTORIAL,1,1,0,1,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-54,MAIN_FACTORIAL,1,1,0,1,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-55,MAIN_FACTORIAL,1,1,0,1,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-56,MAIN_FACTORIAL,1,1,1,0,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-57,MAIN_FACTORIAL,1,1,1,0,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-58,MAIN_FACTORIAL,1,1,1,0,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-59,MAIN_FACTORIAL,1,1,1,0,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-60,MAIN_FACTORIAL,1,1,1,1,0,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-61,MAIN_FACTORIAL,1,1,1,1,0,1,0,1,within-cell twin (present/missing),240,480,120,240
+MF-62,MAIN_FACTORIAL,1,1,1,1,1,0,0,1,within-cell twin (present/missing),240,480,120,240
+MF-63,MAIN_FACTORIAL,1,1,1,1,1,1,0,1,within-cell twin (present/missing),240,480,120,240
+FFD-00,FAR_FAR_DISTRACTOR,0,1,0,1,0,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-01,FAR_FAR_DISTRACTOR,0,1,0,1,0,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-02,FAR_FAR_DISTRACTOR,0,1,0,1,1,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-03,FAR_FAR_DISTRACTOR,0,1,0,1,1,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-04,FAR_FAR_DISTRACTOR,0,1,1,1,0,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-05,FAR_FAR_DISTRACTOR,0,1,1,1,0,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-06,FAR_FAR_DISTRACTOR,0,1,1,1,1,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-07,FAR_FAR_DISTRACTOR,0,1,1,1,1,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-08,FAR_FAR_DISTRACTOR,1,1,0,1,0,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-09,FAR_FAR_DISTRACTOR,1,1,0,1,0,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-10,FAR_FAR_DISTRACTOR,1,1,0,1,1,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-11,FAR_FAR_DISTRACTOR,1,1,0,1,1,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-12,FAR_FAR_DISTRACTOR,1,1,1,1,0,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-13,FAR_FAR_DISTRACTOR,1,1,1,1,0,1,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-14,FAR_FAR_DISTRACTOR,1,1,1,1,1,0,1,0,within-cell twin (present/missing),240,480,120,240
+FFD-15,FAR_FAR_DISTRACTOR,1,1,1,1,1,1,1,0,within-cell twin (present/missing),240,480,120,240

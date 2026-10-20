@@ -1,0 +1,23 @@
+{
+ "artifact": "DOE_N2_GENERATOR_CONFIG",
+ "generator_sha256": "3e4ee821774a8cd6bdac28ceacbf6e9ed43094db51532f2224a24d0a252251a0",
+ "n1_generator_sha256": "622f55cedfb720979177d007b78eef2bb5d8d33b8877d9ac5a20e17397781738",
+ "seeds": {
+  "train": "DOE-N2-train",
+  "train_order": "DOE-N2-train-order",
+  "test": "DOE-N2-test",
+  "fam5": "DOE-N2-fam5-sealed"
+ },
+ "n_train": 8192,
+ "n_test": 38400,
+ "n_fam5_sealed": 19200,
+ "marks_per_item": {
+  "verb": 4,
+  "actor": 1
+ },
+ "data_sha256": {
+  "N2_train.jsonl": "6c19dfa91329d0bbd5dec41c5765bfcbc1f51c74b4fe1980e2750743202a7e33",
+  "N2_test.jsonl": "42bd422b0aab9013dbf9cad6e241de5e808bf3912bfc703c8bb295dafc729b5a",
+  "N2_fam5_sealed.jsonl": "032b6467cec167bda0d1648da2a6278574a5f1bcea0e2144d5ba7d512339cd4d"
+ }
+}

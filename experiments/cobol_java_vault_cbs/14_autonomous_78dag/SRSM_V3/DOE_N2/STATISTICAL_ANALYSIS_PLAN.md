@@ -1,120 +1,130 @@
-# DOE-N2 — Statistical Analysis Plan (DRAFT)
+# DOE-N2 — Statistical Analysis Plan (FINALIZED, pre-training)
 
-**Scope:** N2-A (confirmatory) and N2-B (mechanism decomposition, conditional).
-- Everything here is frozen in the final preregistration, before any N2 data are generated.
-- The analysis code (`doe_n2_analyze.py`) is written and fixture-tested on synthetic scores before training. It is run **once** on TEST, and once on HOLDOUT.
+**Scope:** N2-A (confirmatory) and N2-B (conditional).
+
+**Analysis code** (`doe_n2_analyze.py`):
+- written and fixture-tested on synthetic score files before any model is evaluated;
+- run once on TEST, then once on the sealed FAM5 holdout.
 
 ## 1. Score and primary endpoint
 
-**Item score.** s = 1 − P(OPEN), where P(OPEN) = (1 − p_yes) · p_open|not-yes from the existing decision heads. This is the same frozen 3-way rule as N1, and it is threshold-free.
+**Item score.** s = 1 − P(OPEN), where P(OPEN) = (1 − p_yes) · p_open|not-yes from the existing heads. This is the frozen N1 3-way rule, and it is threshold-free.
 
-**Within-cell AUC.** In each cell, AUC of s for complete (F = 0, positives) vs redacted (F = 1, negatives) items: 60 × 60 pairs (Mann–Whitney with average ranks).
+**Twins.** Each latent scenario has an evidence-present item (positive) and an evidence-missing item (negative). They are identical in every nuisance variable (`GENERATOR_AUDIT.json`, N11, N17).
 
-**Primary region R_far:** the 32 main-factorial cells with B = 1. This is fixed by factor B and is **not** a selection of N1 cells. N1-selected cells are not used.
+**Within-cell AUC.** In each cell, the AUC of s for present vs missing items: 240 × 240 pairs, Mann–Whitney with average ranks.
 
-**Primary statistic, per arm and seed:** AUC_far = the mean of the 32 within-cell AUCs (cell-stratified). Pairs never cross cells, so between-cell score shifts cannot create discrimination. This removes the pooled-AUC cell confound seen in N1 review A §0.2.
+**R_far:** the 32 main-factorial cells with B = 1, fixed by factor B. N1-selected cells are not used.
 
-**Primary contrasts** (paired within seed s ∈ {1, 2, 3}):
+**Primary statistic** per arm a and seed s: AUC_far(a, s) = the mean of the 32 within-cell AUCs (cell-stratified; pairs never cross cells).
+
+**Primary contrasts:**
 - Δ_TG,s = AUC_far(SF2, s) − AUC_far(T_GLOBAL, s)
 - Δ_PM,s = AUC_far(SF2, s) − AUC_far(T_GLOBAL_PM, s)
 
-Pooled: Δ̄ = mean over s.
+Pooled: Δ̄ = the mean over the three paired seeds.
 
-## 2. Cluster-aware confidence interval
+**Key additional statistic (reported, not a criterion):** paired twin-ordering accuracy = the share of latent pairs with s(present) > s(missing), ties counted as ½. Its contrasts are reported alongside.
 
-**Item clusters.** Resampling unit = scenario cluster: an item plus its twin if it has one. Resampling is stratified by cell, with B_boot = 10,000 and seed 20262020.
-- The **same** resampled cluster set is applied to every arm and every seed, because arms and seeds are evaluated on identical items. This preserves the pairing and the cross-seed item correlation.
+## 2. Cluster-aware confidence intervals
 
-**Seeds as blocks.** The pooled CI treats the three training seeds as fixed blocks: Δ̄ is recomputed on each resample. Generalisation across seeds is tested separately by the all-seeds criterion (C-S1).
+**Cluster** = latent twin pair (both items). Resampling is stratified by cell; B_boot = 10,000; seed 20262020.
+- The same resampled cluster set is applied to every arm and every seed, because they are evaluated on identical items. This preserves the pairing.
 
-**Sensitivity (reported, not a criterion).** A seed-random-effects interval, Δ̄ ± t₀.₉₇₅,₂ · SD_s / √3.
+**Seeds** are blocks in the pooled interval (Δ̄ recomputed on each resample). Seed generalisation is carried by the seed-count criteria.
 
-## 3. Scientific confirmation (N2-A), all required
+**Sensitivity (reported):** the seed-random-effects interval Δ̄ ± t₀.₉₇₅,₂ · SD_s / √3.
+
+## 3. Scientific confirmation (N2-A)
 
 | ID | Criterion |
 |---|---|
-| C-S1 | Δ_TG,s > 0 for **all 3** seeds (TEST) |
-| C-S2 | pooled Δ̄_TG, 95% cluster-bootstrap CI lower bound > 0 (TEST) |
-| C-S3 | pooled Δ̄_TG > 0 on **HOLDOUT** (sign maintained) |
-| C-S4 | pooled Δ̄_PM > 0 on TEST (positive direction against the parameter-matched control) |
-| C-S0 | integrity gates: generator audit READY; every arm × seed CONVERGED_BY_RULE or CONVERGENCE_NOT_ESTABLISHED flagged and reported; T_LOCAL far AUC_far ≤ 0.55 (else a leakage stop, §7) |
-
-The criteria form an intersection–union test, so no multiplicity adjustment is needed.
+| C-S0 | integrity gates: generator audit READY; checkpoint hashes match; per-seed convergence reported (CONVERGENCE_NOT_ESTABLISHED flagged); T_LOCAL AUC_far ≤ 0.55; no arm with ≥ 90% one class |
+| C-S1a | Δ_TG,s > 0 in **≥ 2 of 3** seeds (TEST) |
+| C-S1b | Δ_TG,s > 0 in **3 of 3** seeds (TEST) |
+| C-S2 | pooled Δ̄_TG, cluster-aware 95% CI LB > 0 (TEST) |
+| C-S3 | pooled Δ̄_TG > 0 on the **sealed FAM5 holdout** (direction) |
+| C-S4 | pooled Δ̄_PM > 0 (TEST) |
 
 **Verdicts:**
-- **N2A_SCIENTIFIC_CONFIRMED:** all of C-S0 to C-S4.
-- **N2A_NOT_CONFIRMED:** otherwise. Reason codes: SEED_INCONSISTENT, CI_INCLUDES_ZERO, HOLDOUT_SIGN_LOSS, PM_NOT_POSITIVE, INTEGRITY.
+- **CONFIRMED_STRONG_NICHE:** C-S0, C-S1b, C-S2, C-S3, C-S4.
+- **CONFIRMED_DIRECTIONAL_NICHE:** C-S0, C-S1a, C-S2, C-S3, C-S4 (and not STRONG).
+- **NOT_CONFIRMED:** otherwise. Reason codes: SEED_INCONSISTENT, CI_INCLUDES_ZERO, FAM5_SIGN_LOSS, PM_NOT_POSITIVE, INTEGRITY.
 
-## 4. Practical confirmation (separate; does not gate N2-B)
+These are intersection–union tests, so no multiplicity adjustment applies.
 
-The thresholds are **not** derived from N1 observations. Both are constants of the DOE program fixed before any N1 result:
+## 4. Practical significance (separate; never gates N2-B)
 
-| ID | Criterion | Source of the threshold |
+| ID | Criterion | Threshold source |
 |---|---|---|
-| C-P1 | pooled Δ̄_TG ≥ 0.05 **and** Δ̄_PM ≥ 0.05 (point estimates, TEST), with C-S2 holding | MES = 0.05, the program-wide minimum effect size fixed in the N1 preregistration (`6fc91ac`, before any N1 model). Applied here on the AUC scale: **owner to confirm the unit transfer** |
-| C-P2 | SF2 sequential latency ≤ 3 × T_GLOBAL at 1443 positions (1 thread, 50 items, uncontended machine) | DOE-N2 framework, practical-win threshold frozen before N1 (`56062b0`) |
+| C-P1 | pooled Δ̄_TG ≥ 0.05 and Δ̄_PM ≥ 0.05 (point estimates, TEST), with C-S2 holding | program MES = 0.05, fixed before any N1 observation (`6fc91ac`); kept on the ΔAUC scale (owner, 2026-10-20) |
+| C-P2 | SF2 sequential latency ≤ 3 × T_GLOBAL at 1443 positions (1 thread, 50 items, uncontended) | DOE-N2 framework, fixed before N1 (`56062b0`) |
 
-**Verdict:** N2A_PRACTICAL_CONFIRMED = N2A_SCIENTIFIC_CONFIRMED + C-P1 + C-P2.
-- C-P2 is expected to fail with the dense reference implementation: about 10 × in N1 measurements (W04). This is reported as such and never re-scoped after observation.
+- **PRACTICAL_CONFIRMED** = a scientific tier + C-P1 + C-P2.
+- C-P1 alone, with a scientific tier, is reported as PRACTICAL_EFFECT_SIZE_MET.
 
-## 5. Secondary analyses (Holm, FWER 0.05, one-sided bootstrap p)
+## 5. Secondary analyses (Holm, FWER 0.05, one-sided bootstrap p; pooled; TEST)
 
-| ID | Contrast (pooled over seeds, TEST) |
+| ID | Contrast |
 |---|---|
-| S1 | FFD block: Δ_TG over the 16 FFD cells (cell-stratified AUC) |
-| S2 | FFD vs matched main-factorial B1D1H0 cells: Δ_TG(FFD) − Δ_TG(MF B1D1), 16 matched pairs. Tests whether far-only hard distractors enlarge SF2's advantage |
-| S3 | B×C interaction on per-cell Δ_TG (main factorial) |
+| S1 | FFD block: Δ_TG over the 16 FFD cells (cell-stratified twin AUC) |
+| S2 | FFD vs the matched main-factorial B1D1H0 cells: Δ_TG(FFD) − Δ_TG(MF B1D1), 16 matched pairs |
+| S3 | B×C interaction on per-cell Δ_TG |
 | S4 | E×G interaction on per-cell Δ_TG |
 | S5 | A×D interaction on per-cell Δ_TG |
 | S6 | B main effect on per-cell Δ_TG |
 
 **Reported, not tested:**
-- near-region (B = 0) Δ;
+- near-region Δ;
 - every main effect and 2FI;
-- accuracy decomposition: primary R1 / R2, committed accuracy, abstention rate per arm (the N1 abstention confound);
-- calibration (ECE);
-- twin content-following;
-- leave-one-family-out (FAM3 / FAM4) Δ;
+- twin-ordering accuracy;
+- accuracy decomposition (R1 / R2, committed accuracy, abstention rate);
+- calibration;
+- FAM3 / FAM4 leave-one-family-out;
 - T_LOCAL diagnostics;
-- seed-level tables of everything;
+- seed-level tables;
 - latency and memory.
 
-## 6. HOLDOUT procedure
+## 6. FAM5 sealed holdout procedure
 
-HOLDOUT is generated together with TEST, and its data hash is committed in the preregistration. HOLDOUT scores are produced in the same evaluation jobs, but sealed:
-- the score files are hashed on creation;
-- no script reads them before the TEST analysis output is committed.
+**Generation.** FAM5 is generated with TEST, its data hash is committed, and its audit is data-only (no model).
 
-Then the HOLDOUT analysis runs once. Only C-S3 and the HOLDOUT columns of the reports use it.
+**Evaluation.**
+- FAM5 is evaluated in the same jobs as TEST.
+- Each score file is sha256-hashed on creation and logged.
+- No script reads FAM5 score files before the TEST primary analysis output (C-S0 to C-S2, C-S4, the secondaries) is committed.
+
+**After that commit:** the FAM5 analysis runs once and supplies C-S3 and the FAM5 columns. A read of FAM5 scores before then is an integrity violation and is reported as such.
 
 ## 7. Stops and hostile review
 
-**Integrity stops** (the run halts, and the owner decides):
+**Integrity stops** (halt; the owner decides):
 - audit not READY;
 - a checkpoint hash mismatch;
-- T_LOCAL far AUC_far > 0.55 (far information leaking into T_LOCAL's receptive field);
-- any arm with a constant output (≥ 90% one class).
+- T_LOCAL AUC_far > 0.55;
+- any arm with a constant output (≥ 90% one class);
+- a FAM5 seal breach.
 
 **Hostile review** (mandatory before any positive statement):
-- shortcut probes: redaction count and form, zone histogram, lexical suffix;
-- abstention decomposition;
+- re-run of every nuisance probe on model-relevant subsets;
+- an abstention decomposition;
 - capacity (T_GLOBAL_PM);
-- convergence per seed;
+- per-seed convergence;
 - LOFO;
-- seed-level instability;
-- no cell selection: only R_far and the preregistered secondaries.
+- seed instability;
+- the residual near-region mark-position signal (audit 0.514);
+- the legitimate-cue share (subject-line redaction, AUC 0.873);
+- confirmation that only R_far and the preregistered secondaries are interpreted.
 
-## 8. N2-B (only after N2A_SCIENTIFIC_CONFIRMED and owner acknowledgement)
+## 8. N2-B (only if N2-A ≥ CONFIRMED_DIRECTIONAL_NICHE, then owner acknowledgement)
 
-**Arms:** T_GLOBAL, TG+M1 (MechAttention with M1 only: semantic-salience key prior, zero-initialised = T_GLOBAL; added to `n2_arms` because the frozen 2^(4−1) list has no M1-only arm; micro-tested before N2-B), SF2.
-- Same three seeds, data and protocol.
-- The T_GLOBAL and SF2 checkpoints of N2-A are reused; only TG+M1 is new.
+**Arms:** T_GLOBAL and SF2 (the N2-A checkpoints, reused), plus TG+M1 (new; 3 seeds; micro-tested: initial logit difference vs T_GLOBAL = 0, gradient reaches the M1 parameters).
 
-**Contrasts** (same endpoint, TEST):
+**Contrasts** (TEST; FAM5 sealed as in §6):
 - Δ1 = AUC_far(TG+M1) − AUC_far(T_GLOBAL);
 - Δ2 = AUC_far(SF2) − AUC_far(TG+M1).
 
-**Pooled cluster-bootstrap CIs as §2; "consistent" = same sign in all 3 seeds.**
+**"Consistent"** = same sign in ≥ 2 / 3 seeds, matching the DIRECTIONAL tier.
 
 | Verdict | Rule |
 |---|---|
@@ -123,21 +133,20 @@ Then the HOLDOUT analysis runs once. Only C-S3 and the HOLDOUT columns of the re
 | SF2_ARCHITECTURE_SPECIFIC | Δ1 CI includes 0 (or UB < 0); Δ2 CI LB > 0 and consistent |
 | INCONCLUSIVE | otherwise |
 
-M1 adds about 1k parameters, so no extra parameter-matched arm is required. TG+M1 is reported against T_GLOBAL_PM as well.
+## 9. Power (planning only; N1 numbers never set thresholds)
 
-## 9. Power (planning only; uses N1 numbers, never thresholds)
-
-**Shortcut-free N1 estimates** (`DOE_N1/HOSTILE_B/QCOUNT_ADDENDUM.md`), ΔAUC SF2 − T_GLOBAL:
-- seed 1: +0.137 / +0.110 (original / fresh);
+**Shortcut-free N1 estimates**, SF2 − T_GLOBAL:
+- seed 1: +0.137 / +0.110;
 - seed 2: −0.092 / −0.012.
 
-So the seed mean is about +0.04, and the between-seed SD is about 0.09–0.16.
+So the seed mean is about +0.04 and the between-seed SD about 0.12 (range 0.09–0.16). P(one seed positive) ≈ 0.63.
 
-**Under these values:**
-- P(a seed is positive) ≈ Φ(0.04 / 0.12) ≈ 0.63;
-- **P(C-S1: 3 / 3 positive) ≈ 0.25** (range 0.15–0.45);
-- C-S2 to C-S4 have high power if the mean effect is ≥ 0.02. Item SE is about 0.005 pooled: 3,840 primary items per corpus, twice N1's far items.
+| Tier | Approximate probability under these values |
+|---|---|
+| C-S1a (≥ 2 / 3 positive) | ≈ 0.69 |
+| C-S1b (3 / 3) | ≈ 0.25 |
+| C-S2 (item SE ≈ 0.004 pooled: 15,360 primary items = 7,680 twin pairs per arm-seed, 8× N1's 1,920 far items) | high, given the seed mean |
+| **DIRECTIONAL** (joint, correlated with C-S1a) | **≈ 0.5–0.65** |
+| **STRONG** | **≈ 0.2–0.25** |
 
-**Overall power for N2A_SCIENTIFIC_CONFIRMED ≈ 0.2–0.4.** Item count cannot raise it, because seed variance dominates. More seeds make "all positive" stricter. Changing C-S1 (for example "≥ 2 / 3" or a random-effects criterion) is an owner decision that must be made **before** data.
-
-**Expected effect:** smaller than in N1, because N2 removes the redaction-count shortcut and N1's candidate was the survivor of a selection (winner's curse).
+The true effect may be smaller than N1's (winner's curse; corrected generator), so these are upper-side figures.

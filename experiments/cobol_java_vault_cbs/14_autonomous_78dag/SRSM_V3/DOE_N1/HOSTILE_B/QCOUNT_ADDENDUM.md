@@ -43,3 +43,7 @@ Only E = 0 far items with exactly 3 `?` are compared: complete items whose non-d
   - the generator must make the number and form of redaction marks identical across F (generator change G5, audit N16);
   - the power planning must use the seed-unstable shortcut-free estimates above.
 - The seed-1 vs seed-2 divergence is itself a weakness to record: SF2's learned strategy depends on initialisation (cf. W06).
+
+## Owner classification (2026-10-20)
+
+The scientific interpretation of the DOE-N1 / hostile-B result is **CONFOUNDED / SHORTCUT_CONTAMINATED**. The frozen verdict is kept as history. DOE-N2 is a fresh decisive experiment with a corrected generator, not a replication.

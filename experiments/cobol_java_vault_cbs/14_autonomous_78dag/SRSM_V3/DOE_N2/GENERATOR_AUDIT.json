@@ -1,0 +1,310 @@
+{
+ "artifact": "DOE_N2_GENERATOR_AUDIT",
+ "model_facts": {
+  "n_layers": 4,
+  "window": 16,
+  "t_local_receptive_field": 61,
+  "max_len": 1500
+ },
+ "nuisance_probes": {
+  "count": {
+   "test_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_far_primary": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_ffd": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_near": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_far": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "twin_pairs_identical_features": 1.0
+  },
+  "markpos": {
+   "test_all": {
+    "auc": 0.5035559461805555,
+    "ci": [
+     0.5026167634412978,
+     0.5044228005642362
+    ]
+   },
+   "test_far_primary": {
+    "auc": 0.49532450358072916,
+    "ci": [
+     0.4933835326300727,
+     0.4973133108350966
+    ]
+   },
+   "test_ffd": {
+    "auc": 0.4995050048828125,
+    "ci": [
+     0.49752794392903643,
+     0.501454822116428
+    ]
+   },
+   "test_near": {
+    "auc": 0.5142584398057726,
+    "ci": [
+     0.51331480662028,
+     0.5153397043016222
+    ]
+   },
+   "fam5_all": {
+    "auc": 0.5031614908854166,
+    "ci": [
+     0.5020059524197049,
+     0.5042919173177084
+    ]
+   },
+   "fam5_far": {
+    "auc": 0.4965966796875,
+    "ci": [
+     0.49455219334731865,
+     0.49842446937090085
+    ]
+   },
+   "twin_pairs_identical_features": 0.0
+  },
+  "chars": {
+   "test_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_far_primary": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_ffd": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_near": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_far": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "twin_pairs_identical_features": 1.0
+  },
+  "subject": {
+   "test_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_far_primary": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_ffd": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_near": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_all": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_far": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "twin_pairs_identical_features": 1.0
+  },
+  "local": {
+   "test_far_primary": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "test_ffd": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "fam5_far": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "legitimate_subject_line_mark_auc": 0.8730729166666666,
+ "checks": {
+  "A01_no_duplicates_within_across_and_vs_N1": {
+   "pass": true,
+   "n_dup_within": 0,
+   "n_overlap_N1": 0
+  },
+  "A01b_identity_pools": {
+   "pass": true
+  },
+  "A02_independent_solver_100pct": {
+   "pass": true,
+   "mismatches": {
+    "train": 0,
+    "test": 0,
+    "fam5_sealed": 0
+   }
+  },
+  "A03_length_1443_and_240_separators": {
+   "pass": true
+  },
+  "A04_N11_test_balance_cell_family_role_underlying": {
+   "pass": true,
+   "counts": [
+    60
+   ]
+  },
+  "A04_N11_fam5_balance": {
+   "pass": true,
+   "counts": [
+    60
+   ]
+  },
+  "A04b_train_full_factorial_ABCDEFG_balanced": {
+   "pass": true,
+   "n_combos": 128
+  },
+  "A09_distance_levels_realised": {
+   "pass": true
+  },
+  "N11_twins_identical_except_swap": {
+   "pass": true,
+   "problems": {}
+  },
+  "N12_ffd_similar_distractors_only_far": {
+   "pass": true,
+   "violations": 0
+  },
+  "N13a_far_evidence_beyond_t_local_rf": {
+   "pass": true,
+   "t_local_rf": 61
+  },
+  "N14_t_global_window_covers_input": {
+   "pass": true,
+   "window": 1501
+  },
+  "N15_ffd_candidate_positions_ge_4x_topk": {
+   "pass": true,
+   "min": 102,
+   "median": 234.0
+  },
+  "N16a_identical_marks_every_item": {
+   "pass": true
+  },
+  "N18_intended_far_oracle_100pct": {
+   "pass": true,
+   "acc": 1.0
+  },
+  "N18b_local_oracle_far_items_uninformative": {
+   "pass": true,
+   "outputs": {
+    "INSUFFICIENT_EVIDENCE": 23040
+   }
+  },
+  "N17_nuisance_only_probes_at_chance": {
+   "pass": true,
+   "worst_ci_lb": 0.51331480662028,
+   "probe": "markpos",
+   "region": "test_near",
+   "rule": "CI LB <= 0.52"
+  },
+  "ALIAS_required_2fi_clear_full_factorial": {
+   "pass": true
+  },
+  "DESIGN_matrix_matches_csv": {
+   "pass": true,
+   "n_cells": 80
+  }
+ },
+ "overall": "READY",
+ "data_sha256": {
+  "N2_fam5_sealed.jsonl": "032b6467cec167bda0d1648da2a6278574a5f1bcea0e2144d5ba7d512339cd4d",
+  "N2_test.jsonl": "42bd422b0aab9013dbf9cad6e241de5e808bf3912bfc703c8bb295dafc729b5a",
+  "N2_train.jsonl": "6c19dfa91329d0bbd5dec41c5765bfcbc1f51c74b4fe1980e2750743202a7e33"
+ },
+ "audit_sha256": "a8865246ed53f76b6d0b987f4309a68761fa93b93b02a276191e04b8d858ba8e"
+}
