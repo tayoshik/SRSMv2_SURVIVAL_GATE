@@ -15,3 +15,16 @@
 - Its partial files (empty epoch logs and `.out` files) are overwritten by the v2 launch.
 - No result existed.
 - **Executed:** the first run's session (SID 1226429) was stopped at about 13:04Z with no epoch logged. `run_n2a_v2.sh` started 13:04:31Z; its epoch logs were recreated at 13:04:45Z. No error output.
+
+## E1 (2026-10-21 ~22:48Z) — exposure: one training-validation summary seen
+
+**What was seen.** While grepping the `RESULTS/out/*.out` files for errors (pattern included "stop"), the T_GLOBAL_s20262001 training summary line was displayed: `epochs_run 4, best_epoch 0, best_val_acc 0.5013, stopped early`. This is the internal training-validation split (774 items, majority INSUFFICIENT_EVIDENCE = 388/774 = 0.5013), not TEST, not FAM5, and not a comparison.
+
+**Diagnosis (no code change).**
+- The training targets are correct: `decision` matches `label` exactly, with the same structure as N1.
+- So this is not a target bug. T_GLOBAL seed 1 stayed at the majority rate (a constant-class collapse) on the corrected task.
+
+**Consequences under the frozen rules.**
+- Nothing is changed: no seed, threshold, metric, cell or hyperparameter.
+- If comparators collapse to ≥ 90% one class on TEST, C-S0 gives BLOCKED_INVALID regardless of SF2.
+- Owner informed for a continue / abort decision. Later monitoring prints epoch counts and elapsed time only (no `.out` grep).
