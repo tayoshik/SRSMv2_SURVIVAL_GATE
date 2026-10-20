@@ -152,3 +152,19 @@ So the seed mean is about +0.04 and the between-seed SD about 0.12 (range 0.09�
 | **STRONG** | **≈ 0.2–0.25** |
 
 The true effect may be smaller than N1's (winner's curse; corrected generator), so these are upper-side figures.
+
+## Addendum R1 (owner, 2026-10-21; reporting only — does not change any criterion, state, threshold or order)
+
+Fixed before any SF2 or T_GLOBAL_PM training-validation or TEST value was seen. Only T_GLOBAL_s20262001's training-validation summary was seen (E1).
+
+**Learnability report.** Whatever the final state, including BLOCKED_INVALID, each arm × seed's learnability and optimisation behaviour is saved and reported as auxiliary: training curves from the train metas, convergence flags, and TEST prediction-class shares. **It is never SF2-superiority evidence.**
+
+**Mechanical labels** (val majority = 0.5013, computed from `N2_train` labels, not from any model):
+- **learns** = best training-validation accuracy ≥ majority + 0.05, **and** TEST max single-class share < 0.90;
+- **collapses** = best training-validation accuracy ≤ majority + 0.02, **or** TEST max single-class share ≥ 0.90.
+
+**EXPLORATORY_INDUCTIVE_BIAS_SIGNAL** is reported separately iff:
+- SF2 learns in ≥ 2 / 3 seeds; and
+- T_GLOBAL and T_GLOBAL_PM each collapse in ≥ 2 / 3 seeds.
+
+This signal is exploratory. It is not promoted to architecture superiority without a separate confirmatory experiment, and it does not alter the preregistered N2-A state.

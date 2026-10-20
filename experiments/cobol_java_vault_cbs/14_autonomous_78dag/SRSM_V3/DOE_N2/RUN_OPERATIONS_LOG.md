@@ -28,3 +28,27 @@
 - Nothing is changed: no seed, threshold, metric, cell or hyperparameter.
 - If comparators collapse to ≥ 90% one class on TEST, C-S0 gives BLOCKED_INVALID regardless of SF2.
 - Owner informed for a continue / abort decision. Later monitoring prints epoch counts and elapsed time only (no `.out` grep).
+
+## O2 (2026-10-21) — owner decision after E1: continue unchanged; display quarantine; irreversible-BLOCKED detector
+
+**Decision.** DOE-N2-A continues unchanged:
+- every seed of SF2 / T_GLOBAL / T_GLOBAL_PM runs as scheduled, plus T_LOCAL 1 seed;
+- no new early-stopping rule;
+- E1 is kept but is never a reason for a configuration change;
+- existing logs are not edited or deleted.
+
+**Stopping.** Only by the C-S0 clauses frozen in `bb0b82e`. Remaining computation may be stopped only when the final classification is **logically fixed** to BLOCKED_INVALID by an already-failed clause. `n2a_c0_gate.py` checks this mechanically (K1 audit READY, K2 checkpoint hashes, K3 T_LOCAL AUC_far ≤ 0.55, K4 no arm × seed ≥ 90% one class on TEST; frozen definitions imported from `doe_n2_analyze`).
+- When a clause has failed, the detector writes `RESULTS/C0_IRREVERSIBLE_BLOCK.json` with the clause and the arm.
+- Measured values go only to `RESULTS/quarantine/` (not displayed).
+- Fixture-tested: normal → PASS; constant-class arm → K4; T_LOCAL leak → K3.
+
+**Human monitoring.** `n2a_status.sh` shows only:
+- process alive / dead;
+- epoch index completed;
+- elapsed time;
+- checkpoint created;
+- exit codes;
+- OOM or exception (file names only);
+- memory.
+
+Accuracy, loss, prediction distribution and model comparison are quarantined until the preregistered analysis stage.
