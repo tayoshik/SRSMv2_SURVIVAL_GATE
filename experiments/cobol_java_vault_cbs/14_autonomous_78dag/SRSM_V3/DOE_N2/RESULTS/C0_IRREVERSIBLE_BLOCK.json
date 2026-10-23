@@ -1,0 +1,31 @@
+{
+ "time": "2026-10-23T22:09:13+00:00",
+ "state_logically_fixed": "BLOCKED_INVALID",
+ "frozen_rule": "SAP \u00a73 C-S0 / \u00a77 (bb0b82e); final_state: not C_S0 -> BLOCKED_INVALID",
+ "failed_clauses": [
+  {
+   "clause": "K4",
+   "arm_seed": "SF2_s20262001"
+  },
+  {
+   "clause": "K4",
+   "arm_seed": "T_GLOBAL_s20262001"
+  },
+  {
+   "clause": "K4",
+   "arm_seed": "T_GLOBAL_s20262002"
+  },
+  {
+   "clause": "K4",
+   "arm_seed": "T_GLOBAL_s20262003"
+  },
+  {
+   "clause": "K4",
+   "arm_seed": "T_GLOBAL_PM_s20262001"
+  },
+  {
+   "clause": "K4",
+   "arm_seed": "T_GLOBAL_PM_s20262002"
+  }
+ ]
+}

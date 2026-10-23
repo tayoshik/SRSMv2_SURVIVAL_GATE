@@ -52,3 +52,21 @@
 - memory.
 
 Accuracy, loss, prediction distribution and model comparison are quarantined until the preregistered analysis stage.
+
+## B1 (2026-10-23 22:09Z) — frozen stopping condition met: final state logically fixed to BLOCKED_INVALID
+
+**Detector run.** `n2a_c0_gate.py` was run on the existing artifacts. At that time 6 of 10 TEST score files were merged: SF2_s20262001, T_GLOBAL_s20262001–3, T_GLOBAL_PM_s20262001–2.
+
+**Result.** Clause **K4** (SAP §3 C-S0 / §7, `bb0b82e`: "any arm with a constant output, ≥ 90% one class") **failed for all six**. `doe_n2_analyze.final_state` returns BLOCKED_INVALID whenever C-S0 is false, so remaining computation cannot change the outcome.
+
+**Records.**
+- `RESULTS/C0_IRREVERSIBLE_BLOCK.json`: clause and arm-seeds, no values.
+- `RESULTS/C0_BLOCK_INPUT_HASHES.txt`: sha256 of the inputs.
+- Measured values stay in `RESULTS/quarantine/C0_GATE_DETAIL.json`, not displayed.
+
+**No scientific value has been read for this decision**, beyond the binary clause outcome.
+
+**Per owner rule O2:**
+- remaining computation may be stopped;
+- FAM5 has never been evaluated, so no FAM5 prediction exists;
+- the R1 learnability report follows.
