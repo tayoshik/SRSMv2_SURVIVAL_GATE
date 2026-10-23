@@ -70,3 +70,16 @@ Accuracy, loss, prediction distribution and model comparison are quarantined unt
 - remaining computation may be stopped;
 - FAM5 has never been evaluated, so no FAM5 prediction exists;
 - the R1 learnability report follows.
+
+## O3 (2026-10-24) — owner decision after B1: run to completion (option B)
+
+**Decision.** The run continues unchanged to completion (SF2_s20262003 training and every remaining TEST evaluation), **solely to complete the R1 learnability report**. The final state stays BLOCKED_INVALID (fixed by B1).
+
+**Not run:**
+- `run_n2a_fam5.sh`: FAM5 stays sealed and unevaluated, preserved as a clean external holdout for a future experiment;
+- no other change.
+
+**When the launcher's automatic primary analysis has run:**
+1. commit `PRIMARY_RESULTS.json` as is;
+2. record FINAL_STATE = BLOCKED_INVALID from C-S0, which is independent of C-S3 by `final_state()`;
+3. open the quarantine for the R1 report and the N2-A final report.
