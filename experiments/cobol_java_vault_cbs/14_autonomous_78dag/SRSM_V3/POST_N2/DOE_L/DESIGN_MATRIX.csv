@@ -1,0 +1,17 @@
+protocol_id,role,A_n_train,B_curriculum,C_lr_mult,D_budget,A,B,C,D
+P1,stage1_screening,8192,0,0.5,1,-1,-1,-1,-1
+P2,stage1_screening,8192,0,2.0,2,-1,-1,1,1
+P3,stage1_screening,8192,1,0.5,2,-1,1,-1,1
+P4,stage1_screening,8192,1,2.0,1,-1,1,1,-1
+P5,stage1_screening,32768,0,0.5,2,1,-1,-1,1
+P6,stage1_screening,32768,0,2.0,1,1,-1,1,-1
+P7,stage1_screening,32768,1,0.5,1,1,1,-1,-1
+P8,stage1_screening,32768,1,2.0,2,1,1,1,1
+R1,rescue_candidate,8192,0,0.5,2,-1,-1,-1,1
+R2,rescue_candidate,8192,0,2.0,1,-1,-1,1,-1
+R3,rescue_candidate,8192,1,0.5,1,-1,1,-1,-1
+R4,rescue_candidate,8192,1,2.0,2,-1,1,1,1
+R5,rescue_candidate,32768,0,0.5,1,1,-1,-1,-1
+R6,rescue_candidate,32768,0,2.0,2,1,-1,1,1
+R7,rescue_candidate,32768,1,0.5,2,1,1,-1,1
+R8,rescue_candidate,32768,1,2.0,1,1,1,1,-1

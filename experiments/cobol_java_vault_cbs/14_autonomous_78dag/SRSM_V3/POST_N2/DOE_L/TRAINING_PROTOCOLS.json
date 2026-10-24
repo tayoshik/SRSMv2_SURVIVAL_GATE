@@ -1,0 +1,242 @@
+{
+ "artifact": "DOE_L_TRAINING_PROTOCOLS",
+ "design": "2^(4-1) Resolution IV, generator D = ABC (I = ABCD); main effects clear of 2FIs; 2FI chains AB=CD, AC=BD, AD=BC",
+ "factor_levels": {
+  "A_n_train": [
+   8192,
+   32768
+  ],
+  "B_curriculum": [
+   "OFF",
+   "ON"
+  ],
+  "C_lr_mult": [
+   0.5,
+   2.0
+  ],
+  "D_budget": [
+   "1x (cap 12 chunks, patience 3)",
+   "2x (cap 24 chunks, patience 6)"
+  ]
+ },
+ "chunk_steps": 8192,
+ "base_lr": 0.0001,
+ "seeds": {
+  "stage1_sentinel": 20263001,
+  "stage2_and_rescue": 20263101,
+  "all": [
+   20263001,
+   20263101
+  ]
+ },
+ "protocols": {
+  "P1": {
+   "n_train": 8192,
+   "curriculum": 0,
+   "lr_mult": 0.5,
+   "budget": 1,
+   "coded": {
+    "A": -1,
+    "B": -1,
+    "C": -1,
+    "D": -1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P2": {
+   "n_train": 8192,
+   "curriculum": 0,
+   "lr_mult": 2.0,
+   "budget": 2,
+   "coded": {
+    "A": -1,
+    "B": -1,
+    "C": 1,
+    "D": 1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P3": {
+   "n_train": 8192,
+   "curriculum": 1,
+   "lr_mult": 0.5,
+   "budget": 2,
+   "coded": {
+    "A": -1,
+    "B": 1,
+    "C": -1,
+    "D": 1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P4": {
+   "n_train": 8192,
+   "curriculum": 1,
+   "lr_mult": 2.0,
+   "budget": 1,
+   "coded": {
+    "A": -1,
+    "B": 1,
+    "C": 1,
+    "D": -1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P5": {
+   "n_train": 32768,
+   "curriculum": 0,
+   "lr_mult": 0.5,
+   "budget": 2,
+   "coded": {
+    "A": 1,
+    "B": -1,
+    "C": -1,
+    "D": 1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P6": {
+   "n_train": 32768,
+   "curriculum": 0,
+   "lr_mult": 2.0,
+   "budget": 1,
+   "coded": {
+    "A": 1,
+    "B": -1,
+    "C": 1,
+    "D": -1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P7": {
+   "n_train": 32768,
+   "curriculum": 1,
+   "lr_mult": 0.5,
+   "budget": 1,
+   "coded": {
+    "A": 1,
+    "B": 1,
+    "C": -1,
+    "D": -1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "P8": {
+   "n_train": 32768,
+   "curriculum": 1,
+   "lr_mult": 2.0,
+   "budget": 2,
+   "coded": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "fraction": "screening (I=ABCD)"
+  },
+  "R1": {
+   "n_train": 8192,
+   "curriculum": 0,
+   "lr_mult": 0.5,
+   "budget": 2,
+   "coded": {
+    "A": -1,
+    "B": -1,
+    "C": -1,
+    "D": 1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R2": {
+   "n_train": 8192,
+   "curriculum": 0,
+   "lr_mult": 2.0,
+   "budget": 1,
+   "coded": {
+    "A": -1,
+    "B": -1,
+    "C": 1,
+    "D": -1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R3": {
+   "n_train": 8192,
+   "curriculum": 1,
+   "lr_mult": 0.5,
+   "budget": 1,
+   "coded": {
+    "A": -1,
+    "B": 1,
+    "C": -1,
+    "D": -1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R4": {
+   "n_train": 8192,
+   "curriculum": 1,
+   "lr_mult": 2.0,
+   "budget": 2,
+   "coded": {
+    "A": -1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R5": {
+   "n_train": 32768,
+   "curriculum": 0,
+   "lr_mult": 0.5,
+   "budget": 1,
+   "coded": {
+    "A": 1,
+    "B": -1,
+    "C": -1,
+    "D": -1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R6": {
+   "n_train": 32768,
+   "curriculum": 0,
+   "lr_mult": 2.0,
+   "budget": 2,
+   "coded": {
+    "A": 1,
+    "B": -1,
+    "C": 1,
+    "D": 1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R7": {
+   "n_train": 32768,
+   "curriculum": 1,
+   "lr_mult": 0.5,
+   "budget": 2,
+   "coded": {
+    "A": 1,
+    "B": 1,
+    "C": -1,
+    "D": 1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  },
+  "R8": {
+   "n_train": 32768,
+   "curriculum": 1,
+   "lr_mult": 2.0,
+   "budget": 1,
+   "coded": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": -1
+   },
+   "fraction": "rescue space (I=-ABCD)"
+  }
+ }
+}

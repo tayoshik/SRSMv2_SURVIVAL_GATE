@@ -1,0 +1,4 @@
+DATA/
+RESULTS/shards/
+RESULTS/.qlock
+RESULTS/.stage1_queue

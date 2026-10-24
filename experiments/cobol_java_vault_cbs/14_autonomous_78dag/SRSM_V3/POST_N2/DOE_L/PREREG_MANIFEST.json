@@ -1,0 +1,35 @@
+{
+ "artifact": "DOE_L_PREREG_MANIFEST",
+ "parent_commit": "b85ed5383b53e0e8f1ff69ad536e25e30f7fa73a",
+ "file_sha256": {
+  "doe_l_generator.py": "892c16b4339a11d99b8e3a6c296edd97b758579df6c7aa93ea56fedfe6cc33fa",
+  "doe_l_data.py": "ed5b0773e3e93439af712a91b82e8a9e16a60028eaa5d31cd444b22df3d0db8b",
+  "doe_l_curriculum.py": "80416233992bb5f48e3716f76a1639778b917b32ee2bd223e17de4e7c30e27e1",
+  "doe_l_run.py": "dd66d8dd7a2f2e211bb04c7d6503cfe63777d90f8b4325a5a886085df13db833",
+  "doe_l_gate.py": "246ce9a83e2768b441065c60d2adc4c43d7a45f23a8350bf7e6a3fee30aaab3f",
+  "test_doe_l_gate.py": "39ba96815b8f4793977dd9b186d3005cbf7dea0df47b1c2460714cda365349c3",
+  "doe_l_audit.py": "a7e58821949dbf61305361516655ad7ce56a88b44a13bdd34cfaa5f48ab40164",
+  "doe_l_stage1_analyze.py": "b2e981f92957489e3bf99b53eed8cc413bff2123088b4b0d2307a8ad294e7967",
+  "run_doe_l_stage1.sh": "1a405b2cca530051404a8354c08d9718a098b389731f8614512fb2f48553a764",
+  "doe_l_status.sh": "6c82266ae5b656896efb84ed39713ac4a0716eb9bbfa373621ece142ac81a002",
+  "TRAINING_PROTOCOLS.json": "4d5bd0b45090cc958e102dde8c86dc231a03b4c01beeaaa68135eaa04aeab023",
+  "DESIGN_MATRIX.csv": "7643e72996dd6da117e6cd1f27bccae0dd9952614e45ec50a1acf3c8098fb0ea",
+  "GENERATOR_AUDIT.json": "f978da0dfdc92c673b45c383a304eec9af1aff3b389da0316641323c8fceba46",
+  "DATA_CONFIG.json": "8e45571c70469ee601e50d8fb27469c3e984d493a7f0dfca08e2e8129e6e9780",
+  "PREREGISTRATION.md": "9afd9dffea2b814acc88d66e46895259cadc67b372a34ec08039005523f4a166"
+ },
+ "data_sha256": {
+  "DEV_TRAIN_32K.jsonl": "75a04440995cd8a080ff9050c0f834ede21e360e55477dcbadaee6ff1a35d6ad",
+  "DEV_TRAIN_8K.jsonl": "3adf16c4389ea4e733896aa30f089b4c5f9e30e86a76a2841097d28939fac1ea",
+  "DEV_VAL.jsonl": "998cfadb188a2ce556a4fc68a165288236930311521ff5343a7027e0871332be"
+ },
+ "base_files_sha256": {
+  "DOE_N2/doe_n2_generator.py": "3e4ee821774a8cd6bdac28ceacbf6e9ed43094db51532f2224a24d0a252251a0",
+  "DOE_N2/doe_n2_run.py": "b60d633838cf90988de87b0ce990b29640084c7670626d528813bfece9576c8d",
+  "DOE_N2/doe_n2_audit.py": "a8865246ed53f76b6d0b987f4309a68761fa93b93b02a276191e04b8d858ba8e",
+  "ARH/V2/arh_run_v2.py": "a81a875b6e2e8061662563edc56520bcaef5eded7cb81b923fe9e7cdce0c9c5a",
+  "SF2/srsm_sf2_attention.py": "d4a44e12ee76fc8940f6d811c013acbfc5b63cbceb7154cf985fffccc76fe76a",
+  "DOE_N2/n2_arms.py": "3bbd732f24f28ad8ab9eb1e0161f140da9cc9ebca60340ad5d3a733e276b781c"
+ },
+ "smoke": "WSL 2026-10-24: curriculum stages [1,1,2,2,3,3,3,3] / OFF all stage 3; lr 2e-4 / 5e-5; cap 12 / patience 3; sharded eval+merge; skip-if-done; unregistered protocol refused"
+}

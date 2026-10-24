@@ -1,0 +1,22 @@
+{
+ "artifact": "DOE_L_DATA_CONFIG",
+ "seeds": {
+  "train": "DOE-L-dev-train",
+  "order32": "DOE-L-dev-train-order-32k",
+  "order8": "DOE-L-dev-train-order-8k",
+  "val": "DOE-L-dev-val"
+ },
+ "n": {
+  "DEV_TRAIN_32K": 32768,
+  "DEV_TRAIN_8K": 8192,
+  "DEV_VAL": 4480
+ },
+ "generator_sha256": "892c16b4339a11d99b8e3a6c296edd97b758579df6c7aa93ea56fedfe6cc33fa",
+ "n2_base_generator_sha256": "3e4ee821774a8cd6bdac28ceacbf6e9ed43094db51532f2224a24d0a252251a0",
+ "data_script_sha256": "ed5b0773e3e93439af712a91b82e8a9e16a60028eaa5d31cd444b22df3d0db8b",
+ "data_sha256": {
+  "DEV_TRAIN_32K.jsonl": "75a04440995cd8a080ff9050c0f834ede21e360e55477dcbadaee6ff1a35d6ad",
+  "DEV_TRAIN_8K.jsonl": "3adf16c4389ea4e733896aa30f089b4c5f9e30e86a76a2841097d28939fac1ea",
+  "DEV_VAL.jsonl": "998cfadb188a2ce556a4fc68a165288236930311521ff5343a7027e0871332be"
+ }
+}

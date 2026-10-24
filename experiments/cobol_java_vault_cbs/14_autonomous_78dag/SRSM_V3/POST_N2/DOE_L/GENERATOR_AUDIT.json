@@ -1,0 +1,200 @@
+{
+ "artifact": "DOE_L_GENERATOR_AUDIT",
+ "nuisance_probes": {
+  "8k/count/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/count/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/markpos/devval_far": {
+   "auc": 0.4983468967013889,
+   "ci": [
+    0.4935205552842882,
+    0.5024279785156249
+   ]
+  },
+  "8k/markpos/devval_near": {
+   "auc": 0.50046875,
+   "ci": [
+    0.498005859375,
+    0.50304736328125
+   ]
+  },
+  "8k/chars/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/chars/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/subject/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/subject/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "8k/local/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/count/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/count/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/markpos/devval_far": {
+   "auc": 0.5052145724826389,
+   "ci": [
+    0.49751241726345485,
+    0.5126220092773437
+   ]
+  },
+  "32k/markpos/devval_near": {
+   "auc": 0.501044921875,
+   "ci": [
+    0.49869311523437504,
+    0.503657470703125
+   ]
+  },
+  "32k/chars/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/chars/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/subject/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/subject/devval_near": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "32k/local/devval_far": {
+   "auc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "checks": {
+  "no_duplicates_within_and_vs_all_N1_N2_incl_FAM5_text_only": {
+   "pass": true,
+   "dup_within": 0,
+   "overlap_prior": 0
+  },
+  "nested_8k_subset_balanced": {
+   "pass": true
+  },
+  "independent_solver_100pct": {
+   "pass": true,
+   "mismatches": 0
+  },
+  "marks_identical_every_item": {
+   "pass": true
+  },
+  "length_and_separators": {
+   "pass": true
+  },
+  "devval_twins_identical_except_swap": {
+   "pass": true,
+   "problems": 0,
+   "pairs": 2240
+  },
+  "intended_far_oracle_100pct": {
+   "pass": true
+  },
+  "local_oracle_uninformative_on_far": {
+   "pass": true,
+   "outputs": [
+    "INSUFFICIENT_EVIDENCE"
+   ]
+  },
+  "ffd_candidates_ge_64": {
+   "pass": true,
+   "min": 108
+  },
+  "nuisance_only_probes_at_chance": {
+   "pass": true,
+   "worst_ci_lb": 0.5,
+   "where": "8k/subject/devval_near",
+   "rule": "CI LB <= 0.52"
+  },
+  "curriculum_pools_nonempty": {
+   "pass": true,
+   "pools": {
+    "8k": {
+     "stage1": 3691,
+     "stage2": 5550,
+     "stage3": 7389
+    },
+    "32k": {
+     "stage1": 14743,
+     "stage2": 22117,
+     "stage3": 29517
+    }
+   }
+  },
+  "regeneration_bit_identical": {
+   "pass": true
+  }
+ },
+ "overall": "READY",
+ "data_sha256": {
+  "DEV_TRAIN_32K.jsonl": "75a04440995cd8a080ff9050c0f834ede21e360e55477dcbadaee6ff1a35d6ad",
+  "DEV_TRAIN_8K.jsonl": "3adf16c4389ea4e733896aa30f089b4c5f9e30e86a76a2841097d28939fac1ea",
+  "DEV_VAL.jsonl": "998cfadb188a2ce556a4fc68a165288236930311521ff5343a7027e0871332be"
+ },
+ "audit_sha256": "a7e58821949dbf61305361516655ad7ce56a88b44a13bdd34cfaa5f48ab40164"
+}
