@@ -1,0 +1,18 @@
+{
+ "artifact": "DOE_N2A_FINAL_STATE",
+ "state": "BLOCKED_INVALID",
+ "criteria": {
+  "C_S0": false,
+  "C_S1a": false,
+  "C_S1b": false,
+  "C_S2": false,
+  "C_S4": false,
+  "C_P1": false,
+  "C_S3": "not evaluated (FAM5 sealed; irrelevant when C_S0 is false)",
+  "C_P2": "not measured"
+ },
+ "determined_by": "frozen C-S0 (SAP \u00a73/\u00a77, bb0b82e); irreversible since 2026-10-23T22:09Z (88541f9, C0_IRREVERSIBLE_BLOCK.json)",
+ "n2b_allowed": false,
+ "fam5": "sealed, never evaluated",
+ "primary_results_sha256": "50b0cd999e05fe64dcf1e1edfb3af329ef83b59042ad1d962936a23bfc1fd7a1"
+}

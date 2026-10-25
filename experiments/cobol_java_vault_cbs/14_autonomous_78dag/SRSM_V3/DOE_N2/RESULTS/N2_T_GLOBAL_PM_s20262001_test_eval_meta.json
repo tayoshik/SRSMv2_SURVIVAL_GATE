@@ -1,0 +1,17 @@
+{
+ "arm": "T_GLOBAL_PM_s20262001",
+ "corpus": "test",
+ "n": 38400,
+ "nshards": 4,
+ "checkpoint_sha256": "a3ba204f8afd226dcee0d485559ef3c78a25dfc5a1bd73e80bd988ea6d530b18",
+ "data_sha256": "42bd422b0aab9013dbf9cad6e241de5e808bf3912bfc703c8bb295dafc729b5a",
+ "runner_sha256": "b60d633838cf90988de87b0ce990b29640084c7670626d528813bfece9576c8d",
+ "scores_sha256": "0c5fff1c2f73585286c4bff517179850304fd0333ed181964599ad97da1c90a9",
+ "shard_scores_sha256": [
+  "f533401289d42b04ce823c33144ea5db9c59bc53c086de260c94785dbe721246",
+  "188a3841d5f605ef58fbaa8a3cb1f8bd0ddca69bc6a1aea0366f08009fa76a48",
+  "873a6f543807e4b7d84d8c70d58bdbcfdbacee5acec6563a75174edbafe2922f",
+  "faf4188e057e01f4389c2d6283851d14e5f008cebed686b35bebdcc732fc6dae"
+ ],
+ "median_latency_ms_contended": 1071.7126780073158
+}

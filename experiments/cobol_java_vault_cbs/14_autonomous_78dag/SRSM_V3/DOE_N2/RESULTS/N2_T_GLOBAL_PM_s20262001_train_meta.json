@@ -1,0 +1,45 @@
+{
+ "task": "N2",
+ "arm": "T_GLOBAL_PM_s20262001",
+ "seed": 20262001,
+ "n_fit": 7418,
+ "n_val": 774,
+ "max_epochs": 12,
+ "patience": 3,
+ "epochs_run": 4,
+ "best_epoch": 0,
+ "best_val_acc": 0.5012919896640827,
+ "stopped": "early",
+ "curve": [
+  {
+   "epoch": 0,
+   "mean_loss": 1.2174649706231702,
+   "val_acc": 0.5012919896640827,
+   "elapsed_s": 10282
+  },
+  {
+   "epoch": 1,
+   "mean_loss": 1.2214992735750851,
+   "val_acc": 0.5012919896640827,
+   "elapsed_s": 19992
+  },
+  {
+   "epoch": 2,
+   "mean_loss": 1.2176522464250623,
+   "val_acc": 0.5012919896640827,
+   "elapsed_s": 28399
+  },
+  {
+   "epoch": 3,
+   "mean_loss": 1.2156495135209713,
+   "val_acc": 0.5012919896640827,
+   "elapsed_s": 36596
+  }
+ ],
+ "train_seconds": 36596.75003886223,
+ "train_threads": 8,
+ "train_peak_rss_MB": 1324.2421875,
+ "parameters": 4441394,
+ "checkpoint_sha256": "a3ba204f8afd226dcee0d485559ef3c78a25dfc5a1bd73e80bd988ea6d530b18",
+ "runner_sha256": "a81a875b6e2e8061662563edc56520bcaef5eded7cb81b923fe9e7cdce0c9c5a"
+}

@@ -1,0 +1,17 @@
+{
+ "arm": "SF2_s20262001",
+ "corpus": "test",
+ "n": 38400,
+ "nshards": 4,
+ "checkpoint_sha256": "9b097948cc6a38cc8cf4b1c2e61a7429a663ac2c8486642ceb63cb296f906c4d",
+ "data_sha256": "42bd422b0aab9013dbf9cad6e241de5e808bf3912bfc703c8bb295dafc729b5a",
+ "runner_sha256": "b60d633838cf90988de87b0ce990b29640084c7670626d528813bfece9576c8d",
+ "scores_sha256": "eb222d8704c4cfdc446832e38c1bd45654d71ac09a9adcbe4c8d9c6ffd829421",
+ "shard_scores_sha256": [
+  "27fea8a76a741fb690e09a1418fc85c9442b0c549bcee5bed1885743ecf4b7bb",
+  "928eb59d04e7f5f8b18db13e30b9337a00d71bb67a0e7b7b932bccd45664dec0",
+  "f1a22f758ae17b9a708a13c9be4e4698c30df13f22600e1f55e7326592ea9ce8",
+  "6049beb3db74f68a9d381a81a2ce0e266f0460404550f0c68452ad48024eba10"
+ ],
+ "median_latency_ms_contended": 4976.5144400298595
+}
