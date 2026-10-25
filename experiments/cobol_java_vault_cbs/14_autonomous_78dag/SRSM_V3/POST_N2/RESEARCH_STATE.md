@@ -2,7 +2,7 @@
 
 **Scientific status (unchanged; nothing below rewrites it):**
 - **DOE-N1:** frozen historical result preserved; scientific interpretation **CONFOUNDED / SHORTCUT_CONTAMINATED** (`DOE_N1/HOSTILE_B/QCOUNT_ADDENDUM.md`).
-- **DOE-N2-A:** **BLOCKED_INVALID**. It was logically fixed by frozen clause C-S0 / K4 on 2026-10-23 22:09Z (`88541f9`), Run completed and frozen 2026-10-26 (`12c5757`, final report `7032d2f`): R1 = all 10 arm-seeds collapse, no exploratory signal. FAM5 is sealed and has never been evaluated.
+- **DOE-N2-A:** **BLOCKED_INVALID**. It was logically fixed by frozen clause C-S0 / K4 on 2026-10-23 22:09Z (`88541f9`). The run completed and was frozen 2026-10-26 (`12c5757`, final report `7032d2f`): R1 = all 10 arm-seeds collapse, no exploratory signal. FAM5 is sealed and has never been evaluated.
 - **Current claim: NO confirmed SF2 superiority over Transformer.** The public `sf2-attention` repository makes no performance claim and is not used for one.
 
 **Program (owner, 2026-10-24): Learnability → Capability → Efficiency.** Three separate questions, never mixed in one experiment:
