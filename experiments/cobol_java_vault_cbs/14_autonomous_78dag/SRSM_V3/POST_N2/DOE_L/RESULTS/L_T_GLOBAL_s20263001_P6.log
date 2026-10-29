@@ -1,0 +1,4 @@
+{"chunk": 0, "stage": 3, "mean_loss": 1.224618731974715, "val_acc": 0.49984620116887113, "elapsed_s": 9418}
+{"chunk": 1, "stage": 3, "mean_loss": 1.2177318171991374, "val_acc": 0.49984620116887113, "elapsed_s": 18888}
+{"chunk": 2, "stage": 3, "mean_loss": 1.2056719788392911, "val_acc": 0.49984620116887113, "elapsed_s": 29113}
+{"chunk": 3, "stage": 3, "mean_loss": 1.1991906170519542, "val_acc": 0.49984620116887113, "elapsed_s": 44902}

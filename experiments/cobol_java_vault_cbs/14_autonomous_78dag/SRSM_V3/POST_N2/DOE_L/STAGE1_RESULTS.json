@@ -1,0 +1,144 @@
+{
+ "artifact": "DOE_L_STAGE1_RESULTS",
+ "arch": "T_GLOBAL",
+ "seed": 20263001,
+ "cells": {
+  "P1": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.5020833333333333,
+   "ci95": [
+    0.47942708333333334,
+    0.52474609375
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.459375,
+   "train_seconds": 38380.26034283638
+  },
+  "P2": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.5002604166666667,
+   "ci95": [
+    0.478125,
+    0.5208333333333334
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.48125,
+   "train_seconds": 136200.63455605507
+  },
+  "P3": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.49947916666666664,
+   "ci95": [
+    0.4781119791666667,
+    0.521875
+   ],
+   "max_class_fraction": 0.5171875,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.48125,
+   "train_seconds": 102481.15647006035
+  },
+  "P4": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.50234375,
+   "ci95": [
+    0.4796875,
+    0.52421875
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.525,
+   "train_seconds": 97052.55701875687
+  },
+  "P5": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.49973958333333335,
+   "ci95": [
+    0.47811848958333336,
+    0.52265625
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.4984375,
+   "train_seconds": 72392.63339209557
+  },
+  "P6": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.5174479166666667,
+   "ci95": [
+    0.49738932291666665,
+    0.5377669270833333
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.521875,
+   "train_seconds": 44903.42553901672
+  },
+  "P7": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.49322916666666666,
+   "ci95": [
+    0.47134114583333336,
+    0.5161458333333333
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.534375,
+   "train_seconds": 76854.39355254173
+  },
+  "P8": {
+   "class": "NOT_LEARNABLE",
+   "pair_auc_far": 0.5052083333333334,
+   "ci95": [
+    0.48411458333333335,
+    0.528125
+   ],
+   "max_class_fraction": 1.0,
+   "best_checkpoint_nontrivial": false,
+   "pair_auc_near_report": 0.5109375,
+   "train_seconds": 258831.70173192024
+  }
+ },
+ "main_effects_pair_auc_far": {
+  "A": 0.0028645833333332954,
+  "B": -0.004817708333333365,
+  "C": 0.007682291666666688,
+  "D": -0.0026041666666666574
+ },
+ "two_factor_chains_reported_only": {
+  "AB=CD": -0.004557291666666657,
+  "AC=BD": 0.007161458333333329,
+  "AD=BC": -0.0002604166666666796
+ },
+ "n_learnable": 0,
+ "selected_for_stage2": [
+  "P6",
+  "P8"
+ ],
+ "rescue_ranking_preregistered": {
+  "top4": [
+   "R6",
+   "R2",
+   "R8",
+   "R5"
+  ],
+  "half_effects": {
+   "A": 0.0014322916666666963,
+   "B": -0.0024088541666666685,
+   "C": 0.003841145833333337,
+   "D": -0.0013020833333333287
+  },
+  "predicted": {
+   "R1": 0.4983072916666666,
+   "R2": 0.50859375,
+   "R3": 0.49609374999999994,
+   "R4": 0.5011718749999999,
+   "R5": 0.5037760416666667,
+   "R6": 0.5088541666666667,
+   "R7": 0.49635416666666665,
+   "R8": 0.506640625
+  }
+ },
+ "note": "learnability screening only; not an architecture comparison"
+}

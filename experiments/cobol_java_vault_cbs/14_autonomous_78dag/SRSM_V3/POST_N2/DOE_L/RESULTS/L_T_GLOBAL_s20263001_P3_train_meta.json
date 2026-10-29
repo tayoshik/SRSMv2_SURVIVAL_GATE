@@ -1,0 +1,116 @@
+{
+ "task": "DOE_L",
+ "arm": "T_GLOBAL",
+ "seed": 20263001,
+ "protocol_id": "P3",
+ "protocol": {
+  "n_train": 8192,
+  "curriculum": 1,
+  "lr_mult": 0.5,
+  "budget": 2,
+  "coded": {
+   "A": -1,
+   "B": 1,
+   "C": -1,
+   "D": 1
+  },
+  "fraction": "screening (I=ABCD)"
+ },
+ "lr": 5e-05,
+ "chunk_steps": 8192,
+ "cap_chunks": 24,
+ "patience_chunks": 6,
+ "n_fit": 7389,
+ "n_val": 803,
+ "val_majority": 0.523038605230386,
+ "chunks_run": 11,
+ "first_final_stage_chunk": 4,
+ "best_chunk": 4,
+ "best_val_acc": 0.44582814445828145,
+ "stopped": "early",
+ "curve": [
+  {
+   "chunk": 0,
+   "stage": 1,
+   "mean_loss": 1.2399182147549368,
+   "val_acc": 0.523038605230386,
+   "elapsed_s": 9276
+  },
+  {
+   "chunk": 1,
+   "stage": 1,
+   "mean_loss": 1.2038073831838574,
+   "val_acc": 0.5006226650062267,
+   "elapsed_s": 19024
+  },
+  {
+   "chunk": 2,
+   "stage": 2,
+   "mean_loss": 1.0956649226278046,
+   "val_acc": 0.44333748443337484,
+   "elapsed_s": 28812
+  },
+  {
+   "chunk": 3,
+   "stage": 2,
+   "mean_loss": 1.051509881298884,
+   "val_acc": 0.44333748443337484,
+   "elapsed_s": 37616
+  },
+  {
+   "chunk": 4,
+   "stage": 3,
+   "mean_loss": 1.0354930965411597,
+   "val_acc": 0.44582814445828145,
+   "elapsed_s": 46088
+  },
+  {
+   "chunk": 5,
+   "stage": 3,
+   "mean_loss": 1.0324980569959337,
+   "val_acc": 0.4122042341220423,
+   "elapsed_s": 55014
+  },
+  {
+   "chunk": 6,
+   "stage": 3,
+   "mean_loss": 0.989210650531561,
+   "val_acc": 0.43462017434620176,
+   "elapsed_s": 63909
+  },
+  {
+   "chunk": 7,
+   "stage": 3,
+   "mean_loss": 0.9523412863368605,
+   "val_acc": 0.41594022415940224,
+   "elapsed_s": 74207
+  },
+  {
+   "chunk": 8,
+   "stage": 3,
+   "mean_loss": 0.971288424753098,
+   "val_acc": 0.36239103362391034,
+   "elapsed_s": 84091
+  },
+  {
+   "chunk": 9,
+   "stage": 3,
+   "mean_loss": 0.9190068813797012,
+   "val_acc": 0.43337484433374845,
+   "elapsed_s": 93268
+  },
+  {
+   "chunk": 10,
+   "stage": 3,
+   "mean_loss": 0.9037150937791409,
+   "val_acc": 0.41718555417185554,
+   "elapsed_s": 102481
+  }
+ ],
+ "train_seconds": 102481.15647006035,
+ "train_threads": 8,
+ "train_peak_rss_MB": 1330.625,
+ "parameters": 3914030,
+ "checkpoint_sha256": "696e88376c8769612377b0bf19b70ccc08b14cd04b24c3af5944340173d92629",
+ "runner_sha256": "dd66d8dd7a2f2e211bb04c7d6503cfe63777d90f8b4325a5a886085df13db833"
+}

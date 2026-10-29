@@ -1,0 +1,11 @@
+{"chunk": 0, "stage": 1, "mean_loss": 1.2399182147549368, "val_acc": 0.523038605230386, "elapsed_s": 9276}
+{"chunk": 1, "stage": 1, "mean_loss": 1.2038073831838574, "val_acc": 0.5006226650062267, "elapsed_s": 19024}
+{"chunk": 2, "stage": 2, "mean_loss": 1.0956649226278046, "val_acc": 0.44333748443337484, "elapsed_s": 28812}
+{"chunk": 3, "stage": 2, "mean_loss": 1.051509881298884, "val_acc": 0.44333748443337484, "elapsed_s": 37616}
+{"chunk": 4, "stage": 3, "mean_loss": 1.0354930965411597, "val_acc": 0.44582814445828145, "elapsed_s": 46088}
+{"chunk": 5, "stage": 3, "mean_loss": 1.0324980569959337, "val_acc": 0.4122042341220423, "elapsed_s": 55014}
+{"chunk": 6, "stage": 3, "mean_loss": 0.989210650531561, "val_acc": 0.43462017434620176, "elapsed_s": 63909}
+{"chunk": 7, "stage": 3, "mean_loss": 0.9523412863368605, "val_acc": 0.41594022415940224, "elapsed_s": 74207}
+{"chunk": 8, "stage": 3, "mean_loss": 0.971288424753098, "val_acc": 0.36239103362391034, "elapsed_s": 84091}
+{"chunk": 9, "stage": 3, "mean_loss": 0.9190068813797012, "val_acc": 0.43337484433374845, "elapsed_s": 93268}
+{"chunk": 10, "stage": 3, "mean_loss": 0.9037150937791409, "val_acc": 0.41718555417185554, "elapsed_s": 102481}
