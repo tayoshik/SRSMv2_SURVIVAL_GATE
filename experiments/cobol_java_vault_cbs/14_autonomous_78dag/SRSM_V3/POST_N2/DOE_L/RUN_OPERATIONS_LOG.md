@@ -8,4 +8,4 @@
 
 **Not changed:** models, seeds, data, protocols (P6, P8 as selected in `STAGE1_RESULTS.json`), training, evaluation, metrics, thresholds.
 
-**Handling of the first launch.** The owner stopped it minutes after the start, before any chunk completed (all three chunk logs empty). No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
+**Handling of the first launch.** The owner stopped it about 66 minutes after the start, before any chunk completed (a chunk takes hours; all three chunk logs empty). Relaunched with two lanes at 2026-10-29 23:52:25Z (`DOEL-STAGE2-START ... lanes=2`). No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
