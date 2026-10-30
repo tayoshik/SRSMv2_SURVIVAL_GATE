@@ -42,3 +42,14 @@
 | W18 | SF2 | The state channel is a single gated vector m_t: it can hold a running summary but cannot be **queried by content** later (no key–value structure) | code (`state`) | high (code) | m_t = (1 − g_t) m_{t−1} + g_t u_t | associative (outer-product) state with learned forgetting (H38) | subject-keyed recall at the decision position, O(1) streaming update | capacity interference | small | OPEN |
 | W19 | SF2 | Implementation fact: the DOE-E rebuild `POST_N2/DOE_E/sf2_efficient.py` duplicates CAND-SF2-001 (H01), which was not checked before rebuilding | this ledger + `SRSM_EVOLUTION_TREE.json` | high | process | DOE-E stays as the **preregistered confirmation** of the CAND-001 cost crossover (dev-stage, 1 thread, attention module only); report the duplication | — | — | — | RECORDED |
 | W20 | all | The prediction is made at one decision position from one label; near-only cues are learned (SF2 near AUC 0.54–0.58), far never | N2 R1 | medium | credit assignment | auxiliary per-event retrieval loss (DX-1: training-signal diagnostic, not an architecture) | separates "unlearnable task" from "architecture cannot route" | — | small | OPEN |
+
+## Conditional candidate causes (owner, after `87466d7`)
+
+These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILITY_SIGNAL (between-seed SD of the far pair-AUC ≥ 0.04 on the development split) is observed in the 22-level DOE learnability check. A signal is not an automatic failure. Evidence for each cause must be produced separately.
+
+| ID | Arch | Candidate cause of seed instability | Diagnostic that would support it | Status |
+|---|---|---|---|---|
+| W21 | any (esp. SF2 family) | **Optimisation instability:** loss-landscape sensitivity, collapse / escape timing | per-seed loss curves; best-chunk index spread; gradient-norm spikes | OPEN-CONDITIONAL |
+| W22 | SF2 family | **Routing instability:** far-key selection (top-k) differs across seeds for the same input | cross-seed overlap of selected far keys on a fixed probe set | OPEN-CONDITIONAL |
+| W23 | SF2 family / memory candidates | **Memory-selection instability:** which events enter / stay in memory varies by seed | cross-seed agreement of write / retain gates on a fixed probe set | OPEN-CONDITIONAL |
+| W24 | any | **Initialisation sensitivity:** outcome determined by initial gate / salience values (cf. SF2 v0 → v1 dev fix) | outcome vs initial far-gate / salience statistics; re-init with fixed data order | OPEN-CONDITIONAL |

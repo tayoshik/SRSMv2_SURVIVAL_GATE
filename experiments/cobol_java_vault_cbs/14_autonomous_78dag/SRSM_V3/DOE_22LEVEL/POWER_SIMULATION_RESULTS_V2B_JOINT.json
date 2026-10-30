@@ -1,0 +1,248 @@
+{
+ "artifact": "DOE_22LEVEL_POWER_V2B_JOINT",
+ "reporting_only": true,
+ "reps": 2000,
+ "rng_seed": 20263302,
+ "rows": [
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.0,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.0235,
+   "P(DC vs T_GLOBAL_PM)": 0.022,
+   "P(DC joint)": 0.001,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.0,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.023,
+   "P(DC vs T_GLOBAL_PM)": 0.031,
+   "P(DC joint)": 0.0035,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.0,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.0245,
+   "P(DC vs T_GLOBAL_PM)": 0.034,
+   "P(DC joint)": 0.003,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.03,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.8265,
+   "P(DC vs T_GLOBAL_PM)": 0.8315,
+   "P(DC joint)": 0.716,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.03,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.462,
+   "P(DC vs T_GLOBAL_PM)": 0.462,
+   "P(DC joint)": 0.278,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0025
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.03,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.1805,
+   "P(DC vs T_GLOBAL_PM)": 0.175,
+   "P(DC joint)": 0.0665,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0255
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.05,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.995,
+   "P(DC vs T_GLOBAL_PM)": 0.997,
+   "P(DC joint)": 0.9925,
+   "P(PRACTICALLY_RELEVANT joint)": 0.058
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.05,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.863,
+   "P(DC vs T_GLOBAL_PM)": 0.872,
+   "P(DC joint)": 0.775,
+   "P(PRACTICALLY_RELEVANT joint)": 0.1185
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.05,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.3865,
+   "P(DC vs T_GLOBAL_PM)": 0.4155,
+   "P(DC joint)": 0.2135,
+   "P(PRACTICALLY_RELEVANT joint)": 0.119
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.08,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 1.0,
+   "P(DC vs T_GLOBAL_PM)": 1.0,
+   "P(DC joint)": 1.0,
+   "P(PRACTICALLY_RELEVANT joint)": 0.988
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.08,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.997,
+   "P(DC vs T_GLOBAL_PM)": 0.9975,
+   "P(DC joint)": 0.995,
+   "P(PRACTICALLY_RELEVANT joint)": 0.895
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 200,
+   "delta": 0.08,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.7585,
+   "P(DC vs T_GLOBAL_PM)": 0.755,
+   "P(DC joint)": 0.6215,
+   "P(PRACTICALLY_RELEVANT joint)": 0.534
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.0,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.0275,
+   "P(DC vs T_GLOBAL_PM)": 0.024,
+   "P(DC joint)": 0.0035,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.0,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.0265,
+   "P(DC vs T_GLOBAL_PM)": 0.022,
+   "P(DC joint)": 0.0025,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.0,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.026,
+   "P(DC vs T_GLOBAL_PM)": 0.029,
+   "P(DC joint)": 0.004,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.03,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.8415,
+   "P(DC vs T_GLOBAL_PM)": 0.8395,
+   "P(DC joint)": 0.7375,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.03,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.4745,
+   "P(DC vs T_GLOBAL_PM)": 0.466,
+   "P(DC joint)": 0.285,
+   "P(PRACTICALLY_RELEVANT joint)": 0.004
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.03,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.18,
+   "P(DC vs T_GLOBAL_PM)": 0.1915,
+   "P(DC joint)": 0.0685,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0275
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.05,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 0.9965,
+   "P(DC vs T_GLOBAL_PM)": 0.9995,
+   "P(DC joint)": 0.996,
+   "P(PRACTICALLY_RELEVANT joint)": 0.0555
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.05,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.8835,
+   "P(DC vs T_GLOBAL_PM)": 0.872,
+   "P(DC joint)": 0.7935,
+   "P(PRACTICALLY_RELEVANT joint)": 0.129
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.05,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.395,
+   "P(DC vs T_GLOBAL_PM)": 0.4155,
+   "P(DC joint)": 0.2355,
+   "P(PRACTICALLY_RELEVANT joint)": 0.1445
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.08,
+   "sd_seed": 0.01,
+   "P(DC vs T_GLOBAL)": 1.0,
+   "P(DC vs T_GLOBAL_PM)": 1.0,
+   "P(DC joint)": 1.0,
+   "P(PRACTICALLY_RELEVANT joint)": 0.992
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.08,
+   "sd_seed": 0.02,
+   "P(DC vs T_GLOBAL)": 0.9985,
+   "P(DC vs T_GLOBAL_PM)": 0.9995,
+   "P(DC joint)": 0.998,
+   "P(PRACTICALLY_RELEVANT joint)": 0.904
+  },
+  {
+   "seeds": 6,
+   "pairs_per_level": 224,
+   "delta": 0.08,
+   "sd_seed": 0.04,
+   "P(DC vs T_GLOBAL)": 0.762,
+   "P(DC vs T_GLOBAL_PM)": 0.763,
+   "P(DC joint)": 0.6285,
+   "P(PRACTICALLY_RELEVANT joint)": 0.5445
+  }
+ ]
+}

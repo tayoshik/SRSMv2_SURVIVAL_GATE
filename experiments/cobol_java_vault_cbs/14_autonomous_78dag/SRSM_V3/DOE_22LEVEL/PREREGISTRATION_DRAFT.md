@@ -119,6 +119,25 @@ All three must pass before any model is evaluated:
 - BLOCKED is never a win; negative evidence is kept.
 - **Monitoring:** progress only. Metrics are quarantined until the preregistered analysis.
 
+## 12. FROZEN PRIMARY DOE CONFIGURATION (owner approval of Power V2; reference commit `87466d7`)
+
+Unchanged until the main results are seen:
+- **6 paired training seeds** per primary architecture.
+- **224 independent latent twin pairs per distance level.** This is the real design that keeps C / E / G balanced. The 200-pair simulation stays as the design-time simulation. The increase to 224 is not used to change any threshold or seed count.
+- **MES** ΔAUC = 0.05.
+- **Seed-direction consistency:** at least 4 of 6 paired seed differences > 0.
+- **The 22 distance levels**, unchanged.
+- **T_GLOBAL and T_GLOBAL_PM both required comparators.**
+
+**Primary confirmation** requires all three of:
+- the preregistered hierarchical CI LB > 0;
+- ≥ 4 / 6 positive seed differences;
+- every other frozen comparator / holdout criterion.
+
+4 / 6 alone is not a confirmation criterion.
+
+**Power reporting.** Power is reported vs T_GLOBAL, vs T_GLOBAL_PM and jointly (`POWER_SIMULATION.md` §8). Low joint power never justifies dropping a comparator.
+
 ## 11. Owner policy after `2892d67` (fixed)
 
 - **MES:** ΔAUC = 0.05, not lowered for power.
@@ -129,6 +148,12 @@ All three must pass before any model is evaluated:
   - **Trigger:** a between-seed SD of the far pair-AUC ≥ 0.04 in the learnability-gate development split, i.e. before any TEST evaluation.
   - **Action:** record it as a signal rather than only a power problem, and add optimisation / salience-routing / memory-selection / initialisation-sensitivity instability to the Weakness Ledger.
   - **Why the check sits here:** DOE-L Stage 2 cannot estimate this SD, because it trains one seed per architecture × protocol.
+  - **Not an automatic failure.**
+  - **Always reported, per architecture:**
+    - the sample SD;
+    - a bootstrap 95% interval over seeds (2,000 resamples, seed 20263401);
+    - the six individual seed values;
+    - single-seed-removal sensitivity (the SD and the mean for each leave-one-out set).
 
 ## 10. Open decisions for the owner (items 1–2 resolved by §11 and V2)
 

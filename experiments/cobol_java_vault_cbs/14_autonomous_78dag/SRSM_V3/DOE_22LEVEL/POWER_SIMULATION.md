@@ -121,3 +121,27 @@ Run 2 (this document) uses the revised estimators: type I error 0.01–0.04, T_L
    - The frozen selection rule is one-comparator, as the owner specified. This is reported, not used to change the choice.
 2. **Between-seed SD 0.04.** At SD ≥ 0.04, 6 seeds give only 0.39 at Δ = 0.05. Per the owner's policy, an observed SD ≥ 0.04 is recorded as **TRAINING_INSTABILITY_SIGNAL** (see `PREREGISTRATION_DRAFT.md` §11), not treated only as a power problem.
 3. **Pairs.** Pairs are independent latents. Surface renderings are never added to raise power.
+
+## 8. Joint power vs both comparators (V2b, reporting only; owner after `87466d7`)
+
+**Record.** `power_sim_v2b_joint.py` → `POWER_SIMULATION_RESULTS_V2B_JOINT.json` (2,000 replicates, rng 20263302).
+
+**Model.** SF2's seeds are shared by both comparisons, and T_GLOBAL and T_GLOBAL_PM have equal true AUC.
+
+**Status.** This does **not** revisit the frozen configuration. The 200-pair V2 run stays the design-selection simulation.
+
+DIRECTIONAL_CONFIRMED probability, 6 seeds:
+
+| pairs | true Δ | SD | vs T_GLOBAL | vs T_GLOBAL_PM | joint (both) | PRACTICALLY_RELEVANT joint |
+|---|---|---|---|---|---|---|
+| 224 | 0 | 0.02 | 0.027 | 0.022 | 0.003 | 0.000 |
+| 224 | 0.05 | 0.01 | 0.997 | 1.000 | 0.996 | 0.056 |
+| **224** | **0.05** | **0.02** | **0.884** | **0.872** | **0.794** | 0.129 |
+| 224 | 0.05 | 0.04 | 0.395 | 0.416 | 0.236 | 0.145 |
+| 224 | 0.08 | 0.02 | 0.999 | 1.000 | 0.998 | 0.904 |
+| 224 | 0.08 | 0.04 | 0.762 | 0.763 | 0.629 | 0.545 |
+| 200 | 0.05 | 0.02 | 0.863 | 0.872 | 0.775 | 0.119 |
+
+**Reading.**
+- At the design target, joint power is **0.79**, just below 0.80. This is reported, and neither comparator nor configuration is changed for it.
+- Both comparators remain required, and no comparator may be dropped after results.
