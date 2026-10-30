@@ -33,3 +33,28 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H25 | Far access not activated at the tested scales: SF2 learns the same near / local cues as T_LOCAL | RL-010a | REJECTED on aggregate (RL-010a: SF2 − T_LOCAL best val +0.109 > 2 SE); per-cell answer still from the frozen DOE-N1 analysis |
 | H26 | The EV dev validation set (n = 82, SE 0.055) exaggerated the SF2 vs T_global learnability gap | RL-010a | NEW (methodological: use n ≥ 800 validation sets for later learnability claims) |
 | N2-M | Transplant M1 salience, M2 signed, M3 dual polarity, M4 gated state into T_global | Decision B of the DOE program | SELECTED (arms being built) |
+
+## Generation 3 (2026-10-30; cards, ranking and falsifiers in `GEN3_HYPOTHESES.md`; weaknesses W16–W20)
+
+| ID | Hypothesis | Source weakness | State |
+|---|---|---|---|
+| H27 | Q-SAL: query-conditioned far selection (H02 elevated by W17) | W05, W17 | SELECTED (rank 2) |
+| H28 | READOUT: decision-position global readout (hybrid control) | W17, W20 | SELECTED (rank 5, control) |
+| H29 | Event-level memory slots | W13 | RANKED |
+| H30 | Gumbel / straight-through top-k (= H07) | W06 | RANKED (training trick) |
+| H31 | Adaptive k from score margin (= H08) | W14 | RANKED |
+| H32 | SUFF: evidence-sufficiency detector | W16, W20 | SELECTED (rank 3) |
+| H33 | Redaction-aware value channel | W09 | RANKED |
+| H34 | Contradiction-aware salience (Candidate A) | W09 | RANKED |
+| H35 | Polarity decision slot (= H21) | CAND-004 | RANKED |
+| H36 | State-transition importance (Candidate B) | W08 | RANKED |
+| H37 | Multi-timescale state (Candidate D) | — | RANKED |
+| H38 | ASSOC: gated associative state with learned forgetting (surprise; Candidate E inside) | W17, W18 | SELECTED (rank 1) |
+| H39 | Learned eviction of the far pool (Candidate E) | — | RANKED |
+| H40 | Recovery reset gate (= H15) | — | RANKED |
+| H41 | STREAM: per-event streaming update vs T_GLOBAL recompute / KV-cache | W04 | SELECTED (rank 4) |
+| H42 | Event-level compression for cost | W04 | RANKED |
+| H43 | SF2 − F (remove regularity) | W10 | RANKED |
+| H44 | Hybrid: T_GLOBAL + Q-SAL far memory (transplant of H27) | — | RANKED (after H27) |
+| H45 | DX-1 auxiliary retrieval supervision (diagnostic, not an architecture) | W16, W20 | SELECTED as diagnostic |
+| H46 | QFIRST-DX query-first rendering (diagnostic only) | W17 | SELECTED as diagnostic |

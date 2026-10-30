@@ -164,6 +164,58 @@
     "failure_type": "MECHANISM_NOT_ACTIVATED at the decision level (polarity representation learned, AUC 0.74; the opposition stream is not used: ablation does not hurt)",
     "checkpoint_frozen_sha256": "1e573eeafcf364a4b350edd068b79c49d25dd8dc40459da33b541049dfc47ace"
    }
+  },
+  "CAND_SF2_006": {
+   "parent": "SF2",
+   "status": "SELECTED",
+   "hypothesis": "H38 ASSOC: gated associative (outer-product) state with learned forgetting replaces the vector state channel",
+   "weakness": [
+    "W17",
+    "W18"
+   ],
+   "generation": 3,
+   "surprise": true
+  },
+  "CAND_SF2_007": {
+   "parent": "SF2",
+   "status": "SELECTED",
+   "hypothesis": "H27 Q-SAL: query-conditioned far selection",
+   "weakness": [
+    "W05",
+    "W17"
+   ],
+   "generation": 3
+  },
+  "CAND_SF2_008": {
+   "parent": "SF2",
+   "status": "SELECTED",
+   "hypothesis": "H32 SUFF: evidence-sufficiency detector",
+   "weakness": [
+    "W16",
+    "W20"
+   ],
+   "generation": 3,
+   "note": "not yet implemented"
+  },
+  "CAND_SF2_009": {
+   "parent": "CAND_SF2_001",
+   "status": "SELECTED",
+   "hypothesis": "H41 STREAM: per-event incremental update vs T_GLOBAL recompute / KV-cache",
+   "weakness": [
+    "W04"
+   ],
+   "generation": 3,
+   "note": "latency only on an idle machine (after DOE-L Stage 2)"
+  },
+  "CAND_SF2_010": {
+   "parent": "SF2",
+   "status": "SELECTED",
+   "hypothesis": "H28 READOUT: decision-position softmax readout (hybrid control)",
+   "weakness": [
+    "W17",
+    "W20"
+   ],
+   "generation": 3
   }
  },
  "reserves": {
@@ -181,5 +233,22 @@
    "CAND_SF2_003"
   ],
   "cross_cutting": "SF2 start-up collapse (constant OPEN / no learning past epoch 0) on EV dev, ARH v2 E09 and E01; 2 of 4 SF2-family models escaped, unrelated to their mechanisms -> SF2 descendants not evaluable until H16 is resolved"
+ },
+ "generation_3": {
+  "date": "2026-10-30",
+  "cards": "GEN3_HYPOTHESES.md",
+  "weaknesses": [
+   "W16",
+   "W17",
+   "W18",
+   "W19",
+   "W20"
+  ],
+  "diagnostics": [
+   "H45 DX-1",
+   "H46 QFIRST-DX"
+  ],
+  "microtask": "MT-SUBJ (GEN3/mt_subj.py)",
+  "duplicate_note": "POST_N2/DOE_E/sf2_efficient.py re-implements CAND_SF2_001 (W19); DOE-E is its preregistered confirmation"
  }
 }
