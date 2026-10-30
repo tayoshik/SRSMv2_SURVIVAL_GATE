@@ -1,6 +1,6 @@
-# DOE-22LEVEL — Statistical analysis plan (DRAFT v0.2)
+# DOE-22LEVEL — Statistical analysis plan (DRAFT v0.3)
 
-v0.2 revised the estimators after simulation run 1 (`POWER_SIMULATION.md` §4), before any data exists.
+v0.2 revised the estimators after simulation run 1 (`POWER_SIMULATION.md` §4), before any data existed. v0.3 adds the owner's classification policy (statistical confirmation separated from practical relevance).
 
 ## 1. Unit, score and response
 
@@ -43,14 +43,23 @@ v0.2 revised the estimators after simulation run 1 (`POWER_SIMULATION.md` §4), 
 - 95% t interval over the S seeds (df = S − 1);
 - this carries the training-seed variance, which simulation run 1 showed a pair-level CI omits.
 
-**Decision for estimand 5** (the only confirmatory claim; intersection-union over both comparators, no alpha split):
+**Decision for estimand 5** (v0.3, owner policy after `2892d67`):
+- Statistical confirmation and practical relevance are separated.
+- The MES stays at ΔAUC = 0.05 and is not lowered for power.
+- This is the only confirmatory claim. Each class must hold vs **both** T_GLOBAL and T_GLOBAL_PM (intersection-union, no alpha split).
+
+**Seed-direction consistency criterion** (defined here, frozen before the V2 simulation): at least ⌈2S / 3⌉ of the S per-seed paired estimates d_k are > 0. That is 4 / 5, 4 / 6, 6 / 8 and 7 / 10.
 
 | Class | Requires |
 |---|---|
-| **CONFIRMED_DISTANT_ADVANTAGE** | LB > 0 **and** point ≥ 0.05 (practical MES), vs both T_GLOBAL and T_GLOBAL_PM |
-| **CONFIRMED_DIRECTIONAL_BUT_SMALL** | LB > 0 vs both, point < 0.05 for at least one |
+| **DIRECTIONAL_CONFIRMED** | hierarchical (per-seed t interval, df = S − 1) 95% CI LB > 0 **and** the seed-direction consistency criterion |
+| **DIRECTIONAL_BELOW_MES** | DIRECTIONAL_CONFIRMED **and** pooled point estimate < 0.05 |
+| **PRACTICALLY_RELEVANT** | DIRECTIONAL_CONFIRMED **and** pooled point estimate ≥ 0.05 |
+| **STRONG_PRACTICAL_CONFIRMATION** | pooled CI LB > 0.05 (and the seed-direction consistency criterion) |
 | **COMPARATOR_ADVANTAGE** | UB < 0 vs either comparator (reported as such) |
 | **NOT_CONFIRMED** | otherwise |
+
+**Estimand 2 wording.** It is **D_T**, the T_GLOBAL degradation / change-point distance, always reported with its 95% interval. It is never stated as "Transformer fails at X". In simulation run 2, the 90% range was 680–1,101 for a true onset of 900.
 
 ## 4. Sensitivity analyses (reported next to the primary, never replacing it)
 
