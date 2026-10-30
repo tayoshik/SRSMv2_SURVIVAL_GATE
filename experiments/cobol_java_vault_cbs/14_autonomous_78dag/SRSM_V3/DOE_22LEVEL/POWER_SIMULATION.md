@@ -1,0 +1,70 @@
+# DOE-22LEVEL — Power simulation (DRAFT)
+
+**Code and output.** `power_sim.py`, results in `POWER_SIMULATION_RESULTS.json`. 400 replicates per scenario, seed 20263300.
+
+**What it is.** Synthetic pair outcomes only. **No model was trained or evaluated.**
+
+## 1. Generative model (assumptions)
+
+**Pair outcome:** w ~ Bernoulli(AUC_m(d) + u_i + e_mk), where:
+- u_i ~ N(0, 0.15): latent difficulty, shared by every model and seed (common evaluation set);
+- e_mk ~ N(0, σ_seed): the training-seed shift of model m, seed k;
+- σ_seed ∈ {0.01, 0.02, 0.04}.
+
+σ_seed is **unknown**. N2-A gives no estimate, because every seed collapsed. It is the dominant uncertainty of this design.
+
+**True curves:**
+
+| Model | Curve |
+|---|---|
+| T_LOCAL | 0.80 up to 61, linear to 0.50 at 120, then 0.50 (true midpoint 90.5) |
+| T_GLOBAL | 0.80 flat, **or** 0.80 → 0.70 linearly from 900 to 1400 |
+| SF2 | T_GLOBAL + Δ, with Δ ramping in over 900–1000; Δ ∈ {0, 0.03, 0.05, 0.08, 0.10} |
+
+## 2. Results (T_GLOBAL flat; the degrading scenario gives the same pattern, see the JSON)
+
+**Columns:**
+- **P(LB > 0):** probability that the estimand-5 lower bound is above 0 (directional detection).
+- **P(confirmed):** probability of LB > 0 **and** point ≥ 0.05, i.e. CONFIRMED_DISTANT_ADVANTAGE vs one comparator.
+
+| pairs / level | seeds | σ_seed | Δ = 0 (type I) | Δ = 0.03 | Δ = 0.05 | Δ = 0.08 | Δ = 0.10 |
+|---|---|---|---|---|---|---|---|
+| 224 → simulated as 200 | 3 | 0.02 | 0.03 / 0.00 | 0.16 / 0.05 | 0.29 / 0.15 | 0.58 / 0.54 | 0.76 / 0.75 |
+| 100 | 3 | 0.02 | 0.03 / 0.00 | 0.17 / 0.05 | 0.29 / 0.16 | 0.57 / 0.54 | 0.71 / 0.70 |
+| 100 | 5 | 0.01 | 0.04 / 0.00 | 0.48 / 0.01 | 0.91 / 0.23 | 1.00 / 0.96 | 1.00 / 1.00 |
+| 100 | 5 | 0.02 | 0.04 / 0.00 | 0.29 / 0.03 | 0.65 / 0.30 | 0.95 / 0.86 | 0.99 / 0.99 |
+| 100 | 5 | 0.04 | 0.02 / 0.01 | 0.15 / 0.09 | 0.30 / 0.24 | 0.61 / 0.58 | 0.79 / 0.77 |
+
+Each cell gives P(LB > 0) / P(confirmed). Rows for 200 pairs × 5 seeds are in the JSON (see §5).
+
+**Other estimands (all scenarios):**
+- **T_LOCAL breakdown** (two-breakpoint midpoint): median 91–92 vs true 90.5. Unbiased in every scenario.
+- **D\* gating:** under Δ = 0, D\* is reported in ≤ 3% of replicates.
+
+## 3. Conclusions for the design
+
+1. **Seeds, not pairs, limit power.** At 3 seeds, doubling pairs per level from 100 to 200 leaves P(LB > 0) at Δ = 0.05 unchanged (0.29 → 0.29). Going from 3 to 5 seeds roughly doubles it (0.29 → 0.65 at σ_seed = 0.02).
+2. **Recommendation: 5 paired seeds per primary architecture**, 224 pairs per level (the owner's 200 recommendation).
+   - Expected power: P(LB > 0) ≥ 0.95 at Δ = 0.08 if σ_seed ≤ 0.02.
+   - At Δ = 0.05 the design is underpowered (0.65), and at σ_seed = 0.04 it is weak throughout.
+   - 8 seeds would be needed for 0.8 power at Δ = 0.05 with σ_seed = 0.02. Not simulated here; extrapolated, so only a pointer.
+3. **The MES rule** (point ≥ 0.05) has at most about 50% power when the true Δ equals 0.05. That is a property of a point-estimate threshold, not of the sample size. "CONFIRMED" therefore effectively needs a true Δ of about 0.08 or more. Anything less lands in DIRECTIONAL_BUT_SMALL at best. The owner should know this before freezing.
+4. **σ_seed must be measured.** The DOE-L Stage 2 / rescue seeds give the first estimate on the learnable regime, if any is found. The seed count should be confirmed then, before the 22-level freeze.
+
+## 4. Simulation run 1 (kept as a record; it changed the analysis plan before any data existed)
+
+Run 1 used the first draft estimators, 1,000 replicates, and was stopped after 9 scenarios. It showed three defects:
+
+| Defect | Cause | Change (SAP v0.2) |
+|---|---|---|
+| Type I error 0.13–0.14 at Δ = 0 for the distant ΔAUC | a pair-level CI ignores training-seed variance | t interval over per-seed paired estimates (df = S − 1) |
+| T_LOCAL breakdown estimated at 135 vs true onset 61 / midpoint 90.5 | a single-breakpoint fit to a plateau → decline → plateau curve | two-breakpoint fit, midpoint crossing |
+| "Crossover" found in 38% of null replicates | an ungated sign change of fitted curves | D\* reported only when the distant ΔAUC LB > 0 |
+
+Run 2 (this document) uses the revised estimators: type I error 0.01–0.04, T_LOCAL breakdown unbiased, D\* under null ≤ 3%.
+
+## 5. Not yet covered
+
+- T_GLOBAL degradation-point precision. ψ_tg is in the JSON for the degrading scenario.
+- Spline / GAM sensitivity: these are the same data, with no extra power question.
+- Per-cell power: the 4 cells are descriptive only.
