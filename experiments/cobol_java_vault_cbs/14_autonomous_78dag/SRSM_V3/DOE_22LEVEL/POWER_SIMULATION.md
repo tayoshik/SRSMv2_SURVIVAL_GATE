@@ -34,8 +34,13 @@
 | 100 | 5 | 0.01 | 0.04 / 0.00 | 0.48 / 0.01 | 0.91 / 0.23 | 1.00 / 0.96 | 1.00 / 1.00 |
 | 100 | 5 | 0.02 | 0.04 / 0.00 | 0.29 / 0.03 | 0.65 / 0.30 | 0.95 / 0.86 | 0.99 / 0.99 |
 | 100 | 5 | 0.04 | 0.02 / 0.01 | 0.15 / 0.09 | 0.30 / 0.24 | 0.61 / 0.58 | 0.79 / 0.77 |
+| **200** | **5** | 0.01 | 0.02 / 0.00 | 0.66 / 0.01 | 0.98 / 0.24 | 1.00 / 0.99 | 1.00 / 1.00 |
+| **200** | **5** | 0.02 | 0.03 / 0.00 | 0.38 / 0.03 | 0.78 / 0.29 | 0.98 / 0.90 | 1.00 / 1.00 |
+| **200** | **5** | 0.04 | 0.01 / 0.01 | 0.18 / 0.10 | 0.28 / 0.20 | 0.62 / 0.58 | 0.77 / 0.75 |
 
-Each cell gives P(LB > 0) / P(confirmed). Rows for 200 pairs × 5 seeds are in the JSON (see §5).
+Each cell gives P(LB > 0) / P(confirmed). The **bold rows are the recommended design** (224 pairs / level ≈ 200, 5 seeds).
+
+**T_GLOBAL degradation point** (degrading scenario, true onset 900; 200 pairs, 5 seeds, σ_seed 0.02): median 900, 90% range 680–1,101.
 
 **Other estimands (all scenarios):**
 - **T_LOCAL breakdown** (two-breakpoint midpoint): median 91–92 vs true 90.5. Unbiased in every scenario.
@@ -65,6 +70,6 @@ Run 2 (this document) uses the revised estimators: type I error 0.01–0.04, T_L
 
 ## 5. Not yet covered
 
-- T_GLOBAL degradation-point precision. ψ_tg is in the JSON for the degrading scenario.
+- Degradation-point precision for other scenarios: in the JSON.
 - Spline / GAM sensitivity: these are the same data, with no extra power question.
 - Per-cell power: the 4 cells are descriptive only.
