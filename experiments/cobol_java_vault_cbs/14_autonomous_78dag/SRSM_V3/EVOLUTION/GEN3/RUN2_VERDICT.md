@@ -85,3 +85,11 @@ The reason was memory and CPU beside DOE-L Stage 2 (O-L2). The falsifiers and th
 1. **EXPLORATORY_STABILITY_AUDIT for H28 READOUT only:** seeds 2–6 for READOUT and SF2, same budget and data, condition 2 = FAR-EVIDENCE AUC (`STABILITY_AUDIT_PLAN.md`). It is exploratory and cannot promote.
 2. **New hypotheses for the failures:** H47–H55 in `../HYPOTHESIS_BACKLOG.md` / `../GEN3_HYPOTHESES.md`.
 3. **The informative-task problem (W16)** is now the binding constraint for every far-retrieval candidate. H45 DX-1 and the H53 ladder take priority over new architecture trainings.
+
+## Erratum (appended 2026-10-31; the verdicts above are unchanged)
+
+- **§5 item 2 was wrong.** It said H47–H55 are in `../HYPOTHESIS_BACKLOG.md` / `../GEN3_HYPOTHESES.md`. At commit `82b584d` they existed only as one-line rows in `HYPOTHESIS_BACKLOG.md`. `GEN3_HYPOTHESES.md` had no card and no falsifier for them.
+- **Cause:** the sentence described the intended next step as if it were done. It was found by the state audit of 2026-10-31 (HEAD `9b1df2a`).
+- **Correction:** the cards are written in `../GEN4_HYPOTHESES.md` (task A2) before any implementation or run.
+- **§3 / §1 wording:** "readout mass on the relevant line" is the mean over **all 2,000 TEST items** (near and far), not far items only (`mt_subj.py` lines 242–256). The value and the verdict are unchanged.
+

@@ -1,5 +1,13 @@
 # DOE-22LEVEL — Evidence-distance response curves · Preregistration DRAFT
 
+> **Header status note (appended 2026-10-31; text below kept as written).**
+> - The bullets "DRAFT … Not frozen" and "the only computation run is `power_sim.py`" are out of date.
+> - **The primary configuration is FROZEN** in §12 (owner approval; reference `87466d7`, frozen in `c1b2f17`): 6 seeds, 224 pairs per level, MES ΔAUC 0.05, ≥ 4 / 6 directions, 22 levels, both comparators.
+> - Computation run since: `power_sim_v2.py` (`87466d7`) and `power_sim_v2b_joint.py` (`c1b2f17`, joint power 0.794). Still no generation, training or evaluation.
+> - §10 item 2 ("5 paired seeds") is superseded by §12 (6 seeds).
+> - The design is otherwise still a draft: the generator is not built, and the entry condition (§7) is not met.
+> - Found by the state audit of 2026-10-31 (HEAD `9b1df2a`).
+
 **Status: DRAFT for owner review.**
 - Nothing has been generated, trained or evaluated for this DOE.
 - The only computation run is the synthetic power simulation (`power_sim.py`, no models).

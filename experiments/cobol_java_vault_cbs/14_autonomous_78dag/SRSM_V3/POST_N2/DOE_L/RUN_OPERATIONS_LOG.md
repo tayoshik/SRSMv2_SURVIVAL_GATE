@@ -34,3 +34,9 @@
 - Relaunch again with the queues reset. The WSL window must stay open (detached processes do not keep WSL alive).
 
 **Rule from now on.** While any DOE-L training runs, DOE-E development processes run under a hard address-space limit (`ulimit -v`, 1.5 GB), so that they fail alone instead of exhausting shared memory. No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
+
+## O-L2b record (appended 2026-10-31)
+
+- `RESULTS/out/aborted_OL2b/` holds the `.out` files of the launch at 2026-10-30T00:13:22Z, lost when WSL shut down after the session closed (`cf1f586`, 10.5 h lost).
+- All `aborted_OL1` / `OL2` / `OL2b` `.out` files are **empty** (0 bytes). They are committed only as provenance that those launches existed. No metric existed or was seen.
+
