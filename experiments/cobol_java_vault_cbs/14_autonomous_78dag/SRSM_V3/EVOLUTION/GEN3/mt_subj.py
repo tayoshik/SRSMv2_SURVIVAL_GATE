@@ -40,7 +40,7 @@ IDS = [a + b for a in LET for b in LET if a != b]
 VERBS, LABELS = "sckrpnw", "sck"
 N_EV, LW = 30, 6
 T = N_EV * LW + 3
-RSS_LIMIT_MB = 900   # two concurrent runs beside DOE-L Stage 2 (O-L2 rule, tightened)
+RSS_LIMIT_MB = 1400  # fix B2: SF2-family runs need ~1.1 GB; one SF2-family run at a time (run_mt.sh lane A)
 VOCAB = sorted(set(LET + VERBS + ";?"))
 STOI = {c: i for i, c in enumerate(VOCAB)}
 
@@ -282,8 +282,9 @@ def main():
     out.parent.mkdir(exist_ok=True)
     rng = random.Random(f"GEN3-MT-data-{qfirst}")
     train = [example(rng, qfirst) for _ in range(32768)]
-    val = [example(random.Random(f"GEN3-MT-val-{qfirst}"), qfirst) for _ in range(2000)]
-    test = [example(random.Random(f"GEN3-MT-test-{qfirst}"), qfirst) for _ in range(2000)]
+    rv, rt = random.Random(f"GEN3-MT-val-{qfirst}"), random.Random(f"GEN3-MT-test-{qfirst}")   # fix B1 (run 1: one RNG per item)
+    val = [example(rv, qfirst) for _ in range(2000)]
+    test = [example(rt, qfirst) for _ in range(2000)]
     torch.manual_seed(seed)
     model = Net(arm)
     opt_ = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.0, betas=(0.9, 0.95))
@@ -299,7 +300,7 @@ def main():
             raise SystemExit(f"STOP: RSS {rss_mb():.0f} MB > {RSS_LIMIT_MB} MB (O-L2 guard)")
         if step % 500 == 0:
             v = evaluate(model, val, probe=False)
-            curve.append({"step": step, "loss": float(loss), **v, "s": round(time.time() - t0)})
+            curve.append({"step": step, "loss": float(loss.detach()), **v, "s": round(time.time() - t0)})
             print(json.dumps(curve[-1]), flush=True)
             if v["acc"] > best:
                 best, best_state = v["acc"], {k: t.clone() for k, t in model.state_dict().items()}

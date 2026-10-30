@@ -1,0 +1,5 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN3/mt_subj.py:302: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  curve.append({"step": step, "loss": float(loss), **v, "s": round(time.time() - t0)})
+{"step": 500, "loss": 1.2596802711486816, "acc": 0.0, "acc_far": 0.0, "acc_near": 0.0, "s": 468}
+STOP: RSS 1137 MB > 900 MB (O-L2 guard)

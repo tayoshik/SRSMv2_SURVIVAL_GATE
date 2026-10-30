@@ -1,0 +1,10 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN3/mt_subj.py:302: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  curve.append({"step": step, "loss": float(loss), **v, "s": round(time.time() - t0)})
+{"step": 500, "loss": 1.0860435962677002, "acc": 0.0, "acc_far": 0.0, "acc_near": 0.0, "s": 68}
+{"step": 1000, "loss": 0.920194685459137, "acc": 1.0, "acc_far": 0.0, "acc_near": 1.0, "s": 128}
+{"step": 1500, "loss": 0.7890201807022095, "acc": 1.0, "acc_far": 0.0, "acc_near": 1.0, "s": 192}
+{"step": 2000, "loss": 0.9314354062080383, "acc": 1.0, "acc_far": 0.0, "acc_near": 1.0, "s": 254}
+{"step": 2500, "loss": 1.0637917518615723, "acc": 1.0, "acc_far": 0.0, "acc_near": 1.0, "s": 316}
+{"step": 3000, "loss": 1.0656465291976929, "acc": 1.0, "acc_far": 0.0, "acc_near": 1.0, "s": 375}
+TEST {"acc": 0.0, "acc_far": 0.0, "acc_near": 0.0}
