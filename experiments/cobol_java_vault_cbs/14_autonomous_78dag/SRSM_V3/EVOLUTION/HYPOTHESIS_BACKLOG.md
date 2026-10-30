@@ -38,8 +38,8 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 
 | ID | Hypothesis | Source weakness | State |
 |---|---|---|---|
-| H27 | Q-SAL: query-conditioned far selection (H02 elevated by W17) | W05, W17 | SELECTED (rank 2) |
-| H28 | READOUT: decision-position global readout (hybrid control) | W17, W20 | SELECTED (rank 5, control) |
+| H27 | Q-SAL: query-conditioned far selection (H02 elevated by W17) | W05, W17 | **FALSIFIED** (MT-SUBJ run 2b: hit 1.27× chance, far 0.379 ≤ 0.406; MECHANISM_NOT_ACTIVATED; task-uninformative not excluded; `GEN3/RUN2_VERDICT.md`) |
+| H28 | READOUT: decision-position global readout (hybrid control) | W17, W20 | **PASS** (frozen falsifiers; far 0.418 > 0.406, mass 3.9× uniform; hybrid only; single seed; → EXPLORATORY_STABILITY_AUDIT) |
 | H29 | Event-level memory slots | W13 | RANKED |
 | H30 | Gumbel / straight-through top-k (= H07) | W06 | RANKED (training trick) |
 | H31 | Adaptive k from score margin (= H08) | W14 | RANKED |
@@ -49,7 +49,7 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H35 | Polarity decision slot (= H21) | CAND-004 | RANKED |
 | H36 | State-transition importance (Candidate B) | W08 | RANKED |
 | H37 | Multi-timescale state (Candidate D) | — | RANKED |
-| H38 | ASSOC: gated associative state with learned forgetting (surprise; Candidate E inside) | W17, W18 | SELECTED (rank 1) |
+| H38 | ASSOC: gated associative state with learned forgetting (surprise; Candidate E inside) | W17, W18 | **FALSIFIED** (far 0.396 ≤ 0.406; write used: clamp 0.529 → 0.354; MECHANISM_ACTIVE_INSUFFICIENT_GAIN) |
 | H39 | Learned eviction of the far pool (Candidate E) | — | RANKED |
 | H40 | Recovery reset gate (= H15) | — | RANKED |
 | H41 | STREAM: per-event streaming update vs T_GLOBAL recompute / KV-cache | W04 | SELECTED (rank 4) |
@@ -57,4 +57,13 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H43 | SF2 − F (remove regularity) | W10 | RANKED |
 | H44 | Hybrid: T_GLOBAL + Q-SAL far memory (transplant of H27) | — | RANKED (after H27) |
 | H45 | DX-1 auxiliary retrieval supervision (diagnostic, not an architecture) | W16, W20 | SELECTED as diagnostic |
-| H46 | QFIRST-DX query-first rendering (diagnostic only) | W17 | SELECTED as diagnostic |
+| H46 | QFIRST-DX query-first rendering (diagnostic only) | W17 | Falsifier triggered (SF2-QF far 0.343 ≈ majority 0.351) but **TASK_UNINFORMATIVE** (TG-QF far 0.394): W17 status unchanged |
+| H47 | QSAL-AUX: Q-SAL + auxiliary selection loss on the subject's event (H27 × H45) | H27 fail, W16 | NEW |
+| H48 | QSAL-EVT: selection keys from event-pooled target-ID vectors, not characters (H27 × H29) | H27 fail, W13 | NEW |
+| H49 | QSAL-ANNEAL: soft-to-hard top-k (dense softmax selection annealed to top-k), so unselected keys receive gradient | H27 fail, W21 | NEW |
+| H50 | ASSOC-EVT: associative write keyed by the event's target-ID, value = verb (event-level binding) | H38 fail, W18 | NEW |
+| H51 | ASSOC-RET: retention diagnostic — far accuracy by distance bucket and the forget-gate trace; tests whether forget bias −4 erases far events | H38 fail | NEW (diagnostic, from saved checkpoints; no training) |
+| H52 | ASSOC+READ: read the associative state with a subject-derived query at the decision position (H38 × H28) | H38 fail, H28 pass | NEW |
+| H53 | MT-LADDER: graded micro-task ladder (events 8 / 15 / 30; near-miss on / off) to locate where T_GLOBAL learns far retrieval | H46 inconclusive, W16 | NEW (diagnostic; priority) |
+| H54 | Near-miss ID binding: near accuracy plateaus at ≈ 0.65 in every arm (incl. T_LOCAL) because 2-character near-miss IDs need bigram binding | MT-SUBJ near plateau | NEW (diagnostic: split by near-miss flag) |
+| H55 | Far learning onset is data-limited (32,768 training items, 48k samples seen): learning-curve slope of T_GLOBAL far accuracy is still positive at 3,000 steps | H46 inconclusive, W16 | NEW (diagnostic; a task-informativeness check, not a candidate comparison) |

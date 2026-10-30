@@ -167,24 +167,28 @@
   },
   "CAND_SF2_006": {
    "parent": "SF2",
-   "status": "SELECTED",
+   "status": "FALSIFIED",
    "hypothesis": "H38 ASSOC: gated associative (outer-product) state with learned forgetting replaces the vector state channel",
    "weakness": [
     "W17",
     "W18"
    ],
    "generation": 3,
-   "surprise": true
+   "surprise": true,
+   "verdict": "MT-SUBJ run 2b: far 0.3956 <= SF2+0.05 (0.4056); write clamp reduces acc 0.529->0.354; MECHANISM_ACTIVE_INSUFFICIENT_GAIN",
+   "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md"
   },
   "CAND_SF2_007": {
    "parent": "SF2",
-   "status": "SELECTED",
+   "status": "FALSIFIED",
    "hypothesis": "H27 Q-SAL: query-conditioned far selection",
    "weakness": [
     "W05",
     "W17"
    ],
-   "generation": 3
+   "generation": 3,
+   "verdict": "MT-SUBJ run 2b: top-k hit 1.27x chance (<=2x) and far 0.3786 <= 0.4056; MECHANISM_NOT_ACTIVATED",
+   "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md"
   },
   "CAND_SF2_008": {
    "parent": "SF2",
@@ -209,13 +213,15 @@
   },
   "CAND_SF2_010": {
    "parent": "SF2",
-   "status": "SELECTED",
+   "status": "PASS_FALSIFIERS_HYBRID_ONLY",
    "hypothesis": "H28 READOUT: decision-position softmax readout (hybrid control)",
    "weakness": [
     "W17",
     "W20"
    ],
-   "generation": 3
+   "generation": 3,
+   "verdict": "MT-SUBJ run 2b: far 0.4176 > 0.4056; readout mass 0.128 vs uniform 0.033; single seed; hybrid (never SRSM advantage); EXPLORATORY_STABILITY_AUDIT next",
+   "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md"
   }
  },
  "reserves": {
@@ -249,6 +255,15 @@
    "H46 QFIRST-DX"
   ],
   "microtask": "MT-SUBJ (GEN3/mt_subj.py)",
-  "duplicate_note": "POST_N2/DOE_E/sf2_efficient.py re-implements CAND_SF2_001 (W19); DOE-E is its preregistered confirmation"
+  "duplicate_note": "POST_N2/DOE_E/sf2_efficient.py re-implements CAND_SF2_001 (W19); DOE-E is its preregistered confirmation",
+  "mt_subj_run2b": {
+   "verdict_file": "GEN3/RUN2_VERDICT.md",
+   "sf2_far": 0.3556,
+   "tg_far": 0.3786,
+   "far_majority": 0.371,
+   "task_note": "T_GLOBAL did not learn far retrieval (TASK_UNINFORMATIVE for far); W16 reproduced",
+   "H46": "falsifier triggered, TASK_UNINFORMATIVE",
+   "new_hypotheses": "H47-H55"
+  }
  }
 }
