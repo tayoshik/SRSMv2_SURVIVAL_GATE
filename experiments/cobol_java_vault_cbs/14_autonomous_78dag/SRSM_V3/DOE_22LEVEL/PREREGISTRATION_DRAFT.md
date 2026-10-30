@@ -62,7 +62,8 @@ The aim is the **shape** of the distance-response curve: degradation point, slop
 - **Per (distance level × cell):** 56 independent latent twin pairs.
 - **Per distance level:** 224 pairs (≥ 200 recommended).
 - **In total:** 4,928 pairs = 9,856 items per checkpoint.
-- **Seeds:** 5 paired seeds per primary architecture, 3 for T_LOCAL (`POWER_SIMULATION.md`).
+- **Seeds:** **6 paired seeds per primary architecture** (mechanical selection, `POWER_SIMULATION.md` §6, V2), 3 for T_LOCAL.
+- **Pair target:** 200 per level. 224 are realised, so that C × E × G stays balanced (7 per combination); 224 ≥ 200. Seeds and pairs are fixed until the results are seen.
 - **Surface renderings never count as independent samples.** The analysis unit is the latent twin pair, clustered by latent.
 
 ## 5. Data
@@ -118,7 +119,18 @@ All three must pass before any model is evaluated:
 - BLOCKED is never a win; negative evidence is kept.
 - **Monitoring:** progress only. Metrics are quarantined until the preregistered analysis.
 
-## 10. Open decisions for the owner
+## 11. Owner policy after `2892d67` (fixed)
+
+- **MES:** ΔAUC = 0.05, not lowered for power.
+- **Classification:** DIRECTIONAL_CONFIRMED / DIRECTIONAL_BELOW_MES / PRACTICALLY_RELEVANT / STRONG_PRACTICAL_CONFIRMATION (SAP v0.3).
+- **The 22 levels** are not changed after results.
+- **D_T:** the T_GLOBAL change point is reported as an interval, never as "fails at X".
+- **TRAINING_INSTABILITY_SIGNAL:**
+  - **Trigger:** a between-seed SD of the far pair-AUC ≥ 0.04 in the learnability-gate development split, i.e. before any TEST evaluation.
+  - **Action:** record it as a signal rather than only a power problem, and add optimisation / salience-routing / memory-selection / initialisation-sensitivity instability to the Weakness Ledger.
+  - **Why the check sits here:** DOE-L Stage 2 cannot estimate this SD, because it trains one seed per architecture × protocol.
+
+## 10. Open decisions for the owner (items 1–2 resolved by §11 and V2)
 
 1. **Sample-size unit.** "100 minimum / 200 recommended per distance level" is read as **per level, pooled over the 4 hard × density cells** (224 per level, 56 per cell). Per level × cell would be 4× the evaluation cost: about 39,000 items per checkpoint.
 2. **Seeds.** The power simulation shows that training-seed variance dominates the distant-region CI. It recommends 5 paired seeds per primary architecture (3 in N2). This costs about 5–7 days of CPU per SF2 seed.

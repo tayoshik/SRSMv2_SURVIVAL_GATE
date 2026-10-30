@@ -73,3 +73,51 @@ Run 2 (this document) uses the revised estimators: type I error 0.01–0.04, T_L
 - Degradation-point precision for other scenarios: in the JSON.
 - Spline / GAM sensitivity: these are the same data, with no extra power question.
 - Per-cell power: the 4 cells are descriptive only.
+
+## 6. Simulation V2 and the final seed / pair choice (owner policy after `2892d67`; run once)
+
+**Record.** Code `power_sim_v2.py`, committed with SAP v0.3 and the selection rule **before** it ran (`e7b6dcc`). Results frozen as `POWER_SIMULATION_RESULTS_V2.json`.
+
+**Setup:**
+- 2,000 replicates, rng seed 20263301;
+- distant region only (the confirmatory estimand), one comparator;
+- classification as SAP v0.3, with the seed-direction criterion ⌈2S / 3⌉;
+- Δ = 0 was **added** to the owner's grid to check the type I error.
+
+**P(DIRECTIONAL_CONFIRMED)** at Δ = 0.05, between-seed SD 0.02 (the design target):
+
+| seeds \ pairs per level | 100 | 200 | 400 |
+|---|---|---|---|
+| 5 | 0.69 | 0.76 | 0.79 |
+| **6** | 0.80 | **0.87** | 0.90 |
+| 8 | 0.94 | 0.97 | 0.98 |
+| 10 | 0.98 | 0.99 | 1.00 |
+
+**Type I error** (Δ = 0): 0.019–0.030 in every configuration.
+
+**Mechanical selection** (rule frozen in `power_sim_v2.py`):
+- The rule takes the smallest seed count reaching 0.80 at 200 pairs. That is **6 seeds × 200 pairs (power 0.866)**.
+- 400 pairs is not chosen: at 200 pairs a seed count already reaches 0.80, and going from 200 to 400 pairs gains less (+0.04 at 5–6 seeds) than adding seeds (5 → 6: +0.11).
+- **8 seeds** was the owner's first preference. It was **not** selected, because the rule takes the minimal configuration.
+
+**Final design: 6 paired training seeds per primary architecture, 200 independent latent twin pairs per distance level.** It is fixed from this commit until the DOE's results are seen.
+
+**Other classes and conditions** (200 pairs):
+
+| seeds | true Δ | between-seed SD | DIRECTIONAL_CONFIRMED | PRACTICALLY_RELEVANT | STRONG_PRACTICAL |
+|---|---|---|---|---|---|
+| 6 | 0.05 | 0.02 | 0.87 | 0.28 | 0.01 |
+| 6 | 0.05 | 0.04 | 0.39 | 0.27 | 0.01 |
+| 6 | 0.08 | 0.02 | 1.00 | 0.95 | 0.24 |
+| 6 | 0.08 | 0.04 | 0.76 | 0.71 | 0.11 |
+| 8 | 0.05 | 0.04 | 0.57 | 0.32 | 0.01 |
+| 6 | 0.03 | 0.02 | 0.44 | 0.02 | 0.00 |
+
+## 7. Caveats (not silently omitted)
+
+1. **Both comparators.** The power above is for **one** comparator.
+   - SAP v0.3 requires the class vs **both** T_GLOBAL and T_GLOBAL_PM.
+   - With independent comparisons, joint power would be about 0.87² ≈ 0.75. The two comparisons share the SF2 seeds, so the true joint power lies between 0.75 and 0.87.
+   - The frozen selection rule is one-comparator, as the owner specified. This is reported, not used to change the choice.
+2. **Between-seed SD 0.04.** At SD ≥ 0.04, 6 seeds give only 0.39 at Δ = 0.05. Per the owner's policy, an observed SD ≥ 0.04 is recorded as **TRAINING_INSTABILITY_SIGNAL** (see `PREREGISTRATION_DRAFT.md` §11), not treated only as a power problem.
+3. **Pairs.** Pairs are independent latents. Surface renderings are never added to raise power.
