@@ -27,4 +27,10 @@
 - The `.out` files are kept as `RESULTS/out/aborted_OL2/`.
 - The lane queues are reset, and Stage 2 is relaunched unchanged.
 
+**Follow-up (WSL boot log).**
+- The WSL boot that had run since 2026-10-18 ended at 00:14:55Z (09:14:55 JST), right after the OOM.
+- The owner's relaunch at 00:13:22Z ran in a fresh WSL session. That session was closed shortly after, and the WSL instance shut down at 00:14:55Z with the launcher. WSL terminates background processes once no session is open.
+- WSL stayed off until 10:43Z. About 10.5 h of wall-clock time were lost; no chunk had completed.
+- Relaunch again with the queues reset. The WSL window must stay open (detached processes do not keep WSL alive).
+
 **Rule from now on.** While any DOE-L training runs, DOE-E development processes run under a hard address-space limit (`ulimit -v`, 1.5 GB), so that they fail alone instead of exhausting shared memory. No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
