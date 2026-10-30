@@ -32,3 +32,8 @@
 - Run 2b reruns all 8 arms from the start.
 
 **Run 1 status.** INVALID_IMPLEMENTATION_RUN. Only its runtime and memory diagnostics may be used.
+
+**Smoke test before run 2b.**
+- The first version of the saving code had a syntax error. It was found by a smoke test and fixed.
+- The smoke test ran TG with **seed 99**, which is not a protocol seed, for only 500 steps. Its outputs were deleted after the file-format check.
+- It printed TG val / test accuracies (≈ 0.37 overall at 500 steps). These are disclosed here and used for nothing.

@@ -314,8 +314,7 @@ def main():
     model.train()
     (out.parent / f"MT_SUBJ_{tag}_test_logits.json").write_text(json.dumps(
         {"logits": logits.tolist(), "y": [e[1] for e in test], "far": [bool(e[3]) for e in test],
-         "rel_line": [e[2] for e in test]}) + "
-")
+         "rel_line": [e[2] for e in test]}) + "\n")
     res = {"arm": arm, "seed": seed, "qfirst": qfirst, "steps": steps, "batch": bs, "lr": lr,
            "params": sum(p.numel() for p in model.parameters()), "curve": curve, "best_val": best,
            "test": evaluate(model, test), "seconds": round(time.time() - t0), "max_rss_mb": round(rss_mb())}
