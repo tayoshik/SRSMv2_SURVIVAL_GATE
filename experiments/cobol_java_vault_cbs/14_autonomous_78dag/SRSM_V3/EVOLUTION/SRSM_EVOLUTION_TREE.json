@@ -221,7 +221,10 @@
    ],
    "generation": 3,
    "verdict": "MT-SUBJ run 2b: far 0.4176 > 0.4056; readout mass 0.128 vs uniform 0.033; single seed; hybrid (never SRSM advantage); EXPLORATORY_STABILITY_AUDIT next",
-   "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md"
+   "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md",
+   "tags": [
+    "STABILITY_MECHANISM_CANDIDATE (exploratory; GEN3/STABILITY_AUDIT_REPORT.md; R_sigma 0.43, far AUC +0.096 vs SF2, 6/6 seeds; confound: SF2 has no far route)"
+   ]
   }
  },
  "reserves": {
@@ -264,6 +267,11 @@
    "task_note": "T_GLOBAL did not learn far retrieval (TASK_UNINFORMATIVE for far); W16 reproduced",
    "H46": "falsifier triggered, TASK_UNINFORMATIVE",
    "new_hypotheses": "H47-H55"
+  },
+  "stability_audit": {
+   "candidate": "CAND_SF2_010",
+   "result": "STABILITY_MECHANISM_CANDIDATE (exploratory, not promotion)",
+   "report": "GEN3/STABILITY_AUDIT_REPORT.md"
   }
  }
 }
