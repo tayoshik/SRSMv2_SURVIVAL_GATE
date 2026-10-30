@@ -8,4 +8,23 @@
 
 **Not changed:** models, seeds, data, protocols (P6, P8 as selected in `STAGE1_RESULTS.json`), training, evaluation, metrics, thresholds.
 
-**Handling of the first launch.** The owner stopped it about 66 minutes after the start, before any chunk completed (a chunk takes hours; all three chunk logs empty). Relaunched with two lanes at 2026-10-29 23:52:25Z (`DOEL-STAGE2-START ... lanes=2`). No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
+**Handling of the first launch.** The owner stopped it about 66 minutes after the start, before any chunk completed (a chunk takes hours; all three chunk logs empty). Relaunched with two lanes at 2026-10-29 23:52:25Z (`DOEL-STAGE2-START ... lanes=2`).
+
+## O-L2 (2026-10-30 00:11Z) — Stage 2 lost to a memory incident caused by concurrent DOE-E development work
+
+**Observed.**
+- At 00:11:09Z the kernel OOM killer fired (global OOM, 7.8 GB WSL).
+- Its task table shows the Stage 2 launcher, both lane workers, SF2 P8 training (2.7 GB) and T_GLOBAL_PM P6 training (0.76 GB) alive. It also shows a DOE-E development process (the equivalence-gate smoke test with float64 model copies, 3.6 GB), which is the process it killed.
+- By 00:11:57Z the Stage 2 processes were gone as well, together with the owner's interactive shells. No `DOEL2 train ... rc=` or `DOEL2-FAIL` line was written, so the launcher itself was terminated.
+- The exact mechanism of that termination is not established. The trigger was the memory spike from the DOE-E process.
+
+**State.**
+- About 19 minutes of Stage 2 training was lost.
+- No chunk had completed: all Stage 2 chunk logs were empty.
+- No metric existed or was seen.
+
+**Handling.**
+- The `.out` files are kept as `RESULTS/out/aborted_OL2/`.
+- The lane queues are reset, and Stage 2 is relaunched unchanged.
+
+**Rule from now on.** While any DOE-L training runs, DOE-E development processes run under a hard address-space limit (`ulimit -v`, 1.5 GB), so that they fail alone instead of exhausting shared memory. No metric existed or was seen. The runner rewrites the chunk logs and `.out` files on restart; the `.out` files of the first launch are kept as `RESULTS/out/aborted_OL1/`.
