@@ -83,3 +83,32 @@ Only the readout is changed. The SF2 layers, z and the head are unchanged, and t
 - `A3_READOUT_ANALYSIS.json`: per seed, aggregate, sanity gate, H54.
 - `A3_READOUT_ANALYSIS.md`: tables and the reading-rule outcomes.
 - The script refuses to overwrite.
+
+## Addendum A3b (appended 2026-10-31 AFTER the A3 outputs were seen; frozen before A3b is run)
+
+**Why.**
+- A3 shows that masking the relevant row's **verb position** removes READOUT's far gain, while masking the target-ID positions does nothing.
+- In a causal model, the state at the verb position (6r+2) cannot contain the subject x, which appears at 6r+3…4.
+- One alternative explains this without query-conditioning, a **verb-count shortcut**. Distractor verbs are uniform over `sckrpnw`, and the label verb is always one of `s c k`. The label class therefore has, in expectation, one more occurrence among the 30 verbs. A read that pools s / c / k verb positions could exploit that.
+- **Status of the rule:** A3's Q2 rule (UNIFORM) tests *content weighting*, not *dependence on the query*. Its "query_conditioning_needed" label over-states what it tests. The A3 rule outcomes are reported as computed, with this caveat.
+
+**A3b probes (READOUT seeds 1–6, same TEST):**
+
+| Probe | Definition |
+|---|---|
+| QSHUF | readout scores use rq(z) of **another item** (batch roll by 1); keys, values and the item's own z are unchanged |
+| QCONST | readout scores use rq(z̄), with z̄ = the mean decision state over the batch |
+| COUNT rule (generator only, no model) | score_c = number of rows whose verb is c (c ∈ s, c, k), over all 30 rows; far AUC and far accuracy (argmax, ties broken uniformly) |
+| COUNT_EXCL rule | the same count, excluding the relevant row. Under the generator this must be at chance; it is a check of the generator logic |
+| VERBSET mass | mean readout mass per distractor verb position whose verb ∈ {s, c, k} vs ∈ {r, p, n, w} (far items) |
+| Logit–count association | per seed, the Spearman correlation between the READOUT class score s_c and count_c on far items, pooled over classes |
+
+**Pre-declared reading:**
+- **QUERY_DEPENDENT** ⇔ EFFECT(QSHUF) **and** EFFECT(QCONST), using the A3 EFFECT definition.
+- **COUNT_SHORTCUT_AVAILABLE** ⇔ COUNT-rule far AUC ≥ 0.55.
+- **COUNT_SHORTCUT_USED (supported)** ⇔ COUNT_SHORTCUT_AVAILABLE **and** not QUERY_DEPENDENT **and** VERBSET mass ratio (s / c / k vs r / p / n / w) ≥ 2.
+- If COUNT_SHORTCUT_AVAILABLE, MT-SUBJ has a **SHORTCUT** that is independent of distance. That is a generator-validity problem:
+  - it is recorded in the Weakness Ledger;
+  - it is reported to the owner;
+  - the LD-MT generator must remove it **before** LD-MT runs (amendment to `GEN4_HYPOTHESES.md`);
+  - the frozen MT-SUBJ verdicts are **not** changed, but their interpretation gets a SHORTCUT caveat.
