@@ -67,3 +67,11 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H53 | MT-LADDER: graded micro-task ladder (events 8 / 15 / 30; near-miss on / off) to locate where T_GLOBAL learns far retrieval | H46 inconclusive, W16 | NEW (diagnostic; priority) |
 | H54 | Near-miss ID binding: near accuracy plateaus at ≈ 0.65 in every arm (incl. T_LOCAL) because 2-character near-miss IDs need bigram binding | MT-SUBJ near plateau | NEW (diagnostic: split by near-miss flag) |
 | H55 | Far learning onset is data-limited (32,768 training items, 48k samples seen): learning-curve slope of T_GLOBAL far accuracy is still positive at 3,000 steps | H46 inconclusive, W16 | NEW (diagnostic; a task-informativeness check, not a candidate comparison) |
+
+**Generation 4 status (2026-10-31):**
+- Cards for H47–H55 are in `GEN4_HYPOTHESES.md`; falsifiers were frozen before any implementation.
+- **H53 + H55 (+ H54 as factor D) are MERGED into LD-MT,** the joint T_GLOBAL learnability DOE (merge record in the card).
+- **H52 redefined** before implementation as STATE-READOUT: parent SF2, a decision-position associative-state read. The ASSOC-parent variant becomes H52b (parked).
+- **Active:** LD-MT, A3 READOUT analysis, H45 DX-1, H52 (gated on VALID_MT_REGIME), H54.
+- **Parked:** H47–H50, H51.
+
