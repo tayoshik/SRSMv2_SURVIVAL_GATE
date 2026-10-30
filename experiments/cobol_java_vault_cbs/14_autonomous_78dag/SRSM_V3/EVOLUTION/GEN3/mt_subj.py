@@ -305,6 +305,17 @@ def main():
             if v["acc"] > best:
                 best, best_state = v["acc"], {k: t.clone() for k, t in model.state_dict().items()}
     model.load_state_dict(best_state)
+    # output-only addition (run 2b, before any run-2 result was read): best checkpoint + per-item TEST logits
+    # for the EXPLORATORY_STABILITY_AUDIT far-evidence AUC; computation, data, budget and metrics are unchanged
+    torch.save({"arm": arm, "seed": seed, "qfirst": qfirst, "state": best_state}, out.with_suffix(".pt"))
+    model.eval()
+    with torch.no_grad():
+        logits = torch.cat([model(batchify(test[i:i + 100])[0]) for i in range(0, len(test), 100)])
+    model.train()
+    (out.parent / f"MT_SUBJ_{tag}_test_logits.json").write_text(json.dumps(
+        {"logits": logits.tolist(), "y": [e[1] for e in test], "far": [bool(e[3]) for e in test],
+         "rel_line": [e[2] for e in test]}) + "
+")
     res = {"arm": arm, "seed": seed, "qfirst": qfirst, "steps": steps, "batch": bs, "lr": lr,
            "params": sum(p.numel() for p in model.parameters()), "curve": curve, "best_val": best,
            "test": evaluate(model, test), "seconds": round(time.time() - t0), "max_rss_mb": round(rss_mb())}

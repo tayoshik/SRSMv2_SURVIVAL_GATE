@@ -46,3 +46,29 @@
 - all six leave-one-seed-out SD ratios.
 
 **Status.** EXPLORATORY_STABILITY_AUDIT. **No promotion to SF3 / SF4 from this result alone.** A positive result makes the candidate a target for an independent confirmation.
+
+## Condition-2 performance metric (owner, frozen before any Run 2 result was seen; supersedes the accuracy mapping above for condition 2)
+
+**Primary metric:** FAR-EVIDENCE AUC on the TEST far-evidence subset.
+
+**Three-class extension** (stated, not silent):
+- MT-SUBJ is a **3-class** task (label = verb s / c / k), so the owner's binary rule (score = logit_positive − logit_negative) is extended monotonically.
+- Each class c gets the score s_c = logit_c − logsumexp_{j≠c} logit_j, which is the binary rule when there are 2 classes. It is monotone in softmax p_c, so no probability conversion is needed.
+- Far AUC = the **macro average of the 3 one-vs-rest AUCs** (ties ½).
+
+**Condition 2:** mean_far_AUC_candidate − mean_far_AUC_SF2 ≥ −0.02 (means over the 6 seeds).
+
+**Bootstrap unit.** Each MT-SUBJ item is one independently generated latent scenario (no twins, no re-rendering), so items are resampled.
+
+**AUC_UNDEFINED.** If any class has no positives or no negatives in the far subset, the run is recorded as AUC_UNDEFINED and the cause investigated. There is **no** fallback to accuracy.
+
+**Secondary diagnostics** (always reported, never used for condition 2):
+- far-evidence, near-evidence and overall accuracy;
+- confusion matrix;
+- predicted-class fraction;
+- collapse rate;
+- per-seed far AUC.
+
+**Data source.** The per-item TEST logits are saved by `mt_subj.py` from run 2b on (`MT_SUBJ_<tag>_test_logits.json`, plus the best checkpoint `.pt`).
+
+**Scope.** This fixes only the stability audit's performance-retention condition. It does not change MT-SUBJ Run 2 PASS / FAIL, falsifiers, budget, seeds, candidates, dataset or promotion rules. Run 1 stays INVALID_IMPLEMENTATION_RUN; only its runtime and memory diagnostics may be used.

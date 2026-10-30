@@ -19,3 +19,16 @@
 - **Rerun** of all 8 arms as run 2.
 
 **Was anything seen?** Run 1 showed no informative metric, because the evaluation sets were degenerate. Its only information is runtime and memory.
+
+## Run 2a (stopped after 5.5 min) → Run 2b
+
+**Why it was stopped.**
+- Run 2 started after fixes B1 / B2. About 5.5 minutes in, while only SF2 and TG were training and no evaluation output had been read, it was stopped for an **output-only change**.
+- The change saves the best checkpoint and the per-item TEST logits. The owner's far-evidence-AUC metric for the stability audit needs them; run 2a saved neither.
+- **Unchanged:** computation, data, budget, seeds, falsifiers and metrics.
+
+**Handling.**
+- The two partial `.out` files are kept unread in `RESULTS/stopped_run2a/`.
+- Run 2b reruns all 8 arms from the start.
+
+**Run 1 status.** INVALID_IMPLEMENTATION_RUN. Only its runtime and memory diagnostics may be used.
