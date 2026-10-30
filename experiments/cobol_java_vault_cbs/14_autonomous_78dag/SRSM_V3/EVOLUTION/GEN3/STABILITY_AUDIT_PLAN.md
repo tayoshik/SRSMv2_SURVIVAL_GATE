@@ -15,3 +15,34 @@
   - convergence-failure rate (best val ≤ majority + 0.05).
 - **Outcome.** If the candidate shows a clearly lower seed variance than SF2, record **STABILITY_MECHANISM_CANDIDATE** in the Weakness / Evolution ledgers. "Clearly" will be defined numerically and committed before the audit runs.
 - **Memory.** The RSS guard applies (DOE-L O-L2 rule).
+
+## Frozen definition of "clear seed-stability improvement" (owner, after `c1b2f17`; fixed before any audit run)
+
+**Seeds.**
+- 6 per arm: the original MT-SUBJ seed 1 (frozen PASS / FAIL run) + 5 additional paired seeds 2–6, identical IDs for the candidate and SF2.
+- The leave-one-seed-out criterion below refers to these 6.
+
+**Metric mapping (stated, not silent).**
+- MT-SUBJ's preregistered performance metric is 3-class **accuracy**, not AUC.
+- "mean_AUC" in the owner's criterion 2 is therefore applied to **TEST far accuracy** (primary), with TEST overall accuracy reported alongside.
+- If the owner wants a true AUC (one-vs-rest macro AUC from the logits), it is computed from the same frozen checkpoints and reported. The choice must be confirmed before the audit runs.
+
+**Primary stability metric.** R_σ = SD_candidate / SD_SF2. SD is the sample SD over the 6 seeds of TEST far accuracy. If SD_SF2 = 0, R_σ is undefined and criterion 1 is not met.
+
+**STABILITY_MECHANISM_CANDIDATE** requires all four:
+1. R_σ ≤ 0.67.
+2. mean_candidate − mean_SF2 ≥ −0.02.
+3. collapse_rate_candidate ≤ collapse_rate_SF2.
+   - **Collapse** = best validation accuracy ≤ 0.383, the 3-class majority + 0.05. The realised validation majority share is used if it differs from 1/3, and it is reported.
+4. In at least 5 of the 6 leave-one-seed-out sets, SD_candidate < SD_SF2.
+
+**Reported:**
+- candidate and SF2 mean;
+- sample SD;
+- R_σ, with a bootstrap 95% interval (paired resampling of seed indices, 2,000 resamples, seed 20263501);
+- individual seed values;
+- worst-seed performance;
+- collapse count and rate;
+- all six leave-one-seed-out SD ratios.
+
+**Status.** EXPLORATORY_STABILITY_AUDIT. **No promotion to SF3 / SF4 from this result alone.** A positive result makes the candidate a target for an independent confirmation.

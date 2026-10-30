@@ -145,3 +145,10 @@ DIRECTIONAL_CONFIRMED probability, 6 seeds:
 **Reading.**
 - At the design target, joint power is **0.79**, just below 0.80. This is reported, and neither comparator nor configuration is changed for it.
 - Both comparators remain required, and no comparator may be dropped after results.
+
+**Correlation assumption of V2b** (made explicit at the owner's request):
+- **Seeds.** Both comparisons use the **same 6 SF2 seeds**, the same SF2 seed shifts e_SF2,k and the same latent difficulties u_i. T_GLOBAL and T_GLOBAL_PM have **independent** seed shifts of equal SD, and equal true AUC.
+- **Implied correlation.** Write the per-seed differences as d_TG,k = s_k − t_k and d_PM,k = s_k − p_k. With independent, equal-variance t and p, their correlation is ρ = Var(s) / (Var(s) + Var(t)) ≈ **0.5**. Bernoulli / clipping noise moves this only slightly.
+- **Consistency check.** At the design target, the simulated joint power is 0.794. That lies between the independence product 0.884 × 0.872 = 0.771 and the perfect-correlation bound min = 0.872. This is what a moderate positive correlation gives.
+- **Real correlation is unknown.** If T_GLOBAL and T_GLOBAL_PM outcomes are positively correlated across seeds (e.g. a common training-order effect), ρ > 0.5 and joint power rises toward 0.87. If PM differs systematically from T_GLOBAL (unequal true AUC), joint power is governed by the weaker comparison.
+- **Effect on the design.** None. The frozen configuration is not changed by this.
