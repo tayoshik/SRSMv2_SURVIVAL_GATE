@@ -1,0 +1,136 @@
+{
+ "addendum": "A3b",
+ "generator": {
+  "COUNT_far_auc": 0.6816978993012022,
+  "COUNT_far_acc": 0.4875124875124875,
+  "COUNT_EXCL_far_auc": 0.5223930244321575,
+  "COUNT_EXCL_far_acc": 0.3516483516483517,
+  "COUNT_all_items_auc": 0.674390167079797
+ },
+ "reading": {
+  "QSHUF": {
+   "mean_d": -0.004426133939892107,
+   "neg": 5,
+   "EFFECT": false
+  },
+  "QCONST": {
+   "mean_d": -0.003928414682169516,
+   "neg": 5,
+   "EFFECT": false
+  },
+  "QUERY_DEPENDENT": false,
+  "COUNT_SHORTCUT_AVAILABLE": true,
+  "verbset_ratio_mean": 62.183508443811256,
+  "COUNT_SHORTCUT_USED_supported": true
+ },
+ "per_seed": {
+  "1": {
+   "INTACT": {
+    "far_auc": 0.6086771284740576,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.6022705652378826,
+    "d_far_auc": -0.006406563236175056
+   },
+   "QCONST": {
+    "far_auc": 0.603495763535155,
+    "d_far_auc": -0.005181364938902644
+   },
+   "verbset_mass_sck": 0.06339965760707855,
+   "verbset_mass_rpnw": 0.0009036613628268242,
+   "verbset_ratio": 70.15864594315772,
+   "spearman_score_vs_count_far": 0.5803504240884203
+  },
+  "2": {
+   "INTACT": {
+    "far_auc": 0.6006237411596635,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.6008296196361173,
+    "d_far_auc": 0.0002058784764537025
+   },
+   "QCONST": {
+    "far_auc": 0.6009805261830657,
+    "d_far_auc": 0.0003567850234021952
+   },
+   "verbset_mass_sck": 0.0663769319653511,
+   "verbset_mass_rpnw": 0.0008271001861430705,
+   "verbset_ratio": 80.25258980399906,
+   "spearman_score_vs_count_far": 0.5423808128680424
+  },
+  "3": {
+   "INTACT": {
+    "far_auc": 0.6034391013716149,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.5954066981008616,
+    "d_far_auc": -0.008032403270753385
+   },
+   "QCONST": {
+    "far_auc": 0.5969437614202668,
+    "d_far_auc": -0.0064953399513481
+   },
+   "verbset_mass_sck": 0.06577291339635849,
+   "verbset_mass_rpnw": 0.0010048883268609643,
+   "verbset_ratio": 65.4529579439117,
+   "spearman_score_vs_count_far": 0.5317929674452755
+  },
+  "4": {
+   "INTACT": {
+    "far_auc": 0.620585241644876,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.6147464684351239,
+    "d_far_auc": -0.005838773209752124
+   },
+   "QCONST": {
+    "far_auc": 0.6155476036634707,
+    "d_far_auc": -0.00503763798140533
+   },
+   "verbset_mass_sck": 0.06645368039608002,
+   "verbset_mass_rpnw": 0.0013804541667923331,
+   "verbset_ratio": 48.13899801577178,
+   "spearman_score_vs_count_far": 0.611324510099938
+  },
+  "5": {
+   "INTACT": {
+    "far_auc": 0.610763052653441,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.6063776585270624,
+    "d_far_auc": -0.004385394126378617
+   },
+   "QCONST": {
+    "far_auc": 0.6057407023738971,
+    "d_far_auc": -0.005022350279543897
+   },
+   "verbset_mass_sck": 0.06899114698171616,
+   "verbset_mass_rpnw": 0.0010315811960026622,
+   "verbset_ratio": 66.87902731171741,
+   "spearman_score_vs_count_far": 0.5948839982560068
+  },
+  "6": {
+   "INTACT": {
+    "far_auc": 0.6091351836213336,
+    "d_far_auc": 0.0
+   },
+   "QSHUF": {
+    "far_auc": 0.6070356353485864,
+    "d_far_auc": -0.002099548272747165
+   },
+   "QCONST": {
+    "far_auc": 0.6069446036561142,
+    "d_far_auc": -0.002190579965219319
+   },
+   "verbset_mass_sck": 0.06253752112388611,
+   "verbset_mass_rpnw": 0.0014812707668170333,
+   "verbset_ratio": 42.218831644309866,
+   "spearman_score_vs_count_far": 0.5742910543744607
+  }
+ }
+}
