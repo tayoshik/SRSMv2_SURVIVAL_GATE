@@ -56,3 +56,18 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 
 | W25 | dev task (MT-SUBJ) | **Verb-count shortcut in the MT-SUBJ generator.** Distractor verbs are uniform over `sckrpnw` and the label verb is in `sck`, so the verb multiset predicts the label: COUNT rule far AUC 0.682, far acc 0.488 (better than every trained arm). READOUT exploits it (query-independent: QSHUF / QCONST Δ ≈ −0.004; s / c / k verb mass 62× r / p / n / w) | `GEN3/A3_READOUT_ANALYSIS_REPORT.md`, `A3B_READOUT_ANALYSIS.json` | high (generator + probes) | generator design error (`ae13763`) | balanced label-verb counts per item; generator COUNT audit (far AUC < 0.52) before any further MT run | a valid development task | — | small | OPEN — reported to the owner |
 
+
+## Owner decision on W25 (2026-10-31, after `879ce1b`) — appended, no earlier row changed
+
+**W25: formal weakness.** Its status changes from "OPEN — reported to the owner" to **OPEN — fix approved**.
+- The generator `mt_subj.py` (sha256 `c5e17555…`, introduced in `ae13763`) is frozen as **MT-SUBJ-v1**, status **SHORTCUT_CONTAMINATED**. It is never overwritten.
+- Its frozen verdicts stay as historical records: run 2b `82b584d` and the READOUT stability audit `9b1df2a`. Both carry the interpretation **SHORTCUT_CONTAMINATED**.
+- The H54 verdict (FALSIFIED, `6b5156b`) is kept.
+- The fix is a new, separately versioned generator, **MT-SUBJ-v2-CLEAN**, with an unchanged oracle. The order is fixed: amendment frozen → GENERATOR_SHORTCUT_GATE → invariant tests → audit freeze → only then any training.
+- **Lesson.** The apparent READOUT advantage was explained by a global verb-count shortcut in the MT-SUBJ development generator. The research process detected and isolated the shortcut before promotion or publication.
+
+**W17: status update.** W17 returns to **OPEN as a code-derived hypothesis**.
+- Its only behavioural support, READOUT's far gain on MT-SUBJ-v1, is withdrawn: that gain is SHORTCUT-explained.
+- The code-level argument stands: `allowed_mask` salience is query-independent.
+
+**W16: unchanged.** It stays the main bottleneck. It is re-tested only on a clean generator (LD-MT on MT-SUBJ-v2-CLEAN).

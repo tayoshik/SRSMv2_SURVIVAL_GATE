@@ -124,3 +124,21 @@ SF2を改善することだけを考えてはならない。必要であれば S
 
 ## 37. 最重要命令
 人間から「次のターン」と言われるまで待たない。現在の結果から合理的に次の行動が決まるなら、自分で決めて、実行し、検証し、その結果からさらに次を決める。ただし、科学的ルールそのものを変更する場合だけ人間へ戻る。
+
+## 38. Benchmark Constitution（owner追加 2026-10-31、恒久）
+**A benchmark is not valid merely because local shortcuts were removed.**
+
+新しいbenchmark、生成器、または生成器変更は、trainingの前に必ず `GENERATOR_SHORTCUT_GATE` を通過する。このゲートはarchitecture-independentで、モデルを一切学習させずにデータとラベルだけで実行する。PASS / BLOCKの閾値は結果を見る前に文書へ固定し、結果を見た後に下げて救済してはならない。shortcut classifierが意味のある予測力を示した場合は `BLOCK_GENERATOR_SHORTCUT` とし、trainingを開始しない。
+
+監査するshortcut taxonomy:
+- local shortcut
+- global-count shortcut
+- positional shortcut
+- formatting shortcut
+- class-frequency shortcut
+- ID shortcut
+- length shortcut
+- repeated-template shortcut
+- family shortcut
+
+生成器にはunit / invariant testsを付け、同じlatent scenarioでlabelだけを変えたときに、label以外の統計量が一致すること（可能な項目はexact equality）を、将来の生成器変更でも自動実行する。baselineが学習できないbenchmarkからは昇格しない。

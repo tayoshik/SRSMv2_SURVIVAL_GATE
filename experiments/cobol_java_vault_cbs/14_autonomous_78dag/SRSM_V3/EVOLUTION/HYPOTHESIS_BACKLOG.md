@@ -75,3 +75,21 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 - **Active:** LD-MT, A3 READOUT analysis, H45 DX-1, H52 (gated on VALID_MT_REGIME), H54.
 - **Parked:** H47–H50, H51.
 
+
+**Owner decision 2026-10-31 (after `879ce1b`): status updates.** These are appended; earlier rows are unchanged.
+- **H28 READOUT:** **SHORTCUT_EXPLAINED_EXPLORATORY_SIGNAL**.
+  - Forbidden: SF3 promotion; use as evidence of query-conditioned retrieval; any Transformer-superiority claim; any external stability-advantage claim.
+  - Mechanistic observation: **GLOBAL_STATISTIC_AGGREGATION_SIGNAL**. A softmax readout aggregated global content statistics (the verb counts) without learning query-dependent retrieval. This is not a positive capability.
+- **H52:** **INDEPENDENT_TESTABLE_HYPOTHESIS**, *not* "supported by READOUT".
+  - It is evaluated only after MT-SUBJ-v2-CLEAN passes the shortcut gate **and** T_GLOBAL passes the LD-MT learnability gate.
+- **LD-MT (H53 + H55) and H45:** run only on MT-SUBJ-v2-CLEAN, after the gate. An H45 improvement is never read as architecture superiority.
+- **H51 / H54 analyses on v1 checkpoints:** allowed only as **CONTAMINATED_BENCHMARK_DIAGNOSTIC**. They are never used for a positive scientific claim.
+
+**New hypotheses from the READOUT shortcut failure** (≥ 3 per failure):
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H56 | GLOBAL-STAT PREFERENCE: a global softmax readout learns global content statistics (class-correlated histograms) more easily than semantic, query-matched retrieval. When both are available, gradient descent finds the statistic first. Test: on v2-CLEAN plus a controlled re-injection of a weak count cue, measure READOUT's query dependence (QSHUF Δ) as the cue strength varies. | W25, A3b | NEW (cheap; after the v2 gate) |
+| H57 | UNFORCED-QUERY DRIFT: a readout whose scores need not depend on the query (rq(z) can collapse to a constant) drifts to shortcuts. Forcing query dependence removes the drift: e.g. keys from target-ID positions only, or a QSHUF-consistency penalty during training. Test: READOUT vs READOUT-QF (forced) on v2-CLEAN; the QSHUF Δ and far AUC. | W25, W17 | NEW (after LD-MT finds a regime) |
+| H58 | GENERATOR INVARIANTS: retrieval benchmarks need generator-level invariants that make every label-free nuisance statistic exactly label-independent (histograms, counts, candidate-set composition). Removing local shortcuts is not enough. Test: GENERATOR_SHORTCUT_GATE on v1 (must BLOCK) vs v2 (must PASS); cross-generator audit of DOE-L / N2 / 22-level. | W25 | NEW (benchmark-process hypothesis; A5-03 / A5-07) |
+| H59 | QUERY-BYPASS VIA CANDIDATE IDENTIFIABILITY: if the evidence row can be singled out without the query, the task can be solved query-free. Example: in v1 "hard" items all 29 distractor targets are near-misses of x, so x = (the modal first letter, the modal second letter). Then the query-shuffle probe cannot detect retrieval. Test: the query-free ID-frequency probe in the gate (v1 hard items). | design review for the v2 amendment, A3b QSHUF caveat | NEW (data-only; A5-06) |

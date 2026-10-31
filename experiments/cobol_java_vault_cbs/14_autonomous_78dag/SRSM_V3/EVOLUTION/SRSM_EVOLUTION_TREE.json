@@ -224,7 +224,9 @@
    "verdict_file": "EVOLUTION/GEN3/RUN2_VERDICT.md",
    "tags": [
     "STABILITY_MECHANISM_CANDIDATE (exploratory; GEN3/STABILITY_AUDIT_REPORT.md; R_sigma 0.43, far AUC +0.096 vs SF2, 6/6 seeds; confound: SF2 has no far route)",
-    "A3/A3b (2026-10-31): far gain explained by MT-SUBJ verb-count SHORTCUT (W25); no query dependence; frozen PASS and audit outcome unchanged, interpretation SHORTCUT"
+    "A3/A3b (2026-10-31): far gain explained by MT-SUBJ verb-count SHORTCUT (W25); no query dependence; frozen PASS and audit outcome unchanged, interpretation SHORTCUT",
+    "OWNER 2026-10-31: SHORTCUT_EXPLAINED_EXPLORATORY_SIGNAL; benchmark MT-SUBJ-v1 SHORTCUT_CONTAMINATED; not the current most promising mechanism; forbidden: SF3 promotion, query-conditioned retrieval evidence, Transformer superiority claim, external stability claim",
+    "GLOBAL_STATISTIC_AGGREGATION_SIGNAL (mechanistic observation, not a capability): a softmax readout aggregated global content statistics (verb counts) without learning query-dependent retrieval"
    ]
   }
  },
@@ -274,6 +276,11 @@
    "result": "STABILITY_MECHANISM_CANDIDATE (exploratory, not promotion)",
    "report": "GEN3/STABILITY_AUDIT_REPORT.md"
   },
-  "shortcut_W25": "MT-SUBJ generator verb-count shortcut; all MT-SUBJ arm comparisons carry a SHORTCUT caveat"
+  "shortcut_W25": "MT-SUBJ generator verb-count shortcut; all MT-SUBJ arm comparisons carry a SHORTCUT caveat",
+  "benchmark_status": {
+   "MT-SUBJ-v1": "SHORTCUT_CONTAMINATED (frozen; mt_subj.py sha256 c5e17555...; verdicts 82b584d / 9b1df2a kept as historical records)",
+   "MT-SUBJ-v2-CLEAN": "in preparation (owner approval 2026-10-31): amendment -> GENERATOR_SHORTCUT_GATE -> invariant tests -> audit freeze -> only then LD-MT / H45 / H52",
+   "lesson": "The apparent READOUT advantage was explained by a global verb-count shortcut in the MT-SUBJ development generator. The research process detected and isolated the shortcut before promotion or publication."
+  }
  }
 }
