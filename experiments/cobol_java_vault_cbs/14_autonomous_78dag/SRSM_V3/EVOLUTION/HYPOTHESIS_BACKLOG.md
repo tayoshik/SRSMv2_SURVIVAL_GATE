@@ -103,3 +103,19 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H62 | COMPOSITION DEPTH: a 2-layer d 64 model cannot easily form the 2-hop circuit (bigram ID match → verb read); 4 layers / d 128 learn it | LD-MT | NEW (compute increase; owner) |
 | H63 | ID TOKENISATION: 2-character IDs make matching a bigram-composition problem; single-symbol IDs (one token per ID) make it a 1-hop lookup that T_GLOBAL learns | LD-MT | NEW (format change; owner) |
 | H64 | OPTIMISATION: lr 3e-4, batch 16 with an uninformative early loss surface stalls at the uniform predictor; larger batch / warmup escapes it | LD-MT (loss ≈ ln 3 throughout) | NEW (cheap; owner) |
+
+**Positive-control ladder phase 1 (2026-10-31, `GEN4/LADDER_PHASE1_VERDICT.md`): REPRESENTATION_SIMPLIFICATION_INSUFFICIENT.**
+
+**Status:**
+- **H61:** FALSIFIED at budget. N = 4 is NOT_LEARNABLE for both representations; the far-AUC range is 0.055 (≤ 0.05 + noise).
+- **H63:** FALSIFIED at budget. Both representations are NOT_LEARNABLE everywhere.
+- **H60 / H64:** next (PCL-10 card).
+- **H62:** last.
+
+**New hypotheses (≥ 3)**, from the ladder failure; none is run without a frozen card:
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H65 | ROW ORDER / BINDING DIRECTION: the verb precedes the target in each row. Under causal attention, the target position must first absorb its verb (previous-token head) before the decision position can match the query to that target, which is an induction-type 2-step circuit. Rows written target-first (or with the verb repeated after the target) make it a 1-step match-and-copy. Needs a new generator version (oracle unchanged: same row → same verb) | ladder phase 1 (N = 4 ATOM still at ln 3), W16 | NEW (generator version; owner) |
+| H66 | PLATEAU LENGTH: an induction-type circuit forms after a long flat plateau. 12,000 × 16 = 192k examples is shorter than the plateau for d 64 at lr 3e-4. A budget ×4–×8 on the easiest cell (L04A) leaves ln 3. Overlaps with H64, but tests budget alone | ladder phase 1, LD-MT ESC (48k steps on v2 N = 30, also flat) | NEW (compute; after H64) |
+| H67 | PADDING DILUTION: at N = 4, 26 of 30 rows are identical padding rows. The softmax over ~160 near-identical padding keys gives a vanishing gradient to the 4 event rows early in training. A compact T (only N rows, no padding) learns. This breaks the fixed-T confound control, so it would be a separate diagnostic | ladder phase 1 (N had no effect) | NEW (generator version; owner) |

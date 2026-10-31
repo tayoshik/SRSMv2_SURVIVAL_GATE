@@ -96,3 +96,14 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 - Dev loss ≈ ln 3 throughout.
 - The earlier v1 partial learning is attributable to v1 shortcuts (W25, W26).
 - Cause: UNRESOLVED. Candidates: H60–H64.
+
+**W16 update (2026-10-31, positive-control ladder phase 1, MT-SUBJ-v3-LADDER, gate ALL_PASS):** further strengthened.
+- T_GLOBAL stays at ln 3 even with **4 candidate rows and atomic single-token IDs**, in all 8 cells.
+- Candidate count (H61) and ID composition (H63) are ruled out as sufficient explanations at the fixed recipe.
+- Remaining candidates:
+  - H60 (supervision structure);
+  - H64 (optimisation);
+  - H65 (row order / binding direction);
+  - H66 (plateau length);
+  - H67 (padding dilution);
+  - H62 (capacity, last).
