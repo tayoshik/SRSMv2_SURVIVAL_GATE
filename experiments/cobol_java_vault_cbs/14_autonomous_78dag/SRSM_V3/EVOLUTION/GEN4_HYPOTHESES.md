@@ -152,3 +152,35 @@ Merged into LD-MT (above). H53 = factor A (distance) plus the regime search. H55
 | H50 ASSOC-EVT | ASSOC (H38) | the write happens only at row ends (';'), with key = target-ID states and value = verb state | far AUC ≤ SF2 + 0.05, or the write clamp at the relevant row changes far AUC by < 0.02 | medium |
 
 **Failure classification for H47–H50:** the same classes as above. Each failure must yield ≥ 3 new hypotheses.
+
+## LD-MT run specification on MT-SUBJ-v2-CLEAN (appended 2026-10-31, BEFORE any LD-MT run)
+
+**Basis:**
+- owner decision 2026-10-31 §12: LD-MT uses MT-SUBJ-v2-CLEAN only;
+- amendment `1b7aab7`, audit freeze `249294c` (gate PASS).
+
+**Unchanged.** Every frozen LD-MT rule above: factors, the 8 runs, LEARNABLE, NON_TRIVIAL, the selection rule, VALID_MT_REGIME, the escalation and the failure classification.
+
+**This spec pins the points the card left open.**
+
+**Code and data:**
+- Code: `GEN4/ld_mt.py`. Models and recipe are imported unchanged from `GEN3/mt_subj.py`: d 64, 2 layers, 4 heads, batch 16, AdamW lr 3e-4, betas (0.9, 0.95), wd 0, clip 1.0, batches sampled by `random.Random`.
+- The code checks the frozen v2 sha256.
+- Generator config per cell: A+ → `Aplus`, A− → `Aminus`; D+ → p_hard 0.5, D− → 0.0.
+- Data seeds: `GEN4-LDv2-{train,dev,test}-<cell>`. The test split is generated and fingerprinted only; it is **not evaluated**.
+
+**Primary response:**
+- far AUC on dev-eval at the **final checkpoint**. There is no checkpoint selection, so no selection bias on dev.
+- The maximum over the 500-step checkpoints is reported as secondary only. It never enters LEARNABLE.
+- Bootstrap CI: far items, 2,000 resamples, seed 20263601.
+
+**H55 slope** = far AUC(final) − far AUC(final − 500 steps). "Still rising" means > 0.
+
+**Order** (one lane, beside DOE-L Stage 2; medium compute):
+1. the 8 TG seed-1 cells, in card order;
+2. then mechanically:
+   - T_LOCAL seed 1 in the LEARNABLE cells, in selection-rule order, until a NON_TRIVIAL one is found;
+   - then TG seeds 2 and 3 in that cell;
+   - or the escalation cell if 0 / 8 cells are LEARNABLE.
+
+**Reporting.** The outputs (`GEN4/RESULTS_LDMT/`) are development-only. They are never a capability claim.
