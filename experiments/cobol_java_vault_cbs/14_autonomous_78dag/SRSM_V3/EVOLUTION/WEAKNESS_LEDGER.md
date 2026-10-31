@@ -71,3 +71,5 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 - The code-level argument stands: `allowed_mask` salience is query-independent.
 
 **W16: unchanged.** It stays the main bottleneck. It is re-tested only on a clean generator (LD-MT on MT-SUBJ-v2-CLEAN).
+
+| W26 | dev task (MT-SUBJ-v1) | **Query bypass in v1 "hard" items (S2 / H59).** All 29 distractor targets are near-misses of x, so x = (the modal target first letter, the modal target second letter). A query-free rule reaches AUC **1.000** on v1 hard items (0.845 on all items). Consequence: on v1, the query-shuffle probe (A3b QSHUF) could not detect retrieval on half of the items | `GEN4/MT_SUBJ_V2_GATE_RESULTS.json` (positive control) | high (data-only probe) | generator design error (`ae13763`) | MT-SUBJ-v2-CLEAN rules G3–G5 (three exchangeable same-band centres with verbs {s, c, k}); v2 QFREE AUC 0.495–0.502 | a query-dependent development task | — | small | FIXED in v2 (v1 frozen, SHORTCUT_CONTAMINATED) |
