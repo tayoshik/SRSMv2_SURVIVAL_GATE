@@ -142,3 +142,17 @@ SF2を改善することだけを考えてはならない。必要であれば S
 - family shortcut
 
 生成器にはunit / invariant testsを付け、同じlatent scenarioでlabelだけを変えたときに、label以外の統計量が一致すること（可能な項目はexact equality）を、将来の生成器変更でも自動実行する。baselineが学習できないbenchmarkからは昇格しない。
+
+### 38.1 監査範囲の拡張（owner 2026-10-31、DOE-L contaminationを受けて）
+多重集合（multiset）の一致だけではbenchmarkの妥当性を保証しない。今後のgenerator auditには最低限以下を含める。
+
+- **Global statistics：** unigram counts、verb histogram、ID histogram、class-token histogram
+- **Local structure：** bigrams、selected trigrams、masked-neighbor patterns（伏せ字の前後文脈）、line-level patterns
+- **Positional structure：** absolute positions、distance bands、evidence / query relative positions
+- **Conditional structure：** label × feature、difficulty × feature、distance × feature、present / missing × feature
+- **Simple classifiers：** count-only、bag-of-symbols、logistic regression、shallow tree、local n-gram classifier
+
+evaluation endpointだけでなくtraining labelについても監査する。training-label shortcutはoptimizationを汚染し得るためである。
+
+### 38.2 Shortcut gateはprimary thresholdより厳しくする
+shortcut-only baselineがscientific success thresholdの近傍に来るbenchmarkは使用しない。各新generatorのPASS / BLOCK値は、その実験のlearnability / success thresholdとの余裕を明示した上で、結果を見る前にpreregisterする。threshold変更が必要ならownerへ戻る。

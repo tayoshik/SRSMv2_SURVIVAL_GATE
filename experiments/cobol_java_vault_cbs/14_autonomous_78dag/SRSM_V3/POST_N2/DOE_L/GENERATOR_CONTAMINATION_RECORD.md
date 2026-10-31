@@ -21,3 +21,18 @@
 3. Whether to build a corrected generator. It would need a **new experiment ID** and a new preregistration, and is never a continuation of DOE-L.
 
 See `EVOLUTION/BENCH_GATE/CROSS_GENERATOR_SHORTCUT_AUDIT_REPORT.md`.
+
+## Final addendum (owner decision 2026-10-31)
+
+**This supersedes the "Stage 2 continues" handling above.** The record is kept, not edited.
+
+**Owner decision.** Stage 2 is **aborted**: `STAGE2_ABORT_DECISION.md` (`bb6e512`), `STAGE2_ABORT_MANIFEST.json`.
+- The training-label shortcut can contaminate the optimisation itself, so non-E1G1 cells cannot be rescued.
+- The questions in the record above are answered:
+  1. E1G1-excluded L1 → exploratory sensitivity only. It is never a criterion.
+  2. Stage 2 → stopped.
+  3. Generator correction → a new experiment ID, DOE-L-CLEAN, designed after LD-MT.
+
+**DOE-L is now a historical contaminated experiment.**
+- Stage 1 records (`STAGE1_RESULTS.json`) are kept unchanged.
+- Their learnability reading carries the contamination caveat. The training data had the YES / NO count shortcut, and the DEV_VAL L1 had the E1G1 pair shortcut.

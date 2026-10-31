@@ -279,8 +279,12 @@
   "shortcut_W25": "MT-SUBJ generator verb-count shortcut; all MT-SUBJ arm comparisons carry a SHORTCUT caveat",
   "benchmark_status": {
    "MT-SUBJ-v1": "SHORTCUT_CONTAMINATED (frozen; mt_subj.py sha256 c5e17555...; verdicts 82b584d / 9b1df2a kept as historical records)",
-   "MT-SUBJ-v2-CLEAN": "in preparation (owner approval 2026-10-31): amendment -> GENERATOR_SHORTCUT_GATE -> invariant tests -> audit freeze -> only then LD-MT / H45 / H52",
-   "lesson": "The apparent READOUT advantage was explained by a global verb-count shortcut in the MT-SUBJ development generator. The research process detected and isolated the shortcut before promotion or publication."
+   "MT-SUBJ-v2-CLEAN": "GATE PASS 4/4 configs (249294c); LD-MT running",
+   "lesson": "The apparent READOUT advantage was explained by a global verb-count shortcut in the MT-SUBJ development generator. The research process detected and isolated the shortcut before promotion or publication.",
+   "DOE-L": "DOE_L_STAGE2_ABORTED_GENERATOR_CONTAMINATION (bb6e512; W27 pair shortcut E1G1 '??s', W28 YES/NO count shortcut); metrics never opened",
+   "N2": "BLOCKED_INVALID + GENERATOR_SHORTCUT_CONTAMINATION",
+   "DOE-22LEVEL": "DESIGN_FROZEN_BUT_GENERATOR_INVALIDATED_BEFORE_RUN",
+   "critical_path": "MT-SUBJ-v2 gate PASS -> LD-MT -> clean learnability regime -> DOE-L-CLEAN (new ID) -> cross-architecture learnability -> clean 22-level DOE"
   }
  }
 }

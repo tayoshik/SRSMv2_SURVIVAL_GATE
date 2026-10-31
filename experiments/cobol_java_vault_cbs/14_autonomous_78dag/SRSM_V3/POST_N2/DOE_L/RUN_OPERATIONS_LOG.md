@@ -40,3 +40,16 @@
 - `RESULTS/out/aborted_OL2b/` holds the `.out` files of the launch at 2026-10-30T00:13:22Z, lost when WSL shut down after the session closed (`cf1f586`, 10.5 h lost).
 - All `aborted_OL1` / `OL2` / `OL2b` `.out` files are **empty** (0 bytes). They are committed only as provenance that those launches existed. No metric existed or was seen.
 
+
+## O-L3: Stage 2 aborted (2026-10-31, owner decision)
+
+- **Status:** DOE_L_STAGE2_ABORTED_GENERATOR_CONTAMINATION. Decision `bb6e512`, committed before the stop.
+- **How it was stopped:**
+  - the three `run_doe_l_stage2.sh` workers were stopped first, so no new job started;
+  - then the trainings T_GLOBAL_PM P6 (PID 31250) and SF2 P8 (PID 31253) received SIGTERM.
+- **What existed at the stop:**
+  - 0 Stage 2 jobs had completed;
+  - no Stage 2 checkpoint existed (`doe_l_run.py` saves only at the end of training);
+  - 4 jobs never started.
+- **Provenance:** every file is kept and hashed in `STAGE2_ABORT_MANIFEST.json`.
+- **Metrics:** none opened. File contents were not read.

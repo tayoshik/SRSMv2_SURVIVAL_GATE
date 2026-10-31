@@ -1,0 +1,82 @@
+{
+ "artifact": "DOE_L_STAGE2_ABORT_MANIFEST",
+ "status": "DOE_L_STAGE2_ABORTED_GENERATOR_CONTAMINATION",
+ "decision_commit": "bb6e512",
+ "stopped_utc_approx": "2026-10-31T01:29:43Z",
+ "stop_method": "SIGSTOP+SIGTERM to the 3 run_doe_l_stage2.sh workers (no new job started), then SIGTERM to training PIDs 31250 (T_GLOBAL_PM P6) and 31253 (SF2 P8); doe_l_run.py saves checkpoints only at the end of training, so neither in-progress training produced a checkpoint",
+ "completed_stage2_jobs": 0,
+ "jobs_never_started": [
+  "SF2 P6",
+  "T_GLOBAL_PM P8",
+  "T_GLOBAL P6",
+  "T_GLOBAL P8"
+ ],
+ "metrics_opened": false,
+ "note": "file contents were not read; chunk logs contain validation metrics and stay quarantined (CONTAMINATED_DIAGNOSTIC_ONLY if ever opened)",
+ "files": {
+  "RESULTS/.qlock2": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/.stage2_queue_A": {
+   "bytes": 7,
+   "sha256": "0b709c966464a81b3579f3ffcb995497943f04d9747532a561043259f5458803"
+  },
+  "RESULTS/.stage2_queue_B": {
+   "bytes": 39,
+   "sha256": "3eb6afde0076bf80e070ca22d5053bfd19efdeff42fc5d0daed6ad15279d1960"
+  },
+  "RESULTS/out/aborted_OL1/train_SF2_P6_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL1/train_SF2_P8_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL1/train_T_GLOBAL_PM_P6_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL2/train_SF2_P8_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL2/train_T_GLOBAL_PM_P6_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL2b/train_SF2_P8_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/aborted_OL2b/train_T_GLOBAL_PM_P6_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/train_SF2_P8_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/out/train_T_GLOBAL_PM_P6_s20263101.out": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/run_doe_l.log": {
+   "bytes": 1378,
+   "sha256": "d805bece7612aa99d1537dd1c35fe89189f5f83dd00302666bdd7cda9c15f876"
+  },
+  "RESULTS/L_SF2_s20263101_P6.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RESULTS/L_SF2_s20263101_P8.log": {
+   "bytes": 110,
+   "sha256": "110fd7d136f240af5943fefe298b42784a55a89bf26f2f656bce25e843be5a0d"
+  },
+  "RESULTS/L_T_GLOBAL_PM_s20263101_P6.log": {
+   "bytes": 326,
+   "sha256": "f266d99fb53119003f87ad0f69ba6c55c05b951acb4f6bf3998889c5b36b4efc"
+  }
+ }
+}

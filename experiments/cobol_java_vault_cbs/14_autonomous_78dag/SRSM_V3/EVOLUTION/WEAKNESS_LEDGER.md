@@ -75,3 +75,18 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 | W26 | dev task (MT-SUBJ-v1) | **Query bypass in v1 "hard" items (S2 / H59).** All 29 distractor targets are near-misses of x, so x = (the modal target first letter, the modal target second letter). A query-free rule reaches AUC **1.000** on v1 hard items (0.845 on all items). Consequence: on v1, the query-shuffle probe (A3b QSHUF) could not detect retrieval on half of the items | `GEN4/MT_SUBJ_V2_GATE_RESULTS.json` (positive control) | high (data-only probe) | generator design error (`ae13763`) | MT-SUBJ-v2-CLEAN rules G3–G5 (three exchangeable same-band centres with verbs {s, c, k}); v2 QFREE AUC 0.495–0.502 | a query-dependent development task | — | small | FIXED in v2 (v1 frozen, SHORTCUT_CONTAMINATED) |
 | W27 | eval task (DOE-L / N2 / 22-level lineage) | **Twin mark-context leak in E1G1.** The missing twin shows `??s` (R1's verb is always s). The present twin's matched line has a random verb after the actor mark. Results: one-bigram pair-AUC 0.916 on E1G1 far pairs, 0.604 on all far pairs; BIN_LR_BIGRAM 0.590 [0.568, 0.611] | `BENCH_GATE/CROSS_GENERATOR_SHORTCUT_AUDIT_REPORT.md` | high (data-only) | generator design (N2 latent, kept in N2.1) | in E1G1, M's verb = R1's verb; add bigram / mark-context probes to every twin audit | valid L1 | — | small | OPEN — owner (DOE_L_GENERATOR_CONTAMINATED; N2 BLOCKED_INVALID + GENERATOR_SHORTCUT_CONTAMINATION) |
 | W28 | train task (DOE-L / N2 lineage) | **YES / NO verb-count shortcut (W25 analogue).** Relevant s / c verbs depend on the label; distractor verbs are uniform. Results: R_SC 0.59; zone-count 0.71 (near 0.83); TREE5 0.76 | same | high (data-only) | generator design (G6) | balanced label verbs per zone | a training signal without a non-retrieval solution | — | small | OPEN — owner; it bears on the interpretation of W16 |
+
+## Benchmark observations from the DOE-L contamination (owner 2026-10-31) — appended
+
+- **Observation A.** Counterfactual twins can still leak through local n-grams: the mark context `??s` in E1G1 (W27).
+- **Observation B.** A training-label shortcut can contaminate the optimisation even when it cannot reach the primary endpoint (W28). The model weights from such a training cannot serve as clean evidence.
+- **Observation C.** Equal multisets do not guarantee that a benchmark is valid. The frozen DOE-L / N2 audits were multiset-based and missed W27 / W28.
+- **Observation D.** A benchmark audit must cover global counts, local n-grams and conditional structure (§38 extension).
+
+**Status updates:**
+- W27 and W28: OPEN.
+  - DOE-L Stage 2: ABORTED (`bb6e512`).
+  - N2: BLOCKED_INVALID + GENERATOR_SHORTCUT_CONTAMINATION.
+  - 22-level: GENERATOR_INVALIDATED_BEFORE_RUN.
+  - The fix belongs to DOE-L-CLEAN (a new ID, after LD-MT).
+- **W16 now carries a caveat.** The DOE-L Stage 1 and N2 non-learning evidence came from contaminated training distributions (W28). They remain valid behavioural records, but not clean evidence of task unlearnability.
