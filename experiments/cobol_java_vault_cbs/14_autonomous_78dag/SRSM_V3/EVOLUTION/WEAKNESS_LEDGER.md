@@ -90,3 +90,9 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
   - 22-level: GENERATOR_INVALIDATED_BEFORE_RUN.
   - The fix belongs to DOE-L-CLEAN (a new ID, after LD-MT).
 - **W16 now carries a caveat.** The DOE-L Stage 1 and N2 non-learning evidence came from contaminated training distributions (W28). They remain valid behavioural records, but not clean evidence of task unlearnability.
+
+**W16 update (2026-10-31, LD-MT on MT-SUBJ-v2-CLEAN):** strengthened on a **clean** task.
+- T_GLOBAL (2 layers, d 64) learns neither near nor far items in 8 regime cells plus the escalation (up to 524k items and 48k steps).
+- Dev loss ≈ ln 3 throughout.
+- The earlier v1 partial learning is attributable to v1 shortcuts (W25, W26).
+- Cause: UNRESOLVED. Candidates: H60–H64.

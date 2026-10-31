@@ -93,3 +93,13 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H57 | UNFORCED-QUERY DRIFT: a readout whose scores need not depend on the query (rq(z) can collapse to a constant) drifts to shortcuts. Forcing query dependence removes the drift: e.g. keys from target-ID positions only, or a QSHUF-consistency penalty during training. Test: READOUT vs READOUT-QF (forced) on v2-CLEAN; the QSHUF Δ and far AUC. | W25, W17 | NEW (after LD-MT finds a regime) |
 | H58 | GENERATOR INVARIANTS: retrieval benchmarks need generator-level invariants that make every label-free nuisance statistic exactly label-independent (histograms, counts, candidate-set composition). Removing local shortcuts is not enough. Test: GENERATOR_SHORTCUT_GATE on v1 (must BLOCK) vs v2 (must PASS); cross-generator audit of DOE-L / N2 / 22-level. | W25 | NEW (benchmark-process hypothesis; A5-03 / A5-07) |
 | H59 | QUERY-BYPASS VIA CANDIDATE IDENTIFIABILITY: if the evidence row can be singled out without the query, the task can be solved query-free. Example: in v1 "hard" items all 29 distractor targets are near-misses of x, so x = (the modal first letter, the modal second letter). Then the query-shuffle probe cannot detect retrieval. Test: the query-free ID-frequency probe in the gate (v1 hard items). | design review for the v2 amendment, A3b QSHUF caveat | NEW (data-only; A5-06) |
+
+**LD-MT failure (2026-10-31, `GEN4/LDMT_VERDICT.md`): NO_LEARNABLE_REGIME_AT_BUDGET on MT-SUBJ-v2-CLEAN.** New hypotheses (≥ 3); none is run without the owner:
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H60 | CREDIT ASSIGNMENT: a single 3-class end label gives no gradient toward the x ↔ target match; per-row match supervision would bootstrap it (= H45 DX-1, now on v2; SUPERVISION_STRUCTURE_SIGNAL only) | LD-MT, W16, W20 | NEW (cheap ≈ 10–40 min; owner) |
+| H61 | CANDIDATE-COUNT LADDER: with 30 rows the match is never found by chance; with 4–8 rows (same clean rules) T_GLOBAL learns, and a curriculum transfers to 30. Needs a parameterised v2 (new version + new gate run) | LD-MT, H53 | NEW (owner: generator version) |
+| H62 | COMPOSITION DEPTH: a 2-layer d 64 model cannot easily form the 2-hop circuit (bigram ID match → verb read); 4 layers / d 128 learn it | LD-MT | NEW (compute increase; owner) |
+| H63 | ID TOKENISATION: 2-character IDs make matching a bigram-composition problem; single-symbol IDs (one token per ID) make it a 1-hop lookup that T_GLOBAL learns | LD-MT | NEW (format change; owner) |
+| H64 | OPTIMISATION: lr 3e-4, batch 16 with an uninformative early loss surface stalls at the uniform predictor; larger batch / warmup escapes it | LD-MT (loss ≈ ln 3 throughout) | NEW (cheap; owner) |
