@@ -87,3 +87,9 @@ Otherwise report the transition and propose next steps. No follow-up run starts 
 | Secondary analysis | ≈ 10 min |
 
 Not a large compute expansion. Parallel lanes change only wall time; each run keeps its own fixed thread count.
+
+## Addendum (2026-11-01, before any gate output): compute only
+
+**Incident.** The first gate launch used 7 parallel lanes and ran out of memory after about 3 minutes (WSL has 7.8 GB, shared with docker services). The kernel OOM killer ended the gate and also the user-session `dbus.service` (socket-activated; `dbus.socket` stayed active). Docker services stayed healthy. **No gate output existed: 0 configs finished, so no result was seen or lost.** The §7 parallel plan was my error.
+
+**Change (wall time only).** The gate runs 1 lane at a time (≈ 3 h instead of 30–40 min). Training runs 2 lanes at a time (≈ 30–35 min). Nothing in the design, seeds, thresholds, probes or data changes. `mt_gate_v3d.py` and the generator are unchanged.
