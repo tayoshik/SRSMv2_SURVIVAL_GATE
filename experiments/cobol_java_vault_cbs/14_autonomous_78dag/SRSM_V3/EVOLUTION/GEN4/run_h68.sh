@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 PY=/mnt/c/Project/SRSMv2_COBOL_JAVA_TRIAL/experiments/cobol_java_vault_cbs/11_tools/venv_bootstrap/bin/python
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PY
 mkdir -p RESULTS_H68
+ulimit -v 3000000   # fail inside a lane rather than exhaust the shared WSL VM
 one() {
   echo "START $1 $(date -Is)" >> RESULTS_H68/run.log
   $PY ld_h68.py "$1" 1 > "RESULTS_H68/H68_$1_s1.log" 2>&1
