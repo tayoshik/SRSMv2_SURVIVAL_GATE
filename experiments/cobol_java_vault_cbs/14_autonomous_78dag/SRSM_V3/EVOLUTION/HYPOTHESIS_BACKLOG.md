@@ -143,3 +143,17 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 - **H70:** kept, independently valuable; after H69 → H68 / causal-readout, or in parallel only if it hardly competes for compute. Its results are not to be conflated with far-retrieval claims.
 - **H67:** kept, deferred.
 - **H62:** still not run.
+
+**H69 (2026-11-01, `GEN4/H69_VERDICT.md`): branch H69-C.** BASE does not localize far evidence; IMP does (query-following, distance-flat over 92–182), with the main head still weak.
+
+**Status notes:**
+- **H69:** done (exploratory).
+- **H68:** next. The result weakens the wording "distance-limited": this model can localize at 92–182 under IMP, so H68 measures a transition under BASE and does not assert a hard limit.
+
+**New hypotheses (≥ 3)**; none is run without a frozen card:
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H71 | READOUT GAP: the aux objective can be met by matching the query to a target position and reading out that *position*, which needs no verb information. So the aux loss builds location but not verb transfer. Near succeeds on verbs and far does not because something in the near route does not carry to far. Test: aux target = the evidence row's **verb** (or slot and verb) rather than the slot | H69 IMP (aux 0.70, main 0.55 on aux-correct items) | NEW (owner) |
+| H72 | NEAR ROUTE IS DIFFERENT: near may be solved by a position-specific route (5 slots near the query) rather than the general match-then-read circuit, which is why near does not transfer. Test: compare near and far attention routing on the existing IMP checkpoint (exploratory, data-only) | NEAR_ONLY_LEARNING_SIGNAL + H69 | NEW (cheap; exploratory; owner) |
+| H73 | SAMPLE EXPOSURE vs OPTIMISER: BASE fails to localize far and IMP succeeds; the bundle confounds lr, warmup, batch and 4× examples. Test: H60 ON × BASE with exposure matched to IMP (48,000 steps at batch 16), or IMP at batch 16 with BASE's exposure | H69 BASE vs IMP disagreement | NEW (owner) |

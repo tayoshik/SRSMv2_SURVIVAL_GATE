@@ -118,3 +118,5 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 2. On L04A the plateau remains, near items included.
 
 The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "narrowed to long-distance retrieval" wording did not state a cause.
+
+**W16 update (2026-11-01, H69, exploratory):** on L30C × H60 ON, far non-learning has two different signatures. Under BASE far evidence is not localized. Under IMP it is localized (query-following, distance-flat over 92–182), but the main head reads little of the verb. The cause of each remains UNKNOWN. The L04A plateau is unchanged and unexplained.
