@@ -112,3 +112,9 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 - **First break of the ln 3 plateau on a clean task:** H60 ON on L30C solves **near** items (near AUC ≈ 1.0). Far stays at chance.
 - W16 is now narrowed to **long-distance (≥ 90-token) evidence retrieval** under the tested conditions, plus the L04A density asymmetry.
 - Candidates: H65, H68, H69, H70, H67; H62 last.
+
+**W16 refinement (owner 2026-11-01):** W16 is not described simply as "the model cannot learn". It is decomposed into two unresolved phenomena:
+1. On L30C with H60 ON, near items are learnable and far items are not.
+2. On L04A the plateau remains, near items included.
+
+The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "narrowed to long-distance retrieval" wording did not state a cause.

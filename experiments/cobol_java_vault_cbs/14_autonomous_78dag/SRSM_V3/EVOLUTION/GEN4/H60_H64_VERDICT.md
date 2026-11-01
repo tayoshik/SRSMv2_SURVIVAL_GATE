@@ -63,3 +63,9 @@
 - Freeze, then stop and report to the owner.
 - The owner's next-priority diagnostic is **H65 (causal-order / one-hop positive control)**: a new generator version, §38 gate, invariant tests, designed only after the causal information flow is written out.
 - H67 and H62 stay deferred.
+
+## Addendum (owner decision 2026-11-01): primary accepted, secondary label assigned
+
+- The primary verdict `H60_H64_DIAGNOSTICS_INSUFFICIENT` and the H60 / H64 primary falsifications are accepted and unchanged.
+- The observation above is saved as the secondary exploratory observation **`NEAR_ONLY_LEARNING_SIGNAL`** (L30C × H60 ON: near AUC ≈ 0.998–1.000; far AUC ≈ chance; loss plateau broken; IMP accelerates onset but does not solve far retrieval). It does not change the primary verdict.
+- The owner approved H69 next, as EXPLORATORY_POST_HOC_DIAGNOSTIC (`GEN4/H69_ANALYSIS_PLAN.md`).
