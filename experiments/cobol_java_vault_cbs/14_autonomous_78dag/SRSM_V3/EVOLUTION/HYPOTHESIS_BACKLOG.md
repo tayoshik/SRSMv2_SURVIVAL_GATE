@@ -121,3 +121,18 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H67 | PADDING DILUTION: at N = 4, 26 of 30 rows are identical padding rows. The softmax over ~160 near-identical padding keys gives a vanishing gradient to the 4 event rows early in training. A compact T (only N rows, no padding) learns. This breaks the fixed-T confound control, so it would be a separate diagnostic | ladder phase 1 (N had no effect) | NEW (generator version; owner) |
 
 **H60 / H64 (2026-10-31):** the DOE card is frozen in `GEN4/H60_H64_DOE_CARD.md`. Base cells: L04A and L30C. Design: 2 × 2, seed 1; 6 new runs and 2 reused. It runs only after owner approval, because the autonomous sequence ended at PCL-10 "design".
+
+**H60 × H64 (2026-11-01, `GEN4/H60_H64_VERDICT.md`): H60_H64_DIAGNOSTICS_INSUFFICIENT.**
+
+**Status:**
+- **H60:** FALSIFIED on the far primary. Secondary observation NEAR-ONLY: on L30C, ON solves near items.
+- **H64:** FALSIFIED on the far primary, with the bundled-protocol caveat.
+- **H65:** owner's next priority.
+
+**New hypotheses (≥ 3)**, from the near-only observation; none is run without a frozen card and owner approval:
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H68 | DISTANCE-LIMITED RETRIEVAL: once supervision breaks the plateau, T_GLOBAL retrieves evidence ≤ 36 tokens back but not ≥ 90. The residual failure is distance-specific (learned absolute positions / attention dilution over long spans), not a matching failure. Test: H60 ON on an intermediate band (e.g. 42–84 tokens) under the same gate rules; far AUC as a function of distance | NEAR-ONLY observation (L30C ON BASE / IMP) | NEW (generator band config; owner) |
+| H69 | LOCATE-BUT-NOT-READ vs NOT-LOCATED: on far items, the aux head may locate the evidence row while the main head cannot read its verb, or it may not locate it at all. Test: split aux slot accuracy by band on the existing L30C ON checkpoints. Data-only, post-hoc, exploratory; proposed, not run | H60 × H64 secondary observation | NEW (cheap; exploratory; owner) |
+| H70 | DENSITY ASYMMETRY: the same supervision breaks the plateau on L30C (30 event rows) but not on L04A (4 event rows + 26 padding rows). Dense event rows (more matching practice per item, or less padding dilution; overlaps with H67) are needed for the circuit to form. Test: H60 ON on L16C / L08C (already gate-PASS); near AUC as a function of N | L04A ON vs L30C ON | NEW (owner; links H67) |

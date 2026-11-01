@@ -107,3 +107,8 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
   - H66 (plateau length);
   - H67 (padding dilution);
   - H62 (capacity, last).
+
+**W16 update (2026-11-01, H60 × H64):** far-band non-learning persists under auxiliary row supervision and the improved protocol, in all 8 cells.
+- **First break of the ln 3 plateau on a clean task:** H60 ON on L30C solves **near** items (near AUC ≈ 1.0). Far stays at chance.
+- W16 is now narrowed to **long-distance (≥ 90-token) evidence retrieval** under the tested conditions, plus the L04A density asymmetry.
+- Candidates: H65, H68, H69, H70, H67; H62 last.
