@@ -120,3 +120,5 @@ These rows are **OPEN-CONDITIONAL**. They are activated if a TRAINING_INSTABILIT
 The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "narrowed to long-distance retrieval" wording did not state a cause.
 
 **W16 update (2026-11-01, H69, exploratory):** on L30C × H60 ON, far non-learning has two different signatures. Under BASE far evidence is not localized. Under IMP it is localized (query-following, distance-flat over 92–182), but the main head reads little of the verb. The cause of each remains UNKNOWN. The L04A plateau is unchanged and unexplained.
+
+**W16 update (2026-11-02, H68):** the first clean far-learnable regime exists: MT-SUBJ-v3-DIST D3 (distance 98–122, 5-slot band), H60 ON × BASE, seed 1, AUC 0.983, with main accuracy 0.917 against the query-switched oracle. D2 (68–92) is LEARNABLE too. D1, D4 and D5 are not, and in those cells near is not solved either. So W16 is **not** a hard limit on evidence at distance ≥ 90 under H60 ON. L30C far stays NOT_LEARNABLE and the L04A plateau is unchanged. The regime is one seed and depends on the fixed H60 ON and the 5-slot band. W16 stays OPEN; the cause remains UNKNOWN.
