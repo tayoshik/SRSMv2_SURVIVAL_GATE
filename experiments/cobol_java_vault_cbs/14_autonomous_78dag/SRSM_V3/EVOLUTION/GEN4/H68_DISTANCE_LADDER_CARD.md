@@ -95,3 +95,11 @@ Not a large compute expansion. Parallel lanes change only wall time; each run ke
 **Change (wall time only).** The gate runs 1 lane at a time (≈ 3 h instead of 30–40 min). Training runs 2 lanes at a time (≈ 30–35 min). Nothing in the design, seeds, thresholds, probes or data changes. `mt_gate_v3d.py` and the generator are unchanged.
 
 **Addendum correction (2026-11-01).** The incident was larger than first recorded. After the addendum above, the WSL VM restarted (Docker daemon restarted at 19:55:23). medusa, storefront and postgres came back automatically; `topology-app-1` and `topology-db-1` have no restart policy and stayed stopped (exit 255), with volume `topology_topology_pg` present. "Docker services stayed healthy" above was true only when checked. Those containers were not started by this work; that is the owner's decision. Per-process memory ceilings were added to the gate and training drivers. No design change.
+
+**Addendum correction 2 (2026-11-01, supersedes the two statements above about what restarted).**
+
+- **Observed:** after the OOM at about 19:52, the Ubuntu distro instance rebooted at least three times (about 19:55:23, 19:57:12, 19:59:04, from the systemd boot sequence in the journal), while the WSL kernel uptime stayed continuous. So neither "the WSL VM restarted" nor "only the Docker daemon restarted" was right.
+- **Effect:** at each reboot medusa, storefront and postgres restarted; `topology-app-1` and `topology-db-1` stayed stopped (exit 255).
+- **Gate:** three launches after the OOM produced no output. Launch 1 and 2 left no trace. Launch 3 (shell trace) reached `mt_gate_v3d.py v1`, and its session ended at 19:58:38 with no `rc=` line, so the session was ended from outside; the journal shows no new OOM after the first. **0 configs have run.**
+- **Cause:** UNKNOWN. A boot on 2026-10-30 ended the same way (`init.scope: Failed with result 'oom-kill'`, 6.9 GB peak), so this failure mode predates this work, although the 7-lane launch triggered it this time.
+- **Status:** H68 is halted before any gate result. No further launch until the owner decides.
