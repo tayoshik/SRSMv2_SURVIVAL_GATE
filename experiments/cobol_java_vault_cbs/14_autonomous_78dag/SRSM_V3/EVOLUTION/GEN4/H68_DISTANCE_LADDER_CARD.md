@@ -103,3 +103,9 @@ Not a large compute expansion. Parallel lanes change only wall time; each run ke
 - **Gate:** three launches after the OOM produced no output. Launch 1 and 2 left no trace. Launch 3 (shell trace) reached `mt_gate_v3d.py v1`, and its session ended at 19:58:38 with no `rc=` line, so the session was ended from outside; the journal shows no new OOM after the first. **0 configs have run.**
 - **Cause:** UNKNOWN. A boot on 2026-10-30 ended the same way (`init.scope: Failed with result 'oom-kill'`, 6.9 GB peak), so this failure mode predates this work, although the 7-lane launch triggered it this time.
 - **Status:** H68 is halted before any gate result. No further launch until the owner decides.
+
+**Addendum 3 (2026-11-01, after the gate, before any training): restart and gate result.**
+
+- **Restart:** the owner approved `wsl --shutdown`. After it, the gate ran in one lane from about 20:15 to 23:38 without interruption. This lifts the halt recorded in correction 2.
+- **Gate:** ALL_PASS, recorded in `MT_SUBJ_V3D_AUDIT_FREEZE.md`. No design, seed, threshold or probe changed.
+- **Cause of the earlier silent session endings:** still UNKNOWN. The restart cleared the symptom; it does not explain it.
