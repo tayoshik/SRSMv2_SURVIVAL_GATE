@@ -85,3 +85,7 @@ The evidence on this run supports it:
 ## Next
 
 Stop for the owner. No follow-up run, replication, Test evaluation, H65, H62, H52 or SFx work starts without approval.
+
+## Addendum (2026-11-02, after H74)
+
+The owner first classed this result as `CLEAN_FAR_LEARNABILITY_SIGNAL — SINGLE TRAINING SEED`. H74 (`GEN4/H74_VERDICT.md`) gives `NON_REPLICATED_DISCOVERY_SIGNAL` with `DISTANCE_PATTERN_NOT_REPLICATED`: D2 and D3 are LEARNABLE on 0 of 4 new seeds. "Clean far-learnable regime found" above therefore describes one run, not a property of the cell at this budget. The classes and tables above stay as recorded.
