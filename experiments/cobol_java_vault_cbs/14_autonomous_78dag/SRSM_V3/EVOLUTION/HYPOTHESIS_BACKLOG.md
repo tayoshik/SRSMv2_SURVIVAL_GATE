@@ -177,3 +177,15 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | H77 | INITIALISATION DEPENDENCE: whether a run localizes depends mainly on the initial weights. Seeds 2 and 5 are 0 / 5 LOCALIZED and seed 3 is 4 / 5, and cells share the initialisation within a seed. Test: cross init seed and batch-order seed independently on one cell | H74 observation 4 | NEW (owner) |
 | H78 | ESCAPE HAZARD: plateau escape is a random event with a low rate after about 7,000 updates, with no strong dependence on band. Then learned share rises with budget in every cell, and the band counts 2, 1, 1, 0, 1 of 5 are noise. Test: event curves under a longer budget, as part of H66 | H74 onset table | NEW (owner; with H66) |
 | H79 | SINGLE EVENT IN D CELLS: with equal per-slot frequency, near and far are solved in one event; every H74 run is solved on both or on neither. L30C solves near alone. Test: H75 band-frequency factor, measuring whether near and far events separate | H74 observation 1; H75 | NEW (owner; with H75) |
+
+**H66 result (2026-11-03, ×2 on D1, D3, D5 only):** B1 `BUDGET_TRUNCATION_SIGNAL`; `GEN4/H66_VERDICT.md`. The L04A version of H66 (×4–×8) is untested. Notes on open entries:
+- **H76:** one supporting case (D3 s3 localized at 12,000, LEARNABLE at 16,000); lag 0–8,000 updates, median 2,000.
+- **H78:** escapes keep arriving between 15,000 and 22,000; the hazard has not ended at 24,000.
+- **H79:** contradicted as stated: D5 s1 solves far with near at chance, and D1 s5 and D3 s5 lead with near.
+- **H77:** no support beyond H74.
+
+**New hypothesis:**
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H80 | UPDATES vs REPETITION: escape at 24,000 may come from more updates, or from seeing each training item about twice as often. Test: 24,000 updates on 262,144 items (same passes as H74) against the H66 runs | H66 confound; H73 | NEW (owner) |
