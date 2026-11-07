@@ -189,3 +189,14 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | ID | Hypothesis | Weakness / source | Status |
 |---|---|---|---|
 | H80 | UPDATES vs REPETITION: escape at 24,000 may come from more updates, or from seeing each training item about twice as often. Test: 24,000 updates on 262,144 items (same passes as H74) against the H66 runs | H66 confound; H73 | NEW (owner) |
+
+**H81 result (2026-11-07, fresh seeds 6–10 and fresh training items, D3 and D5 at 24,000):** C1 `FRESH_SEED_CONFIRMED_D3` (D3 4 / 5, D5 5 / 5); `UNLOCALIZED_LEARNER` on D3 s6 and D5 s8; `GEN4/H81_VERDICT.md`. Notes on open entries:
+- **H79:** a third run against it (D5 s9: far 0.973, near 0.572).
+- **H78:** D5 escapes all fall in 19,500–23,000; at 12,000 every fresh D5 run would be NOT_LEARNABLE.
+- **H80:** unchanged; fresh items per run, but still about 2.9 passes.
+
+**New hypothesis:**
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H82 | TRANSITION, NOT SHORTCUT: the two `UNLOCALIZED_LEARNER` runs (D3 s6, D5 s8) are mid-escape at 24,000 and would become LOCALIZED with query switch ≥ 0.80 if training continued. Alternative: they found a partial non-localized route. Test: continue those two checkpoints' paths (deterministic rerun) past 24,000 and re-audit; this is a budget extension, owner decision | H81 flags | NEW (owner) |
