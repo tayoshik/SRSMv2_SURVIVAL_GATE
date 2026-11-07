@@ -208,3 +208,11 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | ID | Hypothesis | Weakness / source | Status |
 |---|---|---|---|
 | H84 | PARTIAL ROUTE IN D3 s6: the plateau at far AUC 0.79 comes from solving a subset of the target slots (e.g. the slots nearest the near band), not from a query-free heuristic. Test, inference only on the stored H82 checkpoint: per-slot main accuracy, a and s; accuracy by verb / distractor structure; compare with a fully learned D3 run | H82 D3 s6 | NEW (owner) |
+
+**H84 result (2026-11-07):** `GEN4/H84_VERDICT.md`. H84 (backlog) is supported: D3 s6 solves one target slot (10) completely and the rest barely. The route is query-dependent. New finding: every learned run uses only the second query letter (W29).
+
+**New hypothesis:**
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H85 | TWO-LETTER RETRIEVAL: if centre ids shared one letter (so one letter no longer identifies the evidence row), far learning at 24,000 would be slower or absent. Test: a generator variant with letter-sharing centres; this is a generator / task-semantics change and needs the owner and a new gate | W29; H84 | NEW (owner) |
