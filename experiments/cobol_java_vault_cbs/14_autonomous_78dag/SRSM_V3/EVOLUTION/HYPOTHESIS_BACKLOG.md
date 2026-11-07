@@ -216,3 +216,5 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | ID | Hypothesis | Weakness / source | Status |
 |---|---|---|---|
 | H85 | TWO-LETTER RETRIEVAL: if centre ids shared one letter (so one letter no longer identifies the evidence row), far learning at 24,000 would be slower or absent. Test: a generator variant with letter-sharing centres; this is a generator / task-semantics change and needs the owner and a new gate | W29; H84 | NEW (owner) |
+
+**H83 result (2026-11-08, H60 OFF control):** P3 `H60_DEPENDENCE_SIGNAL_D3`, `D5_OFF_NONE`; `GEN4/H83_VERDICT.md`. All 9 ON learners have a non-learning OFF partner on identical items, init and order. OFF states carry no evidence-slot information under a linear probe. An OFF budget extension is not run (H83 card).
