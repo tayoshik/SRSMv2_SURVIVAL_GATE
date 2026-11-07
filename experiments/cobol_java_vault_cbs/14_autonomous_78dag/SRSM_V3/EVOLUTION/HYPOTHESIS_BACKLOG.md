@@ -200,3 +200,11 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | ID | Hypothesis | Weakness / source | Status |
 |---|---|---|---|
 | H82 | TRANSITION, NOT SHORTCUT: the two `UNLOCALIZED_LEARNER` runs (D3 s6, D5 s8) are mid-escape at 24,000 and would become LOCALIZED with query switch ≥ 0.80 if training continued. Alternative: they found a partial non-localized route. Test: continue those two checkpoints' paths (deterministic rerun) past 24,000 and re-audit; this is a budget extension, owner decision | H81 flags | NEW (owner) |
+
+**H82 result (2026-11-07):** T2 `FLAG_MIXED`; `GEN4/H82_VERDICT.md`. H82 is supported for D5 s8 and not for D3 s6, which holds a partial plateau (far 0.79, a 0.48, s 0.48, query switch 0.53) to 36,000. H83 (H60 OFF control, paired to H81) is drafted, not frozen.
+
+**New hypothesis:**
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H84 | PARTIAL ROUTE IN D3 s6: the plateau at far AUC 0.79 comes from solving a subset of the target slots (e.g. the slots nearest the near band), not from a query-free heuristic. Test, inference only on the stored H82 checkpoint: per-slot main accuracy, a and s; accuracy by verb / distractor structure; compare with a fully learned D3 run | H82 D3 s6 | NEW (owner) |
