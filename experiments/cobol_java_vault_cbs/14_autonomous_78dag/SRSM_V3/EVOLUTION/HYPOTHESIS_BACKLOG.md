@@ -222,3 +222,12 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 **H80 result (2026-11-08, updates vs repetition):** U1 `UPDATES_SUFFICIENT_SIGNAL_D3`, no flags; `GEN4/H80_VERDICT.md`. At 24,000 updates on 262,144 items (≈ 1.46 passes, the H74 level) D3 is 4 / 5 LEARNABLE and fully learned, D5 3 / 5. Three of seven learners escape after 19,000.
 
 **H85 result (2026-11-08, owner-approved generator variant MT-SUBJ-v3-DIST-2L):** Q3 `TWO_LETTER_NOT_REACHED_D3`; `GEN4/H85_VERDICT.md`. 0 / 10 runs reach two-letter retrieval at 24,000; all 6 learners are second-letter matchers at or below the one-letter ceiling. H85 status: TESTED (Q3). Follow-ups (2L budget extension, recipe aimed at two-letter matching, H52 entry) are owner decisions.
+
+**IPER guideline (owner instruction 2026-11-08).** Influence (per-coordinate influence profile), Projection (orthogonal separation of contexts, ‖P_a P_b‖ ≤ ε), Exterior (set rank by ‖u_1 ∧ … ∧ u_k‖² = det Gram), aRithmetic robustness (a proven gap between a discrete invariant and zero). Adopted as a diagnostic and design guideline. Engine changes go through CAND pre-registration (constitution §4 LEVEL 2, §12); changes to the meaning of S\* / SF2 stay LEVEL 3. Caveat recorded: an "arithmetic firewall" guarantee holds only where the invariant is discrete with a known minimum gap AND the float error has a proven bound below half that gap; otherwise it is a tolerance, not a certificate.
+
+| ID | Hypothesis | Weakness / source | Status |
+|---|---|---|---|
+| H87 | IPER-COLLISION: the one-letter limit of H85 / H86 is a fibre collision in the state z (query letter 1 not linearly decodable from z), not a readout limit | W29; H85; IPER | CARD `GEN4/H87_IPER_COLLISION_CARD.md` |
+| CAND-IPER-1 | SF2 salience is query-independent (ARCHITECTURE_MAP), so different questions collide on one far top-k set: a structural fibre collision at selection. A query-conditioned salience (P layer: per-query projection) removes it | ARCHITECTURE_MAP fact 2; IPER P | NEW (CAND; pre-register before any comparison) |
+| CAND-IPER-2 | Rank-collapse monitor for token selection / compression: log det Gram (E layer) of the selected far keys per query; a sharp drop vs the unselected set predicts retrieval failure | IPER E | NEW (diagnostic first) |
+| CAND-IPER-3 | Influence profile (I layer) of each far position on the decision state, used to audit whether selection keeps the high-influence positions | IPER I | NEW (diagnostic first) |
