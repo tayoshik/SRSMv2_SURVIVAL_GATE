@@ -220,3 +220,5 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 **H83 result (2026-11-08, H60 OFF control):** P3 `H60_DEPENDENCE_SIGNAL_D3`, `D5_OFF_NONE`; `GEN4/H83_VERDICT.md`. All 9 ON learners have a non-learning OFF partner on identical items, init and order. OFF states carry no evidence-slot information under a linear probe. An OFF budget extension is not run (H83 card).
 
 **H80 result (2026-11-08, updates vs repetition):** U1 `UPDATES_SUFFICIENT_SIGNAL_D3`, no flags; `GEN4/H80_VERDICT.md`. At 24,000 updates on 262,144 items (≈ 1.46 passes, the H74 level) D3 is 4 / 5 LEARNABLE and fully learned, D5 3 / 5. Three of seven learners escape after 19,000.
+
+**H85 result (2026-11-08, owner-approved generator variant MT-SUBJ-v3-DIST-2L):** Q3 `TWO_LETTER_NOT_REACHED_D3`; `GEN4/H85_VERDICT.md`. 0 / 10 runs reach two-letter retrieval at 24,000; all 6 learners are second-letter matchers at or below the one-letter ceiling. H85 status: TESTED (Q3). Follow-ups (2L budget extension, recipe aimed at two-letter matching, H52 entry) are owner decisions.

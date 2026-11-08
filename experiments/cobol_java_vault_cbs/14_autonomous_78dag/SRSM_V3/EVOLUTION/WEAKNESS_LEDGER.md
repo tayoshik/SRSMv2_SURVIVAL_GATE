@@ -138,3 +138,7 @@ The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "n
 **W16 update (2026-11-08, H83):** the far-learnable regime of H66 / H81 needs H60 at 24,000 updates. With λ = 0 and everything else paired, D3 and D5 are 0 / 5 each, and near is not learned either. The unsupervised T_GLOBAL recipe still does not learn this task at this budget, so the original W16 symptom stands for main-loss-only training. W16 stays OPEN.
 
 **W16 update (2026-11-08, H80):** with H60 ON, the D3 far-learnable result at 24,000 updates holds when each item is seen about 1.46 times instead of 2.9 (4 / 5). The H66 budget effect is not only repetition, for D3. W16 stays OPEN (main-loss-only training still does not learn, H83).
+
+**W29 update (2026-11-08, H85):** on the letter-sharing variant MT-SUBJ-v3-DIST-2L, where one letter no longer suffices, the H81 regime still learns only the second-letter match (0 / 10 two-letter runs at 24,000; 6 runs at the one-letter pattern). One-letter matching passes the frozen LEARNABLE bar (far AUC up to 0.88). W29 stays OPEN (owner): claims about id retrieval in this regime are one-character claims.
+
+**W16 update (2026-11-08, H85):** the far-learnable regime of H66 / H81 reflects one-letter matching; two-letter retrieval is not reached at 24,000 on the 2L variant. W16 stays OPEN.
