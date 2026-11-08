@@ -1,0 +1,41 @@
+{
+ "card": "GEN4/H88_SF2_TWO_LETTER_CARD.md",
+ "seed": 10,
+ "steps": 1000,
+ "scratch": "<LOCAL_SCRATCH>/h88_trial",
+ "env": {
+  "python": "3.12.3",
+  "torch": "2.14.0+cpu"
+ },
+ "compat": {
+  "arm": "SF2",
+  "z_shape": [
+   16,
+   64
+  ],
+  "main_loss": 1.1933646202087402,
+  "aux_loss": 3.526179313659668,
+  "grad_salience_l1": [
+   0.38169172406196594,
+   0.25537794828414917
+  ],
+  "grad_aux_head_l1": 65.5742416381836,
+  "n_params_SF2": 144979,
+  "n_params_TG": 128323,
+  "ok": true
+ },
+ "wall_main_s": 253.35776472091675,
+ "segments_s": [
+  108,
+  108
+ ],
+ "fixed_s": 37.35776472091675,
+ "analysis_s": 930.5693864822388,
+ "max_rss_mb": 1405,
+ "per_run_estimate_min": 102.53211918671926,
+ "limit_min": 80,
+ "start_ok": false,
+ "h87_s": null,
+ "with_h87": false,
+ "trial_wall_min": 19.740164931615194
+}
