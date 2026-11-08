@@ -142,3 +142,7 @@ The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "n
 **W29 update (2026-11-08, H85):** on the letter-sharing variant MT-SUBJ-v3-DIST-2L, where one letter no longer suffices, the H81 regime still learns only the second-letter match (0 / 10 two-letter runs at 24,000; 6 runs at the one-letter pattern). One-letter matching passes the frozen LEARNABLE bar (far AUC up to 0.88). W29 stays OPEN (owner): claims about id retrieval in this regime are one-character claims.
 
 **W16 update (2026-11-08, H85):** the far-learnable regime of H66 / H81 reflects one-letter matching; two-letter retrieval is not reached at 24,000 on the 2L variant. W16 stays OPEN.
+
+**W29 update (2026-11-08, H86):** at 48,000 updates on the 2L variant, 0 / 10 runs are two-letter by the frozen rule; 9 / 10 learn, all with the letter-2 pattern. Two runs show partial letter-1 use (acc_H 0.68–0.69). W29 stays OPEN (owner).
+
+**W16 update (2026-11-08, H86):** doubling the budget on the 2L variant raises LEARNABLE from 6 / 10 to 9 / 10 without two-letter retrieval. Also recorded: training is not bit-deterministic in every run (H86 D5 s10 diverged from H85 by float rounding on identical items), so paired-path claims need the path check. W16 stays OPEN.

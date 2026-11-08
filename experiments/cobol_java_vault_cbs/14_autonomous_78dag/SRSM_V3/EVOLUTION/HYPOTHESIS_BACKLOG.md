@@ -231,3 +231,5 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | CAND-IPER-1 | SF2 salience is query-independent (ARCHITECTURE_MAP), so different questions collide on one far top-k set: a structural fibre collision at selection. A query-conditioned salience (P layer: per-query projection) removes it | ARCHITECTURE_MAP fact 2; IPER P | NEW (CAND; pre-register before any comparison) |
 | CAND-IPER-2 | Rank-collapse monitor for token selection / compression: log det Gram (E layer) of the selected far keys per query; a sharp drop vs the unselected set predicts retrieval failure | IPER E | NEW (diagnostic first) |
 | CAND-IPER-3 | Influence profile (I layer) of each far position on the decision state, used to audit whether selection keeps the high-influence positions | IPER I | NEW (diagnostic first) |
+
+**H86 result (2026-11-08, 2L budget 48,000):** R3 `ONE_LETTER_PERSISTS_D3`; `GEN4/H86_VERDICT.md`. 0 / 10 TWO_LETTER; 9 / 10 LEARNABLE, all with the letter-2 pattern. D3 s7 and D5 s8 show partial letter-1 use (acc_H 0.68–0.69, full 0.78 > 2/3), below the frozen 0.80 bar. D5 s10 path diverged from H85 by float rounding (same items).
