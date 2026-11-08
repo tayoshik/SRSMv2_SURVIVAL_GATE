@@ -152,3 +152,5 @@ The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "n
 **W29 update (2026-11-09, H88):** frozen SF2 with H60 ON reaches 0 / 4 TWO_LETTER on 2L D3 at 24,000 and does not learn far retrieval at all (0 / 4 LEARNABLE). Swapping TG for frozen SF2 does not lift the two-letter limit at this budget. W29 stays OPEN (owner).
 
 **W16 update (2026-11-09, H88):** on 2L D3 at 24,000, frozen SF2 is NOT_LEARNABLE in 4 / 4 runs where TG is LEARNABLE in 3 / 4 (same data, 4 pairs, descriptive). The far-learnable regime of H66 / H81 / H85 is shown for TG only. W16 stays OPEN.
+
+**W17 update (2026-11-09, H88 / H89):** frozen SF2 on the 2L generator at 24,000 shows far AUC 0.487–0.500 in 4 / 4 seeds (H88), the same as GEN3 N2 R1. Consistent with W17 (not a measured attribution: recall@k of the H88 checkpoints not measured). H89 (48,000) was stopped on this ground. W17 stays OPEN.
