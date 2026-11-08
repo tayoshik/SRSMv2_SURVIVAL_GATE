@@ -1,0 +1,38 @@
+ok test_v3d_invariants
+ok test_hub_triple
+ok test_role_uniform_and_ceilings
+ok test_pre_centre_draws_match_v3d
+ok test_determinism_and_path
+ok test_mutation_detected
+D3 exit 1 936s 2026-11-08T08:34:31+09:00
+D5 exit 1 939s 2026-11-08T08:34:34+09:00
+null exit 1 945s 2026-11-08T08:50:19+09:00
+v1 exit 1 964s 2026-11-08T08:50:35+09:00
+Traceback (most recent call last):
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/mt_gate_v3d2l.py", line 72, in <module>
+    collect() if sys.argv[1] == "--collect" else one(sys.argv[1])
+    ^^^^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/mt_gate_v3d2l.py", line 53, in collect
+    v = {c: json.loads((PARTS / f"{c}.json").read_text()) for c in CELLS + ["v1", "null"]}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/GATE_V3D2L/D3.json'
+EXIT 1
+ATTEMPT 2 2026-11-08T08:51:09+09:00: 1 lane, ulimit -v 6000000
+ok test_v3d_invariants
+ok test_hub_triple
+ok test_role_uniform_and_ceilings
+ok test_pre_centre_draws_match_v3d
+ok test_determinism_and_path
+ok test_mutation_detected
+D3 exit 0 1706s 2026-11-08T09:19:49+09:00
+D5 exit 0 1707s 2026-11-08T09:48:16+09:00
+v1 exit 0 1793s 2026-11-08T10:18:09+09:00
+null exit 0 1768s 2026-11-08T10:47:37+09:00
+ALL_PASS []
+EXIT 0

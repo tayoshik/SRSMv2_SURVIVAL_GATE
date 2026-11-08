@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/mt_gate_v3d2l.py", line 72, in <module>
+    collect() if sys.argv[1] == "--collect" else one(sys.argv[1])
+                                                 ^^^^^^^^^^^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/mt_gate_v3d2l.py", line 46, in one
+    r = B.run(cfg, gen(cfg, "fit"), gen(cfg, "eval"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/mt_gate_v3.py", line 167, in run
+    S["LR_ALL"] = GC.fit_logreg(cat(Ff, ALLF), yf, 3)(cat(Fe, ALLF))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/BENCH_GATE/gate_core.py", line 68, in fit_logreg
+    L = Z @ W + b
+        ~~^~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 711. MiB for an array with shape (20000, 4662) and data type float64
