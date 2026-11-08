@@ -148,3 +148,7 @@ The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "n
 **W16 update (2026-11-08, H86):** doubling the budget on the 2L variant raises LEARNABLE from 6 / 10 to 9 / 10 without two-letter retrieval. Also recorded: training is not bit-deterministic in every run (H86 D5 s10 diverged from H85 by float rounding on identical items), so paired-path claims need the path check. W16 stays OPEN.
 
 **W29 update (2026-11-08, H87):** the one-letter limit matches a near collision in the last-position state z: letter 1 is not linearly decodable from z in any of 20 checkpoints (24,000 and 48,000), while letter 2 is decoded perfectly. The limit is therefore not only a readout that ignores available information. W29 stays OPEN (owner).
+
+**W29 update (2026-11-09, H88):** frozen SF2 with H60 ON reaches 0 / 4 TWO_LETTER on 2L D3 at 24,000 and does not learn far retrieval at all (0 / 4 LEARNABLE). Swapping TG for frozen SF2 does not lift the two-letter limit at this budget. W29 stays OPEN (owner).
+
+**W16 update (2026-11-09, H88):** on 2L D3 at 24,000, frozen SF2 is NOT_LEARNABLE in 4 / 4 runs where TG is LEARNABLE in 3 / 4 (same data, 4 pairs, descriptive). The far-learnable regime of H66 / H81 / H85 is shown for TG only. W16 stays OPEN.
