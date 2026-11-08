@@ -146,3 +146,5 @@ The cause of both is UNKNOWN. This refines the 2026-11-01 update above, whose "n
 **W29 update (2026-11-08, H86):** at 48,000 updates on the 2L variant, 0 / 10 runs are two-letter by the frozen rule; 9 / 10 learn, all with the letter-2 pattern. Two runs show partial letter-1 use (acc_H 0.68–0.69). W29 stays OPEN (owner).
 
 **W16 update (2026-11-08, H86):** doubling the budget on the 2L variant raises LEARNABLE from 6 / 10 to 9 / 10 without two-letter retrieval. Also recorded: training is not bit-deterministic in every run (H86 D5 s10 diverged from H85 by float rounding on identical items), so paired-path claims need the path check. W16 stays OPEN.
+
+**W29 update (2026-11-08, H87):** the one-letter limit matches a near collision in the last-position state z: letter 1 is not linearly decodable from z in any of 20 checkpoints (24,000 and 48,000), while letter 2 is decoded perfectly. The limit is therefore not only a readout that ignores available information. W29 stays OPEN (owner).

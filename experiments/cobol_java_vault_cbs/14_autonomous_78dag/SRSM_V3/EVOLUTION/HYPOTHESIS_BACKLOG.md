@@ -233,3 +233,5 @@ Full text, scores and cards are in `GEN1_HYPOTHESES.md`.
 | CAND-IPER-3 | Influence profile (I layer) of each far position on the decision state, used to audit whether selection keeps the high-influence positions | IPER I | NEW (diagnostic first) |
 
 **H86 result (2026-11-08, 2L budget 48,000):** R3 `ONE_LETTER_PERSISTS_D3`; `GEN4/H86_VERDICT.md`. 0 / 10 TWO_LETTER; 9 / 10 LEARNABLE, all with the letter-2 pattern. D3 s7 and D5 s8 show partial letter-1 use (acc_H 0.68–0.69, full 0.78 > 2/3), below the frozen 0.80 bar. D5 s10 path diverged from H85 by float rounding (same items).
+
+**H87 result (2026-11-08, IPER collision diagnostic):** C1 `STATE_COLLISION_SIGNAL` (6 / 6); `GEN4/H87_VERDICT.md`. H87 status: SUPPORTED in its linear form. Query letter 1 is not linearly decodable from the last-position z of any checkpoint (20 / 20); queries differing only in letter 1 give z with cosine ≥ 0.99996; no exact collisions. Open: where along depth / position letter 1 is lost (only the last-position state was measured), and what the free-letter influence in H86 D3 s7 / D5 s8 encodes.
