@@ -1,0 +1,33 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/h92_gate_sweep.py:104: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  base = [float(b.attn.far_gate) for b in m.blocks]
+6 actual {'role_bal': 0.333, 'L1': 0.028, 'L2': 0.03, 'margin': -0.157} near 0.753 26
+6 zero {'role_bal': 0.329, 'L1': 0.022, 'L2': 0.03, 'margin': -0.231} near 0.732 52
+6 g0.1 {'role_bal': 0.336, 'L1': 0.004, 'L2': 0.034, 'margin': -0.05} near 0.393 76
+6 g0.25 {'role_bal': 0.337, 'L1': 0.002, 'L2': 0.014, 'margin': -0.061} near 0.326 102
+6 g0.5 {'role_bal': 0.332, 'L1': 0.002, 'L2': 0.006, 'margin': -0.071} near 0.328 128
+6 g0.25_randsel {'role_bal': 0.341, 'L1': 0.03, 'L2': 0.046, 'margin': -0.245} near 0.665 154
+6 g0.5_randsel {'role_bal': 0.345, 'L1': 0.058, 'L2': 0.048, 'margin': -0.24} near 0.579 179
+7 actual {'role_bal': 0.334, 'L1': 0.008, 'L2': 0.014, 'margin': -0.18} near 0.721 204
+7 zero {'role_bal': 0.334, 'L1': 0.006, 'L2': 0.014, 'margin': -0.181} near 0.716 229
+7 g0.1 {'role_bal': 0.33, 'L1': 0.004, 'L2': 0.008, 'margin': -0.169} near 0.7 252
+7 g0.25 {'role_bal': 0.335, 'L1': 0.006, 'L2': 0.002, 'margin': -0.156} near 0.483 276
+7 g0.5 {'role_bal': 0.334, 'L1': 0.0, 'L2': 0.004, 'margin': -0.149} near 0.324 301
+7 g0.25_randsel {'role_bal': 0.333, 'L1': 0.01, 'L2': 0.01, 'margin': -0.167} near 0.571 327
+7 g0.5_randsel {'role_bal': 0.329, 'L1': 0.012, 'L2': 0.004, 'margin': -0.157} near 0.432 351
+8 actual {'role_bal': 0.327, 'L1': 0.012, 'L2': 0.02, 'margin': -0.167} near 0.746 375
+8 zero {'role_bal': 0.333, 'L1': 0.006, 'L2': 0.026, 'margin': -0.241} near 0.749 400
+8 g0.1 {'role_bal': 0.339, 'L1': 0.02, 'L2': 0.038, 'margin': -0.105} near 0.419 424
+8 g0.25 {'role_bal': 0.344, 'L1': 0.014, 'L2': 0.034, 'margin': -0.106} near 0.353 449
+8 g0.5 {'role_bal': 0.339, 'L1': 0.006, 'L2': 0.016, 'margin': -0.108} near 0.343 472
+8 g0.25_randsel {'role_bal': 0.347, 'L1': 0.026, 'L2': 0.038, 'margin': -0.173} near 0.473 497
+8 g0.5_randsel {'role_bal': 0.341, 'L1': 0.028, 'L2': 0.04, 'margin': -0.147} near 0.365 522
+9 actual {'role_bal': 0.331, 'L1': 0.012, 'L2': 0.056, 'margin': -0.121} near 0.741 546
+9 zero {'role_bal': 0.331, 'L1': 0.02, 'L2': 0.058, 'margin': -0.121} near 0.737 571
+9 g0.1 {'role_bal': 0.329, 'L1': 0.012, 'L2': 0.042, 'margin': -0.121} near 0.676 594
+9 g0.25 {'role_bal': 0.335, 'L1': 0.01, 'L2': 0.042, 'margin': -0.105} near 0.396 618
+9 g0.5 {'role_bal': 0.335, 'L1': 0.008, 'L2': 0.026, 'margin': -0.081} near 0.335 643
+9 g0.25_randsel {'role_bal': 0.327, 'L1': 0.034, 'L2': 0.066, 'margin': -0.099} near 0.495 667
+9 g0.5_randsel {'role_bal': 0.339, 'L1': 0.076, 'L2': 0.074, 'margin': -0.087} near 0.379 694
+DONE 694
+exit 0
