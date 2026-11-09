@@ -1,0 +1,14 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/h91_forward_diag.py:111: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "far_weight_share": float(farm.mean()), "band_share_of_far_weight": float(bandm.mean())})
+SF2 6 PARTIAL {'layer': 1, 'band_share': 0.019, 'n_selected': 16.0, 'target_coverage': 0.0, 'queried_coverage': 0.0, 'far_weight_share': 0.026, 'band_share_of_far_weight': 0.015} init 0.135 17
+SF2 7 PARTIAL {'layer': 1, 'band_share': 0.249, 'n_selected': 16.0, 'target_coverage': 0.006, 'queried_coverage': 0.006, 'far_weight_share': 0.023, 'band_share_of_far_weight': 0.247} init 0.173 33
+SF2 8 PARTIAL {'layer': 1, 'band_share': 0.006, 'n_selected': 16.0, 'target_coverage': 0.0, 'queried_coverage': 0.0, 'far_weight_share': 0.037, 'band_share_of_far_weight': 0.005} init 0.161 49
+SF2 9 PARTIAL {'layer': 1, 'band_share': 0.384, 'n_selected': 16.0, 'target_coverage': 0.168, 'queried_coverage': 0.154, 'far_weight_share': 0.026, 'band_share_of_far_weight': 0.372} init 0.174 67
+TG 6 Q1_NOT_READ 0.002 Q1_NOT_READ 0.001 69
+TG 7 WEAK 0.132 Q1_NOT_READ 0.039 70
+TG 8 Q1_NOT_READ 0.012 Q1_NOT_READ 0.013 72
+TG 9 Q1_NOT_READ 0.002 Q1_NOT_READ 0.002 74
+TG 10 Q1_NOT_READ 0.01 Q1_NOT_READ 0.022 75
+DONE 75
+exit 0
