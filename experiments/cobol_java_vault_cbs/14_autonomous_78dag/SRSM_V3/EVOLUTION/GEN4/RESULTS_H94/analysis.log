@@ -1,0 +1,8 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/h91_forward_diag.py:111: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "far_weight_share": float(farm.mean()), "band_share_of_far_weight": float(bandm.mean())})
+6 {'h94': 0.028, 'h88': 0.019, 'diff': 0.009, 'lo': 0.001, 'hi': 0.018} near -0.183 gate [-0.73, -0.39] 211
+7 {'h94': 0.04, 'h88': 0.009, 'diff': 0.03, 'lo': 0.021, 'hi': 0.04} near -0.006 gate [-0.67, 0.32] 412
+8 {'h94': 0.035, 'h88': 0.018, 'diff': 0.017, 'lo': 0.007, 'hi': 0.026} near -0.349 gate [-0.59, -0.38] 611
+9 {'h94': 0.035, 'h88': 0.041, 'diff': -0.006, 'lo': -0.018, 'hi': 0.006} near -0.123 gate [-0.37, -0.06] 820
+IMPROVEMENT_NOT_DETECTED 0 []

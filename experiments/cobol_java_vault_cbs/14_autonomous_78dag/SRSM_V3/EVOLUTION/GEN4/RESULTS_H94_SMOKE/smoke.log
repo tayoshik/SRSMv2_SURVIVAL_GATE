@@ -1,0 +1,5 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/ld_h94.py:30: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  v["far_gate"] = [float(b.attn.far_gate) for b in model.blocks]
+{"step": 500, "train_main_loss": 1.1046721935272217, "train_aux_loss": 2.3272032737731934, "far_auc": 0.5219782710492524, "near_auc": 0.48758709030530395, "far_acc": 0.35435435435435436, "near_acc": 0.3176823176823177, "far_majority": 0.3433433433433433, "far_max_pred_share": 0.3863863863863864, "dev_loss": 1.0996509790420532, "far_gate": [-4.016013145446777, -4.04872465133667], "s": 115}
+FINAL NOT_LEARNABLE [0.4962284387071487, 0.5485294748527463]
