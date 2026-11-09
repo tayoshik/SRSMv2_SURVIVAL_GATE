@@ -1,0 +1,9 @@
+C3 H94 6 nearA {'diff': -0.059, 'lo': -0.078, 'hi': -0.041} B -0.037 C -0.005 o-s {'diff': -0.003, 'lo': -0.011, 'hi': 0.005} o-v 0.002 False False
+C3 H94 7 nearA {'diff': -0.123, 'lo': -0.145, 'hi': -0.101} B -0.047 C -0.025 o-s {'diff': 0.002, 'lo': -0.009, 'hi': 0.011} o-v -0.004 False False
+C3 H94 8 nearA {'diff': -0.009, 'lo': -0.03, 'hi': 0.01} B -0.011 C 0.007 o-s {'diff': 0.001, 'lo': -0.005, 'hi': 0.007} o-v 0.001 False False
+C3 H94 9 nearA {'diff': -0.206, 'lo': -0.233, 'hi': -0.178} B -0.223 C -0.055 o-s {'diff': -0.005, 'lo': -0.014, 'hi': 0.004} o-v 0.001 False False
+C3 H88 6 nearA {'diff': -0.009, 'lo': -0.021, 'hi': 0.003} B -0.005 C -0.001 o-s {'diff': 0.004, 'lo': -0.003, 'hi': 0.011} o-v 0.002 None None
+C3 H88 7 nearA {'diff': 0.003, 'lo': -0.004, 'hi': 0.009} B 0.004 C 0.001 o-s {'diff': -0.002, 'lo': -0.005, 'hi': 0.002} o-v 0.0 None None
+C3 H88 8 nearA {'diff': -0.001, 'lo': -0.011, 'hi': 0.008} B -0.003 C -0.006 o-s {'diff': 0.004, 'lo': -0.004, 'hi': 0.011} o-v 0.001 None None
+C3 H88 9 nearA {'diff': 0.003, 'lo': -0.002, 'hi': 0.009} B 0.007 C 0.003 o-s {'diff': 0.0, 'lo': -0.006, 'hi': 0.007} o-v 0.002 None None
+DONE C3 1844 2
