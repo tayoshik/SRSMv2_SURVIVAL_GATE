@@ -1,0 +1,20 @@
+audit {'H': 0.35769999999999996, 'P1': 0.9943, 'P2': 0.23409999999999997} 8
+synth ignore_verbs {'F': 0.0, 'Q': None, 'C': 0.0, 'C_prob': -0.0, 'S_query': 0.0} 8
+synth match {'F': 1.0, 'Q': 1.0, 'C': 1.0, 'C_prob': 0.98, 'S_query': 5.0} 9
+synth fixed_role_H {'F': 1.0, 'Q': 0.333, 'C': -0.333, 'C_prob': -0.327, 'S_query': 0.0} 9
+synth mixed {'F': 1.0, 'Q': 0.778, 'C': 0.556, 'C_prob': 0.544, 'S_query': 3.333} 9
+synth context_shortcut {'F': 1.0, 'Q': 0.333, 'C': -0.333, 'C_prob': -0.327, 'S_query': 0.0} 10
+H94 6 far C -0.006 near C 0.241 Sq far/near -0.0 1.203 row 1 83
+H94 7 far C -0.029 near C 0.528 Sq far/near 0.001 2.576 row 1 158
+H94 8 far C -0.001 near C 0.046 Sq far/near -0.0 0.031 row 1 234
+H94 9 far C -0.004 near C 0.372 Sq far/near 0.0 1.397 row 1 309
+H88 6 far C 0.0 near C 0.549 Sq far/near 0.0 3.49 row 1 391
+H88 7 far C 0.0 near C 0.542 Sq far/near -0.0 2.985 row 1 466
+H88 8 far C 0.0 near C 0.533 Sq far/near 0.0 2.824 row 1 539
+H88 9 far C -0.001 near C 0.546 Sq far/near -0.0 3.384 row 1 620
+TG 6 630
+TG 7 639
+TG 8 649
+TG 9 659
+TG 10 668
+DONE 668
