@@ -1,0 +1,19 @@
+item2 True {'init_s10': [0.227, 0.337], 'init_s11': [0.317, 0.297], 'H88_s6': [0.127, 0.012], 'H88_s7': [0.041, 0.503], 'H88_s8': [0.014, 0.0], 'H88_s9': [0.346, 0.759], 'S1_oq_s10': [1.0, 1.0], 'S1_oq_s11': [1.0, 1.0], 'S1_sham_s10': [1.0, 0.784], 'S1_sham_s11': [0.973, 0.685]}
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/a2_audit.py:234: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out[f"s{s}"] = {"sigmoid_gate": [float(torch.sigmoid(b.attn.far_gate)) for b in m.blocks],
+item3 10 {"sigmoid_gate": [0.010341550223529339, 0.008788570761680603], "mass_bypass": [0.4958849251270294, 0.6201570630073547], "mass_no_bypass": [0.010724271647632122, 0.011426489800214767], "no_bypass": {"follow_q": 0.3328888888888889, "follow_alt": 0.3332222222222222, "C_m": -0.002111111111111111}, "no_b
+item3 11 {"sigmoid_gate": [0.011512554250657558, 0.009248130954802036], "mass_bypass": [0.43251171708106995, 0.6967061758041382], "mass_no_bypass": [0.009257872588932514, 0.013592037372291088], "no_bypass": {"follow_q": 0.333, "follow_alt": 0.3332222222222222, "C_m": -0.0011111111111111111}, "no_bypass_cm_ct
+checkC oq 10 {'E0': {'follow_q': 1.0, 'follow_alt': 0.0, 'C_m': 1.0}, 'E1': {'follow_q': 0.001, 'follow_alt': 0.998, 'C_m': -0.997}, 'E2': {'follow_q': 0.504, 'follow_alt': 0.496, 'C_m': 0.008}}
+checkC oq 11 {'E0': {'follow_q': 1.0, 'follow_alt': 0.0, 'C_m': 1.0}, 'E1': {'follow_q': 0.0, 'follow_alt': 1.0, 'C_m': -1.0}, 'E2': {'follow_q': 0.495, 'follow_alt': 0.505, 'C_m': -0.01}}
+checkC sham 10 {'E0': {'follow_q': 0.32, 'follow_alt': 0.34, 'C_m': -0.025}, 'E1': {'follow_q': 0.338, 'follow_alt': 0.322, 'C_m': -0.011}, 'E2': {'follow_q': 0.334, 'follow_alt': 0.334, 'C_m': -0.006}}
+checkC sham 11 {'E0': {'follow_q': 0.265, 'follow_alt': 0.367, 'C_m': -0.111}, 'E1': {'follow_q': 0.372, 'follow_alt': 0.258, 'C_m': -0.002}, 'E2': {'follow_q': 0.312, 'follow_alt': 0.308, 'C_m': -0.082}}
+item1 H88_s6 {'b1_182_q1': 0.99, 'b1_182_q2': 1.0, 'z_182_q1': 0.622, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.142}
+item1 H88_s7 {'b1_182_q1': 0.641, 'b1_182_q2': 1.0, 'z_182_q1': 0.375, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.126}
+item1 H88_s8 {'b1_182_q1': 0.942, 'b1_182_q2': 1.0, 'z_182_q1': 0.623, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.134}
+item1 H88_s9 {'b1_182_q1': 0.904, 'b1_182_q2': 1.0, 'z_182_q1': 0.389, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.132}
+item1 S1_oq_s10 {'b1_182_q1': 0.575, 'b1_182_q2': 1.0, 'z_182_q1': 0.495, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.157}
+item1 S1_oq_s11 {'b1_182_q1': 0.697, 'b1_182_q2': 1.0, 'z_182_q1': 0.765, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.144}
+item1 S1_sham_s10 {'b1_182_q1': 0.66, 'b1_182_q2': 1.0, 'z_182_q1': 0.477, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.145}
+item1 S1_sham_s11 {'b1_182_q1': 0.407, 'b1_182_q2': 1.0, 'z_182_q1': 0.427, 'z_182_q2': 1.0, 'b1_181_q1': 1.0, 'b1_181_q2': 0.126}
+VERDICTS PARTIAL PASS BYPASS_ESSENTIAL COPY 2822
