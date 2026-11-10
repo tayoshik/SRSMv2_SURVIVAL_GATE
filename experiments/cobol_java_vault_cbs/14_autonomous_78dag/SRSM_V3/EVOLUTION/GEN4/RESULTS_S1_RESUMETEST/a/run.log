@@ -1,0 +1,4 @@
+{"tag": "S1_oq_s99", "event": "start", "step": 1, "time": "2026-11-10T10:49:05"}
+{"tag": "S1_oq_s99", "event": "ckpt", "step": 1000, "finite": true, "rss_mb": 1150, "ckpt_sha": "e8e3ec5112a25291", "s": 227}
+{"tag": "S1_oq_s99", "event": "ckpt", "step": 2000, "finite": true, "rss_mb": 1150, "ckpt_sha": "f54dec4b8dfb3f78", "s": 438}
+{"tag": "S1_oq_s99", "event": "done", "steps": 2000, "state_hash": "ead5aec2f2538b27", "s": 438, "max_rss_mb": 1150}
