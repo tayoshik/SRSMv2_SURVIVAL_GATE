@@ -1,0 +1,4 @@
+H99_START 2026-11-10T08:59:44+09:00
+INCIDENT: WSL VM restarted ~09:03 (not operator-initiated); re-run
+H99_START 2026-11-10T09:04:24+09:00
+H99 exit 0 (DONE 299 s; runner log line failed: script typo '>>>') 2026-11-10T09:09:52+09:00
