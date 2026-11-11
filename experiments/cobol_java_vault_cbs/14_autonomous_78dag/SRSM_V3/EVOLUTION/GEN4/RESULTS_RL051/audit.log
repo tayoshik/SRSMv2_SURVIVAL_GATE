@@ -1,0 +1,12 @@
+SEEDS {'s30': {'backbone_init_identical': True, 'head_init_identical': True, 'shift_params': ['blocks.0.attn.shift.weight', 'blocks.1.attn.shift.weight'], 'shift_all_zero': True, 'dropout_modules_p>0': 0}, 's31': {'backbone_init_identical': True, 'head_init_identical': True, 'shift_params': ['blocks.0.attn.shift.weight', 'blocks.1.attn.shift.weight'], 'shift_all_zero': True, 'dropout_modules_p>0': 0}, 's32': {'backbone_init_identical': True, 'head_init_identical': True, 'shift_params': ['blocks.0.attn.shift.weight', 'blocks.1.attn.shift.weight'], 'shift_all_zero': True, 'dropout_modules_p>0': 0}, 's33': {'backbone_init_identical': True, 'head_init_identical': True, 'shift_params': ['blocks.0.attn.shift.weight', 'blocks.1.attn.shift.weight'], 'shift_all_zero': True, 'dropout_modules_p>0': 0}, 'data_and_order': "same seed number -> same training list T1.make_train(seed) (RNG 'MTv3d2l-train-D3-d<seed>') and same order RNG 'MTv3d-order-D3-<seed>' for every arm (l1_train.py, code reading)"}
+INDEP 30 {'n': 131072, 'full': 0, 'ctx': 0, 'variants': 0}
+INDEP 31 {'n': 131072, 'full': 0, 'ctx': 0, 'variants': 0}
+INDEP 32 {'n': 131072, 'full': 0, 'ctx': 0, 'variants': 0}
+INDEP 33 {'n': 131072, 'full': 0, 'ctx': 0, 'variants': 0}
+RELOAD shiftqkv_s30 {'pt_sha256': 'e192852aa01e475c', 'card_identical': True, 'addA_identical': True}
+RELOAD shiftqkv_s31 {'pt_sha256': 'dbbe39bd06180121', 'card_identical': True, 'addA_identical': True}
+RELOAD shiftqkv_s32 {'pt_sha256': '778788548241a6ad', 'card_identical': True, 'addA_identical': True}
+RELOAD shiftqkv_s33 {'pt_sha256': 'aeb7489fbe2c5227', 'card_identical': True, 'addA_identical': True}
+RELOAD tg_s30 {'pt_sha256': '0787b784154eebc3', 'card_identical': True, 'addA_identical': True}
+RELOAD tg_s31 {'pt_sha256': '670acfeaaa1d22d7', 'card_identical': True, 'addA_identical': True}
+DONE 814

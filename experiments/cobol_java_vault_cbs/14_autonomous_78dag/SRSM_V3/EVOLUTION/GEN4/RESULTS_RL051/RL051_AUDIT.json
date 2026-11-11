@@ -1,0 +1,112 @@
+{
+ "seed_sharing": {
+  "s30": {
+   "backbone_init_identical": true,
+   "head_init_identical": true,
+   "shift_params": [
+    "blocks.0.attn.shift.weight",
+    "blocks.1.attn.shift.weight"
+   ],
+   "shift_all_zero": true,
+   "dropout_modules_p>0": 0
+  },
+  "s31": {
+   "backbone_init_identical": true,
+   "head_init_identical": true,
+   "shift_params": [
+    "blocks.0.attn.shift.weight",
+    "blocks.1.attn.shift.weight"
+   ],
+   "shift_all_zero": true,
+   "dropout_modules_p>0": 0
+  },
+  "s32": {
+   "backbone_init_identical": true,
+   "head_init_identical": true,
+   "shift_params": [
+    "blocks.0.attn.shift.weight",
+    "blocks.1.attn.shift.weight"
+   ],
+   "shift_all_zero": true,
+   "dropout_modules_p>0": 0
+  },
+  "s33": {
+   "backbone_init_identical": true,
+   "head_init_identical": true,
+   "shift_params": [
+    "blocks.0.attn.shift.weight",
+    "blocks.1.attn.shift.weight"
+   ],
+   "shift_all_zero": true,
+   "dropout_modules_p>0": 0
+  },
+  "data_and_order": "same seed number -> same training list T1.make_train(seed) (RNG 'MTv3d2l-train-D3-d<seed>') and same order RNG 'MTv3d-order-D3-<seed>' for every arm (l1_train.py, code reading)"
+ },
+ "independence": {
+  "n_conf": 1500,
+  "conf_unique_full": 1500,
+  "conf_unique_ctx": 1500,
+  "n_variants": 27000,
+  "dev_vs_conf": {
+   "full": 0,
+   "ctx": 0
+  },
+  "train_s30": {
+   "n": 131072,
+   "full": 0,
+   "ctx": 0,
+   "variants": 0
+  },
+  "train_s31": {
+   "n": 131072,
+   "full": 0,
+   "ctx": 0,
+   "variants": 0
+  },
+  "train_s32": {
+   "n": 131072,
+   "full": 0,
+   "ctx": 0,
+   "variants": 0
+  },
+  "train_s33": {
+   "n": 131072,
+   "full": 0,
+   "ctx": 0,
+   "variants": 0
+  }
+ },
+ "reload": {
+  "shiftqkv_s30": {
+   "pt_sha256": "e192852aa01e475c",
+   "card_identical": true,
+   "addA_identical": true
+  },
+  "shiftqkv_s31": {
+   "pt_sha256": "dbbe39bd06180121",
+   "card_identical": true,
+   "addA_identical": true
+  },
+  "shiftqkv_s32": {
+   "pt_sha256": "778788548241a6ad",
+   "card_identical": true,
+   "addA_identical": true
+  },
+  "shiftqkv_s33": {
+   "pt_sha256": "aeb7489fbe2c5227",
+   "card_identical": true,
+   "addA_identical": true
+  },
+  "tg_s30": {
+   "pt_sha256": "0787b784154eebc3",
+   "card_identical": true,
+   "addA_identical": true
+  },
+  "tg_s31": {
+   "pt_sha256": "670acfeaaa1d22d7",
+   "card_identical": true,
+   "addA_identical": true
+  }
+ },
+ "seconds": 814
+}
