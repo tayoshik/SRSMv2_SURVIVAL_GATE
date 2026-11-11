@@ -1,0 +1,6 @@
+RUN shiftq 20 PROMISING {'point': 0.156, 'lo': 0.105, 'hi': 0.169} 59
+RUN shiftqkv 20 PROMISING {'point': 0.98, 'lo': 0.969, 'hi': 0.986} 126
+RUN tg 20 None {'point': -0.022, 'lo': -0.064, 'hi': -0.018} 189
+RUN shiftqkv 21 PROMISING {'point': 0.974, 'lo': 0.964, 'hi': 0.984} 251
+RUN shiftq 21 PROMISING {'point': 1.0, 'lo': 1.0, 'hi': 1.0} 317
+OUTCOME D1_PROMISING

@@ -1,0 +1,3 @@
+{"tag": "L1_shiftqkv_s99", "event": "start", "step": 1, "time": "2026-11-11T11:07:09"}
+{"tag": "L1_shiftqkv_s99", "event": "ckpt", "step": 1000, "finite": true, "rss_mb": 663, "ckpt_sha": "7684dbc5b3d5a85d", "s": 51}
+{"tag": "L1_shiftqkv_s99", "event": "done", "steps": 1000, "state_hash": "a2b7434a97e13534", "s": 51, "max_rss_mb": 663}
