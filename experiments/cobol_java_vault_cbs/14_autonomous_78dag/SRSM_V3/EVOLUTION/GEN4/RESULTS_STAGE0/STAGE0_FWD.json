@@ -1,0 +1,258 @@
+{
+ "source": "owner-approved stage 0 (2.0 h normal)",
+ "unit": {
+  "identity_maxdiff_W0": 0.0,
+  "causal_maxdiff_before_j": 0.0,
+  "changed_at_j": 3.124873638153076,
+  "shift_input_is_x_t_minus_1_and_zero_at_0": true,
+  "grad_W_prev_max_at_init": [
+   0.006087097339332104,
+   0.0044561754912137985
+  ],
+  "init_equal_to_TG_except_shift": true,
+  "pass": true
+ },
+ "profile": {
+  "TG": {
+   "s_per_update": 0.047879974047342934,
+   "est_h_24k": 0.3191998269822862
+  },
+  "PC_SHIFT1": {
+   "s_per_update": 0.049898417790730794,
+   "est_h_24k": 0.332656118604872
+  }
+ },
+ "harness_check": {
+  "match": {
+   "min_q": 1.0,
+   "disc_H_P1": 1.0,
+   "disc_H_P2": 1.0,
+   "triple_perm": 1.0
+  },
+  "l1_rand": {
+   "min_q": -0.002000000000000001,
+   "disc_H_P1": 0.5013333333333333,
+   "disc_H_P2": 1.0,
+   "triple_perm": 0.0
+  },
+  "l2_rand": {
+   "min_q": 0.003333333333333333,
+   "disc_H_P1": 1.0,
+   "disc_H_P2": 0.5031666666666667,
+   "triple_perm": 0.002
+  },
+  "l2_fixed": {
+   "min_q": -0.032,
+   "disc_H_P1": 1.0,
+   "disc_H_P2": 0.5,
+   "triple_perm": 0.0
+  },
+  "fixed_role_H": {
+   "min_q": -1.0,
+   "disc_H_P1": 0.5,
+   "disc_H_P2": 0.5,
+   "triple_perm": 0.0
+  }
+ },
+ "tg_baseline_24k": {
+  "TG_H85_s6": {
+   "min_q_C_m": {
+    "point": -0.044333333333333336,
+    "lo": -0.08766666666666667,
+    "hi": -0.032
+   },
+   "C_m_by_query": {
+    "H": -0.025666666666666667,
+    "P1": 0.076,
+    "P2": -0.044333333333333336
+   },
+   "triple_perm_all6": 0.0,
+   "triple_single": 0.0,
+   "L1_pair": 0.0,
+   "L2_pair": 0.094,
+   "acc_by_role": {
+    "H": 0.374,
+    "P1": 0.422,
+    "P2": 0.356
+   },
+   "disc_H_P1": 0.5684876864377385,
+   "disc_H_P2": 0.5002510040160643,
+   "same_answer_3q": 0.618
+  },
+  "TG_H85_s7": {
+   "min_q_C_m": {
+    "point": -0.0033333333333333335,
+    "lo": -0.03966666666666666,
+    "hi": 0.0006666666666666648
+   },
+   "C_m_by_query": {
+    "H": 0.004333333333333334,
+    "P1": 0.9496666666666667,
+    "P2": -0.0033333333333333335
+   },
+   "triple_perm_all6": 0.0,
+   "triple_single": 0.002,
+   "L1_pair": 0.002,
+   "L2_pair": 0.504,
+   "acc_by_role": {
+    "H": 0.518,
+    "P1": 0.972,
+    "P2": 0.466
+   },
+   "disc_H_P1": 0.9813279406808223,
+   "disc_H_P2": 0.5003666666666666,
+   "same_answer_3q": 0.02
+  },
+  "TG_H85_s8": {
+   "min_q_C_m": {
+    "point": -0.008666666666666668,
+    "lo": -0.030333333333333334,
+    "hi": -0.006
+   },
+   "C_m_by_query": {
+    "H": -0.003666666666666667,
+    "P1": 0.4776666666666667,
+    "P2": -0.008666666666666668
+   },
+   "triple_perm_all6": 0.0,
+   "triple_single": 0.0,
+   "L1_pair": 0.0,
+   "L2_pair": 0.3,
+   "acc_by_role": {
+    "H": 0.438,
+    "P1": 0.692,
+    "P2": 0.472
+   },
+   "disc_H_P1": 0.7956,
+   "disc_H_P2": 0.4996333333333333,
+   "same_answer_3q": 0.198
+  },
+  "TG_H85_s9": {
+   "min_q_C_m": {
+    "point": -0.023,
+    "lo": -0.075,
+    "hi": -0.001999999999999999
+   },
+   "C_m_by_query": {
+    "H": 0.021,
+    "P1": 0.942,
+    "P2": -0.023
+   },
+   "triple_perm_all6": 0.0,
+   "triple_single": 0.004,
+   "L1_pair": 0.004,
+   "L2_pair": 0.472,
+   "acc_by_role": {
+    "H": 0.494,
+    "P1": 0.958,
+    "P2": 0.498
+   },
+   "disc_H_P1": 0.9830837789661319,
+   "disc_H_P2": 0.5001666666666666,
+   "same_answer_3q": 0.036
+  }
+ },
+ "e2_switch": {
+  "oq_s10": {
+   "H+P1": {
+    "follow_queried_when_q_is_H": 0.52,
+    "follow_queried_when_q_is_P1": 0.48833333333333334,
+    "switch_effect": 0.004166666666666652
+   },
+   "H+P2": {
+    "follow_queried_when_q_is_H": 0.4922222222222222,
+    "follow_queried_when_q_is_P2": 0.49277777777777776,
+    "switch_effect": -0.007500000000000007
+   },
+   "P1+P2": {
+    "follow_queried_when_q_is_P1": 0.48333333333333334,
+    "follow_queried_when_q_is_P2": 0.5088888888888888,
+    "switch_effect": -0.0038888888888889417
+   }
+  },
+  "oq_s11": {
+   "H+P1": {
+    "follow_queried_when_q_is_H": 0.5211111111111111,
+    "follow_queried_when_q_is_P1": 0.4861111111111111,
+    "switch_effect": 0.0036111111111111205
+   },
+   "H+P2": {
+    "follow_queried_when_q_is_H": 0.5077777777777778,
+    "follow_queried_when_q_is_P2": 0.49444444444444446,
+    "switch_effect": 0.0011111111111110628
+   },
+   "P1+P2": {
+    "follow_queried_when_q_is_P1": 0.5022222222222222,
+    "follow_queried_when_q_is_P2": 0.5177777777777778,
+    "switch_effect": 0.010000000000000009
+   }
+  }
+ },
+ "row_probes": {
+  "TG_H85_s6": {
+   "block1_input_C": 0.09200000017881393,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.22699999809265137,
+   "final_C": 0.0860000029206276,
+   "final_D": 1.0,
+   "final_verb": 0.2639999985694885
+  },
+  "TG_H85_s7": {
+   "block1_input_C": 0.08799999952316284,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.19300000369548798,
+   "final_C": 0.06599999964237213,
+   "final_D": 1.0,
+   "final_verb": 0.40299999713897705
+  },
+  "TG_H85_s8": {
+   "block1_input_C": 0.08100000023841858,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.8230000138282776,
+   "final_C": 0.06400000303983688,
+   "final_D": 1.0,
+   "final_verb": 0.7720000147819519
+  },
+  "TG_H85_s9": {
+   "block1_input_C": 0.0820000022649765,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.2070000022649765,
+   "final_C": 0.07100000232458115,
+   "final_D": 1.0,
+   "final_verb": 0.4449999928474426
+  },
+  "SF2_H88_s6": {
+   "block1_input_C": 0.7239999771118164,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.40799999237060547,
+   "final_C": 0.2800000011920929,
+   "final_D": 1.0,
+   "final_verb": 0.5299999713897705
+  },
+  "SF2_H88_s7": {
+   "block1_input_C": 0.2930000126361847,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.5090000033378601,
+   "final_C": 0.1589999943971634,
+   "final_D": 1.0,
+   "final_verb": 0.5130000114440918
+  },
+  "SF2_H88_s8": {
+   "block1_input_C": 0.43299999833106995,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.4860000014305115,
+   "final_C": 0.2919999957084656,
+   "final_D": 1.0,
+   "final_verb": 0.5260000228881836
+  },
+  "SF2_H88_s9": {
+   "block1_input_C": 0.43299999833106995,
+   "block1_input_D": 1.0,
+   "block1_input_verb": 0.5619999766349792,
+   "final_C": 0.17900000512599945,
+   "final_D": 1.0,
+   "final_verb": 0.574999988079071
+  }
+ },
+ "seconds": 693
+}

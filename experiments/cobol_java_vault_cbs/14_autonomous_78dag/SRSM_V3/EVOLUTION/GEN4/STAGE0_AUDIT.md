@@ -86,3 +86,66 @@ Oq-m gives the same answer to all three queries in about half of the near contex
 | TG uses both letters near → re-examine direction | Not the case. |
 
 **Reading.** The only new option the rule leaves is **PC-SHIFT1**. This is Claude's reading of the rule, and the owner approves the branch.
+
+## 5. Stage-0 forward results (owner-approved budget; `stage0_fwd.py`, `RESULTS_STAGE0/STAGE0_FWD.json`, 693 s)
+
+**Run note.** The first run stopped in its unit-test setup (a token-indexing bug in the test code). Nothing was written. It was fixed and rerun.
+
+**PC-SHIFT1 unit tests: PASS.**
+- Identity to TG at W_prev = 0: max difference 0.0.
+- Causality: positions before a changed token are unchanged (0.0).
+- The shift input is exactly x_{t−1}, with zeros at t = 0.
+- W_prev gets a gradient at init (max 0.006 and 0.004).
+- The init equals TG apart from the shift weights.
+
+The qkv variant (added below) passed the same identity and causality checks in a separate smoke check.
+
+**Profiling.**
+
+| Model | Seconds per update | 24k estimate |
+|---|---|---|
+| TG | 0.048 | 0.32 h |
+| PC-SHIFT1 | 0.050 | 0.33 h |
+
+This is much faster than the 2 h per run assumed from SF2.
+
+**Harness check on shortcut policies.**
+
+| Policy | min_q C_m | disc_H_P1 | disc_H_P2 |
+|---|---|---|---|
+| Matcher | 1.0 | 1.0 | 1.0 |
+| Letter 1 only | −0.002 | 0.50 | 1.0 |
+| Letter 2 only | 0.003 | 1.0 | 0.50 |
+| Query-ignoring | −1 | 0.5 | 0.5 |
+
+**TG H85 at 24k, natural far (500 contexts).**
+- Learners s7 and s9: disc_H_P1 0.98, disc_H_P2 0.50, L2 pair 0.47–0.50, L1 pair ≤ 0.004, triple over permutations 0.
+- s6 and s8: partial.
+
+This is exactly the letter-2-only pattern, so the harness identifies it.
+
+**E2 query switch (S1 Oq-m; the same two centre rows forced while the query switches; 300 contexts).**
+- The follow rate of the queried row is 0.48–0.52 for every pair (H+P1, H+P2, P1+P2) in both seeds.
+- The switch effect is between −0.008 and +0.010.
+
+So the reader does not respond to the query at all, not even through letter 2. COPY holds with the pair breakdown.
+
+**Row-side probes (descriptive): from a D3-band row's D position, decode its C letter, D letter and verb.**
+
+| Model | Block-1 input C / D / verb | Final C / D / verb |
+|---|---|---|
+| TG H85 s6–9 | **0.08–0.09** / 1.00 / 0.19–0.82 | 0.06–0.09 / 1.00 / 0.26–0.77 |
+| SF2 H88 s6–9 | 0.29–0.72 / 1.00 / 0.41–0.56 | 0.16–0.29 / 1.00 / 0.51–0.58 |
+
+Chance is 0.0625 for C and D, 0.14 for the verb.
+
+**TG's key-side representation at the row's D position does not contain the row's first ID letter.** The two-letter gap in TG is on both sides:
+- the query does not carry letter 1 (§2);
+- the row key does not carry C.
+
+A shift that reaches only the query might therefore not be enough.
+
+**Design consequences for the development card:**
+- Add a second variant whose one-token shift feeds q, k and v (`shiftqkv`).
+- Run 48k instead of 24k: per-run cost is about 0.7 h, and TG onset was 8k–24k.
+- Both changes stay inside the owner-approved development budget (about 5 h normal).

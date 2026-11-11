@@ -32,6 +32,13 @@
 >
 > This closes **the current-specification SF2 improvement line**: changes to gate init, inference-time oracles, and training-time supply of the queried row with gate bypass, within the configuration above.
 
+**Note to layer 3 (owner-approved 2026-11-11; the body above is unchanged).** The note comes from item 2 of the integrated conclusion of `SF2_next_series_direction_discussion.md`.
+> In the Oq-m training distribution the supplied centre row was always the correct row, so matching was not needed. Ability under a training condition that requires matching was not tested. "COPY" names the behaviour of following the supplied row; the internal mechanism is not established.
+
+Stage-0 additions (`STAGE0_AUDIT.md`):
+- the bypass weights are q·k-dependent, so the E2 50 / 50 is not structural;
+- the Oq-m near loss is "near ability lost (cause not established)", with query-insensitive output in about half of the near contexts.
+
 ## Limits
 
 **Not claimed:**

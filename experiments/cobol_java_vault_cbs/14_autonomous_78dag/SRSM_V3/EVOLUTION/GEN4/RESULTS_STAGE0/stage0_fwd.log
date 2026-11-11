@@ -1,0 +1,18 @@
+unit {"identity_maxdiff_W0": 0.0, "causal_maxdiff_before_j": 0.0, "changed_at_j": 3.124873638153076, "shift_input_is_x_t_minus_1_and_zero_at_0": true, "grad_W_prev_max_at_init": [0.006087097339332104, 0.0044561754912137985], "init_equal_to_TG_except_shift": true, "pass": true} 1
+profile {"TG": {"s_per_update": 0.047879974047342934, "est_h_24k": 0.3191998269822862}, "PC_SHIFT1": {"s_per_update": 0.049898417790730794, "est_h_24k": 0.332656118604872}} 19
+harness {"match": {"min_q": 1.0, "disc_H_P1": 1.0, "disc_H_P2": 1.0, "triple_perm": 1.0}, "l1_rand": {"min_q": -0.002000000000000001, "disc_H_P1": 0.5013333333333333, "disc_H_P2": 1.0, "triple_perm": 0.0}, "l2_rand": {"min_q": 0.003333333333333333, "disc_H_P1": 1.0, "disc_H_P2": 0.5031666666666667, "triple_perm": 0.002}, "l2_fixed": {"min_q": -0.032, "disc_H_P1": 1.0, "disc_H_P2": 0.5, "triple_perm": 0.0}, "fixed_role_H": {"min_q": -1.0, "disc_H_P1": 0.5, "disc_H_P2": 0.5, "triple_perm": 0.0}} 21
+tg 6 {'triple_perm_all6': 0.0, 'triple_single': 0.0, 'L1_pair': 0.0, 'L2_pair': 0.094, 'disc_H_P1': 0.568, 'disc_H_P2': 0.5, 'same_answer_3q': 0.618}
+tg 7 {'triple_perm_all6': 0.0, 'triple_single': 0.002, 'L1_pair': 0.002, 'L2_pair': 0.504, 'disc_H_P1': 0.981, 'disc_H_P2': 0.5, 'same_answer_3q': 0.02}
+tg 8 {'triple_perm_all6': 0.0, 'triple_single': 0.0, 'L1_pair': 0.0, 'L2_pair': 0.3, 'disc_H_P1': 0.796, 'disc_H_P2': 0.5, 'same_answer_3q': 0.198}
+tg 9 {'triple_perm_all6': 0.0, 'triple_single': 0.004, 'L1_pair': 0.004, 'L2_pair': 0.472, 'disc_H_P1': 0.983, 'disc_H_P2': 0.5, 'same_answer_3q': 0.036}
+e2 10 {"H+P1": {"follow_queried_when_q_is_H": 0.52, "follow_queried_when_q_is_P1": 0.48833333333333334, "switch_effect": 0.004166666666666652}, "H+P2": {"follow_queried_when_q_is_H": 0.4922222222222222, "follow_queried_when_q_is_P2": 0.49277777777777776, "switch_effect": -0.007500000000000007}, "P1+P2": {"follow_queried_when_q_is_P1": 0.48333333333333334, "follow_queried_when_q_is_P2": 0.5088888888888888, "switch_effect": -0.0038888888888889417}}
+e2 11 {"H+P1": {"follow_queried_when_q_is_H": 0.5211111111111111, "follow_queried_when_q_is_P1": 0.4861111111111111, "switch_effect": 0.0036111111111111205}, "H+P2": {"follow_queried_when_q_is_H": 0.5077777777777778, "follow_queried_when_q_is_P2": 0.49444444444444446, "switch_effect": 0.0011111111111110628}, "P1+P2": {"follow_queried_when_q_is_P1": 0.5022222222222222, "follow_queried_when_q_is_P2": 0.5177777777777778, "switch_effect": 0.010000000000000009}}
+probe TG_H85_s6 {'block1_input_C': 0.092, 'block1_input_D': 1.0, 'block1_input_verb': 0.227, 'final_C': 0.086, 'final_D': 1.0, 'final_verb': 0.264}
+probe TG_H85_s7 {'block1_input_C': 0.088, 'block1_input_D': 1.0, 'block1_input_verb': 0.193, 'final_C': 0.066, 'final_D': 1.0, 'final_verb': 0.403}
+probe TG_H85_s8 {'block1_input_C': 0.081, 'block1_input_D': 1.0, 'block1_input_verb': 0.823, 'final_C': 0.064, 'final_D': 1.0, 'final_verb': 0.772}
+probe TG_H85_s9 {'block1_input_C': 0.082, 'block1_input_D': 1.0, 'block1_input_verb': 0.207, 'final_C': 0.071, 'final_D': 1.0, 'final_verb': 0.445}
+probe SF2_H88_s6 {'block1_input_C': 0.724, 'block1_input_D': 1.0, 'block1_input_verb': 0.408, 'final_C': 0.28, 'final_D': 1.0, 'final_verb': 0.53}
+probe SF2_H88_s7 {'block1_input_C': 0.293, 'block1_input_D': 1.0, 'block1_input_verb': 0.509, 'final_C': 0.159, 'final_D': 1.0, 'final_verb': 0.513}
+probe SF2_H88_s8 {'block1_input_C': 0.433, 'block1_input_D': 1.0, 'block1_input_verb': 0.486, 'final_C': 0.292, 'final_D': 1.0, 'final_verb': 0.526}
+probe SF2_H88_s9 {'block1_input_C': 0.433, 'block1_input_D': 1.0, 'block1_input_verb': 0.562, 'final_C': 0.179, 'final_D': 1.0, 'final_verb': 0.575}
+DONE 693
