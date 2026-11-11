@@ -1,0 +1,7 @@
+RUN shiftqkv 30 {'minq_LB': True, 'triple_LB': True, 'disc_LB': True, 'FAR_PASS': True} near_collapse False 52
+RUN shiftqkv 31 {'minq_LB': True, 'triple_LB': True, 'disc_LB': True, 'FAR_PASS': True} near_collapse False 105
+RUN shiftqkv 32 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} near_collapse False 155
+RUN shiftqkv 33 {'minq_LB': True, 'triple_LB': True, 'disc_LB': True, 'FAR_PASS': True} near_collapse False 207
+RUN tg 30 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} near_collapse True 258
+RUN tg 31 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} near_collapse True 307
+OUTCOME_A A_MET 3 False

@@ -1,0 +1,7 @@
+RUN shiftqkv 30 {'P1': True, 'P2': True, 'P3': True, 'N': True, 'TWO_LETTER_FAR': True} {'point': 0.998, 'lo': 0.996, 'hi': 1.0} 60
+RUN shiftqkv 31 {'P1': True, 'P2': True, 'P3': True, 'N': True, 'TWO_LETTER_FAR': True} {'point': 0.999, 'lo': 0.997, 'hi': 1.0} 119
+RUN shiftqkv 32 {'P1': False, 'P2': False, 'P3': False, 'N': True, 'TWO_LETTER_FAR': False} {'point': 0.46, 'lo': 0.435, 'hi': 0.485} 176
+RUN shiftqkv 33 {'P1': True, 'P2': True, 'P3': True, 'N': True, 'TWO_LETTER_FAR': True} {'point': 0.977, 'lo': 0.964, 'hi': 0.988} 233
+RUN tg 30 {'P1': False, 'P2': False, 'P3': False, 'N': False, 'TWO_LETTER_FAR': False} {'point': -0.006, 'lo': -0.016, 'hi': -0.005} 289
+RUN tg 31 {'P1': False, 'P2': False, 'P3': False, 'N': False, 'TWO_LETTER_FAR': False} {'point': -0.03, 'lo': -0.056, 'hi': -0.004} 346
+OUTCOME C1 3 False
