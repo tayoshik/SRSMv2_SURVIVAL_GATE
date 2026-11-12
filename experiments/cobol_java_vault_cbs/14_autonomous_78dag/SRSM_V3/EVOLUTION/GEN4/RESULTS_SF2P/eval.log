@@ -1,0 +1,10 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2p_eval.py:75: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  r["gate_sigmoid"] = [float(torch.sigmoid(b.attn.far_gate)) for b in m.blocks]
+RUN B 40 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.004 237
+RUN B 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.004 481
+RUN a 40 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.018 802
+RUN a 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.015 1150
+RUN b 40 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.006 1415
+RUN b 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.002 1664
+DEV NONE None {'B': 0, 'a': 0, 'b': 0}

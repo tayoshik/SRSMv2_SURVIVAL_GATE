@@ -1,0 +1,9 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2_diag.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "gate": float(torch.sigmoid(model.blocks[l].attn.far_gate))} for l, v in res.items()}
+RUN B 40 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 266
+RUN B 41 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 551
+RUN a 40 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 960
+RUN a 41 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 1363
+RUN b 40 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 1654
+RUN b 41 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 1940

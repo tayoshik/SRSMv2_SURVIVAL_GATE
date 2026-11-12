@@ -1,0 +1,6 @@
+{"tag": "SF2P_a_s99", "event": "start", "step": 1, "n_params": 153073, "time": "2026-11-12T12:31:49"}
+{"tag": "SF2P_a_s99", "event": "ckpt", "step": 1000, "finite": true, "rss_mb": 1301, "ckpt_sha": "b7cffa5b11f333cb", "s": 300}
+{"tag": "SF2P_a_s99", "event": "resume", "from_step": 1000, "time": "2026-11-12T12:37:47"}
+{"tag": "SF2P_a_s99", "event": "start", "step": 1001, "n_params": 153073, "time": "2026-11-12T12:37:47"}
+{"tag": "SF2P_a_s99", "event": "ckpt", "step": 2000, "finite": true, "rss_mb": 1314, "ckpt_sha": "54ea510874235e0d", "s": 293}
+{"tag": "SF2P_a_s99", "event": "done", "steps": 2000, "state_hash": "032213ecc5032a25", "s": 293, "max_rss_mb": 1314}
