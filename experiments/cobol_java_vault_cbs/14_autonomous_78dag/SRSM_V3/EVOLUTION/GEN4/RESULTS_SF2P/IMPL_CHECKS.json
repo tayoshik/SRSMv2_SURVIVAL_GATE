@@ -1,0 +1,87 @@
+{
+ "a": {
+  "frozen_tensors_identical": true,
+  "head_identical": true,
+  "added": [
+   "blocks.0.attn.sel_u.weight",
+   "blocks.0.attn.sel_v.weight",
+   "blocks.1.attn.sel_u.weight",
+   "blocks.1.attn.sel_v.weight"
+  ],
+  "switches_off_output_equal": true,
+  "switches_off_selection_equal": true,
+  "init_on_output_equal_sepnorm_off": true,
+  "init_on_selection_equal": true,
+  "init_full_on_max_abs_logit_diff": 0.017451882362365723,
+  "grad_norm_added": {
+   "blocks.0.attn.sel_u.weight": 0.0009847740875557065,
+   "blocks.0.attn.sel_v.weight": 0.0,
+   "blocks.1.attn.sel_u.weight": 0.0007951604784466326,
+   "blocks.1.attn.sel_v.weight": 0.0
+  },
+  "n_params": 153073,
+  "n_added": 6144,
+  "optimizer": [
+   {
+    "n_tensors": 54,
+    "lr": 0.0003,
+    "wd": 0.0,
+    "betas": [
+     0.9,
+     0.95
+    ]
+   }
+  ],
+  "causal_block0_nonzero_added": true
+ },
+ "b": {
+  "frozen_tensors_identical": true,
+  "head_identical": true,
+  "added": [
+   "blocks.0.attn.shift.weight",
+   "blocks.1.attn.shift.weight"
+  ],
+  "switches_off_output_equal": true,
+  "switches_off_selection_equal": true,
+  "init_on_output_equal": true,
+  "init_on_selection_equal": true,
+  "grad_norm_added": {
+   "blocks.0.attn.shift.weight": 0.1435614675283432,
+   "blocks.1.attn.shift.weight": 0.16070175170898438
+  },
+  "n_params": 155121,
+  "n_added": 8192,
+  "optimizer": [
+   {
+    "n_tensors": 52,
+    "lr": 0.0003,
+    "wd": 0.0,
+    "betas": [
+     0.9,
+     0.95
+    ]
+   }
+  ],
+  "causal_block0_nonzero_added": true
+ },
+ "B": {
+  "n_params": 146929
+ },
+ "timing": {
+  "B": {
+   "s_per_step": 0.1911326805750529,
+   "est_48k_h": 2.5484357410007052,
+   "rss_mb": 1182
+  },
+  "a": {
+   "s_per_step": 0.30183294614156086,
+   "est_48k_h": 4.024439281887478,
+   "rss_mb": 1182
+  },
+  "b": {
+   "s_per_step": 0.1910085439682007,
+   "est_48k_h": 2.546780586242676,
+   "rss_mb": 1182
+  }
+ }
+}
