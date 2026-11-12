@@ -1,0 +1,17 @@
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2p_eval.py:75: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  r["gate_sigmoid"] = [float(torch.sigmoid(b.attn.far_gate)) for b in m.blocks]
+RUN B 40 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.004 229
+RUN B 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.004 454
+RUN a 40 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.018 773
+RUN a 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.015 1100
+Traceback (most recent call last):
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2p_eval.py", line 88, in <module>
+    main()
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2p_eval.py", line 70, in main
+    m = ST.load(out / f"SF2P_{c}_s{s}.pt", c, s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2p_train.py", line 125, in load
+    assert st["cond"] == cond and st["seed"] == seed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

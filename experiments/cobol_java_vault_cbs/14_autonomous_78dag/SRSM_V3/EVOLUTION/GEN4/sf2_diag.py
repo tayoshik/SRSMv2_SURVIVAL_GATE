@@ -189,7 +189,7 @@ def models():
     res, t0 = {"card": "GEN4/SF2_DIAG_CARD.md", "thresholds": E.TH, "runs": {}}, time.time()
     for c in CONDS:
         for s in SEEDS:
-            m = ST.load(OUT / f"SF2P_{c}_s{s}.pt", c, s)
+            m = ST.load(OUT / f"SF2P_{ST.NAME[c]}_s{s}.pt", c, s)
             r = {}
             for band, (recs, n, ctxs) in sets.items():
                 L = X.logits_for(m, [{"toks": x["toks"], "oracle": []} for x in recs], "orig")

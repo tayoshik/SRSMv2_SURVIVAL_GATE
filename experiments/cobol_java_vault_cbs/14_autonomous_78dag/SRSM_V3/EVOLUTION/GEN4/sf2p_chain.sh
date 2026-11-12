@@ -24,7 +24,7 @@ fi
 # 2. development runs in card order
 for run in "B 40" "a 40" "b 40" "B 41" "a 41" "b 41"; do
   set -- $run
-  tag="SF2P_$1_s$2"
+  n1=$1; [ "$1" = "b" ] && n1=shift; tag="SF2P_${n1}_s$2"   # addendum 1 (case-insensitive file names)
   [ -f $O/$tag.pt ] && continue
   if [ -f $O/${tag}_ckpt.pt ]; then
     if [ -f $O/RESUME_OK ]; then

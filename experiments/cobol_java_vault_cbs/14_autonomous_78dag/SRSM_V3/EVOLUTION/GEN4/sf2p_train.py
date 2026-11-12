@@ -28,6 +28,7 @@ import srsm_sf2_port as P  # noqa: E402
 from ld_h6064 import LAMBDA, OPT  # noqa: E402
 
 CKPT_EVERY = 1000
+NAME = {"B": "B", "a": "a", "b": "shift"}   # addendum 1: file names must differ case-insensitively (/mnt/c is NTFS)
 M1.RSS_LIMIT_MB = 1800
 
 
@@ -56,7 +57,7 @@ def main():
     a = ap.parse_args()
     out = HERE / a.outdir
     (out / "sealed").mkdir(parents=True, exist_ok=True)
-    tag = f"SF2P_{a.cond}_s{a.seed}"
+    tag = f"SF2P_{NAME[a.cond]}_s{a.seed}"
     log, ck, final = out / "run.log", out / f"{tag}_ckpt.pt", out / f"{tag}.pt"
     if final.exists():
         raise SystemExit("STOP: final exists")

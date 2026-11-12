@@ -67,7 +67,7 @@ def main():
     res, t0 = {"card": "GEN4/SF2_PORT_CARD.md", "runs": {}}, time.time()
     for c in CONDS:
         for s in SEEDS:
-            m = ST.load(out / f"SF2P_{c}_s{s}.pt", c, s)
+            m = ST.load(out / f"SF2P_{ST.NAME[c]}_s{s}.pt", c, s)
             fn = LH.model_fn(m)
             r = {"far": CA.one(fn, far, f"sf2p-far-{c}{s}"), "near": CA.one(fn, near, f"sf2p-near-{c}{s}")}
             r["checks"] = CA.far_checks(r["far"])
