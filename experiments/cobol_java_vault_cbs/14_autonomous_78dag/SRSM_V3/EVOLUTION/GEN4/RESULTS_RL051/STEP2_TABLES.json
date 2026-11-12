@@ -1,0 +1,625 @@
+{
+ "chance_C_m": {
+  "mean": -0.13168724279835392,
+  "sd_per_context": 0.324698920773357,
+  "P(all 6 follow q)": 0.0013717421124828527
+ },
+ "shiftqkv_s30": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.9997333333333334,
+    "lo": 0.9993833333333333,
+    "hi": 1.0
+   },
+   "disc_H_P2": {
+    "point": 0.9997333333333334,
+    "lo": 0.9993,
+    "hi": 1.0
+   },
+   "denom_H_P1": 2000,
+   "denom_H_P2": 2000,
+   "max_denom": 2000,
+   "ident_H_P2": 0.0,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "triple": {
+    "observed": 0.995,
+    "n": 1000,
+    "acc_per_prediction": 0.9996111111111111,
+    "independent_p18": 0.9930230909670313,
+    "all6_by_query": {
+     "H": 0.996,
+     "P1": 0.999,
+     "P2": 1.0
+    },
+    "query_block_product": 0.995004
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 3,
+     "P2": 3,
+     "share_first": 0.5,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 0,
+     "P2": 1,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 0,
+     "P1": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "disc_H_P2": {
+    "point": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "denom_H_P1": 1000,
+   "denom_H_P2": 1000,
+   "max_denom": 1000,
+   "ident_H_P2": 0.0,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "label": "NEAR_BOTH_LETTERS",
+   "triple": {
+    "observed": 1.0,
+    "n": 500,
+    "acc_per_prediction": 1.0,
+    "independent_p18": 1.0,
+    "all6_by_query": {
+     "H": 1.0,
+     "P1": 1.0,
+     "P2": 1.0
+    },
+    "query_block_product": 1.0
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 0,
+     "P2": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 0,
+     "P2": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 0,
+     "P1": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    }
+   }
+  }
+ },
+ "shiftqkv_s31": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.99975,
+    "lo": 0.99925,
+    "hi": 1.0
+   },
+   "disc_H_P2": {
+    "point": 0.99975,
+    "lo": 0.99925,
+    "hi": 1.0
+   },
+   "denom_H_P1": 2000,
+   "denom_H_P2": 2000,
+   "max_denom": 2000,
+   "ident_H_P2": 0.0,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "triple": {
+    "observed": 0.999,
+    "n": 1000,
+    "acc_per_prediction": 0.9997777777777778,
+    "independent_p18": 0.9960075466082805,
+    "all6_by_query": {
+     "H": 0.999,
+     "P1": 1.0,
+     "P2": 1.0
+    },
+    "query_block_product": 0.999
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 2,
+     "P2": 2,
+     "share_first": 0.5,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 0,
+     "P2": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 0,
+     "P1": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "disc_H_P2": {
+    "point": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "denom_H_P1": 1000,
+   "denom_H_P2": 1000,
+   "max_denom": 1000,
+   "ident_H_P2": 0.0,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "label": "NEAR_BOTH_LETTERS",
+   "triple": {
+    "observed": 1.0,
+    "n": 500,
+    "acc_per_prediction": 1.0,
+    "independent_p18": 1.0,
+    "all6_by_query": {
+     "H": 1.0,
+     "P1": 1.0,
+     "P2": 1.0
+    },
+    "query_block_product": 1.0
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 0,
+     "P2": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 0,
+     "P2": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 0,
+     "P1": 0,
+     "share_first": 0.0,
+     "chance_share": 0.5
+    }
+   }
+  }
+ },
+ "shiftqkv_s32": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.8849841587460396,
+    "lo": 0.8778806069701518,
+    "hi": 0.8917584250917584
+   },
+   "disc_H_P2": {
+    "point": 0.7881083333333333,
+    "lo": 0.7746583333333333,
+    "hi": 0.8008583333333333
+   },
+   "denom_H_P1": 1999,
+   "denom_H_P2": 2000,
+   "max_denom": 2000,
+   "ident_H_P2": 0.176,
+   "ident_H_P1": 0.001,
+   "ident_P1_P2": 0.0,
+   "triple": {
+    "observed": 0.003,
+    "n": 1000,
+    "acc_per_prediction": 0.7412222222222222,
+    "independent_p18": 0.004561122766866566,
+    "all6_by_query": {
+     "H": 0.195,
+     "P1": 0.231,
+     "P2": 0.224
+    },
+    "query_block_product": 0.010090080000000001
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 553,
+     "P2": 1196,
+     "share_first": 0.316,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 624,
+     "P2": 615,
+     "share_first": 0.504,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 1191,
+     "P1": 479,
+     "share_first": 0.713,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 0.9827297116029511,
+    "lo": 0.9761234071093225,
+    "hi": 0.9885647216633132
+   },
+   "disc_H_P2": {
+    "point": 0.978712045378712,
+    "lo": 0.9717666666666667,
+    "hi": 0.9852185518852186
+   },
+   "denom_H_P1": 994,
+   "denom_H_P2": 999,
+   "max_denom": 1000,
+   "ident_H_P2": 0.016,
+   "ident_H_P1": 0.01,
+   "ident_P1_P2": 0.0,
+   "label": "NEAR_BOTH_LETTERS",
+   "triple": {
+    "observed": 0.842,
+    "n": 500,
+    "acc_per_prediction": 0.974,
+    "independent_p18": 0.6223880189185047,
+    "all6_by_query": {
+     "H": 0.924,
+     "P1": 0.952,
+     "P2": 0.958
+    },
+    "query_block_product": 0.842702784
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 39,
+     "P2": 76,
+     "share_first": 0.339,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 58,
+     "P2": 11,
+     "share_first": 0.841,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 47,
+     "P1": 3,
+     "share_first": 0.94,
+     "chance_share": 0.5
+    }
+   }
+  }
+ },
+ "shiftqkv_s33": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.9941470735367683,
+    "lo": 0.99125,
+    "hi": 0.9968833333333333
+   },
+   "disc_H_P2": {
+    "point": 0.9975296277749958,
+    "lo": 0.9955766983809047,
+    "hi": 0.999065264563512
+   },
+   "denom_H_P1": 1999,
+   "denom_H_P2": 1997,
+   "max_denom": 2000,
+   "ident_H_P2": 0.001,
+   "ident_H_P1": 0.004,
+   "ident_P1_P2": 0.0,
+   "triple": {
+    "observed": 0.973,
+    "n": 1000,
+    "acc_per_prediction": 0.9941666666666666,
+    "independent_p18": 0.9000477637729866,
+    "all6_by_query": {
+     "H": 0.982,
+     "P1": 0.996,
+     "P2": 0.995
+    },
+    "query_block_product": 0.97318164
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 57,
+     "P2": 14,
+     "share_first": 0.803,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 11,
+     "P2": 4,
+     "share_first": 0.733,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 12,
+     "P1": 7,
+     "share_first": 0.632,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 0.997,
+    "lo": 0.9935,
+    "hi": 0.9995
+   },
+   "disc_H_P2": {
+    "point": 0.9970303636970304,
+    "lo": 0.9938666666666667,
+    "hi": 0.9995
+   },
+   "denom_H_P1": 1000,
+   "denom_H_P2": 999,
+   "max_denom": 1000,
+   "ident_H_P2": 0.002,
+   "ident_H_P1": 0.004,
+   "ident_P1_P2": 0.0,
+   "label": "NEAR_BOTH_LETTERS",
+   "triple": {
+    "observed": 0.986,
+    "n": 500,
+    "acc_per_prediction": 0.9965555555555555,
+    "independent_p18": 0.9397823025175297,
+    "all6_by_query": {
+     "H": 0.992,
+     "P1": 0.998,
+     "P2": 0.996
+    },
+    "query_block_product": 0.986055936
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 9,
+     "P2": 7,
+     "share_first": 0.562,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 6,
+     "P2": 0,
+     "share_first": 1.0,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 9,
+     "P1": 0,
+     "share_first": 1.0,
+     "chance_share": 0.5
+    }
+   }
+  }
+ },
+ "tg_s30": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.5194263798565949,
+    "lo": 0.5150575287643822,
+    "hi": 0.5241825158491825
+   },
+   "disc_H_P2": {
+    "point": 0.5003583333333333,
+    "lo": 0.50005,
+    "hi": 0.5007833333333334
+   },
+   "denom_H_P1": 1999,
+   "denom_H_P2": 2000,
+   "max_denom": 2000,
+   "ident_H_P2": 0.996,
+   "ident_H_P1": 0.307,
+   "ident_P1_P2": 0.306,
+   "triple": {
+    "observed": 0.0,
+    "n": 1000,
+    "acc_per_prediction": 0.3448333333333333,
+    "independent_p18": 4.752983701757362e-09,
+    "all6_by_query": {
+     "H": 0.0,
+     "P1": 0.0,
+     "P2": 0.001
+    },
+    "query_block_product": 0.0
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 1895,
+     "P2": 2051,
+     "share_first": 0.48,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 1940,
+     "P2": 1962,
+     "share_first": 0.497,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 2052,
+     "P1": 1893,
+     "share_first": 0.52,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 0.8727704306544593,
+    "lo": 0.8633333333333334,
+    "hi": 0.8818089430894309
+   },
+   "disc_H_P2": {
+    "point": 0.5003666666666666,
+    "lo": 0.5,
+    "hi": 0.5009666666666667
+   },
+   "denom_H_P1": 983,
+   "denom_H_P2": 1000,
+   "max_denom": 1000,
+   "ident_H_P2": 0.994,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "label": "NEAR_BOTH_WEAK",
+   "triple": {
+    "observed": 0.0,
+    "n": 500,
+    "acc_per_prediction": 0.5691111111111111,
+    "independent_p18": 3.922357409068123e-05,
+    "all6_by_query": {
+     "H": 0.046,
+     "P1": 0.336,
+     "P2": 0.034
+    },
+    "query_block_product": 0.0005255040000000001
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 175,
+     "P2": 1376,
+     "share_first": 0.113,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 358,
+     "P2": 347,
+     "share_first": 0.508,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 1448,
+     "P1": 174,
+     "share_first": 0.893,
+     "chance_share": 0.5
+    }
+   }
+  }
+ },
+ "tg_s31": {
+  "far": {
+   "disc_H_P1": {
+    "point": 0.9802753843554655,
+    "lo": 0.9762253663466397,
+    "hi": 0.9839340101522842
+   },
+   "disc_H_P2": {
+    "point": 0.5001666666666666,
+    "lo": 0.4995833333333333,
+    "hi": 0.50075
+   },
+   "denom_H_P1": 1973,
+   "denom_H_P2": 2000,
+   "max_denom": 2000,
+   "ident_H_P2": 0.988,
+   "ident_H_P1": 0.0,
+   "ident_P1_P2": 0.0,
+   "triple": {
+    "observed": 0.0,
+    "n": 1000,
+    "acc_per_prediction": 0.6517222222222222,
+    "independent_p18": 0.00044990988414643973,
+    "all6_by_query": {
+     "H": 0.037,
+     "P1": 0.905,
+     "P2": 0.027
+    },
+    "query_block_product": 0.000904095
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 43,
+     "P2": 2890,
+     "share_first": 0.015,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 111,
+     "P2": 117,
+     "share_first": 0.487,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 3065,
+     "P1": 43,
+     "share_first": 0.986,
+     "chance_share": 0.5
+    }
+   }
+  },
+  "near": {
+   "disc_H_P1": {
+    "point": 0.9761807679238872,
+    "lo": 0.9698179979777553,
+    "hi": 0.9824668705402649
+   },
+   "disc_H_P2": {
+    "point": 0.4995,
+    "lo": 0.4986666666666667,
+    "hi": 0.5001666666666666
+   },
+   "denom_H_P1": 981,
+   "denom_H_P2": 1000,
+   "max_denom": 1000,
+   "ident_H_P2": 0.99,
+   "ident_H_P1": 0.002,
+   "ident_P1_P2": 0.002,
+   "label": "NEAR_LETTER1_WEAK+NEAR_LETTER1_IGNORED",
+   "triple": {
+    "observed": 0.0,
+    "n": 500,
+    "acc_per_prediction": 0.6476666666666666,
+    "independent_p18": 0.0004020942158936277,
+    "all6_by_query": {
+     "H": 0.028,
+     "P1": 0.908,
+     "P2": 0.038
+    },
+    "query_block_product": 0.0009661120000000001
+   },
+   "errors_to_role": {
+    "H": {
+     "P1": 24,
+     "P2": 1523,
+     "share_first": 0.016,
+     "chance_share": 0.5
+    },
+    "P1": {
+     "H": 72,
+     "P2": 72,
+     "share_first": 0.5,
+     "chance_share": 0.5
+    },
+    "P2": {
+     "H": 1456,
+     "P1": 24,
+     "share_first": 0.984,
+     "chance_share": 0.5
+    }
+   }
+  }
+ }
+}
