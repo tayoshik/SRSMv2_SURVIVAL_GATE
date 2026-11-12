@@ -1,0 +1,11 @@
+D1 done still improving at 48k
+D2 done
+D3 32 none {'far': 0.46, 'near': 0.926}
+D3 32 zero_l0 {'far': -0.045, 'near': -0.141}
+D3 32 zero_l1 {'far': 0.194, 'near': 0.657}
+D3 32 zero_both {'far': -0.077, 'near': -0.105}
+D3 33 none {'far': 0.977, 'near': 0.99}
+D3 33 zero_l0 {'far': -0.184, 'near': -0.114}
+D3 33 zero_l1 {'far': -0.017, 'near': -0.007}
+D3 33 zero_both {'far': -0.026, 'near': -0.153}
+DONE
