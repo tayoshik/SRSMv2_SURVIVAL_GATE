@@ -41,6 +41,11 @@ It proposed a selector that reads 181 + 182. ⟨The draft's phrase 「L1 で得�
 
 **Prior expectation (recorded, not a rule).** From W17 and H94, (b) alone may fail because of selection and the gate, not because of matching.
 
+**Do 181 / 182 carry answer information (relevant for reading an (a) pass)?**
+- No. They are the query letters. The label is the verb of the row whose target equals them, and nothing at 180–182 encodes the verb (`mt_subj_v3.render`, `oracle`). So (a) gives the selector the **query**, not the answer.
+- Every model already sees 181 / 182 at the decision position through the local window. What (a) adds is the use of the query in **far selection**, which is exactly the estimand.
+- Hence no extra restriction on reading an (a) pass is needed beyond §1. It does not show anything about frozen SF2.
+
 ## 1. Estimand and claims
 
 **Per modified condition:** does SF2 with that modification reach the registered criteria (§3) on 2L D3, far 98–122, natural condition?
