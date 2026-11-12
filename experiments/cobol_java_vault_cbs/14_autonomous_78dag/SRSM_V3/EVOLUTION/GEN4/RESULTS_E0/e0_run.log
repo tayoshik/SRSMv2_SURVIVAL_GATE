@@ -1,0 +1,10 @@
+RUN RESULTS_L1C:shiftqkv:30 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 50
+RUN RESULTS_L1C:shiftqkv:31 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 99
+RUN RESULTS_L1C:shiftqkv:33 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 148
+RUN RESULTS_L1:shiftqkv:20 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 198
+RUN RESULTS_L1:shiftqkv:21 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 258
+RUN RESULTS_L1C:shiftqkv:32 {'T1': True, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 311
+RUN RESULTS_L1C:tg:30 {'T1': False, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 365
+RUN RESULTS_L1C:tg:31 {'T1': True, 'T2': True, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 416
+RUN RESULTS_L1:tg:20 {'T1': False, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 468
+REPRO True
