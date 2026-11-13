@@ -71,7 +71,38 @@ The window is **16 tokens**: `local = j > t − 16`.
 
 **Aux definition (`sf2p_train.py`).** aux = cross-entropy of a linear head on the final-norm output at 182, predicting **the slot of the queried row** (`e[0][2]` = `cs[0]`), with weight LAMBDA. The recipe therefore already supervises "which slot" at the output, not at the selector.
 
-**Script.** `sf2_grad_audit.py` → `RESULTS_SF2P/SF2_GRAD_AUDIT.json`. Result: (to be appended below).
+**Script.** `sf2_grad_audit.py` → `RESULTS_SF2P/SF2_GRAD_AUDIT.json` (appended after commit `347da78`).
+- 8 fixed batches of 16 per seed, eval mode, unclipped. Norms are of the gradient summed over the batches.
+- far_gate is a scalar, so its "cos" is only the sign agreement (±1). The sign itself was not stored.
+
+**Selector-side groups, gradient norm main / aux (ratio aux ÷ main), at 48k:**
+
+| Run | l0 salience | l1 salience | l0 far_gate | l1 far_gate | sal cos l0, l1 |
+|---|---|---|---|---|---|
+| B40 | 0.061 / 0.090 (1.5) | 0.055 / 0.123 (2.3) | 0.075 / 0.102 (1.4) | 0.086 / 0.253 (2.9) | +0.83, +0.94 |
+| B41 | 0.051 / 0.089 (1.8) | **0.692 / 0.227 (0.3)** | 0.006 / 0.001 (0.2) | 0.174 / 0.481 (2.8) | +0.67, +0.62 |
+| b40 | 0.049 / 0.086 (1.8) | 0.040 / 0.202 (5.1) | 0.082 / 0.166 (2.0) | 0.053 / 0.499 (9.4) | +0.80, +0.91 |
+| b41 | 0.472 / 0.310 (0.7) | 0.012 / 0.029 (2.4) | 0.019 / 0.046 (2.4) | 0.014 / 0.049 (3.4) | +0.98, +0.88 |
+
+**(a), selector score parameters, main / aux (ratio) and cos, at 48k:**
+
+| Run | Layer | sel_u | sel_v | far_gate |
+|---|---|---|---|---|
+| a40 | l0 | 0.116 / 0.210 (1.8), cos +0.27 | 0.677 / 0.917 (1.4), cos +0.06 | 0.306 / 0.231 (0.8) |
+| a40 | l1 | 0.015 / 0.024 (1.6), cos +0.02 | 0.424 / 0.649 (1.5), cos +0.03 | 0.261 / 0.378 (1.4) |
+| a41 | l0 | 0.087 / 0.292 (3.4), cos +0.19 | 0.301 / 1.010 (3.4), cos +0.44 | 0.034 / 0.077 (2.3), sign opposite |
+| a41 | l1 | 0.019 / 0.142 (7.6), cos −0.10 | 0.280 / 1.620 (5.8), cos −0.06 | 0.006 / 0.260 (44), sign opposite |
+
+**At step 0 (all conditions):**
+- far_gate main-loss gradient: 2·10⁻⁴ to 4·10⁻³, against q/k/v at 0.7–1.1.
+- (a): sel_v gradient is exactly 0 for both losses, as expected with U = 0. sel_u: main 0.002.
+
+**Reading (descriptive):**
+- The aux gradient is larger than the main gradient on the selector-side parameters in most runs. Ratios are 1.4–9.4 in B and (b), and up to 44 on (a) s41 far_gate. The exceptions are B41 l1 salience and b41 l0 salience, where main is larger.
+- In B and (b), main and aux salience gradients point the same way (cos +0.6 to +0.98). The aux (predict the queried slot) does not oppose the main loss there.
+- In (a), the selector gradients from main and aux are nearly orthogonal (|cos| ≤ 0.44, mostly ≤ 0.1). In a41 the two losses push far_gate in opposite directions.
+- At initialisation, far_gate's main gradient is about 10⁻³ of the q/k/v gradient. This is consistent with the chicken-and-egg structure in §1.
+- "Aux dominated" (agenda A-4) is therefore only partly supported. Aux is larger in magnitude, but in B and (b) it is aligned with the main loss. Domination with misalignment is seen only in (a), most clearly in s41.
 
 ## 5. Definitions and denominators
 
