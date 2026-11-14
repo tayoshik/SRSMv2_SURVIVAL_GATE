@@ -1,0 +1,18 @@
+{
+ "confirm_items_rng": "MTv3d2l-SF2C1-confirm-eval",
+ "n_far": 1000,
+ "n_near": 500,
+ "sha256_far": "0485a4b770856349933537c09c8ef6e4bbb713cd5dbd1c80b69e077fe3bdd690",
+ "sha256_near": "2ac9f8c470bf2106fa292a95b0e773e03c59f304ef9d62ce911c7390bdc7a807",
+ "confirm_seeds": [
+  50,
+  51,
+  52,
+  53
+ ],
+ "dev_items_rng": "MTv3d2l-SF2C1-dev-eval",
+ "sha256_dev_far": "d955fb51d72e6dadf07e6aa1968be6d3517101ba9b9e93a1400f03e12f3e842d",
+ "sha256_dev_near": "78bdbf5cbe3e24821d5bd08a1d9ea98ef7ffc855bcc4b75326012fbc243b6f49",
+ "token_overlap_confirm_dev_far": 0,
+ "opened": false
+}
