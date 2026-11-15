@@ -1,0 +1,8 @@
+RUN 40 {'minq_LB': True, 'triple_LB': True, 'disc_LB': True, 'FAR_PASS': True} 0.992 200
+RUN 41 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} 0.71 409
+DEV PASS_TO_CONFIRM 1
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2_diag.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "gate": float(torch.sigmoid(model.blocks[l].attn.far_gate))} for l, v in res.items()}
+DESC 40 {"l0": 0.48429705917835236, "l1": 0.9107625825206439} {'actual': 0.9933333333333333, 'oracle': 0.9433333333333334, 'sham': 0.9366666666666666}
+DESC 41 {"l0": 0.5522668748597304, "l1": 0.7120466622710228} {'actual': 0.87, 'oracle': 0.8633333333333333, 'sham': 0.6366666666666667}
