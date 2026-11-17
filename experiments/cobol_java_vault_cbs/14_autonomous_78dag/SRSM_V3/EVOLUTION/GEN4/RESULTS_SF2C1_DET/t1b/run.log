@@ -1,0 +1,4 @@
+{"tag": "SF2C1_s99", "event": "start", "step": 1, "n_params": 155121, "time": "2026-11-17T22:27:52"}
+{"tag": "SF2C1_s99", "event": "ckpt", "step": 1000, "finite": true, "rss_mb": 877, "ckpt_sha": "4774115ac12f7ea7", "s": 256}
+{"tag": "SF2C1_s99", "event": "ckpt", "step": 2000, "finite": true, "rss_mb": 885, "ckpt_sha": "b772a366b705fd19", "s": 513}
+{"tag": "SF2C1_s99", "event": "done", "steps": 2000, "state_hash": "0bf744e90b84f495", "s": 513, "max_rss_mb": 885}
