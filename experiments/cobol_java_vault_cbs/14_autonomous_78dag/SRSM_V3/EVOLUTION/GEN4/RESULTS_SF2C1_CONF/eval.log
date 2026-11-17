@@ -1,0 +1,10 @@
+RUN 50 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} 0.378 174
+RUN 51 {'minq_LB': True, 'triple_LB': False, 'disc_LB': True, 'FAR_PASS': False} 0.833 344
+RUN 52 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.016 522
+RUN 53 {'minq_LB': False, 'triple_LB': False, 'disc_LB': False, 'FAR_PASS': False} -0.036 695
+LABEL NOT_CONFIRMED 0
+E0 50 {'T1': True, 'T2': True, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False}
+E0 51 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True}
+E0 52 {'T1': False, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False}
+E0 53 {'T1': False, 'T2': False, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False}
+E0_ALL_PASSING False
