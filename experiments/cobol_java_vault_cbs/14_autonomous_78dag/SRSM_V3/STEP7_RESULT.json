@@ -1,0 +1,269 @@
+{
+ "card": "SRSM_V3/GATE_A_CARD.md",
+ "verdict": "CONFORMANT",
+ "failed": [],
+ "mandatory": {
+  "S1": {
+   "pass": true,
+   "sha256_prefix": "ec30b4ab0b022a64"
+  },
+  "S2": {
+   "pass": true,
+   "returncode": 0,
+   "tail": [
+    "Ran 6 tests in 0.001s",
+    "",
+    "OK"
+   ]
+  },
+  "S3": {
+   "pass": true,
+   "fixtures": {
+    "D082-source-sufficient": {
+     "mode": "LOCAL",
+     "expected": "LOCAL",
+     "p3_bc": 1.0,
+     "expected_p3_bc": 1.0
+    },
+    "D079-partial-bundling-conservative-route": {
+     "mode": "CLOSURE",
+     "expected": "CLOSURE",
+     "p3_bc": 0.3333333333333333,
+     "expected_p3_bc": 0.3333333333333333
+    },
+    "D080-complete-bundling": {
+     "mode": "P3_BUNDLED",
+     "expected": "P3_BUNDLED",
+     "p3_bc": 1.0,
+     "expected_p3_bc": 1.0
+    },
+    "D084-low-bc-nonceiling": {
+     "mode": "CLOSURE",
+     "expected": "CLOSURE",
+     "p3_bc": 0.0,
+     "expected_p3_bc": 0.0
+    }
+   }
+  },
+  "S4": {
+   "pass": true,
+   "diffs": [],
+   "regeneration_checks": {
+    "n_units": true,
+    "programs_per_unit_multiset": true,
+    "audtlog0_unit": true
+   }
+  },
+  "S5": {
+   "pass": true,
+   "LP_v1_equal": true,
+   "general_equal": true
+  },
+  "S6": {
+   "pass": true,
+   "decidable": 21,
+   "total": 21,
+   "violated": [],
+   "clauses": [
+    {
+     "id": "K1-ACHRECV0-393",
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-ACHRECV0-393-1",
+     "arg": "WS-AUDIT-FUNCTION",
+     "arg_bytes": 4,
+     "param": "LS-AUDIT-FUNCTION",
+     "param_bytes": 4,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-ACHRECV0-393-2",
+     "arg": "AUDIT-RECORD",
+     "arg_bytes": 261,
+     "param": "AUDIT-RECORD",
+     "param_bytes": 261,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-ACHRECV0-393-3",
+     "arg": "WS-AUDIT-RESULT",
+     "arg_bytes": 55,
+     "param": "LS-AUDIT-RESULT",
+     "param_bytes": 55,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K1-EODPROC0-398",
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EODPROC0-398-1",
+     "arg": "WS-AUDIT-FUNCTION",
+     "arg_bytes": 4,
+     "param": "LS-AUDIT-FUNCTION",
+     "param_bytes": 4,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EODPROC0-398-2",
+     "arg": "AUDIT-RECORD",
+     "arg_bytes": 261,
+     "param": "AUDIT-RECORD",
+     "param_bytes": 261,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EODPROC0-398-3",
+     "arg": "WS-AUDIT-RESULT",
+     "arg_bytes": 55,
+     "param": "LS-AUDIT-RESULT",
+     "param_bytes": 55,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K1-EOMPROC0-245",
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-245-1",
+     "arg": "WS-AUDIT-FUNCTION",
+     "arg_bytes": 4,
+     "param": "LS-AUDIT-FUNCTION",
+     "param_bytes": 4,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-245-2",
+     "arg": "AUDIT-RECORD",
+     "arg_bytes": 261,
+     "param": "AUDIT-RECORD",
+     "param_bytes": 261,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-245-3",
+     "arg": "WS-AUDIT-RESULT",
+     "arg_bytes": 55,
+     "param": "LS-AUDIT-RESULT",
+     "param_bytes": 55,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K1-EOMPROC0-180",
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-180-1",
+     "arg": "ACCT-RECORD",
+     "arg_bytes": 524,
+     "param": "ACCT-RECORD",
+     "param_bytes": 524,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-180-2",
+     "arg": "FEE-SCHEDULE-RECORD",
+     "arg_bytes": 112,
+     "param": "FEE-SCHEDULE-RECORD",
+     "param_bytes": 112,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-EOMPROC0-180-3",
+     "arg": "WS-FEE-RESULT",
+     "arg_bytes": 65,
+     "param": "LS-FEE-RESULT",
+     "param_bytes": 65,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K1-DISPMGT0-113",
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-DISPMGT0-113-1",
+     "arg": "WS-DATE-FUNCTION",
+     "arg_bytes": 4,
+     "param": "LS-FUNCTION",
+     "param_bytes": 4,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-DISPMGT0-113-2",
+     "arg": "WS-DATE-INPUT",
+     "arg_bytes": 20,
+     "param": "LS-DATE-INPUT",
+     "param_bytes": 20,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-DISPMGT0-113-3",
+     "arg": "WS-DATE-OUTPUT",
+     "arg_bytes": 17,
+     "param": "LS-DATE-OUTPUT",
+     "param_bytes": 17,
+     "decidable": true,
+     "holds": true
+    },
+    {
+     "id": "K2-DISPMGT0-113-4",
+     "arg": "WS-DATE-RESULT",
+     "arg_bytes": 55,
+     "param": "LS-DATE-RESULT",
+     "param_bytes": 55,
+     "decidable": true,
+     "holds": true
+    }
+   ]
+  },
+  "S7": {
+   "pass": true,
+   "controller_imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "dataclasses",
+    "json",
+    "pathlib",
+    "typing"
+   ],
+   "scenario_writers": [],
+   "method": "static: ast imports of context_controller.py; regex for writes to validation_scenarios.jsonl in all SRSM_V3 *.py"
+  }
+ },
+ "recorded": {
+  "N1": {
+   "pass": true,
+   "returncode": 0,
+   "tail": [
+    "Ran 9 tests in 0.003s",
+    "",
+    "OK"
+   ]
+  },
+  "N2": {
+   "status": "NOT_APPLICABLE",
+   "reason": "CT-v1 has no implementation"
+  }
+ }
+}
