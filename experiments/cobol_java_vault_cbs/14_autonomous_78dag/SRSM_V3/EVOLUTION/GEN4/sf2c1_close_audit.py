@@ -35,7 +35,7 @@ import s1_train as T1  # noqa: E402
 
 DEV, CONF = HERE / "RESULTS_SF2C1", HERE / "RESULTS_SF2C1_CONF"
 RUNS = {40: DEV, 41: DEV, 50: CONF, 51: CONF, 52: CONF, 53: CONF}
-FROZEN = ["../SF2/srsm_sf2_c1.py", "sf2c1_train.py", "sf2c1_eval.py", "sf2c1_confirm_eval.py", "e0_battery.py"]
+FROZEN = ["../../SF2/srsm_sf2_c1.py", "sf2c1_train.py", "sf2c1_eval.py", "sf2c1_confirm_eval.py", "e0_battery.py"]
 GA.GROUPS = {"salience": ("attn.salience.",), "shift": ("attn.shift.",), "qkv": ("attn.q_proj.", "attn.k_proj.", "attn.v_proj.")}
 
 
