@@ -1,0 +1,224 @@
+{
+ "tool": "structural_analysis.py",
+ "controller_sha256": "ec30b4ab0b022a648a10ecffed849bb195665b6bb0a45c81f8eaada539a95699",
+ "scenarios_sha256": "62ede303e7ee81eecfc30f8466e395c91ac84810c87505ca3496e38ccd42c2ab",
+ "universe": [
+  "T",
+  "A",
+  "B",
+  "C"
+ ],
+ "LP_v1_regime": {
+  "cases": 648,
+  "routable_4S_ne_2S": 183,
+  "routable_4S_ne_2Scache": 0,
+  "4S_routes_2S_opens": 183,
+  "2S_routes_4S_opens": 0,
+  "2Scache_routes_4S_opens": 0,
+  "dep_coverage_incomplete_when_routed": 0,
+  "4S_context_minus_2Scache_not_P3_peer": 0,
+  "2Scache_context_not_subset_of_4S": 0,
+  "4S_context_strictly_larger": 108,
+  "mode_counts": {
+   "LOCAL": 24,
+   "OPEN": 273,
+   "CLOSURE": 183,
+   "P3_BUNDLED": 168
+  },
+  "p3_base_closure": 72
+ },
+ "LP_v1_examples_4S_routes_2S_opens": [
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A",
+    "T"
+   ],
+   "deps": [
+    "A"
+   ],
+   "avail": [],
+   "4S": "P3_BUNDLED",
+   "2S": "OPEN"
+  },
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A",
+    "T"
+   ],
+   "deps": [
+    "A",
+    "T"
+   ],
+   "avail": [],
+   "4S": "P3_BUNDLED",
+   "2S": "OPEN"
+  },
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A",
+    "T"
+   ],
+   "deps": [
+    "A",
+    "T"
+   ],
+   "avail": [
+    "T"
+   ],
+   "4S": "P3_BUNDLED",
+   "2S": "OPEN"
+  }
+ ],
+ "general_regime": {
+  "cases": 18225,
+  "routable_4S_ne_2S": 3070,
+  "routable_4S_ne_2Scache": 1202,
+  "4S_routes_2S_opens": 3070,
+  "2S_routes_4S_opens": 0,
+  "2Scache_routes_4S_opens": 1202,
+  "dep_coverage_incomplete_when_routed": 0,
+  "4S_context_minus_2Scache_not_P3_peer": 0,
+  "2Scache_context_not_subset_of_4S": 1408,
+  "4S_context_strictly_larger": 1164,
+  "mode_counts": {
+   "LOCAL": 3825,
+   "OPEN": 6020,
+   "CLOSURE": 5820,
+   "P3_BUNDLED": 2560
+  },
+  "p3_base_closure": 1550
+ },
+ "general_examples_4S_routes_2S_opens": [
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A"
+   ],
+   "deps": [
+    "A"
+   ],
+   "avail": [],
+   "4S": "P3_BUNDLED",
+   "2S": "OPEN"
+  },
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A"
+   ],
+   "deps": [
+    "A",
+    "T"
+   ],
+   "avail": [
+    "T"
+   ],
+   "4S": "CLOSURE",
+   "2S": "OPEN"
+  },
+  {
+   "local": [
+    "T"
+   ],
+   "p3": [
+    "A"
+   ],
+   "deps": [
+    "A",
+    "B"
+   ],
+   "avail": [
+    "B"
+   ],
+   "4S": "CLOSURE",
+   "2S": "OPEN"
+  }
+ ],
+ "fixtures": {
+  "D082-source-sufficient": {
+   "risk": "LOW",
+   "expected": "LOCAL",
+   "4S_mode": "LOCAL",
+   "4S_base": "LOCAL",
+   "4S_context": [
+    "BSACTRO.cob"
+   ],
+   "2Scache_mode": "LOCAL",
+   "2Scache_context": [
+    "BSACTRO.cob"
+   ],
+   "local_subset_of_p3": true,
+   "4S_extra_nodes": []
+  },
+  "D079-partial-bundling-conservative-route": {
+   "risk": "HIGH",
+   "expected": "CLOSURE",
+   "4S_mode": "CLOSURE",
+   "4S_base": "LOCAL",
+   "4S_context": [
+    "ACHRECV0.cob",
+    "AUDTLOG0.cob",
+    "EODPROC0.cob",
+    "EOMPROC0.cob"
+   ],
+   "2Scache_mode": "CLOSURE",
+   "2Scache_context": [
+    "ACHRECV0.cob",
+    "AUDTLOG0.cob",
+    "EODPROC0.cob",
+    "EOMPROC0.cob"
+   ],
+   "local_subset_of_p3": true,
+   "4S_extra_nodes": []
+  },
+  "D080-complete-bundling": {
+   "risk": "MEDIUM",
+   "expected": "P3_BUNDLED",
+   "4S_mode": "P3_BUNDLED",
+   "4S_base": "P3",
+   "4S_context": [
+    "EOMPROC0.cob",
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ],
+   "2Scache_mode": "CLOSURE",
+   "2Scache_context": [
+    "EOMPROC0.cob",
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ],
+   "local_subset_of_p3": true,
+   "4S_extra_nodes": []
+  },
+  "D084-low-bc-nonceiling": {
+   "risk": "MIGRATION_BOUNDARY",
+   "expected": "CLOSURE",
+   "4S_mode": "CLOSURE",
+   "4S_base": "LOCAL",
+   "4S_context": [
+    "DATEUTIL.cob",
+    "DISPMGT0.cob"
+   ],
+   "2Scache_mode": "CLOSURE",
+   "2Scache_context": [
+    "DATEUTIL.cob",
+    "DISPMGT0.cob"
+   ],
+   "local_subset_of_p3": true,
+   "4S_extra_nodes": []
+  }
+ }
+}
