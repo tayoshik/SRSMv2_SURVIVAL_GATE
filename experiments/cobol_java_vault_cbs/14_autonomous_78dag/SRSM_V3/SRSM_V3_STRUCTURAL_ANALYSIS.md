@@ -114,3 +114,24 @@ So the R1 units were fixed **before** the D079–D084 results. They were fixed a
 The four fixture P3 sets equal the regenerated units (`LOCAL_P3_SPEC_V1.json`), so no per-fixture hand-tuning is present.
 
 **Not verified:** the exact time order within 2026-09-30 beyond the log order.
+## 7. Addendum (2026-11-18, second consultation): pre-closure record checks
+
+**Basis.** The integrated conclusion of the second external consultation lists checks to make before step 8. These are record and code checks only: no model and no new arm. Nothing above is changed.
+
+| Check | Finding | Effect on §2 |
+|---|---|---|
+| **`available_for_closure` circularity** | It is a static field in `validation_scenarios.jsonl`, authored in commit `6f7636d` (2026-10-01) with evidence references to D079 / D080 / D084 / N15. It is set True for every fixture node. The controller reads it and never writes it, and it does not depend on any controller state | None: not circular |
+| **LOCAL ⊆ P3** | **A fact, not an assumption.** The 14 P3 units partition the 25 source programs: 25 memberships, 25 distinct, each program in exactly one unit. The LP-v1 target therefore always lies in its own unit. P3 holds no copybooks, so copybook sharing across units does not arise at the routing level | None |
+| **Size generalisation (4 nodes)** | The equivalences in §2 are set identities that hold for any finite sets once LOCAL ⊆ P3 (§5 argument). The controller has no numeric threshold besides `bc == 1.0` and an optional byte-cost comparison. The cost branch can only switch the CLOSURE base to P3; the extra nodes are still a subset of P3 \ deps, and routability does not change. The enumeration did not supply cost fields; under LP-v1, cost is monotone and the branch never fires | Holds beyond 4 nodes at this abstraction |
+| **Independence of "not decision-critical" (108 cases)** | **Not independent.** "Decision-critical" is the scenario input; "not needed" means "not in that input". No separate judgement exists | Recorded as a limit: the peers are unneeded *relative to the scenario's dependency set* only |
+| **Information dropped by the abstraction** | Not modelled: multiple paths to a shared dependency, COPY cycles, same-name nodes across units, alias or order-dependent resolution, budget overflow and truncation, cache version and freshness, copybook-level sharing. In this corpus, nested COPY, REPLACING, dynamic CALL and unresolved COPY are all 0 (`FIXTURE_LOCAL_INVENTORY.md`). The rest are out of scope | §2 is limited to this abstraction and this corpus |
+| **Cost accounting boundary** | P3 was treated as precomputed: its generation cost is outside the comparison and identical for both routers. Maintenance cost: not measured | Recorded |
+| **18,225 general-regime cases** | Reference only, read under the DOE-7C definitions. They do not widen the LP-v1 conclusion | — |
+| **Does the state label change downstream behaviour?** | **Yes, at an interface; no implemented behaviour.** `x22_portfolio.route_specialists` (SRSM-X22, D086) maps `context_mode` to a context specialist: LOCAL → X01, CLOSURE → X02, P3_BUNDLED → X03, OPEN → X21. So D080 would select X03 rather than X02. X01–X03 are registered as "deterministic policy wrapper". No wrapper body exists in code: they are IDs in the registry and the router, and no context they produce differs from §2's contexts | See below |
+
+**Classification of the last finding** (integrated conclusion, step-7 branch table):
+- The label is consumed by a component outside the controller, and that use is not in LP-v1 or CT-v1.
+- Today it changes only which specialist ID is listed. No context, contract, retry or escalation differs.
+- It is therefore recorded as **an unspecified, state-dependent interface**, not as a benefit.
+- Under the table, it may not be used to rescue the controller. Whether X22 context specialists are evaluated as a separate hypothesis is the owner's decision.
+- §2's statement about routing and decision-critical coverage stands. Any statement about downstream equivalence is limited to "no implemented difference".
