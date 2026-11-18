@@ -2,6 +2,11 @@
 
 **Status:** architecture adopted; deterministic context-controller prototype implemented. Neural and large-scale claims remain unverified.
 
+**Change 2026-11-18** (owner final decision, item 1):
+- The unsupported project-size figure, and the statements based on it, are removed: §2 and §11.
+- Product-value evaluation (0-A / 0-B) and any product claims on quality, cost or latency are frozen.
+- Fixtures are used only for specification regression and technical feasibility.
+
 ## 1. Purpose
 
 SRSM-v3 is a semantic reasoning system for large modernization programs. It identifies the evidence needed for a decision, obtains missing dependency context, sends only unresolved residuals to a learned model, and preserves unsupported decisions as `OPEN`.
@@ -19,7 +24,7 @@ The routing policy follows the measured DOE-7C pattern:
 | D082 Block 3 | no decision-critical external evidence needed | all modes at 29/29 | source-sufficient work should take the cheapest LOCAL route |
 | D084 DOE-7C-NC | BC=0 below ceiling | P3 gain=0; closure adds 4/7 | unrelated partition context cannot replace a missing decision-critical callee |
 
-These results support the controller within the tested programs and semantic slices. They do not establish a universal BC threshold or a 65M-LOC performance estimate.
+These results support the controller within the tested programs and semantic slices. They do not establish a universal BC threshold.
 
 ## 3. System boundary
 
@@ -151,17 +156,9 @@ When a residual pattern is repeatedly verified:
 
 This converts learned discoveries into auditable infrastructure and steadily narrows the residual task.
 
-## 11. 65M-LOC operating policy
+## 11. (Removed 2026-11-18)
 
-```text
-source-sufficient                         -> SIZE + LOCAL
-dependency-critical and complete BC       -> P3 + LOCAL
-dependency-critical and partition-crossing-> explicit CLOSURE
-high risk                                 -> independent cross verification
-exact semantics                           -> deterministic engine
-```
-
-This is a scale-out policy, not a scale claim. Context cost, retrieval precision, failure rate, and human escalation must be measured on larger independent systems before capacity planning.
+This section was removed under the owner's final decision of 2026-11-18, item 1. That decision found no asset inventory, code metrics, project record or owner confirmation behind the project size the section was named after. The previous text remains in git history.
 
 ## 12. Implemented artifact
 

@@ -2,7 +2,9 @@
 
 **Basis.** The owner's final decision of 2026-11-18, item 2 ("SF2/D3の監査と閉鎖").
 
-**Status.** Every audit item has a recorded state (§3). The closing sentence is drafted (§8) but **not final**.
+**Status (updated 2026-11-18, after sign-off).** SF2/D3 is **CLOSED**: signed by the lead architect / owner (§10), and FAR_PASS is settled (§11). The text below was written before the sign-off and is kept unchanged.
+
+**Original status.** Every audit item has a recorded state (§3). The closing sentence is drafted (§8) but **not final**.
 - The closure decision belongs to the **lead architect**. That signature is pending (§9).
 - This record was prepared by Claude, so this is a **self-review**. No independent checker has examined the audit scope or the evidence (§9).
 
@@ -131,5 +133,11 @@ New runs, new seeds, mechanism readings of s40, and breakdowns of s51 do not reo
 
 ## 10. Sign-off
 
-- **Closure decision (lead architect):** ____ (date / time) ____
+- **Closure decision (lead architect):** **lead architect / owner, 2026-11-18. The closure condition is met. §1–§9 are approved, and SF2/D3 is formally closed.** The §8 sentence is final.
 - **Independent check of scope and evidence:** none. This record was prepared by Claude (self-review), and no second person has checked it.
+
+## 11. FAR_PASS (owner decision, 2026-11-18)
+
+- **Kept unchanged** as the recorded basis and audit trail of the L1 confirmation (3 / 4) and the SF2 C1 confirmation (0 / 4): `L1_CONFIRM_ADDENDUM_A.md`, RL-051, `0459130`.
+- **Retired** as an evaluation or decision criterion for any future SRSM work.
+- The §8 sentence's 「遠方基準」 refers to this historical basis.
