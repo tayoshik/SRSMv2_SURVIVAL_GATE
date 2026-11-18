@@ -1,0 +1,24 @@
+A1 50 {'identical': True, 'min_q_point': 0.3783333333333333} 129
+A1 51 {'identical': True, 'min_q_point': 0.8325} 258
+A1 52 {'identical': True, 'min_q_point': -0.01566666666666667} 391
+A1 53 {'identical': True, 'min_q_point': -0.035833333333333335} 511
+A3 E0 40 {'T1': True, 'T2': True, 'T3': True, 'T4a': True, 'T4b': True, 'T5': True, 'E0_PASS': True} 696
+A3 E0 41 {'T1': True, 'T2': True, 'T3': True, 'T4a': False, 'T4b': False, 'T5': True, 'E0_PASS': False} 869
+A4 done 1632
+/mnt/c/Project/SRSMv2_COBOL_JAVA_DOE3R_FROZEN/experiments/cobol_java_vault_cbs/14_autonomous_78dag/SRSM_V3/EVOLUTION/GEN4/sf2_diag.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "gate": float(torch.sigmoid(model.blocks[l].attn.far_gate))} for l, v in res.items()}
+A5 40 1654
+A5 41 1673
+A5 50 1694
+A5 51 1710
+A5 52 1727
+A5 53 1743
+A6 40 1775
+A6 41 1806
+A6 50 1838
+A6 51 1869
+A6 52 1899
+A6 53 1929
+DONE 1929
+rc=0
