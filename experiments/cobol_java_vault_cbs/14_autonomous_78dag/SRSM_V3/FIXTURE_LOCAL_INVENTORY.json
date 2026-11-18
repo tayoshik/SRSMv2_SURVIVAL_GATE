@@ -1,0 +1,513 @@
+{
+ "tool": "fixture_local_inventory.py",
+ "source_root": "01_cobol_original/cobol-banking-system-main",
+ "makefile_sha256": "52b4270031902d896c8988960bcfe0d81726c2d2d3cf55c58cb2041259dd0336",
+ "scenarios_sha256": "62ede303e7ee81eecfc30f8466e395c91ac84810c87505ca3496e38ccd42c2ab",
+ "asset_types_in_tree": {
+  ".cob": 55,
+  ".cpy": 18,
+  ".gitignore": 1,
+  ".md": 3,
+  ".sh": 1,
+  "Makefile": 1
+ },
+ "fixtures": {
+  "D082-source-sufficient": {
+   "expected_context_mode": "LOCAL",
+   "local_context_nodes": [
+    "BSACTRO.cob"
+   ],
+   "p3_context_nodes": [
+    "BSACTRO.cob",
+    "CTRFIL0.cob"
+   ],
+   "decision_critical_nodes": [],
+   "programs": {
+    "BSACTRO.cob": {
+     "file": "src/BSACTRO.cob",
+     "exists": true,
+     "sha256": "820b951b8f006370e14f18adab576b4d8b7140e14391c1c1ec399b05e5a9245e",
+     "bytes": 8584,
+     "lines": 241,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYCTR",
+       "file": "copybooks/CPYCTR.cpy",
+       "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-BSAAML.cob",
+      "TEST-INTEG-EOD.cob",
+      "TEST-INTEG-FULL.cob",
+      "TEST-OVERFLOW.cob",
+      "TEST-SAR.cob"
+     ]
+    },
+    "CTRFIL0.cob": {
+     "file": "src/CTRFIL0.cob",
+     "exists": true,
+     "sha256": "4b4085f8e2be13ec153f165973eb1debb11f9452ce7784c08489ad7a7ceb1632",
+     "bytes": 6091,
+     "lines": 181,
+     "copy": [
+      {
+       "member": "CPYCTR",
+       "file": "copybooks/CPYCTR.cpy",
+       "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-CTRFIL.cob"
+     ]
+    }
+   }
+  },
+  "D079-partial-bundling-conservative-route": {
+   "expected_context_mode": "CLOSURE",
+   "local_context_nodes": [
+    "ACHRECV0.cob"
+   ],
+   "p3_context_nodes": [
+    "ACHRECV0.cob",
+    "AUDTLOG0.cob",
+    "REGDCHK0.cob"
+   ],
+   "decision_critical_nodes": [
+    "AUDTLOG0.cob",
+    "EODPROC0.cob",
+    "EOMPROC0.cob"
+   ],
+   "programs": {
+    "ACHRECV0.cob": {
+     "file": "src/ACHRECV0.cob",
+     "exists": true,
+     "sha256": "f21b6f8dacff63d226b95b5c5a173877a31ac0d3e94bd8dd2e328be220cf7e1a",
+     "bytes": 13790,
+     "lines": 395,
+     "copy": [
+      {
+       "member": "CPYAUDT",
+       "file": "copybooks/CPYAUDT.cpy",
+       "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+      },
+      {
+       "member": "CPYOFAC",
+       "file": "copybooks/CPYOFAC.cpy",
+       "sha256": "65f7c8edec08f3c52d9c2fbe6fb6bf96fa5059c9295ffd67a859596a6cb405f0"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [
+      "AUDTLOG0",
+      "OFACCHK0",
+      "REGDCHK0"
+     ],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-ACHRECV.cob",
+      "TEST-INTEG-FULL.cob"
+     ]
+    },
+    "AUDTLOG0.cob": {
+     "file": "src/AUDTLOG0.cob",
+     "exists": true,
+     "sha256": "d225e9488d12c7cbe2b4f759a92c6391072e3f300178802539924e3900ea68a5",
+     "bytes": 3232,
+     "lines": 91,
+     "copy": [
+      {
+       "member": "CPYAUDT",
+       "file": "copybooks/CPYAUDT.cpy",
+       "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-AUDTLOG.cob"
+     ]
+    },
+    "EODPROC0.cob": {
+     "file": "src/EODPROC0.cob",
+     "exists": true,
+     "sha256": "9f0b142d6e67c8386da6f0644702333afc5359c215ba52eaa7116d13fe27cedb",
+     "bytes": 15270,
+     "lines": 429,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYHOLD",
+       "file": "copybooks/CPYHOLD.cpy",
+       "sha256": "4f67a6c6fa32c6f4b0947df7242216344df030a919873826f1f632439ffdb356"
+      },
+      {
+       "member": "CPYCTR",
+       "file": "copybooks/CPYCTR.cpy",
+       "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde"
+      },
+      {
+       "member": "CPYTXN",
+       "file": "copybooks/CPYTXN.cpy",
+       "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9"
+      },
+      {
+       "member": "CPYGL",
+       "file": "copybooks/CPYGL.cpy",
+       "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39"
+      },
+      {
+       "member": "CPYAUDT",
+       "file": "copybooks/CPYAUDT.cpy",
+       "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      },
+      {
+       "member": "CPYBATCH",
+       "file": "copybooks/CPYBATCH.cpy",
+       "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [
+      "AUDTLOG0",
+      "GLPOST0",
+      "INTCALC0",
+      "TXNPOST0"
+     ],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-BATCH-EOD.cob"
+     ]
+    },
+    "EOMPROC0.cob": {
+     "file": "src/EOMPROC0.cob",
+     "exists": true,
+     "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+     "bytes": 10036,
+     "lines": 292,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYFEE",
+       "file": "copybooks/CPYFEE.cpy",
+       "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536"
+      },
+      {
+       "member": "CPYTXN",
+       "file": "copybooks/CPYTXN.cpy",
+       "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9"
+      },
+      {
+       "member": "CPYGL",
+       "file": "copybooks/CPYGL.cpy",
+       "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39"
+      },
+      {
+       "member": "CPYAUDT",
+       "file": "copybooks/CPYAUDT.cpy",
+       "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      },
+      {
+       "member": "CPYBATCH",
+       "file": "copybooks/CPYBATCH.cpy",
+       "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [
+      "AUDTLOG0",
+      "FEECALC0",
+      "TXNPOST0"
+     ],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-BATCH-EOM.cob",
+      "TEST-INTEG-EOM.cob"
+     ]
+    },
+    "REGDCHK0.cob": {
+     "file": "src/REGDCHK0.cob",
+     "exists": true,
+     "sha256": "2328cfd2f7aa198062b4cf3e9c0d3fca47e04369baf96c7f9eeb4b1855cf1bc2",
+     "bytes": 3052,
+     "lines": 96,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-REGD.cob"
+     ]
+    }
+   }
+  },
+  "D080-complete-bundling": {
+   "expected_context_mode": "P3_BUNDLED",
+   "local_context_nodes": [
+    "EOMPROC0.cob"
+   ],
+   "p3_context_nodes": [
+    "EOMPROC0.cob",
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ],
+   "decision_critical_nodes": [
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ],
+   "programs": {
+    "EOMPROC0.cob": {
+     "file": "src/EOMPROC0.cob",
+     "exists": true,
+     "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+     "bytes": 10036,
+     "lines": 292,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYFEE",
+       "file": "copybooks/CPYFEE.cpy",
+       "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536"
+      },
+      {
+       "member": "CPYTXN",
+       "file": "copybooks/CPYTXN.cpy",
+       "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9"
+      },
+      {
+       "member": "CPYGL",
+       "file": "copybooks/CPYGL.cpy",
+       "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39"
+      },
+      {
+       "member": "CPYAUDT",
+       "file": "copybooks/CPYAUDT.cpy",
+       "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      },
+      {
+       "member": "CPYBATCH",
+       "file": "copybooks/CPYBATCH.cpy",
+       "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [
+      "AUDTLOG0",
+      "FEECALC0",
+      "TXNPOST0"
+     ],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-BATCH-EOM.cob",
+      "TEST-INTEG-EOM.cob"
+     ]
+    },
+    "FEECALC0.cob": {
+     "file": "src/FEECALC0.cob",
+     "exists": true,
+     "sha256": "56d912d4ebbaf9b16f2c7d0c3cc9bcfe8d97d54585728c706ffee52916784db2",
+     "bytes": 6984,
+     "lines": 211,
+     "copy": [
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      },
+      {
+       "member": "CPYFEE",
+       "file": "copybooks/CPYFEE.cpy",
+       "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-FEECALC.cob",
+      "TEST-INTEG-EOD.cob",
+      "TEST-INTEG-FULL.cob",
+      "TEST-OVERFLOW.cob"
+     ]
+    },
+    "ODMGMT0.cob": {
+     "file": "src/ODMGMT0.cob",
+     "exists": true,
+     "sha256": "aa2436a6bc811f2bfc3d75de550fc4efb6e0f70ed687c65917c20e44740ba9c3",
+     "bytes": 6106,
+     "lines": 189,
+     "copy": [
+      {
+       "member": "CPYCONST",
+       "file": "copybooks/CPYCONST.cpy",
+       "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159"
+      },
+      {
+       "member": "CPYERR",
+       "file": "copybooks/CPYERR.cpy",
+       "sha256": "748de9b3ae3d4a45970f0df4416223e2ffce295ba1100696775a073af10016a5"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-INTEG-EOD.cob",
+      "TEST-INTEG-FULL.cob",
+      "TEST-ODMGMT.cob"
+     ]
+    }
+   }
+  },
+  "D084-low-bc-nonceiling": {
+   "expected_context_mode": "CLOSURE",
+   "local_context_nodes": [
+    "DISPMGT0.cob"
+   ],
+   "p3_context_nodes": [
+    "DISPMGT0.cob",
+    "DORMANT0.cob"
+   ],
+   "decision_critical_nodes": [
+    "DATEUTIL.cob"
+   ],
+   "programs": {
+    "DATEUTIL.cob": {
+     "file": "src/DATEUTIL.cob",
+     "exists": true,
+     "sha256": "a69ae53aae6f3acc33e5393f53743b1290e04230d72e6750207eb72e1b7d48f9",
+     "bytes": 13600,
+     "lines": 376,
+     "copy": [],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-DATEUTIL.cob"
+     ]
+    },
+    "DISPMGT0.cob": {
+     "file": "src/DISPMGT0.cob",
+     "exists": true,
+     "sha256": "eda5cb8beeb5033122d3dc379178dfdafb0aef99e4ff74c1f48a1529595c01c1",
+     "bytes": 12076,
+     "lines": 339,
+     "copy": [
+      {
+       "member": "CPYDSP",
+       "file": "copybooks/CPYDSP.cpy",
+       "sha256": "d116845469ff2456d200c93bf80fcacaf99b612063077034640b8b81444c7d30"
+      },
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [
+      "DATEUTIL"
+     ],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-DISPMGT.cob",
+      "TEST-INTEG-FULL.cob"
+     ]
+    },
+    "DORMANT0.cob": {
+     "file": "src/DORMANT0.cob",
+     "exists": true,
+     "sha256": "eac92bfb45e54c4cb9cdc72d6b8c24afffa0e17c4fdb4dd08cbf564c347e4c85",
+     "bytes": 5070,
+     "lines": 146,
+     "copy": [
+      {
+       "member": "CPYACCT",
+       "file": "copybooks/CPYACCT.cpy",
+       "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292"
+      }
+     ],
+     "copy_unresolved": [],
+     "call_static": [],
+     "call_dynamic": [],
+     "exec": {},
+     "tests_calling": [
+      "TEST-DORMANT.cob"
+     ]
+    }
+   }
+  }
+ }
+}
