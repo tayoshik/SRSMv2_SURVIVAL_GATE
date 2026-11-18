@@ -1,0 +1,483 @@
+{
+ "version": "CL-v1",
+ "doc": "SRSM_V3/CONTRACT_CLAUSES_CL1.md",
+ "checker": "cobc --tsymbols (GnuCOBOL 3.1.2)",
+ "source_sha256": {
+  "ACHRECV0.cob": "f21b6f8dacff63d226b95b5c5a173877a31ac0d3e94bd8dd2e328be220cf7e1a",
+  "AUDTLOG0.cob": "d225e9488d12c7cbe2b4f759a92c6391072e3f300178802539924e3900ea68a5",
+  "DATEUTIL.cob": "a69ae53aae6f3acc33e5393f53743b1290e04230d72e6750207eb72e1b7d48f9",
+  "DISPMGT0.cob": "eda5cb8beeb5033122d3dc379178dfdafb0aef99e4ff74c1f48a1529595c01c1",
+  "EODPROC0.cob": "9f0b142d6e67c8386da6f0644702333afc5359c215ba52eaa7116d13fe27cedb",
+  "EOMPROC0.cob": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+  "FEECALC0.cob": "56d912d4ebbaf9b16f2c7d0c3cc9bcfe8d97d54585728c706ffee52916784db2"
+ },
+ "clauses": [
+  {
+   "caller": "ACHRECV0.cob",
+   "call_line": 393,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K1-ACHRECV0-393",
+   "type": "K1_ARITY"
+  },
+  {
+   "caller": "ACHRECV0.cob",
+   "call_line": 393,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-ACHRECV0-393-1",
+   "type": "K2_SIZE",
+   "position": 1
+  },
+  {
+   "caller": "ACHRECV0.cob",
+   "call_line": 393,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-ACHRECV0-393-2",
+   "type": "K2_SIZE",
+   "position": 2
+  },
+  {
+   "caller": "ACHRECV0.cob",
+   "call_line": 393,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-ACHRECV0-393-3",
+   "type": "K2_SIZE",
+   "position": 3
+  },
+  {
+   "caller": "EODPROC0.cob",
+   "call_line": 398,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K1-EODPROC0-398",
+   "type": "K1_ARITY"
+  },
+  {
+   "caller": "EODPROC0.cob",
+   "call_line": 398,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EODPROC0-398-1",
+   "type": "K2_SIZE",
+   "position": 1
+  },
+  {
+   "caller": "EODPROC0.cob",
+   "call_line": 398,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EODPROC0-398-2",
+   "type": "K2_SIZE",
+   "position": 2
+  },
+  {
+   "caller": "EODPROC0.cob",
+   "call_line": 398,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EODPROC0-398-3",
+   "type": "K2_SIZE",
+   "position": 3
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 245,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K1-EOMPROC0-245",
+   "type": "K1_ARITY"
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 245,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EOMPROC0-245-1",
+   "type": "K2_SIZE",
+   "position": 1
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 245,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EOMPROC0-245-2",
+   "type": "K2_SIZE",
+   "position": 2
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 245,
+   "callee": "AUDTLOG0.cob",
+   "callee_using_line": 35,
+   "args": [
+    "WS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "WS-AUDIT-RESULT"
+   ],
+   "params": [
+    "LS-AUDIT-FUNCTION",
+    "AUDIT-RECORD",
+    "LS-AUDIT-RESULT"
+   ],
+   "fixtures": [
+    "D079-partial-bundling-conservative-route"
+   ],
+   "id": "K2-EOMPROC0-245-3",
+   "type": "K2_SIZE",
+   "position": 3
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 180,
+   "callee": "FEECALC0.cob",
+   "callee_using_line": 23,
+   "args": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "WS-FEE-RESULT"
+   ],
+   "params": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "LS-FEE-RESULT"
+   ],
+   "fixtures": [
+    "D080-complete-bundling"
+   ],
+   "id": "K1-EOMPROC0-180",
+   "type": "K1_ARITY"
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 180,
+   "callee": "FEECALC0.cob",
+   "callee_using_line": 23,
+   "args": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "WS-FEE-RESULT"
+   ],
+   "params": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "LS-FEE-RESULT"
+   ],
+   "fixtures": [
+    "D080-complete-bundling"
+   ],
+   "id": "K2-EOMPROC0-180-1",
+   "type": "K2_SIZE",
+   "position": 1
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 180,
+   "callee": "FEECALC0.cob",
+   "callee_using_line": 23,
+   "args": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "WS-FEE-RESULT"
+   ],
+   "params": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "LS-FEE-RESULT"
+   ],
+   "fixtures": [
+    "D080-complete-bundling"
+   ],
+   "id": "K2-EOMPROC0-180-2",
+   "type": "K2_SIZE",
+   "position": 2
+  },
+  {
+   "caller": "EOMPROC0.cob",
+   "call_line": 180,
+   "callee": "FEECALC0.cob",
+   "callee_using_line": 23,
+   "args": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "WS-FEE-RESULT"
+   ],
+   "params": [
+    "ACCT-RECORD",
+    "FEE-SCHEDULE-RECORD",
+    "LS-FEE-RESULT"
+   ],
+   "fixtures": [
+    "D080-complete-bundling"
+   ],
+   "id": "K2-EOMPROC0-180-3",
+   "type": "K2_SIZE",
+   "position": 3
+  },
+  {
+   "caller": "DISPMGT0.cob",
+   "call_line": 113,
+   "callee": "DATEUTIL.cob",
+   "callee_using_line": 106,
+   "args": [
+    "WS-DATE-FUNCTION",
+    "WS-DATE-INPUT",
+    "WS-DATE-OUTPUT",
+    "WS-DATE-RESULT"
+   ],
+   "params": [
+    "LS-FUNCTION",
+    "LS-DATE-INPUT",
+    "LS-DATE-OUTPUT",
+    "LS-DATE-RESULT"
+   ],
+   "fixtures": [
+    "D084-low-bc-nonceiling"
+   ],
+   "id": "K1-DISPMGT0-113",
+   "type": "K1_ARITY"
+  },
+  {
+   "caller": "DISPMGT0.cob",
+   "call_line": 113,
+   "callee": "DATEUTIL.cob",
+   "callee_using_line": 106,
+   "args": [
+    "WS-DATE-FUNCTION",
+    "WS-DATE-INPUT",
+    "WS-DATE-OUTPUT",
+    "WS-DATE-RESULT"
+   ],
+   "params": [
+    "LS-FUNCTION",
+    "LS-DATE-INPUT",
+    "LS-DATE-OUTPUT",
+    "LS-DATE-RESULT"
+   ],
+   "fixtures": [
+    "D084-low-bc-nonceiling"
+   ],
+   "id": "K2-DISPMGT0-113-1",
+   "type": "K2_SIZE",
+   "position": 1
+  },
+  {
+   "caller": "DISPMGT0.cob",
+   "call_line": 113,
+   "callee": "DATEUTIL.cob",
+   "callee_using_line": 106,
+   "args": [
+    "WS-DATE-FUNCTION",
+    "WS-DATE-INPUT",
+    "WS-DATE-OUTPUT",
+    "WS-DATE-RESULT"
+   ],
+   "params": [
+    "LS-FUNCTION",
+    "LS-DATE-INPUT",
+    "LS-DATE-OUTPUT",
+    "LS-DATE-RESULT"
+   ],
+   "fixtures": [
+    "D084-low-bc-nonceiling"
+   ],
+   "id": "K2-DISPMGT0-113-2",
+   "type": "K2_SIZE",
+   "position": 2
+  },
+  {
+   "caller": "DISPMGT0.cob",
+   "call_line": 113,
+   "callee": "DATEUTIL.cob",
+   "callee_using_line": 106,
+   "args": [
+    "WS-DATE-FUNCTION",
+    "WS-DATE-INPUT",
+    "WS-DATE-OUTPUT",
+    "WS-DATE-RESULT"
+   ],
+   "params": [
+    "LS-FUNCTION",
+    "LS-DATE-INPUT",
+    "LS-DATE-OUTPUT",
+    "LS-DATE-RESULT"
+   ],
+   "fixtures": [
+    "D084-low-bc-nonceiling"
+   ],
+   "id": "K2-DISPMGT0-113-3",
+   "type": "K2_SIZE",
+   "position": 3
+  },
+  {
+   "caller": "DISPMGT0.cob",
+   "call_line": 113,
+   "callee": "DATEUTIL.cob",
+   "callee_using_line": 106,
+   "args": [
+    "WS-DATE-FUNCTION",
+    "WS-DATE-INPUT",
+    "WS-DATE-OUTPUT",
+    "WS-DATE-RESULT"
+   ],
+   "params": [
+    "LS-FUNCTION",
+    "LS-DATE-INPUT",
+    "LS-DATE-OUTPUT",
+    "LS-DATE-RESULT"
+   ],
+   "fixtures": [
+    "D084-low-bc-nonceiling"
+   ],
+   "id": "K2-DISPMGT0-113-4",
+   "type": "K2_SIZE",
+   "position": 4
+  }
+ ]
+}
