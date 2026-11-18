@@ -87,3 +87,30 @@ By §2, any difference should resolve at (1) or (2).
   - each of 4S's routable conditions implies that, and the converse holds through 4S's P3-base CLOSURE branch.
   - The enumeration confirms the argument. It does not replace it.
 - **No product claim follows from this record.** It only records that a controller-specific claim has no structural ground.
+
+## 6. Addendum (2026-11-18, after the external consultation): P3 element mapping and provenance
+
+**Why.** The consultation asked that portability be shown element by element, and that P3's provenance be checked. Both are forward-only record checks. No result, threshold or verdict above is changed.
+
+| P3 element | In 4S | In 2S+cache | Portable? |
+|---|---|---|---|
+| Generation | Deterministic, from the fact graph (N09, N15) by the unchanged `n29_doe8p_r1_call_correction.py`; inputs sha-checked (`LOCAL_P3_SPEC.md` §1) | The same tool builds the cache | Yes: same input, same set |
+| Freshness / invalidation | **Not defined** in DOE-8P, DOE-7C or the controller. P3 is a static snapshot | Same snapshot; regenerate when an input sha changes | Yes, and equally unspecified in both. Recorded as a gap, not as a 4S property |
+| Selection signal | `p3_bc == 1`, closure feasibility, optional byte cost | `deps \ LOCAL ⊆ avail ∪ P3`: the same three inputs (decision-critical set, P3 membership, availability) | Yes: equivalent routability (§2) |
+| Failure behaviour | Incomplete evidence or unavailable node → OPEN | Same | Yes |
+| Cost | Precomputation identical (same tool). Context is larger by P3 peers in 108 / 648 cases | Never larger than 4S | Yes; 4S is never cheaper. Maintenance cost not measured |
+
+Every element maps. By §3.1's condition, the retrieval benefit of P3 is not specific to the 4-state controller.
+
+**Provenance of the P3 units (`DECISION_LOG.md`, all dated 2026-09-30, in log order):**
+1. D074: DOE-8P selects P3 as P*.
+2. D075: the claim of "0 CALL edges" is found wrong (a field-query error).
+3. D076: the DOE-7C-P1 pilot, using a different 4-program set.
+4. D077: DOE-8P-R1. The CALL weights (w_CALL 5, w_COPYBOOK 1) were fixed before running, and the cause is the factual error of D075. Cluster membership changes; D074's script is kept unmodified.
+5. D078–D084: DOE-7C-F and DOE-7C-NC pre-registered and run on the corrected units.
+
+So the R1 units were fixed **before** the D079–D084 results. They were fixed after the D076 pilot, but they do not use its set, and the correction is attributed to a factual error, not to the pilot outcome.
+
+The four fixture P3 sets equal the regenerated units (`LOCAL_P3_SPEC_V1.json`), so no per-fixture hand-tuning is present.
+
+**Not verified:** the exact time order within 2026-09-30 beyond the log order.
