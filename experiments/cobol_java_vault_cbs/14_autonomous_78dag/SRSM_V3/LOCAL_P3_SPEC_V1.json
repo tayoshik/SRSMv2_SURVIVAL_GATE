@@ -1,0 +1,400 @@
+{
+ "spec": "LP-v1",
+ "doc": "SRSM_V3/LOCAL_P3_SPEC.md",
+ "p3_tool_sha256": "719ac97ac1294f8b6720f9ea022ab558365771930c684cbcf6cea33a0f680c61",
+ "p3_units": [
+  [
+   "ACCTMGMT.cob",
+   "APYCALC0.cob",
+   "CIFMGMT.cob"
+  ],
+  [
+   "ACHRECV0.cob",
+   "AUDTLOG0.cob",
+   "REGDCHK0.cob"
+  ],
+  [
+   "BSACTRO.cob",
+   "CTRFIL0.cob"
+  ],
+  [
+   "DATEUTIL.cob",
+   "HOLDCALC0.cob"
+  ],
+  [
+   "DISPMGT0.cob",
+   "DORMANT0.cob"
+  ],
+  [
+   "EODPROC0.cob",
+   "INTCALC0.cob"
+  ],
+  [
+   "EOMPROC0.cob",
+   "FEECALC0.cob",
+   "ODMGMT0.cob"
+  ],
+  [
+   "FILEIO0.cob"
+  ],
+  [
+   "GLPOST0.cob"
+  ],
+  [
+   "LOANPMT0.cob"
+  ],
+  [
+   "OFACCHK0.cob",
+   "WIREXFR0.cob"
+  ],
+  [
+   "SARFIL0.cob"
+  ],
+  [
+   "TXNPOST0.cob"
+  ],
+  [
+   "hello.cob"
+  ]
+ ],
+ "p3_regeneration_checks": {
+  "n_units": true,
+  "programs_per_unit_multiset": true,
+  "audtlog0_unit": true
+ },
+ "fixtures": {
+  "D082-source-sufficient": {
+   "target": "BSACTRO.cob",
+   "expected_context_mode": "LOCAL",
+   "LOCAL": [
+    {
+     "file": "src/BSACTRO.cob",
+     "sha256": "820b951b8f006370e14f18adab576b4d8b7140e14391c1c1ec399b05e5a9245e",
+     "bytes": 8584
+    },
+    {
+     "file": "copybooks/CPYCONST.cpy",
+     "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159",
+     "bytes": 1823
+    },
+    {
+     "file": "copybooks/CPYCTR.cpy",
+     "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde",
+     "bytes": 1450
+    }
+   ],
+   "LOCAL_bytes": 11857,
+   "LOCAL_open": [],
+   "CLOSURE_missing_only": [
+    {
+     "file": "src/BSACTRO.cob",
+     "sha256": "820b951b8f006370e14f18adab576b4d8b7140e14391c1c1ec399b05e5a9245e",
+     "bytes": 8584
+    },
+    {
+     "file": "copybooks/CPYCONST.cpy",
+     "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159",
+     "bytes": 1823
+    },
+    {
+     "file": "copybooks/CPYCTR.cpy",
+     "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde",
+     "bytes": 1450
+    }
+   ],
+   "CLOSURE_bytes": 11857,
+   "CLOSURE_open": [],
+   "P3_unit": [
+    "BSACTRO.cob",
+    "CTRFIL0.cob"
+   ],
+   "P3_unit_equals_scenario_p3": true,
+   "decision_critical_in_LOCAL": [],
+   "decision_critical_in_P3_unit": []
+  },
+  "D079-partial-bundling-conservative-route": {
+   "target": "ACHRECV0.cob",
+   "expected_context_mode": "CLOSURE",
+   "LOCAL": [
+    {
+     "file": "src/ACHRECV0.cob",
+     "sha256": "f21b6f8dacff63d226b95b5c5a173877a31ac0d3e94bd8dd2e328be220cf7e1a",
+     "bytes": 13790
+    },
+    {
+     "file": "copybooks/CPYAUDT.cpy",
+     "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4",
+     "bytes": 948
+    },
+    {
+     "file": "copybooks/CPYOFAC.cpy",
+     "sha256": "65f7c8edec08f3c52d9c2fbe6fb6bf96fa5059c9295ffd67a859596a6cb405f0",
+     "bytes": 824
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    }
+   ],
+   "LOCAL_bytes": 21192,
+   "LOCAL_open": [],
+   "CLOSURE_missing_only": [
+    {
+     "file": "src/ACHRECV0.cob",
+     "sha256": "f21b6f8dacff63d226b95b5c5a173877a31ac0d3e94bd8dd2e328be220cf7e1a",
+     "bytes": 13790
+    },
+    {
+     "file": "copybooks/CPYAUDT.cpy",
+     "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4",
+     "bytes": 948
+    },
+    {
+     "file": "copybooks/CPYOFAC.cpy",
+     "sha256": "65f7c8edec08f3c52d9c2fbe6fb6bf96fa5059c9295ffd67a859596a6cb405f0",
+     "bytes": 824
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    },
+    {
+     "file": "src/AUDTLOG0.cob",
+     "sha256": "d225e9488d12c7cbe2b4f759a92c6391072e3f300178802539924e3900ea68a5",
+     "bytes": 3232
+    },
+    {
+     "file": "src/EODPROC0.cob",
+     "sha256": "9f0b142d6e67c8386da6f0644702333afc5359c215ba52eaa7116d13fe27cedb",
+     "bytes": 15270
+    },
+    {
+     "file": "copybooks/CPYCONST.cpy",
+     "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159",
+     "bytes": 1823
+    },
+    {
+     "file": "copybooks/CPYHOLD.cpy",
+     "sha256": "4f67a6c6fa32c6f4b0947df7242216344df030a919873826f1f632439ffdb356",
+     "bytes": 1075
+    },
+    {
+     "file": "copybooks/CPYCTR.cpy",
+     "sha256": "5ef40aa95ff2fd5d2e51f84e9cbc74e1f2c314637c7c780134b1c82a2dd76cde",
+     "bytes": 1450
+    },
+    {
+     "file": "copybooks/CPYTXN.cpy",
+     "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9",
+     "bytes": 2717
+    },
+    {
+     "file": "copybooks/CPYGL.cpy",
+     "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39",
+     "bytes": 1446
+    },
+    {
+     "file": "copybooks/CPYBATCH.cpy",
+     "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408",
+     "bytes": 1026
+    },
+    {
+     "file": "src/EOMPROC0.cob",
+     "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+     "bytes": 10036
+    },
+    {
+     "file": "copybooks/CPYFEE.cpy",
+     "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536",
+     "bytes": 1128
+    }
+   ],
+   "CLOSURE_bytes": 60395,
+   "CLOSURE_open": [],
+   "P3_unit": [
+    "ACHRECV0.cob",
+    "AUDTLOG0.cob",
+    "REGDCHK0.cob"
+   ],
+   "P3_unit_equals_scenario_p3": true,
+   "decision_critical_in_LOCAL": [],
+   "decision_critical_in_P3_unit": [
+    "AUDTLOG0.cob"
+   ]
+  },
+  "D080-complete-bundling": {
+   "target": "EOMPROC0.cob",
+   "expected_context_mode": "P3_BUNDLED",
+   "LOCAL": [
+    {
+     "file": "src/EOMPROC0.cob",
+     "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+     "bytes": 10036
+    },
+    {
+     "file": "copybooks/CPYCONST.cpy",
+     "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159",
+     "bytes": 1823
+    },
+    {
+     "file": "copybooks/CPYFEE.cpy",
+     "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536",
+     "bytes": 1128
+    },
+    {
+     "file": "copybooks/CPYTXN.cpy",
+     "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9",
+     "bytes": 2717
+    },
+    {
+     "file": "copybooks/CPYGL.cpy",
+     "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39",
+     "bytes": 1446
+    },
+    {
+     "file": "copybooks/CPYAUDT.cpy",
+     "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4",
+     "bytes": 948
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    },
+    {
+     "file": "copybooks/CPYBATCH.cpy",
+     "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408",
+     "bytes": 1026
+    }
+   ],
+   "LOCAL_bytes": 24754,
+   "LOCAL_open": [],
+   "CLOSURE_missing_only": [
+    {
+     "file": "src/EOMPROC0.cob",
+     "sha256": "2332bf75492d13dbf839f448221f0cef62a7e4ac1c412fe1f16773576bf0589c",
+     "bytes": 10036
+    },
+    {
+     "file": "copybooks/CPYCONST.cpy",
+     "sha256": "11387c7f70e3322636b6123bf962d78a3a56c08e8f004a734c9af85c11e4f159",
+     "bytes": 1823
+    },
+    {
+     "file": "copybooks/CPYFEE.cpy",
+     "sha256": "af3b58be468c1c172dcf8956d588451ad139c634c0cf950b6b3acc673b3d5536",
+     "bytes": 1128
+    },
+    {
+     "file": "copybooks/CPYTXN.cpy",
+     "sha256": "3d0abf81c5561a7b0f6eb382c1e67369bd6218117d01b7e2de05efa0dc2436e9",
+     "bytes": 2717
+    },
+    {
+     "file": "copybooks/CPYGL.cpy",
+     "sha256": "f6e37eb894466f0d8c55c302c71782bc7ad67d196ae71628111ab5efd1c04e39",
+     "bytes": 1446
+    },
+    {
+     "file": "copybooks/CPYAUDT.cpy",
+     "sha256": "e74fe32fcc83ce28fa944d9a12d9c98fc7255a3b271b91d0a700e99f6632bda4",
+     "bytes": 948
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    },
+    {
+     "file": "copybooks/CPYBATCH.cpy",
+     "sha256": "e99f93fee31b469031fcb3bbeb6001126cb6a4cf893f4310510df49e2ee25408",
+     "bytes": 1026
+    },
+    {
+     "file": "src/FEECALC0.cob",
+     "sha256": "56d912d4ebbaf9b16f2c7d0c3cc9bcfe8d97d54585728c706ffee52916784db2",
+     "bytes": 6984
+    },
+    {
+     "file": "src/ODMGMT0.cob",
+     "sha256": "aa2436a6bc811f2bfc3d75de550fc4efb6e0f70ed687c65917c20e44740ba9c3",
+     "bytes": 6106
+    },
+    {
+     "file": "copybooks/CPYERR.cpy",
+     "sha256": "748de9b3ae3d4a45970f0df4416223e2ffce295ba1100696775a073af10016a5",
+     "bytes": 5576
+    }
+   ],
+   "CLOSURE_bytes": 43420,
+   "CLOSURE_open": [],
+   "P3_unit": [
+    "EOMPROC0.cob",
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ],
+   "P3_unit_equals_scenario_p3": true,
+   "decision_critical_in_LOCAL": [],
+   "decision_critical_in_P3_unit": [
+    "FEECALC0.cob",
+    "ODMGMT0.cob"
+   ]
+  },
+  "D084-low-bc-nonceiling": {
+   "target": "DISPMGT0.cob",
+   "expected_context_mode": "CLOSURE",
+   "LOCAL": [
+    {
+     "file": "src/DISPMGT0.cob",
+     "sha256": "eda5cb8beeb5033122d3dc379178dfdafb0aef99e4ff74c1f48a1529595c01c1",
+     "bytes": 12076
+    },
+    {
+     "file": "copybooks/CPYDSP.cpy",
+     "sha256": "d116845469ff2456d200c93bf80fcacaf99b612063077034640b8b81444c7d30",
+     "bytes": 1084
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    }
+   ],
+   "LOCAL_bytes": 18790,
+   "LOCAL_open": [],
+   "CLOSURE_missing_only": [
+    {
+     "file": "src/DISPMGT0.cob",
+     "sha256": "eda5cb8beeb5033122d3dc379178dfdafb0aef99e4ff74c1f48a1529595c01c1",
+     "bytes": 12076
+    },
+    {
+     "file": "copybooks/CPYDSP.cpy",
+     "sha256": "d116845469ff2456d200c93bf80fcacaf99b612063077034640b8b81444c7d30",
+     "bytes": 1084
+    },
+    {
+     "file": "copybooks/CPYACCT.cpy",
+     "sha256": "cffa8607592825014187c0106b6808a10a0e6095055bb6ebd885970f68942292",
+     "bytes": 5630
+    },
+    {
+     "file": "src/DATEUTIL.cob",
+     "sha256": "a69ae53aae6f3acc33e5393f53743b1290e04230d72e6750207eb72e1b7d48f9",
+     "bytes": 13600
+    }
+   ],
+   "CLOSURE_bytes": 32390,
+   "CLOSURE_open": [],
+   "P3_unit": [
+    "DISPMGT0.cob",
+    "DORMANT0.cob"
+   ],
+   "P3_unit_equals_scenario_p3": true,
+   "decision_critical_in_LOCAL": [],
+   "decision_critical_in_P3_unit": []
+  }
+ }
+}
