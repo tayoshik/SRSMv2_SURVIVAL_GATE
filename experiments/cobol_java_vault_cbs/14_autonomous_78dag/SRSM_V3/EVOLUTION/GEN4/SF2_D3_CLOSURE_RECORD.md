@@ -141,3 +141,7 @@ New runs, new seeds, mechanism readings of s40, and breakdowns of s51 do not reo
 - **Kept unchanged** as the recorded basis and audit trail of the L1 confirmation (3 / 4) and the SF2 C1 confirmation (0 / 4): `L1_CONFIRM_ADDENDUM_A.md`, RL-051, `0459130`.
 - **Retired** as an evaluation or decision criterion for any future SRSM work.
 - The §8 sentence's 「遠方基準」 refers to this historical basis.
+
+## 12. Addendum: peak-cap bound (2026-11-19)
+
+The frozen `cap()` does not meet its stated bound: the peak can reach 1 - eta + eta / cnt. It is common to all runs and deviates from the docstring, but it does not directly explain the failure metric (overshoot at most 0.0016 at the answer position, and the deviation loosens the cap). The closure stands. Details: `SF2_PEAK_CAP_ADDENDUM.md`.
