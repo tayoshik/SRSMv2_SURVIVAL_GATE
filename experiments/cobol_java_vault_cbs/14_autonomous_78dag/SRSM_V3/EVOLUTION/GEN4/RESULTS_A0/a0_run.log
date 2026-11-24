@@ -1,0 +1,61 @@
+INTEGRITY shiftqkv 20 True
+INTEGRITY shiftqkv 21 True
+INTEGRITY shiftq 21 True
+INTEGRITY shiftq 20 True
+PROBE shiftqkv_s20 0.759 1.0 -0.23936 0.989 318
+M3 shiftqkv 20 base 0.98 0.995 0.994
+M3 shiftqkv 20 off_all -0.041 0.499 0.499
+M3 shiftqkv 20 off_L0 -0.056 0.587 0.494
+M3 shiftqkv 20 off_L1 -0.059 0.515 0.497
+M3 shiftqkv 20 q_only -0.055 0.497 0.497
+M3 shiftqkv 20 kv_only -0.01 0.895 0.5
+PROBE shiftqkv_s21 0.834 1.0 -0.19967 0.299 715
+M3 shiftqkv 21 base 0.974 0.993 0.998
+M3 shiftqkv 21 off_all -0.002 0.5 0.5
+M3 shiftqkv 21 off_L0 -0.021 0.497 0.956
+M3 shiftqkv 21 off_L1 -0.0 0.507 0.502
+M3 shiftqkv 21 q_only -0.0 0.501 0.506
+M3 shiftqkv 21 kv_only -0.026 0.908 0.501
+PROBE shiftqkv_s30 0.863 1.0 -0.30398 0.828 1098
+M3 shiftqkv 30 base 1.0 1.0 1.0
+M3 shiftqkv 30 off_all -0.002 0.5 0.5
+M3 shiftqkv 30 off_L0 -0.007 0.497 0.496
+M3 shiftqkv 30 off_L1 -0.002 0.501 0.5
+M3 shiftqkv 30 q_only 0.0 0.501 0.502
+M3 shiftqkv 30 kv_only -0.011 0.499 0.5
+PROBE shiftqkv_s31 0.819 1.0 -0.3017 0.948 1493
+M3 shiftqkv 31 base 1.0 1.0 1.0
+M3 shiftqkv 31 off_all -0.088 0.695 0.5
+M3 shiftqkv 31 off_L0 -0.061 0.737 0.499
+M3 shiftqkv 31 off_L1 1.0 1.0 1.0
+M3 shiftqkv 31 q_only -0.046 0.77 0.496
+M3 shiftqkv 31 kv_only -0.044 0.81 0.499
+PROBE shiftqkv_s33 0.233 1.0 -0.12951 0.326 1880
+M3 shiftqkv 33 base 0.975 0.993 0.998
+M3 shiftqkv 33 off_all -0.031 0.502 0.501
+M3 shiftqkv 33 off_L0 -0.209 0.498 0.503
+M3 shiftqkv 33 off_L1 -0.01 0.867 0.5
+M3 shiftqkv 33 q_only -0.147 0.499 0.502
+M3 shiftqkv 33 kv_only -0.018 0.923 0.5
+PROBE shiftq_s21 0.843 1.0 -0.35854 1.0 2266
+M3 shiftq 21 base 1.0 1.0 1.0
+M3 shiftq 21 off_all -0.015 0.832 0.5
+M3 shiftq 21 off_L0 -0.02 0.743 0.501
+M3 shiftq 21 off_L1 0.095 0.774 0.572
+PROBE shiftqkv_s32 0.113 1.0 0.38954 0.215 2574
+M3 shiftqkv 32 base 0.474 0.883 0.789
+M3 shiftqkv 32 off_all -0.075 0.497 0.5
+M3 shiftqkv 32 off_L0 -0.042 0.499 0.504
+M3 shiftqkv 32 off_L1 0.204 0.867 0.623
+M3 shiftqkv 32 q_only -0.109 0.504 0.501
+M3 shiftqkv 32 kv_only -0.012 0.79 0.502
+PROBE shiftq_s20 0.11 1.0 0.91212 0.569 2977
+M3 shiftq 20 base 0.156 0.831 0.615
+M3 shiftq 20 off_all -0.08 0.651 0.5
+M3 shiftq 20 off_L0 -0.043 0.801 0.496
+M3 shiftq 20 off_L1 -0.052 0.686 0.5
+PROBE tg_s20 0.07 1.0 1.0 0.065 3283
+PROBE tg_s30 0.068 1.0 1.0 0.074 3440
+PROBE tg_s31 0.068 1.0 1.0 0.062 3603
+LABEL {'passing': ['shiftqkv_s20', 'shiftqkv_s21', 'shiftqkv_s30', 'shiftqkv_s31', 'shiftqkv_s33', 'shiftq_s21'], 'n_Z_HAS_L1': 5, 'n_KEY_HAS_C': 4, 'n_Z_and_KEY': 4, 'n_off_all_LETTER2_ONLY': 1, 'n_off_all_minq_ge_0.80': 0, 'label': 'A0_MIXED'} 3603
+EXIT 0

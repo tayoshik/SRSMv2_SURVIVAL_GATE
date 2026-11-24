@@ -1,0 +1,11 @@
+{
+ "note": "sha256 of A0 deliverables at commit time; checkpoints' sha256 are in A0_RESULT.json",
+ "files": {
+  "GEN4/A0_CARD.md": "d91d7e889b9ee6e1e2f2b3495eacc37b8d5bcbaa6838388f73d6424fc14b3744",
+  "GEN4/a0_analysis.py": "15b1c0f19816e5cc4bca07a327b6b0b3d59d2a2299b2f03e4ee1a57c09429e77",
+  "GEN4/RESULTS_A0/A0_RESULT.json": "dea3790213c070ddcfd57df750ad6dada27a021236eae4b0f1b052bc85f07922",
+  "GEN4/RESULTS_A0/a0_run.log": "a2b833efda1690baf7bfa91308bfee2891686a1a144deed2d65a5c2f13b7e07c",
+  "GEN4/A0_RESULT_JA.md": "15b95093b558aae0d1ba1c163348fffb767fa04fc6674a01478c33ea66f9088d",
+  "RESEARCH_LEDGER.md": "41b227991d8643ad0462c604eeaae9ae1ca2d7aabc54b6bfde9404124ba709e2"
+ }
+}
