@@ -132,9 +132,9 @@ SRSM 2.0 treats language modeling as a regularity problem:
 
 ## License
 
-PolyForm Strict License 1.0.0 (https://polyformproject.org/licenses/strict/1.0.0).
+PolyForm Strict License 1.0.0 — see [LICENSE.md](LICENSE.md).
 Noncommercial use only; no distribution and no changes or derivative works.
 Commercial use, modification and redistribution require a paid commercial
-license from the licensor (https://github.com/tayoshik).
+license — see [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
 
 Required Notice: Copyright 2026 tayoshik (https://github.com/tayoshik)
